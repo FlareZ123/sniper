@@ -7,6 +7,8 @@ This test deliberately compares against an exact longest-simple-path DP.
 """
 import importlib.util
 import random
+import subprocess
+import tempfile
 from functools import lru_cache
 from pathlib import Path
 
@@ -73,8 +75,16 @@ def main():
                 path.add(start ^ ((1 << (k + 1)) - 1))
             check(path, q)
             cases += 1
-    print(f"PASS: block-cut path upper bound dominates exact longest paths "
+    print(f"PASS: verifier block-cut path upper bound dominates exact longest paths "
           f"for {cases} connected induced-cube components")
+    # Compile and execute the production C++ block_component_bound itself
+    # against an independent exact longest-path oracle.
+    with tempfile.TemporaryDirectory() as tmp:
+        binary = Path(tmp) / "test_block_component_bound"
+        source = HERE / "test_block_component_bound_agent7.cpp"
+        subprocess.run(["g++", "-O2", "-std=c++17", "-Wall", "-Wextra",
+                        "-Werror", str(source), "-o", str(binary)], check=True)
+        subprocess.run([str(binary)], check=True)
 
 
 if __name__ == "__main__":
