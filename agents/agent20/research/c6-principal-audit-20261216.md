@@ -26,3 +26,13 @@ This correction matters: the regular-B pendant conclusion is supported by the al
 ## Follow-up resolved: ordinary active BB piece at t=0,s=2
 
 The apparent charge loophole in the remaining t=0,s=2 case is also resolved by the marked-edge-first charge definition. A connector-charged mark has no marked neighbor and is charged to a multiport B supporting it; the mark-existence lemma guarantees such a multiport. Therefore a connector with t=0 cannot receive a connector-charged mark. The two leafed singleton labels in its active BB edge may be witnesses for charges assigned to other connectors, but are not charges sourced by this piece. The t=2,s=0 and t=s=1 cases are excluded by the payment bound if the active component avoids the double, and by the universal-double lemma if it contains the double. This supports the stated reduction of ordinary charge sources to far-leaf singleton triples. No objection remains at this point; the rest of the Section 3 biclique/payment argument still needs review.
+
+## Formal scalar-budget correction (2026-12-16)
+
+The original Lean declaration three_principal_budgets was false from its stated scalar hypotheses. The counterexample B=0,V=1,Q=K=0,eps=2,N=0 satisfies B+V+Q+K+1<=eps+N, eps<=2, N<=1, V>=1, but none of the claimed three residual cases holds. Replaced it with raw_scalar_bad_budgets, proved locally under Lean 4.36.0-rc2 strict checking. The exact four raw cases are:
+1. V=1,N=0,eps=2,B=Q=K=0;
+2. V=1,N=1,eps=1,B=Q=K=0;
+3. V=1,N=1,eps=2,B+Q+K<=1;
+4. V=2,N=1,eps=2,B=Q=K=0.
+
+The manuscript now separates this raw arithmetic envelope from the graph-specific reduction to three residual patterns. In particular V=1,B=0 implies eps<=1 because there is no positive connector and V=1 leaves no nonanchor zero-group resource. The regression harness checks the renamed raw theorem. Hosted CI on ci/agent20 must be checked before claiming the full module passes.
