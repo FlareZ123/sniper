@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Check finite regular bipartite endpoint instances
+      - name: Check exhaustive small bipartite endpoint instances
         run: python3 tests/test_bipartite_endpoint_obstruction_agent50.py
       - uses: ./.github/actions/setup-pinned-lean
       - name: Kernel-check the alternating-side lemma
