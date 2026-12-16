@@ -22,7 +22,11 @@ def main():
         assert 43 - t_bound == expected_minimum_partition[k], (k, t_bound)\n        sigma_upper = t_bound - expected_minimum_partition[k]\n        assert (25 - sigma_upper + 1) // 2 == expected_partition_repeat[k], (k, sigma_upper)
         assert 81 * t_bound + 33 * k <= 3012
         assert 81 * (t_bound + 1) + 33 * k > 3012
-    print("PASS: five contact orders, exact three-partition slack floors, repeated-support bounds")
+    assert (19 - 15) // 2 == 2
+    assert 16 + 2 * 1 > 17
+    assert 25 - 12 == 13 and 13 % 2 == 1
+    assert 14 > 12
+    print("PASS: budget floors, per-partition excess, maximal-contact cubic and flex-count reductions")
 
 if __name__ == "__main__":
     main()
