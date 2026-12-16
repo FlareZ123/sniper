@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/agent9-overpartition-root-interval.yml'
       - 'problems/overpartition-missing-integer-dyadic/sims/root_interval_even_ray_agent9.cpp'
+      - 'problems/overpartition-missing-integer-dyadic/sims/square_ray_2adic_layers_agent9.py'
 permissions:
   contents: read
 jobs:
@@ -18,3 +19,8 @@ jobs:
         run: g++ -O3 -std=c++17 -Wall -Wextra -pedantic problems/overpartition-missing-integer-dyadic/sims/root_interval_even_ray_agent9.cpp -o /tmp/root-interval
       - name: Compare both shell parities with direct enumeration and evaluate k through 25
         run: /tmp/root-interval 25
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify 2-adic CRT layers against exact shell counts
+        run: python problems/overpartition-missing-integer-dyadic/sims/square_ray_2adic_layers_agent9.py
