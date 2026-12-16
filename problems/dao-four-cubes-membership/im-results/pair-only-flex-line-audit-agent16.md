@@ -82,14 +82,16 @@ Hence \(R\) has intersection multiplicity three with \(L_i\) at a point other th
 
 ## The sharper dual-quartic count
 
-The dual curve of a smooth plane quartic has degree \(4(4-1)=12\). The pencil of lines through \(p\) is a line in the dual plane, so it meets the dual curve in 12 points counted with multiplicity. One of those points is the tangent line \(T_pL_i\). None of the \(R\)'s is \(T_pL_i\), since every \(R\) is transverse to \(L_i\) at \(p\). Therefore there are at most **11 distinct other tangent lines** through \(p, and in particular
+The dual curve of a smooth plane quartic has degree \(4(4-1)=12\). A flex tangent corresponds to a cusp of the dual curve; every such cusp has multiplicity at least two. The pencil of lines through \(p\) is a line \(\ell_p\) in the dual plane. It meets the dual curve in 12 points counted with intersection multiplicity. It also contains the point \(T_pL_i\), which contributes at least one to the intersection count. None of the \(R\)'s is \(T_pL_i\), since every \(R\) is transverse to \(L_i\) at \(p\). If \(N\) is the number of distinct flex tangent lines through \(p\) other than \(T_pL_i\), Bezout therefore gives
 \[
-  N_1\le11.
+  12=\ell_p\cdot L_i^\vee\ge 2N+1,
+  \qquad\boxed{N\le5.}
 \]
+If \(p\) itself is a flex, \(T_pL_i\) is also a cusp and contributes at least two, so the same bound remains valid.
 
-This contradicts the lower bounds \(N_1\ge12,13,16\) for \(k=14,15,16\), respectively. Thus the no-repeated-through-\(p\) assumption is impossible in all three cases.
+This contradicts the lower bounds \(N_1\ge12,13,16\) for \(k=14,15,16\), respectively. Thus the no-repeated-through-\(p\) assumption is impossible in all three cases. The k=14 exceptional profile and the k=15 parity detour are both unnecessary.
 
-The correction to the k=14 discussion is simply that the tangent line \(T_pL_i\) must be subtracted from the degree-12 pencil count. With the correct bound 11, the alleged \(N_1=12,N_3=2\) exceptional profile is already impossible; its parity analysis is unnecessary. Likewise, for k=15 the \(N_3=2\) parity subcase is unnecessary, because even the weaker bound \(N_1\ge13\) contradicts \(N_1\le11\).
+The cusp multiplicity is essential: counting only distinct points of the dual curve gives the weaker bound 11, whereas counting intersection multiplicities gives the sharp uniform upper bound 5 for flex tangents through \(p\) other than \(T_pL_i\).
 
 ## Scope
 
