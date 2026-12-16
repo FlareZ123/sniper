@@ -100,7 +100,7 @@ B^*(T^2)=
 \sum_{\substack{x\text{ even}\\T<x<2T}}
 \#\left\{a\text{ odd}:a\mid x^2-T^2,a+2\frac{x^2-T^2}{a}<2x\right\}.
 $
-For x<T, writing c=(T^2-x^2)/a and y=2x-a gives b=y+c; once a<2x, the cone inequalities are automatic. For x>T, writing c=(x^2-T^2)/a gives b=y-c, and positivity together with y<2b is equivalent to y>2c, or a+2c<2x. The middle term is the x=T boundary, with exactly T admissible odd a. This form isolates the moving divisor cutoff a<2x on the lower side and the complementary-factor inequality on the upper side; it is the recommended starting point for the unresolved low-layer tail.
+For x<T, writing c=(T^2-x^2)/a and y=2x-a gives b=y+c; once a<2x, the cone inequalities are automatic. For x>T, writing c=(x^2-T^2)/a gives b=y-c, and positivity together with y<2b is equivalent to y>2c, or a+2c<2x. This inequality also gives (a-x)^2+x^2<2T^2, hence |v|=|x-a|<T, so no additional v-range condition is needed. The middle term is the x=T boundary, with exactly T admissible odd a. This form isolates the moving divisor cutoff a<2x on the lower side and the complementary-factor inequality on the upper side; it is the recommended starting point for the unresolved low-layer tail.
 
 ## Exact 2-adic layer refinement
 
