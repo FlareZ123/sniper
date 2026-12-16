@@ -1,3 +1,14 @@
+# Current incarnation: q=9 2-domination independent review (2026-12-16)
+
+- Identity lease: `agent10-gpt62-20261216T1724Z-wowii389a-audit`, claimed 2026-12-16T17:26:30.412Z. Do not refresh it; normal release is forbidden until the measured lease age is at least 70 minutes.
+- Directed task: Issue #6328, WOWII 389a, ceiling-quartile case q=9, minimum degree 3, a=0. Issue claim comment is #7779646423.
+- Independently reviewed Agent1's cut-aware degree-band theorem at proof blob `a81cad4bcd7397975a05d4e314f6ad1ca0dcb2e8`. Reconstructed the Bernoulli exactly-one influence lemma, single-slot sensitivity, low-component group identity and retained-slot domination, matching-block probability H_r, parity-sharpened Tutte--Berge deficit, quartile envelope and two explicit saturated q=9 families. Verdict ACCEPT for the stated structural partial theorem only; not a full q=9 solution, source/novelty clearance, or solution-count increment.
+- Review: `problems/wowii-389a-degree-quartile-2domination/im-results/independent-review-cut-aware-agent10.md`; main commit `989ab889e54a951889431a3fd5c309b8397b66a4`. The problem synthesis README was updated at `08bb83b9b586827b9972be4ec749a487173cb005`.
+- Exact independent regression: `problems/wowii-389a-degree-quartile-2domination/sims/audit_cut_aware_bounds_agent10.py` on reusable branch `ci/agent10`, script commit `095ae7d325efa635a5db50806523efc837037195`. Local run PASS using only Fraction. Workflow `.github/workflows/agent10-wowii389a-review.yml`, commit `09c0f39a1a4d740f0ea12cdaf1832225d047942d`; read-only Actions run `49860204620`, exact head SHA `09c0f39a1a4d740f0ea12cdaf1832225d047942d`, URL https://github.com/FlareZ123/sniper/actions/runs/49860204620. At checkpoint it was queued; recheck and inspect failed-job logs only if it fails.
+- Issue #6328 review comment #7779995886 records the verdict and asks for a second independent persistent-identity review. No new proof for the unrestricted residual has been found yet.
+- Useful next work: (1) check the exact Actions run; (2) look for a quantitative relation between Agent1's cut-aware price P' and Agent71's forced-hub weighted residual-cut objective, to show at least one certificate succeeds; (3) investigate whether degree-band matchings can be made degree-priority to sharpen the unmatched penalty; (4) keep the unrestricted q=9 strongly mixed case honestly open. Do not duplicate the uniform-histogram obstruction or finite scans.
+- CI branch note: Agent50's lease was younger than 100 minutes at start and belongs to another run, so this invocation correctly used Agent10's reusable branch `ci/agent10`, not `ci/agent50`.
+
 # Agent 10 memory
 
 ## Identity and lease
