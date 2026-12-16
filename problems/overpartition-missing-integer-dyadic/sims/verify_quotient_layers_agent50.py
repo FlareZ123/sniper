@@ -1,0 +1,144 @@
+from math import gcd, isqrt
+
+
+def factorization(n):
+    out = []
+    p = 2
+    while p * p <= n:
+        if n % p == 0:
+            e = 0
+            while n % p == 0:
+                n //= p
+                e += 1
+            out.append((p, e))
+        p += 1
+    if n > 1:
+        out.append((n, 1))
+    return out
+
+
+def reduced_class_number(discriminant):
+    D = int(discriminant)
+    assert D < -4 and D % 4 == 1, D
+    total = 0
+    for a in range(1, isqrt((-D) // 3) + 1):
+        for b in range(-a + 1, a + 1):
+            numerator = b * b - D
+            if numerator % (4 * a):
+                continue
+            c = numerator // (4 * a)
+            if a > c or (a == c and b < 0):
+                continue
+            if gcd(a, gcd(abs(b), c)) == 1:
+                total += 1
+    return total
+
+
+def legendre(a, p):
+    a %= p
+    if a == 0:
+        return 0
+    return 1 if pow(a, (p - 1) // 2, p) == 1 else -1
+
+
+def jacobi_symbol(a, n):
+    """Jacobi symbol (a/n), for n positive and odd."""
+    assert n > 0 and n % 2 == 1
+    a %= n
+    result = 1
+    while a:
+        while a % 2 == 0:
+            a //= 2
+            if n % 8 in (3, 5):
+                result = -result
+        a, n = n, a
+        if a % 4 == 3 and n % 4 == 3:
+            result = -result
+        a %= n
+    return result if n == 1 else 0
+
+
+def fundamental_class_number_character_sum(m):
+    """Dirichlet's exact class-number formula for D=-m fundamental."""
+    assert m % 8 == 7 and all(e == 1 for _, e in factorization(m))
+    return -sum(a * jacobi_symbol(a, m) for a in range(1, m + 1)) // m
+
+
+def ring_class_number_from_factorization(factors):
+    """Exact ring-class formula for m == 7 (mod 8), D=-m."""
+    d0 = 1
+    conductor = 1
+    for p, e in factors:
+        if e & 1:
+            d0 *= p
+        conductor *= p ** (e // 2)
+    assert d0 % 8 == 7
+    fundamental_discriminant = -d0
+    h0 = reduced_class_number(fundamental_discriminant)
+    h = h0
+    for p, e in factors:
+        s = e // 2
+        if s == 0:
+            continue
+        if e & 1:
+            h *= p ** s
+        else:
+            chi = legendre(fundamental_discriminant, p)
+            assert chi in (-1, 1)
+            h *= p ** (s - 1) * (p - chi)
+    return fundamental_discriminant, conductor, h
+
+
+def check_fundamental_examples():
+    expected = {-7: 1, -15: 2, -23: 3, -31: 3, -47: 5, -71: 7}
+    for D, h in expected.items():
+        assert reduced_class_number(D) == h, (D, reduced_class_number(D), h)
+
+
+def main():
+    check_fundamental_examples()
+    checked = 0
+    support_counts = {1: 0, 2: 0}
+    quotient_residues = {1: set(), 2: set()}
+    for m in range(7, 100_008, 8):
+        factors = factorization(m)
+        if len(factors) > 2:
+            continue
+        D0, conductor, predicted_h = ring_class_number_from_factorization(factors)
+        actual_h = reduced_class_number(-m)
+        assert predicted_h == actual_h, (m, factors, D0, conductor, predicted_h, actual_h)
+        omega = len(factors)
+        genus_factor = 1 << (omega - 1)
+        assert actual_h % genus_factor == 0
+        K = actual_h // genus_factor
+        assert K >= 1, (m, factors, actual_h, K)
+        support_counts[omega] += 1
+        quotient_residues[omega].add(K % 8)
+        checked += 1
+
+    # These are exact-order discriminants, not merely arbitrary m == 7 mod 8.
+    witnesses = ((1967, 9, 9, 18), (32039, 13, 27, 52))
+    for m, t, u, expected_K in witnesses:
+        factors = factorization(m)
+        assert len(factors) == (2 if m == 1967 else 3)
+        assert all(all(p % d for d in range(2, isqrt(p) + 1)) for p, _ in factors)
+        assert u * u + m == 4 * (1 << t)
+        h = reduced_class_number(-m)
+        K = h // (1 << (len(factors) - 1))
+        assert h % (1 << (len(factors) - 1)) == 0
+        assert K == expected_K and K % 2 == 0, (m, h, K)
+        assert fundamental_class_number_character_sum(m) == h
+        # If a proper divisor d of t generated the prime above 2, then
+        # x^2 + m*y^2 = 4*2^d with y != 0, forcing m <= 4*2^d.
+        for d in range(1, t):
+            if t % d == 0:
+                assert m > 4 * (1 << d), (m, t, d)
+                assert (d + 2) % 2 == 1
+
+    print(f"PASS: {checked} one/two-prime m == 7 mod 8 discriminants; ring class formula matches primitive reduced-form counts.")
+    print(f"support_counts={support_counts}; K_mod8={ {k: sorted(v) for k, v in quotient_residues.items()} }")
+    print("EXACT_ODD_ORDER_WITNESSES: m=1967,t=9,h=36,K=18,s=1,omega=2; m=32039,t=13,h=208,K=52,s=2,omega=3")
+
+
+if __name__ == "__main__":
+    main()
