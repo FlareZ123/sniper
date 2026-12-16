@@ -17,7 +17,7 @@ The checked statements map to the rechart argument as follows:
 - collision_append, rechart_collision_identity, and rechart_collision_le: splitting the rechart projective points into affine and infinity lists gives D=J'+V' and J'=D-V'<=D.
 - collision_point_bound and the weight_le_* lemmas: a point of weight k contributes k(k-1) to the ordered collision budget. Thus J<=14 forces affine point weights at most4, V<=6 forces infinity point weights at most3, and V<=24 forces infinity weights at most5.
 - at_most_one_weight_five: two weight-5 entries contribute40, contradicting V<=24. This is the uniqueness input for the e=2 descending rechart.
-- max_after_unique_removal: if the chosen maximum is unique, removing it lowers the remaining maximum by at least one.
+- max_after_eliminating_weight_k: once A8/A5 excludes every point of the current maximum weight k, the remaining maximum drops to k-1. max_after_unique_removal is the special case where the selected maximum is unique and only that point is removed.
 - maximum_weight_rechart_line_cap: the rechart line cap is derived, not assumed. Its two cases encode the actual incidence decomposition: an infinity-plane line with opposite mass at most B, or a line avoiding R that consists of an original affine line plus its unique infinity point. Opposite-line equality transfers the mass, giving max(B,L0+r2).
 - cap_16_after_maximum_removal, cap_15_after_maximum_removal, cap_14_after_maximum_removal: with B<=8 and L0=12, the remaining point caps 4,3,2 give line caps16,15,14.
 

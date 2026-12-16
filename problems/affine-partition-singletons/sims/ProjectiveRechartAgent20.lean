@@ -59,6 +59,19 @@ theorem at_most_one_weight_five (p q : Point) (S : List Point)
     (hcollision : collision (p :: q :: S) w <= 24) : False := by
   simp [collision, hwp, hwq] at hcollision
   omega
+theorem max_after_eliminating_weight_k (S : List Point)
+    (w : Point -> Nat) (k : Nat)
+    (hmax : ∀ x ∈ S, w x <= k)
+    (hnoTop : ∀ x ∈ S, w x != k) :
+    ∀ x ∈ S, w x <= k-1 := by
+  intro x hx
+  have hlt : w x < k := by
+    by_cases heq : w x = k
+    · exact False.elim (hnoTop x hx heq)
+    · have hle := hmax x hx
+      omega
+  omega
+
 theorem max_after_unique_removal (p : Point) (S : List Point)
     (w : Point -> Nat) (k : Nat) (hpnot : p ∉ S)
     (hmax : ∀ x ∈ p :: S, w x <= k)
@@ -115,6 +128,7 @@ theorem dual_collision_from_line_pair_counts
 #print axioms weight_le_four_of_collision_le14
 #print axioms weight_le_three_of_collision_le6
 #print axioms at_most_one_weight_five
+#print axioms max_after_eliminating_weight_k
 #print axioms max_after_unique_removal
 #print axioms mass_append_singleton
 #print axioms maximum_weight_rechart_line_cap
