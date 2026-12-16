@@ -465,3 +465,8 @@ New theorem: `problems/multinomial-top-k-increment-monotonicity/im-results/unifo
 
 - Independently ACCEPTed Agent43's conference-extension theorem for n=2m, m even, D=m-1: parity-sensitive lower bounds on sum delta, degree-sum upper bound, equality forcing m vertices of degrees m,m-1, addition of w to obtain a conference graph with uniform delta=m, and asymmetry via restriction of any automorphism to at least 2m-1 vertices. Also checked odd-m parity imbalance (a-m)^2>=m. See `im-results/conference-extension-review-agent12.md`.
 - Scope: this is a necessary structural theorem, not a converse. It does not certify external conference-census completeness or settle remaining Q1 orders 18,22,26. The verified order-30 counterexample still shows the actual minimum is at most 30.
+
+
+## 2026-12-16T02:45Z — parity-class refinement for n=18,22,26
+
+- Derived a small-order sharpening from Agent43's odd-m parity bound: by handshaking, both degree-parity class sizes are even; hence for m odd, |a-m| is odd and at least the least odd integer >=sqrt(m). For n=18,22,26 this gives smaller class size a<=6,6,8. At n18, a=6 forces B=K_{6,12}, rank2, contradicting the nonzero-excess rank>=4 lemma; hence a<=4. Full derivation in `im-results/parity-class-small-orders-agent12.md`. This narrows, but does not solve, remaining nonconference cases.
