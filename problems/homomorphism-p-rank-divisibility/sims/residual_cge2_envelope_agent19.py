@@ -34,6 +34,23 @@ def M3(n):
     return macaulay_raise(n, 3)
 
 
+def F(n):
+    """Class-three faithful-shear maximum at total actor cost n."""
+    if n == 0:
+        return 0
+    t = 0
+    while (t + 1) * (t + 2) // 2 <= n:
+        t += 1
+    return M2(n) - t + 1
+
+
+def G(n):
+    """Class-three total-cost envelope, including cyclic height."""
+    if n == 0:
+        return 0
+    return max(F(n), M2(n - 1))
+
+
 def H(T):
     return max(M3(q) + M2(c)
                for q in range(1, T - 1)
@@ -45,6 +62,8 @@ EXPECTED_H = {6: 8, 8: 12, 10: 17, 12: 22,
               14: 27, 16: 36, 18: 39, 20: 46}
 EXPECTED_M2 = {8: 13, 10: 20, 12: 23, 14: 30,
                 16: 36, 18: 41, 20: 50}
+EXPECTED_G = {6: 8, 8: 11, 10: 17, 12: 21,
+              14: 27, 16: 35, 18: 38, 20: 46}
 
 
 def verify(k):
@@ -78,6 +97,13 @@ def verify(k):
 if __name__ == "__main__":
     assert {t: H(t) for t in EXPECTED_H} == EXPECTED_H
     assert {t: M2(t) for t in EXPECTED_M2} == EXPECTED_M2
+    assert {t: G(t) for t in EXPECTED_G} == EXPECTED_G
+    assert all(G(n) <= M2(n) for n in range(501))
+    assert all(G(n) <= G(n + 1) for n in range(500))
+    for k in range(5, 101):
+        for s in range(1, k + 1):
+            u = k - s
+            assert s * s + G(2 * u + 6) <= k * k + 8, ("q=0 exact G", k, s)
     for n in range(501):
         assert M3(n) <= M2(n), ("M3<=M2", n)
         assert F(n) <= M2(n), ("F<=M2", n)
