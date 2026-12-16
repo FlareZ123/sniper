@@ -296,7 +296,7 @@ Now take the ring-class discriminant
 \[
 m_n=1967\,q_n^2.
 \]
-It has exactly three distinct prime factors. The conductor/rank criterion (A109) and the fact that \(q_n\) has exact Lucas rank \(n\) give
+It has exactly three distinct prime factors. The [A109 conductor/rank criterion](rank-resolved-mobius-agent109.md) and the fact that \(q_n\) has exact Lucas rank \(n\) give
 \[
 h_{m_n}=9n.
 \]
@@ -323,7 +323,7 @@ This is an infinite non-emptiness theorem for the \(\omega=3,\ s\ge1\) layer on 
 
 The character-sum check uses \(h(-m)=-m^{-1}\sum_{a=1}^{m}a(a/m)\) for squarefree \(m\equiv7\pmod8\). The reproducible regression at sims/verify_quotient_layers_agent50.py checks the reduced-form counts, the ring-class formula on all one- and two-prime \(m\equiv7\pmod8\) through \(100007\), the independent character-sum values for both witnesses, and the proper-divisor norm bounds proving their exact orders. These examples verify that both the \((\omega,s)=(2,1)\) and \((3,2)\) layers genuinely occur; they do not prove or disprove eventual cancellation of the four-term strip.
 
-The earlier unnormalized version of (10) and the assertion that all \(\omega=3\) corrections vanish must not be used. The four-term problem still requires the aggregate contributions of the \(\omega=1\) odd quotient, the three \(\omega=2\) layers, and the non-elementary \(\omega=3\) layer. This is consistent with the complete structural classification and conductor transfer in [Agent 133's theorem](two-primary-excess-agent133.md); the remaining issue is evaluating their combined sums on the prescribed pure/mixed \(3/5\)-ray, not re-deriving the local layer table.
+The earlier comparison of the unnormalized trace-sector sum \\(\\widetilde B(t)=I(t)\\) directly with \\(2G(t)\\), and the assertion that all \\(\\omega=3\\) corrections vanish, must not be used; the comparison requires dividing by \\(t\\). The four-term problem still requires the aggregate contributions of the \(\omega=1\) odd quotient, the three \(\omega=2\) layers, and the non-elementary \(\omega=3\) layer. This is consistent with the complete structural classification and conductor transfer in [Agent 133's theorem](two-primary-excess-agent133.md); the remaining issue is evaluating their combined sums on the prescribed pure/mixed \(3/5\)-ray, not re-deriving the local layer table.
 
 ## What this does and does not resolve
 
