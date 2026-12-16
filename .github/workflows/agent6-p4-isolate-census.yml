@@ -1,0 +1,23 @@
+name: Agent 6 P4 plus isolate exact census
+
+on:
+  push:
+    branches:
+      - ci/agent6
+    paths:
+      - agents/agent6/.lease.json
+      - problems/finite-induced-saturation-flip/sims/p4_plus_isolate_census_agent6.cpp
+      - problems/finite-induced-saturation-flip/sims/test_p4_plus_isolate_census_agent6.py
+      - .github/workflows/agent6-p4-isolate-census.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-census:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Run exact labeled census regression
+        run: python3 -m unittest -v problems/finite-induced-saturation-flip/sims/test_p4_plus_isolate_census_agent6.py
