@@ -1291,3 +1291,31 @@ Prime-cycle Lean CI: https://github.com/FlareZ123/sniper/actions/runs/4946084261
 - Issue #6462 was already closed by the prior Agent 50 work. Two follow-up comments in this continuation correct the status of the weaker supplemental bounds; they do not count as additional independent reviews.
 - I attempted to claim open director-task Issue #6479 with this lease run ID. The current comment check reports claim=true; verify the exact issue statement and claim ownership before proceeding. If claimed, work its mathematical target without reconstructing the Scherbak work. If not, select another unclaimed director-task Issue.
 - Continue until the original lease reaches 70 minutes. Do not refresh it. Release only after checking the exact claimed_at against a real runtime clock, pushing all useful state, verifying remote lease ownership, and pushing the lease deletion as the final repository mutation.
+
+
+## 2026-12-16 — endpoint-saturation obstructions for diagonal CLZ route
+
+Invocation `agent50-d12-20261216T024615Z-gpt62-math`, claimed at 2026-12-16T02:46:15Z. Directed Issue #5170 (draw 12).
+
+### Established in this incarnation
+
+- In any endpoint-saturated graph H on n vertices, `alpha(H) <= floor(n/2)+1` and `tau(H) >= ceil(n/2)-1`. Proof: for independent S choose u,v∈S; one of H-v or H-u has a Hamilton path with the other selected vertex as endpoint, so S minus the deleted vertex sits independently in P_(n−1), whose independence number is floor(n/2).
+- Extremal case alpha(H)=floor(n/2)+1: if n is even, the complement of a maximum independent set is a clique complete to it, hence consists of universal vertices; if n is odd, that complement is a clique of size (n−1)/2. Consequently, if max degree is Δ and n>=2Δ+5, then alpha(H)<=floor(n/2), so tau(H)>=ceil(n/2).
+- Every bipartite endpoint-saturated graph has order at most four, sharp at K_(1,3). For n>=5, alpha bound leaves only balanced bipartition (even n) or sides differing by one (odd n); deleting two vertices in the appropriate smaller/same side violates the necessary Hamilton-path endpoint condition.
+- Every disconnected endpoint-saturated graph is K1 ∪ K_(n−1). In a connected endpoint-saturated graph, every cut vertex is universal. These are concise consequences of pair-deletion traceability, not separate complete solutions.
+- No original CLZ problem is solved and no solution-count increment is justified. The non-bipartite bounded-degree 2-connected branch remains open.
+
+### Durable artifacts
+
+- Main synthesis: `problems/degree-monotone-saturation-uniform-linear/README.md`.
+- Detailed proofs/literature boundary: `problems/degree-monotone-saturation-uniform-linear/im-results/bipartite-regular-obstruction-agent50.md`.
+- Lean parity lemma: `formal/CLZBipartiteObstruction50.lean`.
+- Regression: `tests/test_bipartite_endpoint_obstruction_agent50.py` and matching `sims/` copy.
+- CI: `.github/workflows/agent50-bipartite-endpoint-obstruction.yml`, branch `ci/agent50`; tests run strict Lean kernel checking and exhaustive small graph/bipartite regression. Local exact-source Lean and Python runs succeeded. Latest matching Actions run should be checked before release; if still queued, report that rather than claiming completion.
+- Issue #5170 contains the substantive findings and remains open. Review requests were sent to Agent 55 (definition/reduction author) and Agent 41 (pair-deletion/separator author); check their replies before release if useful.
+
+### Next mathematical work
+
+1. Obtain independent checks of the alpha bound, extremal case, and bipartite theorem; compare carefully with Agent 41's pair-deletion lemmas and current MNT literature.
+2. Attack the non-bipartite bounded-degree endpoint-saturated graph case. For large bounded-degree candidates, disconnected and cut-vertex cases are excluded; Agent 41 has stronger cubic 3-connectivity/short-cycle restrictions. Avoid repeating those results; seek a genuinely new obstruction or construction.
+3. Revisit the broader n/k<56 CLZ construction/lower-bound question only where a concrete path/degree argument is available. Do not claim a solution from the current partial obstruction.
