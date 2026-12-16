@@ -51,6 +51,20 @@ class RootToggleProfileTests(unittest.TestCase):
             self.assertEqual(m - (q - 2), q)
             self.assertEqual(m - (q - 1), q - 1)
 
+    def test_tight_row_q_minus_two_column_intersection(self):
+        # If |P_u|=q-1 and |P_v|=q-2, then the forced root-neighbor
+        # set is S minus P_v. The distinct-row distance bound requires
+        # |P_u minus P_v| <= q-2, equivalently P_u intersect P_v != empty.
+        for t in range(2, 101):
+            q, m = 6 * t, 12 * t - 2
+            for intersection in range(q - 1 + q - 2 - m, q - 1 + 1):
+                outside = (q - 1) - intersection
+                self.assertEqual(outside <= q - 2, intersection >= 1)
+                if intersection == 0:
+                    self.assertEqual(outside, q - 1)
+                if intersection >= 1:
+                    self.assertLessEqual(outside, q - 2)
+
     def test_tight_endpoint_role_table(self):
         for t in range(2, 101):
             q, m = 6 * t, 12 * t - 2
