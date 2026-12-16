@@ -11,6 +11,8 @@ For the five-position exceptional fibre \(F\), let \(A_0=e_2(\lambda_1,\ldots,\l
 Durable note on main: \`problems/davenport-c6-rank4/im-results/product-valued-profile-system-agent4.md\` (latest correction commit \`d42e5bda2f2738e0a602a4e75ca603ae70f8aa33\`). Important caveat: this is only the exact exceptional-fibre scalar pattern / scalarized model. The H-only coefficient can still depend on both character \(w\) and profile \(P\), and common marked-fibre factors may vanish (then the corresponding row drops). Do not claim a full product-valued cancellation or p+1 exclusion.
 
 ### General five-fibre complementary-weight theorem (all primes p>=5)
+The classification has been generalized algebraically from F5 to every prime field F_p with p>=5; see `problems/davenport-c6-rank4/im-results/five-fibre-complement-weights-all-primes-agent4.md`. The 2921/3125 counts and zero-sum corollary are F5-specific; the three exceptional multiplicity strata are uniform for all p>=5.
+
 
 For five projected values \(\lambda_i\), the ten weights on 2-subsets must satisfy four exact linear constraints so that both the selected 2-product and complementary 3-product have exterior degree at most one. A normalized solution exists iff the all-ones row is not in the span of the three obstruction rows. Complete multiplicity classification over \(\mathbb F_5\):
 - No weights exactly for patterns \(4+1\) with repeated value nonzero; \(5\) equal nonzero values; and \(3+2\) with repeated nonzero \(a\) and other value \(b\ne-a\) (including \(b=0\)).
