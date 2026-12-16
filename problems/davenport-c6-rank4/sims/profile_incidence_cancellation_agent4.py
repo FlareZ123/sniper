@@ -59,6 +59,9 @@ def verify(case):
     B = [[int(profile_gap(C, P, w) == 0) for P in Ps] for w in bad]
     assert all(sum(B[r][j] * coeffs[j] for j in range(len(Ps))) == 0
                for r in range(len(B)))
+    incidence = [sum(int(profile_gap(C, P, w) == 0) * coeffs[j]
+                     for j, P in enumerate(Ps)) for w in range(16)]
+    assert incidence == [1, 0, 2] + [0]*13
     rank = rref_rank(B)
     assert rank == case["rank"] == len(Ps)-1
     return bad, B
@@ -93,7 +96,7 @@ def main():
         assert product_normalizer(case, exceptional) is None
         print(f"case {i}: {n} admissible profiles, {len(bad)} forbidden words, "
               f"incidence rank {case['rank']}, kernel dimension 1")
-        print(f"  signed kernel vector {case['coefficients']} sums to 1")
+        print(f"  signed kernel vector {case['coefficients']} sums to 1; incidence vector e_0+2e_2")
         print("  product normalizer: equal/varied factors pass; "
               "exceptional reciprocal-sum zero is detected")
     print("PASS: exact admissible incidence cancellations and conditional "

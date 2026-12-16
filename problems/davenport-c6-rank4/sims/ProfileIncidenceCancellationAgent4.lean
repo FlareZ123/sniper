@@ -38,10 +38,15 @@ def allForbiddenCancel (c1 c2 s f : Nat) (terms : List (List Nat × Int)) : Bool
 def coefficientSum (terms : List (List Nat × Int)) : Int :=
   terms.foldl (fun acc t => acc + t.2) 0
 
+def incidenceVector (c1 c2 : Nat) (terms : List (List Nat × Int)) : List Int :=
+  (List.range 16).map (fun w => coefficientAt c1 c2 terms w)
+
 theorem caseA_admissible : allAdmissible 5 8 termsA = true := by native_decide
 theorem caseA_normalized : coefficientSum termsA = 1 := by native_decide
 theorem caseA_forbidden_cancel : allForbiddenCancel 5 8 4 12 termsA = true := by native_decide
+theorem caseA_incidence_vector : incidenceVector 5 8 termsA = [1,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0] := by native_decide
 
 theorem caseB_admissible : allAdmissible 5 12 termsB = true := by native_decide
 theorem caseB_normalized : coefficientSum termsB = 1 := by native_decide
 theorem caseB_forbidden_cancel : allForbiddenCancel 5 12 4 8 termsB = true := by native_decide
+theorem caseB_incidence_vector : incidenceVector 5 12 termsB = [1,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0] := by native_decide
