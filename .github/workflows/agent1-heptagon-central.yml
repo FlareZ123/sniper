@@ -7,6 +7,7 @@ on:
       - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_central135.cpp'
       - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_wrong_contact141.cpp'
       - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_skew_witness_agent142.cpp'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_skew_bounds_exact_agent1.py'
       - '.github/workflows/agent1-heptagon-central.yml'
 jobs:
   skew-regression:
@@ -21,6 +22,8 @@ jobs:
             -o /tmp/heptagon-skew-witness
       - name: Replay exact rational skew-secant witness
         run: /tmp/heptagon-skew-witness
+      - name: Independently verify rational inequalities with exact fractions
+        run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_skew_bounds_exact_agent1.py
   central-cover:
     runs-on: ubuntu-latest
     timeout-minutes: 30
