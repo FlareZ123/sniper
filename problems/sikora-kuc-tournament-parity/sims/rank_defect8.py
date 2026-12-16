@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Exact GF(2) regression for the incidence-rank defect lemma."""
-from itertools import combinations
+"""Exact GF(2) regressions for incidence-rank and private-incidence bounds."""
 import random
 
 
@@ -32,6 +31,20 @@ def check(columns, n):
     return rank, isolated, penalty
 
 
+def check_private_incidence_bridge(columns, n, cutoff):
+    rank, isolated, penalty = check(columns, n)
+    private_counts = [0] * n
+    incidence = 0
+    for col in columns:
+        size = col.bit_count()
+        incidence += size
+        if size == 1:
+            private_counts[col.bit_length() - 1] += 1
+    if max(private_counts, default=0) <= cutoff:
+        lower = incidence / cutoff - (1 + 2 / cutoff) * penalty
+        assert rank + 1e-12 >= lower, (n, columns, rank, lower)
+
+
 def exhaustive_unique_hypergraphs(n):
     supports = list(range(1, 1 << n))
     checked = tight = 0
@@ -40,6 +53,7 @@ def exhaustive_unique_hypergraphs(n):
         rank, isolated, penalty = check(columns, n)
         checked += 1
         tight += rank == n - isolated - penalty
+        check_private_incidence_bridge(columns, n, 2 ** n)
     return checked, tight
 
 
@@ -47,7 +61,7 @@ def random_multihypergraphs(n, trials, seed):
     rng = random.Random(seed)
     for _ in range(trials):
         columns = [rng.randrange(1, 1 << n) for _ in range(rng.randrange(0, 4 * n + 1))]
-        check(columns, n)
+        check_private_incidence_bridge(columns, n, 4 * n + 1)
 
 
 def check_incremental_proof_cases(n):
@@ -71,7 +85,7 @@ def main():
     random_multihypergraphs(16, 20000, 0xB17)
     for n in range(1, 65):
         check_incremental_proof_cases(n)
-    print(f"PASS: exhaustive={total}, tight={tight}, random=40000, induction-cases=87360")
+    print(f"PASS: exhaustive={total}, tight={tight}, random=40000, induction-cases=87360, private-incidence bridge checked")
 
 
 if __name__ == "__main__":
