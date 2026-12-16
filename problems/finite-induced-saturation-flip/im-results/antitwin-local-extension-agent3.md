@@ -80,6 +80,36 @@ For \(n\ge8\), \(\lambda_{KG}\ge2\) and \(k_{KG}-\lambda_{KG}-1\ge2\). The compl
 \]
 This is another infinite family of all-host order bounds, not a proof of nonsaturation.
 
+## Latin-square graph family
+
+Let \(L\) be the Latin-square graph of an arbitrary Latin square of order \(n\ge7\): its vertices are cells, and two distinct cells are adjacent when they share a row, column, or symbol. This graph is strongly regular with parameters
+\[
+(v,k,\lambda,\mu)=(n^2,3(n-1),n,6).
+\]
+Its complement has degree \(\bar k=(n-1)(n-2)\) and local degree
+\[
+\bar\lambda=n^2-6n+10,\qquad
+\bar k-\bar\lambda-1=3n-9.
+\]
+Both sides have interior local degrees for \(n\ge7\).
+
+Fix a cell \(o=(r_0,c_0,s_0)\). The local graph \(Q=\bar L[N_{\bar L}(o)]\) consists of the cells \(A=(r,c,s)\) with \(r\ne r_0\), \(c\ne c_0\), \(s\ne s_0\). Two such cells are adjacent exactly when their rows, columns, and symbols are all distinct. Thus \(|Q|=(n-1)(n-2)\). For fixed \(A=(r,c,s)\in Q\), its nonneighbors in \(Q\) are the union of its row, column, and symbol classes. Each class has \(n-2\) elements; every pairwise intersection and the triple intersection is the singleton \(A\). Hence
+\[
+d_Q(A)=(n-1)(n-2)-[3(n-2)-2]=n^2-6n+10.
+\]
+
+The graph \(Q\) has no twins. Let \(A=(r,c,s)\) and \(B=(u,v,t)\) be distinct.
+- If \(r\ne u\), choose \(C\) in row \(r\), avoiding columns \(c_0,c,v\) and symbols \(s_0,t\). At most five cells are forbidden, so \(n\ge7\) guarantees a choice. Then \(C\in Q\), \(C\ne A,B\), shares a row with \(A\), and shares no row, column, or symbol with \(B\). Thus it is nonadjacent to \(A\) and adjacent to \(B\).
+- If \(r=u\), then \(c\ne v\). Choose \(C\) in column \(c\), avoiding rows \(r_0,r\) and symbols \(s_0,t\). At most four cells are forbidden. This \(C\) lies in \(Q\), is distinct from \(A,B\), shares a column with \(A\), and shares no row, column, or symbol with \(B\).
+
+It has no anti-twins. Given \(A=(r,c,s)\) and \(B=(u,v,t)\), choose a row \(r'\notin\{r_0,r,u\}\), which is possible for \(n\ge7\). In that row choose a column \(c'\) avoiding \(c_0,c,v\) and the columns in which the symbols \(s_0,s,t\) occur. At most six columns are forbidden, so a choice exists. The resulting cell \(C\) lies in \(Q\) and has row, column, and symbol distinct from both \(A\) and \(B\); it is adjacent to both. Therefore no pair can be anti-twins.
+
+For \(n\ge7\), \(\bar\lambda\ge2\) and \(\bar k-\bar\lambda-1\ge2\). The complement-side local theorem excludes order \(h+4\) for both \(L\) and \(\bar L\). Since the two-sided neighborhood obstruction already gives order at least \(h+4\), every finite induced-saturated host for either target has order at least
+\[
+                              n^2+5.
+\]
+This holds for every Latin square of order \(n\ge7\), not only the cyclic examples used in the finite regression. It is an all-host order bound, not a proof of nonsaturation.
+
 ## Reproducibility
 
 The exact finite regression is in [test_antitwin_neighborhood3.py](../sims/test_antitwin_neighborhood3.py). It checks the local degree, twin/anti-twin exclusion, and character-sum/Hasse inequalities for every prime \(p\equiv1\pmod8\) through 200. The infinite conclusion follows from Hasse's bound, not from the finite scan.

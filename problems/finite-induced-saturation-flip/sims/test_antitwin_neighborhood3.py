@@ -68,6 +68,29 @@ def check_kneser(m: int) -> None:
             assert not opposite, (m, a, b, "anti-twins")
 
 
+def check_cyclic_latin_local(n: int) -> None:
+    assert n >= 7
+    vertices = [(i, j) for i in range(1, n) for j in range(1, n) if (i + j) % n != 0]
+    adj = {
+        a: {b for b in vertices if a != b and a[0] != b[0] and a[1] != b[1] and sum(a) % n != sum(b) % n}
+        for a in vertices
+    }
+    expected_degree = n * n - 6 * n + 10
+    assert len(vertices) == (n - 1) * (n - 2)
+    assert all(len(adj[a]) == expected_degree for a in vertices)
+    for i, a in enumerate(vertices):
+        for b in vertices[i + 1:]:
+            same = opposite = True
+            for z in vertices:
+                if z == a or z == b:
+                    continue
+                az, bz = int(z in adj[a]), int(z in adj[b])
+                same &= az == bz
+                opposite &= az + bz == 1
+            assert not same, (n, a, b, "twins")
+            assert not opposite, (n, a, b, "anti-twins")
+
+
 def main() -> None:
     primes = [p for p in range(17, 202) if p % 8 == 1 and is_prime(p)]
     for p in primes:
@@ -79,6 +102,10 @@ def main() -> None:
         check_kneser(m)
         print(f"m={m}: KG(m,2) local card twin/anti-twin free")
     print("PASS: Kneser local graphs checked exactly")
+    for n in range(7, 15):
+        check_cyclic_latin_local(n)
+        print(f"n={n}: cyclic Latin-square complement local card twin/anti-twin free")
+    print("PASS: cyclic Latin-square local graphs checked exactly")
 
 
 if __name__ == "__main__":
