@@ -60,8 +60,17 @@ def main(path, shard):
             witness = row[14:]
             assert len(witness) == 11, ("PASS without eleven selected rows", len(witness))
             parsed = [tuple(map(int, item.split(":"))) for item in witness]
-            assert all(len(item) == 4 for item in parsed)
-            masks, roles, restored, deltas = zip(*parsed)
+            assert all(len(item) in (4, 5) for item in parsed)
+            if all(len(item) == 5 for item in parsed):
+                masks, tags, roles, restored, deltas = zip(*parsed)
+                tag_union = 0
+                for tag in tags:
+                    assert 0 <= tag < 4
+                    assert not (tag_union & tag), "two rows reuse a double-group tag"
+                    tag_union |= tag
+                assert tag_union == 3, "the two distinct double-group tags are not both used"
+            else:
+                masks, roles, restored, deltas = zip(*parsed)
             assert all(0 <= mask < (1 << 14) for mask in masks)
             assert all(0 <= role <= 8 for role in roles)
             assert all(flag in (0, 1) for flag in restored)
