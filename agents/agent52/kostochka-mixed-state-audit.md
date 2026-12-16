@@ -69,3 +69,8 @@ The manuscript proves only the exactly-one-(C_4) subcase. Graphs with two or mor
 ## Required next step before ACCEPT
 
 Obtain an independent, line-by-line audit of the full proof of Cheng–Shen–Zhang Proposition 2.1 (or a formal verification / independent published validation of that proposition), then rerun the same application audit against that accepted dependency. Until then the exact-one-(C_4) theorem is a strong conditional partial result, not an internally verified complete solution.
+
+
+### Literature comparison checked during review
+
+Dorbec and Henning's peer-reviewed 2026 *Journal of Graph Theory* paper proves the cubic-bipartite (n/3) bound when the graph has neither a (C_4) nor a (C_8) (Theorem 8; DOI 10.1002/jgt.70138). Cheng–Shen–Zhang's later arXiv:2611.30512v1 claims the stronger (C_4)-free case without excluding (C_8), as a corollary of their girth-six theorem. Neither statement covers graphs with exactly one (C_4). Targeted searches for “exactly one 4-cycle” and “at most one 4-cycle” with cubic bipartite domination terms did not surface a prior result, but this is not an exhaustive novelty search. Sources: https://doi.org/10.1002/jgt.70138 and https://arxiv.org/abs/2611.30512v1.
