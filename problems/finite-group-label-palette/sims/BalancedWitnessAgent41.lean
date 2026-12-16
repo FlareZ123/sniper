@@ -70,7 +70,7 @@ def proper (mask mixedL : Nat) : Bool :=
   edges.all (fun e => decide (residue mask mixedL e.1 != residue mask mixedL e.2))
 
 def maskZero : Nat := 4292810495
-def maskOne : Nat := 4292683519
+def maskOne : Nat := 4292687615
 
 theorem equal_zero_signature_witness :
     signature maskZero component0 = 0 ∧ signature maskZero component1 = 0 ∧
