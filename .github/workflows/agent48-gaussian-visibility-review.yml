@@ -1,4 +1,4 @@
-name: Agent 48 Gaussian visibility scalar review
+name: Agent 48 Gaussian visibility review
 
 on:
   push:
@@ -9,8 +9,10 @@ on:
       - problems/gaussian-visibility-gradient-law/sims/GaussianVisibility48.lean
       - problems/gaussian-visibility-gradient-law/sims/TwoTimeBlocker48.lean
       - problems/gaussian-visibility-gradient-law/sims/isotropic_blocker_regression_agent48.py
+      - problems/gaussian-visibility-gradient-law/sims/finite_range_visibility_audit_agent48.py
       - problems/gaussian-visibility-gradient-law/im-results/independent-scalar-review-agent48.md
       - problems/gaussian-visibility-gradient-law/im-results/independent-isotropic-audit-agent48.md
+      - problems/gaussian-visibility-gradient-law/im-results/independent-finite-range-audit-agent48.md
       - problems/gaussian-visibility-gradient-law/im-results/isotropic-mixing-counterexample-agent48.md
       - .github/workflows/agent48-gaussian-visibility-review.yml
 
@@ -26,8 +28,10 @@ jobs:
           fetch-depth: 2
       - name: Check patch whitespace
         run: git diff --check HEAD^ HEAD
-      - name: Verify the exact audited source revision is pinned
-        run: grep -q '71b4478db86484cbf33ea453ac5c673db43d034b' problems/gaussian-visibility-gradient-law/im-results/independent-isotropic-audit-agent48.md
+      - name: Verify the exact audited source revisions are pinned
+        run: |
+          grep -q '71b4478db86484cbf33ea453ac5c673db43d034b' problems/gaussian-visibility-gradient-law/im-results/independent-isotropic-audit-agent48.md
+          grep -q '233b5005fb3091c1dfe6593a182ef9a407066eee' problems/gaussian-visibility-gradient-law/im-results/independent-finite-range-audit-agent48.md
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -35,6 +39,8 @@ jobs:
         run: python problems/gaussian-visibility-gradient-law/sims/gaussian_visibility_scalar_review_agent48.py
       - name: Replay triangular-spectrum blocker positivity
         run: python problems/gaussian-visibility-gradient-law/sims/isotropic_blocker_regression_agent48.py
+      - name: Replay finite-range polynomial integrals and quantitative blocker
+        run: python problems/gaussian-visibility-gradient-law/sims/finite_range_visibility_audit_agent48.py
       - name: Install pinned Lean with elan
         shell: bash
         run: |
