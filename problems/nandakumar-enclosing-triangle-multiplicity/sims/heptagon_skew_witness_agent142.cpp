@@ -59,4 +59,33 @@ int main() {
     std::cerr << "FAIL: exact rational upper-secant witness passed the filter\n";
     return 5;
   }
+
+  {
+    // Lower-Q witness: the 29/100 bound is too weak, but x=1/4 is valid.
+    // Q=39/1000 < q(1/4)=1/25 and f(1/4)-a=1/200.
+    const I H = I::rat(3, 10);
+    const I J = I::rat(13, 100);
+    const I a = I::rat(109, 200);
+    const I B = I::rat(289, 10000);
+    const I C = I::rat(9437, 40000);
+
+    try {
+      minheight135(H, J, a);
+    } catch (Reject e) {
+      std::cerr << "unexpected earlier rejection in dynamic-grid witness: " << e.reason << "\\n";
+      return 6;
+    }
+    try {
+      singleton135(H, J, a, C, B);
+    } catch (Reject e) {
+      if (std::string(e.reason) == "root-free upper skew secant") {
+        std::cout << "PASS: rational threshold grid rejects lower-Q witness beyond the fixed 29/100 gate\\n";
+        return 0;
+      }
+      std::cerr << "unexpected dynamic-grid rejection stage: " << e.reason << "\\n";
+      return 7;
+    }
+    std::cerr << "FAIL: dynamic-grid witness passed the upper skew-secant filter\\n";
+    return 8;
+  }
 }
