@@ -84,6 +84,43 @@ class RootToggleProfileTests(unittest.TestCase):
                         self.assertEqual(forced_overlap,
                                          2 * active_planes - 1)
 
+    def test_exact_row_column_profile_overlap(self):
+        for t in range(2, 101):
+            q, plane_count = 6 * t, 2 * t
+            for active_planes in range(1, plane_count + 1):
+                for row_profile in range(q - 2 * active_planes, q):
+                    for column_profile in range(q - 1):
+                        raw = (row_profile + column_profile
+                               + 2 * active_planes - 2 * q + 2)
+                        forced = max(0, raw)
+                        self.assertLessEqual(forced,
+                                             min(row_profile, column_profile))
+                        if column_profile == q - 2:
+                            self.assertEqual(forced,
+                                             row_profile - q + 2 * active_planes)
+                        if raw <= 0:
+                            self.assertEqual(forced, 0)
+                        else:
+                            self.assertGreater(forced, 0)
+
+    def test_punctured_frame_overlap(self):
+        for t in range(2, 101):
+            q, plane_count = 6 * t, 2 * t
+            for active_planes in range(plane_count + 1):
+                # If the omitted mask's plane is active, every plane
+                # contributes one or three selected adjacencies: q-2k.
+                active_omitted = q - 2 * active_planes
+                if active_planes > 0:
+                    self.assertGreaterEqual(active_omitted, 2 * t)
+                # If the omitted plane is inactive, one selected
+                # adjacency is lost from q-2k, and k <= 2t-1.
+                if active_planes < plane_count:
+                    inactive_omitted = q - 2 * active_planes - 1
+                    self.assertGreaterEqual(inactive_omitted, 2 * t)
+            # At maximal row distance every plane is active, so the
+            # omitted vertex is also adjacent and T_v has exactly 2t.
+            self.assertEqual(q - 2 * plane_count, 2 * t)
+
     def test_tight_endpoint_role_table(self):
         for t in range(2, 101):
             q, m = 6 * t, 12 * t - 2
