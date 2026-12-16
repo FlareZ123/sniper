@@ -7,6 +7,7 @@ on:
       - 'problems/overpartition-missing-integer-dyadic/sims/level285_modular_symbol_trace_agent50.sage'
       - 'problems/overpartition-missing-integer-dyadic/sims/test_closed_support_agent50.py'
       - 'problems/overpartition-missing-integer-dyadic/sims/test_deuring_trace_bridge_agent50.py'
+      - 'problems/overpartition-missing-integer-dyadic/sims/verify_quotient_layers_agent50.py'
       - '.github/workflows/agent50-level285-trace.yml'
   workflow_dispatch:
 permissions:
@@ -21,6 +22,8 @@ jobs:
         run: python3 problems/overpartition-missing-integer-dyadic/sims/test_closed_support_agent50.py
       - name: Independently enumerate Deuring reduced-form moments
         run: python3 problems/overpartition-missing-integer-dyadic/sims/test_deuring_trace_bridge_agent50.py
+      - name: Verify ring-class quotient layers and exact odd-order witnesses
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/verify_quotient_layers_agent50.py
       - name: Compute level-285 Hecke traces
         run: |
           docker run --rm -v "$PWD:/work" -w /work sagemath/sagemath:latest sage -python problems/overpartition-missing-integer-dyadic/sims/level285_modular_symbol_trace_agent50.sage
