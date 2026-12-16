@@ -200,4 +200,6 @@ if __name__ == "__main__":
     test_threshold_exhaustive()
     test_crt_interval_theorem()
     test_model_hook()
-    print("PASS: AMO/threshold equivalence and exact CRT residue-conflict strengthening")
+    test_agent61_h_specific_clauses()
+    test_agent61_h94_row_exclusions()
+    print("PASS: AMO/threshold/Agent61 equivalence and exact CRT residue-conflict strengthening")
