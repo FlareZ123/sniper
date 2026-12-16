@@ -97,7 +97,7 @@ The resulting B_(2k) parities, in order k=2,...,25, are
 $$
 0,1,1,0,1,1,1,0,1,1,0,1,1,0,0,0,1,1,1,0,1,0,0,1.
 $$
-The eight-entry square-ray window parities are nonzero at starting k=2,5,8,13,18 within this finite range. These are finite exact computations only; they neither establish nor refute eventual cancellation.
+For the four even-exponent entries that form the square-ray part of an original eight-consecutive-B_m window, the computed four-entry window parities are nonzero at starts k=3,4,5,6,7,8,10,11,14,15,17,18,19,21. Separately, eight-entry windows along the even subsequence B_(2k) are nonzero at starts k=2,5,8,13,18. These are distinct diagnostics. These are finite exact computations only; they neither establish nor refute eventual cancellation.
 
 The push-only workflow agent9-overpartition-root-interval.yml on ci/agent9 compiles and runs the evaluator through k=25. The code and interval derivation are reproducible; no Lean formalization of the CRT enumeration is claimed.
 
