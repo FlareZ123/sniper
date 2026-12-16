@@ -120,7 +120,6 @@ theorem order11_top_two_parent_split
     (hsum : 1617 <= a0+a1+a2+a3+a4+a5+a6+a7+a8+a9+a10)
     (hcap : a0 <= 150)
     (h01 : a1 <= a0)
-    (h01 : a1 <= a0)
     (h02 : a2 <= a0) (h03 : a3 <= a0) (h04 : a4 <= a0)
     (h05 : a5 <= a0) (h06 : a6 <= a0) (h07 : a7 <= a0)
     (h08 : a8 <= a0) (h09 : a9 <= a0) (h010 : a10 <= a0)
