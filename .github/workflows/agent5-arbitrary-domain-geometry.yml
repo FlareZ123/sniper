@@ -5,6 +5,7 @@ on:
       - ci/agent5
     paths:
       - problems/gaussian-visibility-gradient-law/sims/test_arbitrary_domain_geometry_agent5.py
+      - problems/gaussian-visibility-gradient-law/sims/periodic_exact_visibility_limit_agent5.py
       - problems/gaussian-visibility-gradient-law/im-results/ergodic-robust-blocker-generalization-agent5.md
       - .github/workflows/agent5-arbitrary-domain-geometry.yml
 jobs:
@@ -12,5 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run exact rational domain-geometry regressions
+      - name: Run domain and covariance regressions
         run: python3 problems/gaussian-visibility-gradient-law/sims/test_arbitrary_domain_geometry_agent5.py
+      - name: Run exact periodic visibility-limit regressions
+        run: python3 problems/gaussian-visibility-gradient-law/sims/periodic_exact_visibility_limit_agent5.py
