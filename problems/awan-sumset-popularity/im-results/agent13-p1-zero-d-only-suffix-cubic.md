@@ -19,7 +19,7 @@ In particular, the Family 2 hypothesis P2>0 can be strengthened to P1,P2>0; the 
 
 The coefficient used in §5 is (Q1+3P1)^4-Q1^4. It is strictly positive because P1>=1 and Q1>=1. Thus the separated-variable argument in the original manuscript applies; there is no zero-coefficient residual in the actual nonstar family.
 
-The earlier note's formal calculation for P1=0 is not needed to establish the theorem. It considered a parameter boundary excluded by the path combinatorics, and should not be used as evidence for an additional admissible case.
+The earlier note's formal calculation for P1=0 is not needed to establish the theorem. It considered a parameter boundary excluded by the path combinatorics, and should not be used as evidence for an additional admissible case. The general update-word lemma and the strict coefficient inequality are kernel-checked in [`NonstarParents13.lean`](../sims/NonstarParents13.lean): `nonstar_final_parents_positive` and `m3_all_D_coefficient_positive` depend only on Lean's standard `propext` axiom.
 
 ## Scope
 
