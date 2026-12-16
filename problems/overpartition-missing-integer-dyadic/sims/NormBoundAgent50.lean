@@ -56,3 +56,19 @@ theorem no_sq_pow_two_odd : ∀ n x : Nat, n % 2 = 1 → x*x = 2^n → False := 
         have hy : y*y = 2^j := Nat.mul_left_cancel hEq
         have hj : j % 2 = 1 := by omega
         exact ih j (by omega) y hj hy
+
+
+/-- The norm equation has no solution when m dominates and d+2 is odd. -/
+theorem no_norm_solution_odd_exponent {m d x y : Nat}
+    (hm : 4 * 2^d < m)
+    (hd : (d+2) % 2 = 1)
+    (h : x^2 + m*y^2 = 4 * 2^d) : False := by
+  have hy0 : y = 0 := norm_y_zero hm h
+  subst y
+  have hx : x*x = 2^(d+2) := by
+    calc
+      x*x = 4 * 2^d := by simpa using h
+      _ = 2^(d+2) := by
+        rw [Nat.pow_add]
+        norm_num [Nat.mul_comm]
+  exact no_sq_pow_two_odd (d+2) x hd hx
