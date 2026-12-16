@@ -191,7 +191,16 @@ A_S(t)=2^{|S|}\sum_{T\supseteq S}B_T(t),
 B_T(t)=\sum_{S\supseteq T}(-1)^{|S|-|T|}\frac{A_S(t)}{2^{|S|}}.
 \tag{7}
 \]
-Thus the eight modular-curve point counts at levels \(d\mid285\), together with their explicit cusp and supersingular corrections, determine all eight ordinary class-number-weighted sign sectors. The ordinary trace \(u\) and its negative are the two quadratic twists of the same ordinary \(j\)-invariant; twisting multiplies Frobenius by \(-1\) and does not change its invariant lines, so the coarse \(X_0(d)\)-point contribution is counted once per \(H(\Delta)\), not twice.
+For each odd \(d\mid285\), Eichler–Shimura gives
+\[
+\#X_0(d)(\mathbb F_q)=q+1-\operatorname{Tr}\!\left(T_{2^t}\mid S_2(\Gamma_0(d))\right).
+\]
+The cusp correction is exactly \(2^{\omega(d)}\), since \(d\) is squarefree and all its cusps are rational. Denote by \(SS_d(t)\) the number of \(\mathbb F_q\)-points in the supersingular fiber above \(j=0\). Then
+\[
+A_S(t)=q+1-\operatorname{Tr}\!\left(T_{2^t}\mid S_2(\Gamma_0(d))\right)-2^{\omega(d)}-SS_d(t),
+\quad d=\prod_{p\in S}p.
+\]
+Thus the eight modular-symbol traces at levels \(d\mid285\), together with their explicit supersingular corrections \(SS_d(t)\), determine all eight ordinary class-number-weighted sign sectors. The ordinary trace \(u\) and its negative are the two quadratic twists of the same ordinary \(j\)-invariant; twisting multiplies Frobenius by \(-1\) and does not change its invariant lines, so the coarse \(X_0(d)\)-point contribution is counted once per \(H(\Delta)\), not twice.
 
 Equation (7) is not yet the desired unweighted \(N_r(t)\) sector count. The Deuring weights include the odd class-number quotient \(K_m\), and the supersingular correction \(SS_d(t)\) still has to be evaluated explicitly for each \(d\mid285\). This is a concrete route to the CM sign-sector sums, with the remaining conversion and finite correction clearly separated.
 
