@@ -93,6 +93,29 @@ Indeed, the uniform-neighbourhood obstruction applied to \(H\) and its complemen
 
 Concrete applications include the 4x4 rook graph, with parameters \((16,6,2,2)\), whose complement has degree \(9\) and local degree \(4\); every finite induced-saturated host therefore has at least \(21\) vertices. The Latin-square graph of order 6, with parameters \((36,15,6,6)\), also qualifies (complement degree \(20\), local degree \(10\)), so every finite host has at least \(41\) vertices. These are order lower bounds only, not proofs that finite hosts do not exist.
 
+## Exact local classification for the 4x4 rook target
+
+For the 4x4 rook graph \(R_4\), \(k=6\) and \(R_4[N(v)]\cong 2K_3\) (two disjoint triangles). Suppose \(X\) is an 8-vertex graph such that every vertex \(u\) belongs to some pair \(\{u,w\}\) with
+\[
+X-\{u,w\}\cong 2K_3.
+\]
+Then necessarily
+\[
+\boxed{X\cong 2K_4.}
+\]
+
+This local classification is an exhaustive finite argument. Choose one admissible pair and label it \(\{0,1\}\). The remaining six vertices split into two triangles \(A=\{2,3,4\}\) and \(B=\{5,6,7\}\), with no edges between them. The six edges inside \(A\cup B\) and the nine absent cross-edges are fixed; exactly 13 edges incident to 0 or 1 remain free. The companion program checks all \(2^{13}=8192\) possibilities, constructs every admissible pair by testing the induced six-vertex card for two triangle components, and retains only graphs whose admissible pairs cover all eight vertices. Exactly two labelled configurations survive, corresponding to the two assignments of 0 and 1 to the two \(K_4\) components of \(2K_4\). The script asserts both the survivor count and the isomorphism type. This is a complete exhaustive check of this finite local classification, not a random sample.
+
+## Consequence — no 21-vertex host for the 4x4 rook graph
+
+Suppose an \(R_4\)-induced-saturated graph \(G\) has 21 vertices. The two-sided degree interval gives \(8\le d_G(v)\le9\). The complement target has degree \(9\), with interior local degree \(4\); the odd-order obstruction rules out complement-host degree \(11\), equivalently \(d_G(v)=9\). Hence \(G\) is 8-regular.
+
+For any \(v\), put \(X=G[N_G(v)]\). Deleting an edge \(vu\) creates an induced \(R_4\)-copy containing both endpoints. The image of \(v\) has six neighbours in that copy, while \(v\) has seven remaining neighbours in \(G-vu\); exactly one further vertex \(w\) is omitted. Therefore \(X-\{u,w\}\cong R_4[N_{R_4}(a)]\cong2K_3\). Every \(u\in X\) has such a partner, so the local classification gives \(X\cong2K_4\) for every \(v\).
+
+It follows that every vertex of \(G\) belongs to exactly two maximal \(K_5\) cliques, and every edge belongs to exactly one such clique. Two maximal \(K_5\) cliques intersect in at most one vertex. Form a graph \(F\) whose vertices are these \(K_5\) cliques and whose edges correspond to vertices of \(G\), joining the two cliques containing that vertex. Then \(F\) is a simple 5-regular graph and \(G\cong L(F)\). But \(|E(F)|=|V(G)|=21\), so \(5|V(F)|=42\), impossible. Thus no 21-vertex host exists.
+
+Combined with the earlier exclusion of orders below 21, every finite induced-saturated host for \(R_4\) has at least 22 vertices. This is a lower bound; existence of a finite host remains open.
+
 ## Application to induced-saturated hosts
 
 Let \(H\) be \(k\)-regular and suppose every neighbourhood \(H[N_H(a)]\) is \(\lambda\)-regular, with \(0<\lambda<k-1\). If a finite \(H\)-induced-saturated graph \(G\) has a vertex \(v\) of degree \(k+2\), put \(X=G[N_G(v)]\).
