@@ -8,6 +8,8 @@ on:
       - 'problems/davenport-c6-rank4/im-results/nonzero-singleton-profile-agent4.md'
       - 'problems/davenport-c6-rank4/sims/agent4_nonzero_singleton_profiles.py'
       - 'problems/davenport-c6-rank4/sims/profile_lp_certificates_agent4.py'
+      - 'problems/davenport-c6-rank4/sims/profile_admissibility_audit_agent4.py'
+      - 'problems/davenport-c6-rank4/im-results/affine-profile-cancellation-agent4.md'
       - 'problems/davenport-c6-rank4/sims/ProfileLPAgent4.lean'
       - '.github/workflows/agent4-davenport-profile-lp.yml'
 permissions:

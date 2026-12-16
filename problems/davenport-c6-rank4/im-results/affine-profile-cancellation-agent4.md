@@ -1,102 +1,50 @@
-# Agent 4 — signed affine profile cancellation certificate
+# Agent 4 — audit of signed affine profile cancellation
 
-Status: exact combinatorial identity; not yet an exterior-product proof.
+**Status: the two signed identities are exact finite algebra, but they do not furnish a valid minimum-orbit proof.** The obstruction is profile admissibility, not the later product-valued normalization.
 
-This file records the two signed affine combinations used to test whether the four fractional-only profile placements can be reached by linear combinations of ordinary minimum-orbit identities.
+## Exact incidence identities retained
 
-## Definitions
-
-For a common pair \(C\), a five-subset \(P\subseteq\{4,\ldots,15\}\setminus C\) defines an integral shift
+For a common pair (C), a five-subset (P\subseteq\{4,\ldots,15\}\setminus C) defines
 \[
-\delta^P_g=\begin{cases}-1&g\in C,\\1&g\in P,\\0&\text{otherwise.}\end{cases}
+\delta_g^P=\begin{cases}-1&g\in C,\\1&g\in P,\\0&\text{otherwise.}\end{cases}
 \]
-For \(H_w=\{g\in\{4,\ldots,15\}:w\cdot g=1\}\), its gap is
+For (H_w=\{g:w\cdot g=1\}), set
 \[
-\operatorname{gap}_P(w)=\sum_{g\in H_w}(1-2\delta^P_g).
+\operatorname{gap}_P(w)=\sum_{g\in H_w}(1-2\delta_g^P).
 \]
-The fractional vector is encoded by \(d2_g=2\delta_g\). The signed coefficients are encoded by integers \(c2_P=2c_P\).
+The prior signed coefficient lists still satisfy, over the integers, total coefficient (2) in doubled units, the desired fractional marginals, the affine gap identities, and cancellation of forbidden zero-gap incidence coefficients. Their exact coefficients remain in `sims/profile_lp_certificates_agent4.py` and the Lean certificate.
 
-The exact certificates satisfy:
-1. \(\sum_P c2_P=2\), so \(\sum_P c_P=1\);
-2. for every \(g\notin C\), \(\sum_{P\ni g}c2_P=d2_g\);
-3. for every character \(w\), \(\sum_P c2_P\operatorname{gap}_P(w)=\operatorname{gap2}_{\rm frac}(w)\);
-4. for every forbidden \(w\), \(\sum_{P:\operatorname{gap}_P(w)=0}c2_P=0\).
+Those identities alone are insufficient. The cited minimum-orbit identity applies only to a profile whose every character gap is nonnegative.
 
-Here forbidden means \(H_w\cap C\ne\varnothing\) or \(w\) hits both the singleton \(S\) and five-position fiber \(F\). All identities are over exact integers.
+## Exhaustive admissibility obstruction
 
-## Certificate A: \(C=\{5,8\}\), \(S=4\), \(F=12\)
-
-Fractional vector:
+For each fractional-only placement, enumerate all
 \[
-d2_6=d2_7=d2_{10}=d2_{11}=d2_{12}=d2_{14}=d2_{15}=1,\quad d2_{13}=3,
+\binom{10}{5}=252
 \]
-with all other noncommon entries zero.
-
-| Five-subset \(P\) | \(c2_P\) |
-|---|---:|
-| (4,6,7,12,15) | 1 |
-| (4,6,7,14,15) | -2 |
-| (4,6,10,11,14) | -1 |
-| (4,6,11,14,15) | 2 |
-| (6,7,11,12,14) | 1 |
-| (7,12,13,14,15) | 1 |
-| (9,10,11,12,13) | 3 |
-| (9,10,11,12,15) | -2 |
-| (9,10,12,13,15) | 2 |
-| (9,10,12,14,15) | -1 |
-| (9,11,12,13,14) | -2 |
-| (10,11,12,13,15) | -3 |
-| (10,11,12,14,15) | 1 |
-| (10,11,13,14,15) | 2 |
-
-The same certificate applies with \(S,F\) interchanged.
-
-## Certificate B: \(C=\{5,12\}\), \(S=4\), \(F=8\)
-
-Fractional vector:
+possible five-subsets (P), and retain only those with
 \[
-d2_6=d2_7=d2_8=d2_{10}=d2_{11}=d2_{14}=d2_{15}=1,\quad d2_9=3,
+\min_{w\in\mathbb F_2^4}\operatorname{gap}_P(w)\ge0.
 \]
-with all other noncommon entries zero.
+The exact replay finds 75 admissible profiles in each case:
 
-| Five-subset \(P\) | \(c2_P\) |
-|---|---:|
-| (4,6,7,8,11) | -1 |
-| (4,6,7,9,10) | 2 |
-| (4,6,7,9,11) | -1 |
-| (4,6,8,9,11) | 1 |
-| (4,7,8,9,11) | 1 |
-| (4,7,9,10,11) | -2 |
-| (4,8,9,10,11) | -2 |
-| (4,9,10,11,13) | 2 |
-| (7,8,9,10,11) | 2 |
-| (8,9,10,11,13) | -2 |
-| (8,9,10,11,15) | 1 |
-| (8,9,10,13,14) | 1 |
-| (8,9,10,14,15) | -1 |
-| (8,9,11,14,15) | 1 |
-| (9,10,11,14,15) | 1 |
-| (9,10,13,14,15) | -1 |
+| Common pair (C) | Singleton / five-fiber | Admissible profiles | Forced type in every admissible (P) | Target doubled marginal |
+|---|---|---:|---:|---:|
+| ({5,8}) | (4/12) (or reversed) | 75 of 252 | (13\in P) | (d2_{13}=3) |
+| ({5,12}) | (4/8) (or reversed) | 75 of 252 | (9\in P) | (d2_9=3) |
 
-The same certificate applies with \(S,F\) interchanged.
-
-## Interpretation and limitation
-
-The signed coefficients reproduce the fractional shift vector, preserve a common right-hand side \(1/2\) if the constituent minimum-orbit identities can be linearly combined, and cancel every forbidden zero-gap incidence coefficient. The exact Python verifier checks the marginal, full-gap, and zero-gap cancellation identities; the Lean file checks the same finite certificates by kernel reduction.
-
-This does **not** yet prove that the actual exterior-algebra products cancel. For a fixed forbidden \(w\), the high-degree term may carry a \(P\)-dependent product of \(H\)-only factors. The remaining mathematical obligation is to show that this factor is common up to a normalizable scalar, or to solve the stronger product-valued cancellation system using the actual-position weights. Until that is established, the certificates are an exact combinatorial route rather than an exclusion of the original Davenport configuration.
-
-## Product-valued normalization criterion
-
-Suppose the unsafe top-degree term for fixed forbidden \(w\) factors as \(\alpha_P E_w\Omega\), where \(\Omega\) spans the relevant top exterior component and \(\alpha_P\ne0\) is the scalar contributed by the \(P\)-dependent \(H\)-only product. A linear combination with coefficients \(a_P\) must satisfy
+Thus any rational or real coefficients (c_P) supported on admissible profiles obey
 \[
-\sum_P a_P=1,\qquad
-\sum_{P:\,\operatorname{gap}_P(w)=0}a_P\alpha_P=0
-\quad\text{for every forbidden }w.
+\sum_P c_P=\sum_{P\ni g_*}c_P,
 \]
-Let \(B_{wP}=1_{\operatorname{gap}_P(w)=0}\) and \(d_P=\alpha_Pa_P\). The problem becomes
-\[
-Bd=0,\qquad \sum_P d_P/\alpha_P=1.
-\]
-Such a normalized vector exists exactly when \((1/\alpha_P)_P\) is not in the row space of \(B\). In particular, if two five-subsets \(P,Q\) have identical incidence columns in \(B\) but \(\alpha_P\ne\alpha_Q\), then the row-space obstruction is impossible: every row-space vector has equal \(P,Q\) coordinates, whereas \(1/\alpha_P\ne1/\alpha_Q\). This gives a concrete sufficient condition to test once the top-wedge factorization is established.
+whereas the required fractional target asks for (sum_P c_P=2) and (sum_{P\ni g_*}c_P=3). This is impossible. The argument does not depend on signs or on the forbidden-zero incidence equations.
 
+The earlier 14-term signed list for (C=\{5,8\}) contains 11 inadmissible profiles; the 16-term list for (C=\{5,12\}) contains 3. Every inadmissible listed profile has minimum gap exactly (-2). Consequently those terms cannot be treated as minimum-weight representatives, and their minimum-orbit identities are unavailable.
+
+The exact finite proof is reproduced by `sims/profile_admissibility_audit_agent4.py`. It enumerates all 252 profiles in each placement, checks all 16 gaps, proves the forced-type property, and verifies the inconsistency of the required total and marginal. The audit is a finite combinatorial result; it is not an end-to-end Lean proof.
+
+## Research consequence
+
+The signed affine incidence cancellation is **withdrawn as a proof bridge** for the four fractional-only placements. The auxiliary rational LP classification remains valid, but the four half-integral points are not imported into the Fourier/exterior-degree argument. The 30 integral placements remain the established conditional exclusion; the four fractional placements and the other 14 placements remain unresolved by this route. The next attempt must change the profile family or the underlying Fourier argument, rather than normalize the same inadmissible signed combination.
+
+No Davenport constant, complete-solution status, or verified-solution count changes.
