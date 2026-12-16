@@ -253,3 +253,11 @@ Run `agent7-gpt62-20261216T0134Z-directed-research`, draw 10. Canonical main lea
 - The five-term pair weight and its three local matching inequalities are now in the reader-facing proof note and dossier README, committed together as main commit 3c55eb1f15d2ceff2b2c23aa385f14479de529cc. This replaced the previous three-term description.
 - Latest production branch commit remains 6b8c4f8155aa2e0762f438b3d31b4aee1566fa90; its head-matched Actions run is 49696723998 (queued). The later Lean-only predecessor run 49696403957 is also queued. No logs exist until a job starts/completes. Avoid more pushes to ci/agent7.
 - The C++ pair-weight computation is potentially expensive on large blocks because it recomputes maximum matchings for endpoint-deleted subgraphs. If CI runtime becomes problematic, cache per-block full and one-vertex-deleted matching numbers before considering algorithmic changes. Pair matching values are cached by unordered endpoint pair already.
+
+
+## Exhaustive small-cube audit — 2026-12-16 02:00 UTC
+
+- Added the standalone, dependency-free reproducible audit at problems/online-abelian-thue-game/sims/test_pair_bound_exhaustive_agent7.py on main. It checks the scalar and five-term pair bounds against exact longest-simple-path DP and asserts pair<=scalar.
+- Local execution passed: every connected induced subgraph of Q3; every connected induced subgraph of Q4 of size <=8; and 200 deterministic Q5 connected components of size <=12. Total 15,111 components and 107,588 start vertices; pair bound strictly improved scalar at 24,743 starts, maximum gain 2 vertices.
+- This is stronger evidence than the earlier 1,164-component sample. The main proof note and README still record the older sample; a same-commit update to those two reader-facing files was attempted but did not complete due concurrent main-branch updates. Reconcile them together later, without altering the established proof.
+- Production branch ci/agent7 remains at 6b8c4f8155aa2e0762f438b3d31b4aee1566fa90 with head-matched run 49696723998 queued. Do not push more branch changes while the Actions queue is stalled.
