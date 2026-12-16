@@ -231,4 +231,14 @@ theorem valid_pivot_cancel (x y : Packed) (i : Fin 64) (a : F)
 #print axioms lane_pivot_cancel
 #print axioms valid_pivot_cancel
 
+#print axioms derived_weaken
+#print axioms represents_padd
+#print axioms represents_pscale
+#print axioms represents_pivot_update
+#print axioms packed_update_sound
+#print axioms negTableIndex_eq_neg
+#print axioms lane_pivot_cancel_from_table
+#print axioms pivotUpdate_cancel
+#print axioms packed_pivot_step_sound
+
 end FastLinStep50
