@@ -1,10 +1,8 @@
 import Std
 
-/--
-If the coefficient m in x^2 + m*y^2 = 4*2^d is larger than the
+/-- If the coefficient m in x^2 + m*y^2 = 4*2^d is larger than the
 right-hand side, then y must vanish. This is the norm bound used in
-the exact-order checks for the discriminants in the Agent 50 dossier.
--/
+the exact-order checks for the discriminants in the Agent 50 dossier. -/
 theorem norm_y_zero {m d x y : Nat}
     (hm : 4 * 2^d < m)
     (h : x^2 + m*y^2 = 4 * 2^d) : y = 0 := by
@@ -24,3 +22,37 @@ theorem norm_y_zero {m d x y : Nat}
       _ <= x^2 + m*y*y := h4
       _ = 4 * 2^d := h
   omega
+
+/-- A square cannot be a power of two with odd exponent. -/
+theorem no_sq_pow_two_odd : ∀ n x : Nat, n % 2 = 1 → x*x = 2^n → False := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    intro x hn h
+    cases n with
+    | zero => omega
+    | succ k =>
+      have hdivPow : 2 ∣ 2^(k+1) := by
+        refine ⟨2^k, ?_⟩
+        simp [pow_succ, Nat.mul_comm]
+      have hdivx : 2 ∣ x := Nat.prime_two.dvd_of_dvd_pow 2 (by rw [h]; exact hdivPow)
+      rcases hdivx with ⟨y, rfl⟩
+      cases k with
+      | zero =>
+        simp [pow_succ, Nat.mul_assoc] at h
+        omega
+      | succ j =>
+        have hmul : 4 * (y*y) = (2*y)*(2*y) := by
+          simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+        have hpow : 2^(j+2) = 4 * 2^j := by
+          calc
+            2^(j+2) = 2^j * 2^2 := by rw [Nat.pow_add]
+            _ = 4 * 2^j := by norm_num [Nat.mul_comm]
+        have hEq : 4 * (y*y) = 4 * 2^j := by
+          calc
+            4 * (y*y) = (2*y)*(2*y) := hmul
+            _ = 2^(j+2) := h
+            _ = 4 * 2^j := hpow
+        have hy : y*y = 2^j := Nat.mul_left_cancel hEq
+        have hj : j % 2 = 1 := by omega
+        exact ih j (by omega) y hj hy
