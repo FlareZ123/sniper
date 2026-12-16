@@ -142,6 +142,13 @@ def test_model_hook():
     print(json.dumps({"synthetic_crt_encoding": stats}, sort_keys=True))
 
 
+def test_agent61_h94_row_exclusions():
+    excluded = model.agent61_h94_forbidden_rows(N)
+    assert len(excluded) == 2303
+    assert all(501 <= d <= 629 for a, d in excluded)
+    print(json.dumps({"agent61_h94_forbidden_rows": len(excluded)}, sort_keys=True))
+
+
 def test_agent61_h_specific_clauses():
     # Exhaustively check the conditional fixed-cardinality cuts on a small
     # representative domain, including AMO over negative use-modulus literals.
