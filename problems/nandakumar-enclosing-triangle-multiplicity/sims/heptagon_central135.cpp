@@ -123,7 +123,7 @@ void singleton135(I H,I J,I a,I C,I B){
  // values of x and r to strengthen the bound without root evaluations.
  const std::array<I,9> lower_x_grid = {I::rat(1,5),I::rat(11,50),I::rat(23,100),I::rat(47,200),I::rat(6,25),I::rat(1,4),I::rat(13,50),I::rat(27,100),I::rat(7,25)};
  const std::array<I,7> lower_r_grid = {I::rat(1,4),I::rat(3,10),I::rat(8,25),I::rat(33,100),I::rat(1,3),I::rat(7,20),I::rat(3,8)};
- bool haveX=false,haveR=false; I bestFX,bestR;
+ bool haveX=false,haveR=false; I bestFX=I::pt(0),bestR=I::pt(0);
  for(I x:lower_x_grid){
    I qx=4*cube(x)/sq(1+x),fx=f135(x);
    if(P.l>qx.h && a.h<fx.l){haveX=true;bestFX=fx;}
