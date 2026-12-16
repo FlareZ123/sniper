@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Exact certificate search for a q=7, B=8 one-edge mark profile.
+"""Exact certificate search for a q=7, B=8 nonuniform one-edge mark profile.
 
-This is deliberately a narrow non-identical-mark investigation: the four marks
-induce exactly one edge, and the four K\B vertices are anticomplete to them.
-A solver may discover a dual, but only the exact integer checker can certify
-an exclusion. Feasible relaxations remain unresolved, not graph witnesses.
+The four marks induce exactly one edge; the canonical outer rows (0,0,0,1)
+give one exceptional K\B-to-mark incidence, so the four marks do not have
+identical K-neighborhoods. A solver may discover a dual, but only the exact
+integer checker can certify an exclusion. Feasible relaxations stay unresolved.
 """
 from __future__ import annotations
 
@@ -22,17 +22,19 @@ sys.modules[spec.name] = a116
 spec.loader.exec_module(a116)
 g = a116.g
 
-Q, B, ZID, OUTER_ID = 7, 8, 2, 0
+Q, B, ZID, OUTER_ID = 7, 8, 2, 1
 OUT = Path("golden-q7-b8-one-edge-agent50.json")
 
 
 def main() -> None:
     base = a116.model(Q, B, 0, (12 - B) * (10 - Q), ZID, [OUTER_ID])
     if base is None:
-        raise AssertionError("the canonical one-edge outer shape has no support states")
+        raise AssertionError("the canonical nonuniform one-edge outer shape has no support states")
     states = base[8][Q]
     descriptors = [base[7][i][:4] for i in states]
-    print(f"mark_graph={a116.mark_graphs(4)[ZID]} outer_rows={a116.outer(4,4,0,12,ZID)[OUTER_ID][0]}", flush=True)
+    rows = a116.outer(4, 4, 0, 12, ZID)[OUTER_ID][0]
+    print(f"mark_graph={a116.mark_graphs(4)[ZID]} outer_rows={rows}", flush=True)
+    assert rows == (0, 0, 0, 1)
     print(f"whole_Q_states={len(states)} descriptors={descriptors}", flush=True)
 
     records = []
