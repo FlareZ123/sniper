@@ -99,3 +99,10 @@ For k=15, the simple-line bound \(\ell_a\le10\) and \(\sigma_a=\ell_a+3c_a\) imp
 
 For k=14, \(\ell_a\le15\) implies that every partition with \(\sigma_a\ge16\) contains a simple cubic. Thus a no-simple-cubic configuration is possible only in the exceptional profile \((15,15,15)\) with \(H_2=0\), where all fifteen simple factors in each partition would have to be lines and the line-count bounds would be saturated. Saturation requires \(Q\) to have two distinct support points and five flex tangents through each of \(p,q_1,q_2\). This is a sharply isolated exceptional geometry, not yet excluded.
 
+
+## Simple lines through p across all three pair-sum partitions
+
+There are three distinct pair-sum partitions of the four quartics. In the distinguished partition \((L_i,L_j)\mid(L_k,L_l)\), simple lines through \(p\) are flex tangents at other points of \(L_i\), so there are at most five (or at most four if \(p\) is a hyperflex of \(L_i\)). In either of the other two partitions, a simple line component through \(p\) sees \(p\) on exactly one quartic in each complementary pair. The cube relation forces contact order divisible by three on both quartics; since a line meets a quartic in degree four, the order must be three. Thus the line must be the common tangent \(T_pL_i=T_pL_j\), and it can occur in at most one of the two other pair-sum divisors because distinct pair-sum divisors have no common component.
+
+Therefore, across all three pair-sum partitions, the number of distinct simple line components through \(p\) is at most six; it is at most five if \(p\) is not a flex and at most four if \(p\) is a hyperflex. The possible sixth line occurs only when \(p\) is an ordinary flex and \(T_pL_i\) is itself a simple component of one of the other two pair sums.
+
