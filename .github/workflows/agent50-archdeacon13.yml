@@ -13,6 +13,7 @@ on:
       - 'problems/archdeacon-rotation-systems/sims/verify_pair_gluing_agent35.cpp'
       - 'problems/archdeacon-rotation-systems/sims/verify_order11_cap_agent50.sh'
       - 'problems/archdeacon-rotation-systems/sims/verify_order11_cap_agent50.py'
+      - 'problems/archdeacon-rotation-systems/sims/verify_odd_pruning_model_agent50.py'
       - '.github/workflows/agent50-archdeacon13.yml'
 
 permissions:
