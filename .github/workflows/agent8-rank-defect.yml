@@ -6,6 +6,7 @@ on:
     paths:
       - 'problems/q-polynomial-equitable-partitions/sims/FiveGrade*Rank8.py'
       - 'problems/q-polynomial-equitable-partitions/sims/FiveGradeRankDefect8.cpp'
+      - 'problems/sikora-kuc-tournament-parity/sims/rank_defect8.py'
       - '.github/workflows/agent8-rank-defect.yml'
 permissions:
   contents: read
@@ -20,6 +21,7 @@ jobs:
             problems/q-polynomial-equitable-partitions/sims/FiveGradeStarRank8.py
             problems/q-polynomial-equitable-partitions/sims/FiveGradeFourRank8.py
             problems/q-polynomial-equitable-partitions/sims/FiveGradeRankDefect8.cpp
+            problems/sikora-kuc-tournament-parity/sims/rank_defect8.py
           sparse-checkout-cone-mode: false
       - run: |
           cd problems/q-polynomial-equitable-partitions/sims
