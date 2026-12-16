@@ -16,3 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Exhaustively check marked path and cycle base cases
         run: python3 agents/agent11/research/marked_domination_audit_agent11.py
+      - name: Install pinned graph-enumeration dependency
+        run: python3 -m pip install networkx==3.4.2
+      - name: Exhaustively check all graph-atlas cases through order seven
+        run: python3 agents/agent11/research/atlas_marked_domination_agent11.py
