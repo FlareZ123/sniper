@@ -30,7 +30,7 @@ Also
 `(R-c+V)/2 <= (R-1/4)/2 = (5q^2-2)/(24q^2)`.
 The difference is
 `[8(q-1)^2-(5q^2-2)]/(24q^2) = (3q^2-16q+10)/(24q^2)`.
-For q>=5, write q=5+r; the numerator is `3r^2+14r+5>0`. Thus
+The numerator positivity is also kernel-checked in `ZhaiNearSupercritical6.lean` by reducing q>=5 to q=5+r. Thus
 `A-2cB > (R-c+V)/2`,
 and the displayed mean-diameter inequality is strict whenever delta>0. This repairs the final q>=5 comparison without changing the theorem's range.
 
