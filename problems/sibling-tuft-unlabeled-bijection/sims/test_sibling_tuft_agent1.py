@@ -1,17 +1,9 @@
-"""Regression tests for the explicit sibling/tuft and twin bijections.
-
-The mathematical proof is in results/chain-bijection-agent1.md and
-results/twin-bijection-agent1.md. These tests exercise exact maps, inverse,
-relabeling invariance, and reduction preservation on all connected atlas
-classes and a reproducible random sample; they are not a proof of novelty.
-"""
 from itertools import combinations
 import random
 import unittest
-
 import networkx as nx
-
 from exact_cap_lift_agent1 import verify
+from chain_bijection_agent1 import verify as verify_chain
 
 
 class SiblingTuftRegression(unittest.TestCase):
@@ -23,6 +15,15 @@ class SiblingTuftRegression(unittest.TestCase):
                 verify(graph, rng)
                 count += 1
         self.assertEqual(count, 996)
+
+    def test_all_bounded_caps_on_small_atlas_classes(self):
+        rng = random.Random(921325)
+        count = 0
+        for graph in nx.graph_atlas_g():
+            if graph and nx.is_connected(graph) and len(graph) <= 6:
+                verify_chain(graph, rng, all_bounds=True)
+                count += 1
+        self.assertEqual(count, 143)
 
     def test_seeded_random_connected_graphs_through_order_25(self):
         rng = random.Random(274371)
