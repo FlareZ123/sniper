@@ -13,7 +13,7 @@ universe u
 structure SigmaAlgebraLike (alpha : Type u) where
   Measurable : (alpha -> Prop) -> Prop
   congr : forall {s t : alpha -> Prop}, (forall x, s x <-> t x) -> Measurable s -> Measurable t
-  compl : forall s : alpha -> Prop, Measurable s -> Measurable (fun x => not s x)
+  compl : forall s : alpha -> Prop, Measurable s -> Measurable (fun x => Not (s x))
   iUnion : forall f : Nat -> alpha -> Prop,
     (forall n, Measurable (f n)) -> Measurable (fun x => exists n, f n x)
 
@@ -25,10 +25,10 @@ variable {alpha : Type u} (S : SigmaAlgebraLike alpha)
 theorem measurable_forall (P : Nat -> alpha -> Prop)
     (hP : forall n, S.Measurable (P n)) :
     S.Measurable (fun x => forall n, P n x) := by
-  have hbad : S.Measurable (fun x => exists n, not P n x) :=
-    S.iUnion (fun n x => not P n x) (fun n => S.compl (P n) (hP n))
-  have hnotbad : S.Measurable (fun x => not (exists n, not P n x)) :=
-    S.compl (fun x => exists n, not P n x) hbad
+  have hbad : S.Measurable (fun x => exists n, Not (P n x)) :=
+    S.iUnion (fun n x => Not (P n x)) (fun n => S.compl (P n) (hP n))
+  have hnotbad : S.Measurable (fun x => Not (exists n, Not (P n x))) :=
+    S.compl (fun x => exists n, Not (P n x)) hbad
   exact S.congr (fun x => by simp) hnotbad
 
 /-- A countable existential family is measurable. -/
@@ -60,7 +60,7 @@ def NonvisibleApproximation {alpha : Type u}
 /-- The visible-fibre approximation is the complement of the nonvisible set. -/
 def VisibleApproximation {alpha : Type u}
     (A : Nat -> Nat -> Nat -> alpha -> Prop) : alpha -> Prop :=
-  fun x => not (NonvisibleApproximation A x)
+  fun x => Not (NonvisibleApproximation A x)
 
 /--
 The nonvisible-fibre pattern is a countable union over the interior margin k
