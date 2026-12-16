@@ -1,0 +1,25 @@
+name: Agent1 Erdős 567 multipartite regression
+on:
+  push:
+    branches:
+      - ci/agent1
+    paths:
+      - 'problems/erdos-567-ramsey-size-linearity/sims/k33_multipartite_check.py'
+      - '.github/workflows/agent1-erdos567-multipartite.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/erdos-567-ramsey-size-linearity/sims/k33_multipartite_check.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exhaustive multipartite profile checks
+        run: python problems/erdos-567-ramsey-size-linearity/sims/k33_multipartite_check.py
