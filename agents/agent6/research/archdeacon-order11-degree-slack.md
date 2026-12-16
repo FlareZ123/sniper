@@ -30,3 +30,12 @@ More precisely, if `e_C=90-p(C)`, the nine non-common order-9 deletions of A and
 `sum_{v in C}(90-p(A-v))=6(150-p_1)-e_C`,
 `sum_{v in C}(90-p(B-v))=6(150-p_2)-e_C`.
 For p_1=150, e_C=0, so every one of A's nine other order-9 deletions is also saturated at90. These defect budgets may further constrain the parent-pair roots.
+
+## Cross-quartet graph interpretation
+
+For the aligned parent pair A,B with common C, make a graph G on the nine vertices of C: an edge uv is present exactly when {a,b,u,v} is planar in the extension. Then |E(G)|=x and `d_G(v)=d_cross(v)`. The necessary degree lower bound is
+`d_G(v) >= r_v := p-p_2-d_A(v)-d_B(v)+d_C(v)`.
+The degree sums are `sum_C d_A=3p_1+p_C`, `sum_C d_B=3p_2+p_C`, and `sum_C d_C=4p_C`. Hence
+`sum_C r_v = 9p-3p_1-12p_2+2p_C`, while `2|E(G)|=2(p-p_1-p_2+p_C)`. Their difference is exactly
+`2|E(G)|-sum_C r_v = p_1+10p_2-7p`.
+Thus the global slack from the top-two incidence bound is literally the total degree slack of the 9-vertex cross-quartet graph. For p=231,p_2=147, at most3 units of degree slack remain across all nine vertices. Any vertex with r_v>8 immediately rules out the parent alignment; stronger graphical-sequence tests on the residual slack may further prune it.
