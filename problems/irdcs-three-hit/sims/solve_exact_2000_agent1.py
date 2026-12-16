@@ -501,25 +501,37 @@ def encode(n, rows, forced, cnf_path):
     # H94 is the exact threshold bit for H >= 94; the model already enforces H < 95.
     h94 = count_h[94]
     for d in range(223, 501):
-        if d not in use_mod:
-            raise ValueError(f"Agent61 requires a missing middle modulus {d}")
         # H=93: every modulus 223..500 is compulsory.
-        cnf.add(h94, use_mod[d])
+        if d in use_mod:
+            cnf.add(h94, use_mod[d])
+        else:
+            cnf.add(h94)
     for d in range(223, 400):
         # H=94: every modulus 223..399 is compulsory.
-        cnf.add(-h94, use_mod[d])
+        if d in use_mod:
+            cnf.add(-h94, use_mod[d])
+        else:
+            cnf.add(-h94)
     for d in range(501, 551):
         # H=94: every high modulus 501..550 is compulsory.
-        if d not in use_mod:
-            raise ValueError(f"Agent61 requires a missing high modulus {d}")
-        cnf.add(-h94, use_mod[d])
+        if d in use_mod:
+            cnf.add(-h94, use_mod[d])
+        else:
+            cnf.add(-h94)
     for d in range(618, 630):
         # H=94: the top tail 618..629 is forbidden.
         if d in use_mod:
             cnf.add(-h94, -use_mod[d])
-    # H=94 permits at most one omission in 400..500; H=93 already
-    # requires all of them through the clauses above.
-    cnf.amo([-use_mod[d] for d in range(400, 501)])
+    # H=94 permits at most one omission in 400..500; H=93 requires all.
+    missing_middle = [d for d in range(400, 501) if d not in use_mod]
+    if len(missing_middle) > 1:
+        cnf.add()
+    elif len(missing_middle) == 1:
+        for d in range(400, 501):
+            if d in use_mod:
+                cnf.add(use_mod[d])
+    else:
+        cnf.amo([-use_mod[d] for d in range(400, 501)])
 
     crt_stats = add_crt_residue_conflicts(cnf, rows)
     cnf.close()
