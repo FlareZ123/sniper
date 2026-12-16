@@ -10,6 +10,7 @@ on:
       - problems/u5-free-acyclic-token-sliding/sims/ts3_one_child_exhaustive_agent149.py
       - problems/u5-free-acyclic-token-sliding/sims/ts3_prime_host_exhaustive_agent149.cpp
       - problems/u5-free-acyclic-token-sliding/sims/ts3_prime_host_order8_agent149.cpp
+      - problems/u5-free-acyclic-token-sliding/sims/ts3_c3_capacity_classification_agent149.py
 
 permissions:
   contents: read
@@ -29,6 +30,8 @@ jobs:
         run: python3 problems/u5-free-acyclic-token-sliding/sims/transitive_sum_frozen_family_agent149.py
       - name: Exhaustively vary one child of a cyclic three-module substitution
         run: python3 problems/u5-free-acyclic-token-sliding/sims/ts3_one_child_exhaustive_agent149.py
+      - name: Verify C3 rank-three capacity classification
+        run: python3 problems/u5-free-acyclic-token-sliding/sims/ts3_c3_capacity_classification_agent149.py
       - name: Exhaustively test prime hosts through order seven
         run: |
           g++ -O3 -std=c++17 problems/u5-free-acyclic-token-sliding/sims/ts3_prime_host_exhaustive_agent149.cpp -o /tmp/ts3-prime-hosts
