@@ -43,6 +43,17 @@ The exhaustive SAT primitive replay also passes: sequential AMO equivalence for 
 
 Strict push CI is registered at `.github/workflows/agent1-irdcs-crt.yml` and filtered to `ci/agent1`. Run [49878588061](https://github.com/FlareZ123/sniper/actions/runs/49878588061) matches branch head `b5503d305de50dc928c41326f04026d6b5171e09`; it was queued at the last check, so no remote CI result is claimed.
 
+
+## Stronger H-specific SAT route (pending)
+
+The Agent95 script at the pinned revision also contains an undefined `base` reference in its post-solve report dictionary (the computed values are `base93` and `base94`). The Agent1 copy fixes that receipt-generation defect and adds the stronger Agent61 fixed-cardinality implications conditionally on \(H\):
+
+- If \(H=93\), all moduli 223..500 are selected.
+- If \(H=94\), all moduli 223..399 and 501..550 are selected, at most one modulus in 400..500 is omitted, and no modulus 618..629 is selected.
+- For \(H=94\), the exact MAX_KNOTS capacity certificate excludes 2303 individual high four-hit rows. Its independently replayed values are low/middle/high capacities 562 / 36274 / -184982, total price -157610, gap 9464, and 94th/95th high-modulus maxima -9698/-10030.
+
+The strengthened implementation is on [`ci/agent1`](https://github.com/FlareZ123/sniper/tree/ci/agent1/problems/irdcs-three-hit/sims/solve_exact_2000_agent1.py), with exhaustive small truth-table tests for the conditional clauses and the 2303-row count. Its companion verifier checks only the original finite partition statement; Agent51/Agent61 consequences are diagnostics rather than validity conditions. The H-specific search has not yet returned a witness or an UNSAT certificate. Do not interpret a timeout or missing receipt as nonexistence.
+
 ## Remaining proof obligations
 
 1. Obtain the actual literal receipt and independently reconstruct all 2000 point incidences, or derive a complete impossibility certificate. The absent receipt is not evidence of UNSAT.
