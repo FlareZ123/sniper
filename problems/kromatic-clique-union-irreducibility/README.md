@@ -107,3 +107,18 @@ T=\prod_k z_k^{e_k/h}.
 A nontrivial factorization of \(J_D\) would, by the simplex-summand lemma and restriction to this face, give a nontrivial factorization of \(1+T^h\) over \(\mathbb Q\), with positive factor degrees \(\lambda h\) and \((1-\lambda)h\). These are integers because the scaled face endpoints are lattice points. But \(1+X^h\) is irreducible over \(\mathbb Q\) when h is a power of two: for h>1, translating \(X\) by \(X+1\) gives Eisenstein's criterion at 2; h=1 is linear. Contradiction.
 
 This recovers the gcd-one theorem and proves the full power-of-two-gcd branch for any number of clique components. It does not cover arbitrary gcds with odd prime factors.
+
+## A second general criterion and equal-size corollary
+
+For arbitrary clique sizes, the edge specialization
+\[
+R_D(u)=J_D(u,0,\ldots,0)
+=1+\sum_{i=1}^t\big((1+u)^{a_i}-1\big)
+\]
+is obtained by retaining only subsets lying in at most one clique. If \(R_D(u)\) is irreducible over \(\mathbb Q\), then \(J_D\) is irreducible over \(\mathbb Q\): a nontrivial factorization of \(J_D\) would have Newton summands \(\lambda\Delta_a\) and \((1-\lambda)\Delta_a\), so restriction to the edge \([w_0,w_1]\) gives nonconstant factors of \(R_D\).
+
+In particular, if all clique sizes are equal to a, then
+\[
+R_D(u)=t(1+u)^a-(t-1).
+\]
+This is irreducible over \(\mathbb Q\). Indeed, after setting \(x=1+u\) and dividing by t, it is the binomial \(x^a-(t-1)/t\). For any prime p dividing a, \((t-1)/t\) is not a pth power in \(\mathbb Q\): if it were, coprimality of t-1 and t would make both consecutive positive integers perfect pth powers, impossible since \(n^p-m^p=(n-m)(n^{p-1}+\cdots+m^{p-1})>1\) for n>m>=1. The exceptional negative fourth-power case in the binomial irreducibility criterion cannot occur because \((t-1)/t>0\). Thus the binomial, and hence \(R_D\), is irreducible. This extends the equal-size case of Theorem 9.5 to any number of clique components.

@@ -29,6 +29,18 @@ def j_polynomial(clique_sizes):
     return out
 
 
+def edge_specialization(clique_sizes):
+    t = len(clique_sizes)
+    degree = max(clique_sizes)
+    coefficients = [0] * (degree + 1)
+    coefficients[0] = 1
+    for a in clique_sizes:
+        for k in range(a + 1):
+            coefficients[k] += comb(a, k)
+        coefficients[0] -= 1
+    return coefficients
+
+
 def simplex_vertices(clique_sizes):
     t = len(clique_sizes)
     ordered = sorted(clique_sizes)
@@ -53,6 +65,22 @@ def size_gcd(values):
 
 
 class CliqueUnionSimplexTests(unittest.TestCase):
+    def test_edge_specialization_formula(self):
+        for sizes in ((1, 2), (1, 2, 3), (2, 4, 6), (3, 3, 3)):
+            support = j_polynomial(sizes)
+            expected = edge_specialization(sizes)
+            actual = [support.get((k,) + (0,) * (len(sizes) - 1), 0)
+                      for k in range(max(sizes) + 1)]
+            self.assertEqual(actual, expected)
+
+    def test_equal_size_specialization(self):
+        for t in range(2, 6):
+            for a in range(1, 6):
+                coefficients = edge_specialization((a,) * t)
+                expected = [t * comb(a, k) for k in range(a + 1)]
+                expected[0] -= t - 1
+                self.assertEqual(coefficients, expected)
+
     def test_vertices_occur_in_exact_support(self):
         for sizes in ((1, 2), (1, 2, 3), (1, 3, 5), (1, 2, 3, 4), (2, 3, 4, 5)):
             with self.subTest(sizes=sizes):
