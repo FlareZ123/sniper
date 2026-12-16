@@ -1,4 +1,5 @@
 from collections import Counter
+from math import comb
 from pathlib import Path
 import sys
 
@@ -14,7 +15,7 @@ def compositions(n, k):
         for tail in compositions(n - x, k - 1):
             yield (x,) + tail
 
-def main(path, shard):
+def main(path, shard, census_path=None):
     if not 0 <= shard < len(EXPECTED):
         raise SystemExit(f"invalid shard: {shard}")
     rows = [line.split() for line in Path(path).read_text().splitlines() if line.strip()]
@@ -25,7 +26,24 @@ def main(path, shard):
 
     expected_ids = []
     expected_meta = []
-    expected_dd = 2 << (2 * DOUBLE_COLOUR[support_id])
+    double_colour = DOUBLE_COLOUR[support_id]
+    support = None
+    arcs = None
+    incoming = None
+    if census_path is not None:
+        census_rows = [line.split() for line in Path(census_path).read_text().splitlines() if line.strip()]
+        assert len(census_rows) == 1479
+        support = tuple(map(int, census_rows[support_id]))
+        excess = [mask.bit_count() - 1 for mask in support]
+        incoming = [sum(1 for b in range(8) if b != z and ((support[b] >> z) & 1)) for z in range(8)]
+        assert excess == [4, 1, 1, 1, 1, 2, 2, 2]
+        assert incoming[0] == 1 and sum(comb(x, 2) for x in incoming) == 9
+        assert incoming.count(4) == 1
+        double_colour = incoming.index(4)
+        arcs = [(b, z) for b in range(8) for z in range(8) if b != z and ((support[b] >> z) & 1)]
+        assert len(arcs) == 14
+    assert double_colour == DOUBLE_COLOUR[support_id]
+    expected_dd = 2 << (2 * double_colour)
     for w in (0, 5, 6, 7):
         base = [0] * 8
         base[0] = 1
@@ -86,6 +104,20 @@ def main(path, shard):
             assert sum(restored) == 1, "each allocation must use exactly one restoration"
             assert sum(deltas) == 2 * (ident // (6**8)), "row deficits do not sum to twice pair-deficit budget"
             assert all(roles.count(role) <= 1 for role in range(8)), "a forced role was selected more than once"
+            if arcs is not None:
+                for mask, tag in zip(masks, tags):
+                    out = 0
+                    inc = [0] * 8
+                    for bit, (source, target) in enumerate(arcs):
+                        if (mask >> bit) & 1:
+                            assert not ((out >> source) & 1), "row repeats an outgoing source"
+                            out |= 1 << source
+                            inc[target] += 1
+                            cap = 2 if target == double_colour else (1 if incoming[target] else 0)
+                            assert inc[target] <= cap, "row exceeds an incoming-group capacity"
+                    assert not (inc[double_colour] and ((out >> double_colour) & 1)), "row has same-colour in/out"
+                    assert inc[double_colour] != 1, "row uses a forbidden singleton at the double colour"
+                    assert (tag != 0) == (inc[double_colour] == 2), "tag does not match the two-arc group"
         else:
             assert len(row) == 14, ("non-PASS row has witness fields", status, len(row))
         observed_ids.append(ident)
@@ -100,6 +132,6 @@ def main(path, shard):
         print("All 12 cost/deficit allocations are excluded by the rank-first necessary condition.")
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("usage: verify.py output.txt shard")
-    main(sys.argv[1], int(sys.argv[2]))
+    if len(sys.argv) not in (3, 4):
+        raise SystemExit("usage: verify.py output.txt shard [census.txt]")
+    main(sys.argv[1], int(sys.argv[2]), sys.argv[3] if len(sys.argv) == 4 else None)
