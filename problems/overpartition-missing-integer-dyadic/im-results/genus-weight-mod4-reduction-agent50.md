@@ -33,6 +33,40 @@ sum_{v^2mid N}2^{omega(N/v^2)}=d(N).
 ]
 Summing over odd (u) recovers the cumulative genus-weight identity from the divisor sum (S_{t+2}); Möbius inversion removes the unique (h_m=1) base term and yields (1).
 
+## Closed coefficients for support at most three
+
+The local product gives a sharper explicit formula than polynomial multiplication. Write
+\[
+N=\prod_p p^{e_p},\quad
+O=\{p:e_p\text{ is odd}\},\quad
+E=\{p:e_p=2s_p>0\},\quad
+A=\prod_{p\in O}(s_p+1),
+\]
+where for p in O, e_p=2s_p+1 and s_p=(e_p-1)/2. Then
+\[
+P_N(z)=A z^{|O|}\prod_{p\in E}(1+s_pz).
+\]
+Let e_j((s_p)_{p\in E}) denote the j-th elementary symmetric polynomial, with e_0=1 and e_j=0 outside 0<=j<=|E|. Comparing coefficients gives the exact closed form
+\[
+[z^r]P_N(z)=
+\begin{cases}
+A e_{r-|O|}((s_p)_{p\in E}),&r\ge |O|,\\
+0,&r<|O|.
+\end{cases}
+\tag{1a}
+\]
+In particular, no enumeration of square divisors or polynomial convolution is needed for the three weights:
+\[
+\begin{aligned}
+[z]P_N&=[|O|=1]A,\\
+[z^2]P_N&=[|O|=1]A\sum_{p\in E}s_p+[|O|=2]A,\\
+[z^3]P_N&=[|O|=1]A\sum_{p<q\in E}s_ps_q
++[|O|=2]A\sum_{p\in E}s_p+[|O|=3]A.
+\end{aligned}
+\tag{1b}
+\]
+Here [condition] is 1 when the condition holds and 0 otherwise. This follows because every odd-exponent prime is forced to remain in m=N/v^2, while an even-exponent prime either disappears (constant term 1) or remains with s_p choices (linear term s_p z). Thus the five unresolved residues in (3) are supported only on norm remainders with at most three odd-exponent prime factors; the remaining multiplicity is an elementary symmetric weight on even-exponent primes. This is an exact classification, not an asymptotic estimate or a cancellation result.
+
 ## Modulo-four consequence
 
 Write (N_r=N_r(t)). Since (1) gives
