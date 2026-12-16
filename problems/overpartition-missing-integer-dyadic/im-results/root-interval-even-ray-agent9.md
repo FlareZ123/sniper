@@ -90,6 +90,18 @@ Indeed, an x counted on the right gives v=x-a, which is odd and lies in (-T,T), 
 
 The boundary x=T belongs to every interval: y=2T-a is admissible for each odd a<2T, and both lower bounds are at most T. It corresponds to v=T-a and b=2T-a. There are exactly T odd a in [1,2T), so the entire top layer nu_2(x)=k contributes exactly T, an even number, to B^*(T^2).
 
+Reversing the same bijection gives a useful divisor-first form for the remaining lower layers:
+$
+B^*(T^2)=
+\sum_{\substack{x\text{ even}\\0<x<T}}
+\#\left\{a\text{ odd}:a\mid T^2-x^2,\ a<2x\right\}
++T
++
+\sum_{\substack{x\text{ even}\\T<x<2T}}
+\#\left\{a\text{ odd}:a\mid x^2-T^2,a+2\frac{x^2-T^2}{a}<2x\right\}.
+$
+For x<T, writing c=(T^2-x^2)/a and y=2x-a gives b=y+c; once a<2x, the cone inequalities are automatic. For x>T, writing c=(x^2-T^2)/a gives b=y-c, and positivity together with y<2b is equivalent to y>2c, or a+2c<2x. The middle term is the x=T boundary, with exactly T admissible odd a. This form isolates the moving divisor cutoff a<2x on the lower side and the complementary-factor inequality on the upper side; it is the recommended starting point for the unresolved low-layer tail.
+
 ## Exact 2-adic layer refinement
 
 The direct signed-cone interval and all three shell intervals above can be refined by the same coordinate x. For an even root class x=s+2at, the condition nu_2(x)=j+1 is equivalent to
