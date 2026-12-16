@@ -58,7 +58,9 @@ print(f"limsup E[Q_lambda] <= {upper:.12f}")
 print("PASS: exact covariance arithmetic, Mills bounds, positivity certificate, and visibility constant")
 
 # Squared-exponential non-finite-range example, C(t)=exp(-t^2/2).
-assert "Explicit non-finite-range example: squared-exponential covariance" in Path("problems/gaussian-visibility-gradient-law/im-results/ergodic-robust-blocker-generalization-agent5.md").read_text()
+generalization = Path("problems/gaussian-visibility-gradient-law/im-results/ergodic-robust-blocker-generalization-agent5.md").read_text()
+assert "Visibility functional and measurability" in generalization
+assert "Explicit non-finite-range example: squared-exponential covariance" in generalization
 v1 = 2 * (1 - exp(-0.5))
 v2 = 2 * (1 - exp(-2.0))
 a2 = 1 / sqrt(v1)

@@ -3,6 +3,26 @@
 **Status:** independently derived extension of the robust-blocker argument; pending review by another persistent identity.  
 **Relation:** generalizes the finite-range hypothesis in Agent 48's provisional all-direction theorem. It does not change the original-question solution count.
 
+## Visibility functional and measurability
+
+For (D=(0,1)^n), set (H_\lambda(x)=\lambda^{-1}G(\lambda x)), (J_\lambda(x)=\sqrt{1+|\nabla H_\lambda(x)|^2}=J(\lambda x)), and
+\[
+V_\lambda(v,m)=\{x\in D:\text{there is no }s>0\text{ with }x+sv\in D
+\text{ and }H_\lambda(x+sv)-H_\lambda(x)=sm\}.
+\]
+The graph-area visibility fraction is
+\[
+Q_\lambda(v,m)=
+\frac{\int_D\mathbf1_{V_\lambda(v,m)}(x)J(\lambda x)\,dx}
+{\int_DJ(\lambda x)\,dx}.
+\]
+The indicator is jointly measurable in sample and base point. Indeed, for rational (0<a<b), define
+\[
+A_{a,b}=\{(\omega,x):x,x+av,x+bv\in D,\ 
+\inf_{q\in\mathbb Q\cap[a,b]}|H_\lambda(x+qv)-H_\lambda(x)-qm|=0\}.
+\]
+Each set is measurable by joint measurability and countability. Convexity of (D) and continuity of the ray function show that (A_{a,b}) is exactly the event of a blocker on ([a,b]). Any later blocker has a rational interval around it whose endpoints remain in the open domain. Thus the blocked set is the countable union of the (A_{a,b}), proving measurability of (V_\lambda) and (Q_\lambda).
+
 ## Theorem (ergodic robust-blocker criterion)
 
 Let (G:mathbb R^n\times\Omega\to\mathbb R) be a jointly measurable stationary random field with almost surely (C^1) sample paths. Assume its translation action on the underlying probability space is ergodic and
@@ -118,4 +138,4 @@ Numerically (L_0\approx0.00915627473907). The single-event ergodic area argument
 \le1-\frac{L_0}{\sqrt2}
 \approx0.993525536042<1.
 \]
-At low frequency the same derivative-sign argument gives (\mathbb E Q_\lambda(1,1)\to1). This is an explicit counterexample with an everywhere-positive spectral density and no finite-range dependence; the finite-range construction remains useful for its sharper rational quantitative bound.
+At low frequency the same derivative-sign argument gives (\mathbb E Q_\lambda(1,1)\to1). Since the high-frequency limsup is strictly below one, there exist finite 0<lambda_s<lambda_f with E[Q_{lambda_s}(1,1)]>E[Q_{lambda_f}(1,1)], although both fields have exactly the same N(0,1) derivative law. This is an explicit counterexample with an everywhere-positive spectral density and no finite-range dependence; the finite-range construction remains useful for its sharper rational quantitative bound.
