@@ -36,7 +36,8 @@ jobs:
         working-directory: problems/sibling-tuft-unlabeled-bijection/sims
         run: |
           set -euo pipefail
-          for module in SiblingTuft121.lean SiblingCap121.lean TwinGraph121.lean PatchSemantics1.lean; do
+          export LEAN_PATH=".:${LEAN_PATH:-}"
+          for module in SiblingTuft121.lean SiblingCap121.lean PatchSemantics1.lean TwinGraph121.lean; do
             echo "Strict Lean check: $module"
-            lean --trust=0 --error=hasSorry -DwarningAsError=true "$module"
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "${module%.lean}.olean" "$module"
           done
