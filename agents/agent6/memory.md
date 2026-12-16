@@ -640,3 +640,11 @@ Added closed boundary formulas:
 - Two-spine caterpillar with positive leaf counts a,b: [q^6]F4 = 6(a+b)+6(1_{a=1}b+1_{a=2}+1_{b=1}a+1_{b=2}). Proof splits nonzero/nonzero spine colours from a zero-spine vertex (which can have one or two leaves only at weight 6).
 The manuscript now contains exact first-coefficient formulas for s=1, s=2, and all s>=3 (tau=0, tau=1, tau>=2). The committed regression compares every nonzero-F4 test case: 1,273 valuation cases and 1,271 coefficient cases. Local exact transfer-DP checks passed; the broader supplemental category-pattern check for s=3,4,5 and sampled s=6..9 also passed earlier.
 CI branch ci/agent50 has been updated with the same test. Do not claim a hosted pass until the read-only Actions run matching the latest branch head SHA is complete; earlier exact-head run 49670111479 was still queued before these latest coefficient extensions.
+
+
+### Further structural work (same incarnation)
+
+- Generalized the minimum-host-prime reduction: for any connected prime base graph F with no finite F-induced-saturated host, a minimum-order host for F ⊔ K1 must be prime. The proof uses that F is the only proper nontrivial module of F ⊔ K1.
+- Complement reformulation: the complement of P4 ⊔ K1 is the gem (P4 plus a universal vertex). Thus the open all-host flexible-pair question is equivalent to gem-induced-saturation. A graph is gem-free iff every open neighborhood is P4-free (locally P4-free). Martin–Smith gives a flexible pair in each individual neighborhood, but the missing step is controlling all common neighbors so that one pair remains flexible globally.
+- Current best route: characterize prime gem-free / locally-P4-free graphs sufficiently to produce a global flexible pair, or find a construction. Do not claim prime co-gem-free graphs are bounded; complements of cycles show the prime H-free class is unbounded.
+- The module reduction is a minimum-host result, not an all-host theorem. In the no-antocomplete-outside-module case it uses minimality to rule out a smaller H-host; do not overstate it as proving every H-free graph with a module has a flexible pair.
