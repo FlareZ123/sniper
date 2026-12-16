@@ -417,3 +417,10 @@ Integrated two independently verified original tiling results absent under any c
 - For each inert prime-power q_p, if q_p|U=2a+5 then V=2b+5 satisfies V²≡5 mod q_p; if q_p|V then U²≡5 mod q_p. For p=5, q5=5 divides both and the same congruence is 0≡5 mod5.
 - For a partition Q=Q_UQ_V (assign q5 to Q_U), every pair satisfies Q_U|U, Q_V|V, V²≡5 modQ_U, U²≡5 modQ_V. This yields a stronger CRT capacity C_Q^sqrt(h)≤C_Q(h) on the far-deficit triangle. Example h=12,Q=319 has only (U,V)=(11,29), capacity 1.
 - Regression now verifies the existence of a valid prime-power assignment for every represented pair and checks the example CRT capacity. Local far-triangle capacity and 9,215 inert-prime checks remain PASS.
+
+
+## 2026-12-16 02:41 UTC — combined Gaussian–Pell CRT sieve
+
+- Let m=12D+1 and P=product r^(v_r(m)/2) over r≡3 mod4. Gaussian norm C(a)^2+C(b)^2=2m gives P|U²−5,V²−5, where U=2a+5,V=2b+5. P is coprime to Pell inert product Q because gcd(m,384D+7)|25 and 5 is not Gaussian-inert.
+- For a partition Q=Q_UQ_V (q5 assigned to Q_U), Pell gives Q_U|U, Q_V|V, V²≡5 modQ_U, U²≡5 modQ_V. Combining gives V²≡5 modP Q_U and U²≡5 modP Q_V. This defines the stronger far-triangle capacity C_{P,Q}^far(h).
+- Concrete mixed example: h=45, (a,b)=(12,45), D=213696; m=11²·21193 so P=11, and N=7²·19²·4639 so Q=19. The combined CRT capacity is exactly 1, uniquely selecting U=29,V=95. The test script checks the factorizations, primality, and capacity.
