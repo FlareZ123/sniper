@@ -105,6 +105,24 @@ void singleton135(I H,I J,I a,I C,I B){
      break;
    }
  }
+ // Root-free lower skew-secant grid. If q(x)<Q then m0>x; if r^3<Q
+ // and Q<r then lambda>r>Q. Together with a<f(x), the exact lower
+ // secant forces B >= (r-Q)*(f(x)-a). Use the largest certified grid
+ // values of x and r to strengthen the bound without root evaluations.
+ const std::array<I,9> lower_x_grid = {I::rat(1,5),I::rat(11,50),I::rat(23,100),I::rat(47,200),I::rat(6,25),I::rat(1,4),I::rat(13,50),I::rat(27,100),I::rat(7,25)};
+ const std::array<I,7> lower_r_grid = {I::rat(1,4),I::rat(3,10),I::rat(8,25),I::rat(33,100),I::rat(1,3),I::rat(7,20),I::rat(3,8)};
+ bool haveX=false,haveR=false; I bestX,bestFX,bestR;
+ for(I x:lower_x_grid){
+   I qx=4*cube(x)/sq(1+x),fx=f135(x);
+   if(P.l>qx.h && a.h<fx.l){haveX=true;bestX=x;bestFX=fx;}
+ }
+ for(I r:lower_r_grid){
+   if(P.l>cube(r).h && P.h<r.l){haveR=true;bestR=r;}
+ }
+ if(haveX&&haveR){
+   I lowerGrid=(bestR-P)*(bestFX-a);
+   if((lowerGrid-B).l>0)throw Reject{"root-free lower skew grid"};
+ }
  I pi=4*sq(P)+(sq(a)+18*a-27)*P+4*cube(a);
  if(P.l>qlo.h&&P.h<qhi.l&&P.h<qcap.l&&pi.h<0){
    I a0up=f135(xrf);
