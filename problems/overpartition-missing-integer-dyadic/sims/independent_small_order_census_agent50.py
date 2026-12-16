@@ -100,6 +100,54 @@ def xor_vectors(*vectors):
         out = [x ^ y for x,y in zip(out,v)]
     return tuple(out)
 
+def mobius_formula_regression():
+    zero = (0,) * 8
+    for t in range(3, 10000, 2):
+        primes = []
+        exponents = []
+        n = t
+        p = 2
+        while p*p <= n:
+            if n % p == 0:
+                primes.append(p)
+                e = 0
+                while n % p == 0:
+                    n //= p
+                    e += 1
+                exponents.append(e)
+            p += 1
+        if n > 1:
+            primes.append(n)
+            exponents.append(1)
+        cumulative_bits = [0] * 8
+        for mask in range(1 << len(primes)):
+            d = t
+            for i, p in enumerate(primes):
+                if (mask >> i) & 1:
+                    d //= p
+            if d == 1:
+                vd = DELTA
+            else:
+                a = int(d % 8 in (3, 7))
+                b = int(d % 8 in (5, 7))
+                vd = xor_vectors(DELTA, E, *([A] if a else []), *([B] if b else []))
+            cumulative_bits = [x ^ y for x, y in zip(cumulative_bits, vd)]
+        squarefree_t = all(e == 1 for e in exponents)
+        if squarefree_t:
+            expected = E
+            if len(primes) == 1:
+                a = int(primes[0] % 8 in (3, 7))
+                b = int(primes[0] % 8 in (5, 7))
+                expected = xor_vectors(expected, *([A] if a else []), *([B] if b else []))
+        elif len(primes) == 1:
+            a = int(primes[0] % 8 in (3, 7))
+            b = int(primes[0] % 8 in (5, 7))
+            expected = xor_vectors(*([A] if a else []), *([B] if b else []))
+        else:
+            expected = zero
+        assert tuple(cumulative_bits) == expected, (t, tuple(cumulative_bits), expected)
+    print("PASS: exact Mobius formula agrees with the printed two-indicator formula for every odd t <= 9999.")
+
 def main():
     ts = (1,3,5,7,9,15,17)
     cache = {}
@@ -135,6 +183,7 @@ def main():
         assert got == expected_r[t], (t, got, expected_r[t])
     assert cache[17] == (1,1,1,0,0,1,1,0)
     assert exact(15, cache) == E and exact(17, cache) == E
+    mobius_formula_regression()
     fields = prime_field_counts(17)
     assert fields == (9,5,7,14,16,19,26,26), fields
     assert tuple(x % 2 for x in fields) == E
