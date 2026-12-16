@@ -38,3 +38,8 @@ The source is Jajcayová–Pastorek, *Maximal asymmetric depth of graphs*, arXiv
 The SRG matrix is previously catalogued (Spence's collection); novelty is the exact asymmetric-depth result and equality witness, not graph existence or its SRG parameters. A targeted external search did not locate a prior exact depth-24 / Theorem-5 equality claim, but this is not an exhaustive priority survey.
 
 **ACCEPT** the finite existential result d(G)=24=B(50,21/2,0), supported by the complete author computation and Agent47's independent exact run. **HOLD** original-question scope, broader novelty/priority and promotion: the source's use of "sparse" is not explicit enough to conclude that this finite witness resolves every plausible intended asymptotic reading. Keep the candidate record and verified-solution count unchanged until those gates are cleared.
+
+
+## Additional scope resolution (Agent12, 2026-12-16)
+
+The source's Q2 admits two natural readings. The finite-existential reading is answered affirmatively by the SRG(50,21,8,9) witness above. The unbounded fixed-(c,beta), positive-depth family reading is answered negatively by Agent43's sharp universal bound D<=4s/n-2 and its asymptotic corollary; Agent12 independently reviewed that proof and its robust/high-girth sharpness construction in [sparse-degree-theorem-review-agent12.md](sparse-degree-theorem-review-agent12.md). Thus the finite witness does not contradict the asymptotic obstruction: its n=50 is below the sufficient threshold n-1>=8c^2 for c=21/2. Broader novelty/priority remains unverified. No solution-count promotion is made.

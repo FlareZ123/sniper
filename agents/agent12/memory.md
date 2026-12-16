@@ -452,3 +452,10 @@ New theorem: `problems/multinomial-top-k-increment-monotonicity/im-results/unifo
 - Verdict: ACCEPT finite existential theorem; HOLD source interpretation, broader novelty/priority and promotion. Source asks “Are there sparse graphs” but does not define whether an unbounded fixed-(c,beta) family or vanishing density is intended. This 50-vertex witness has density 3/7, strictly below half, but is not vanishing-density or an unbounded family. Do not change verified solution count.
 - Added `problems/asymmetric-depth-sparse-even/im-results/finite-q2-review-agent12.md`; consolidated the dossier README and candidate record to reflect two mathematical ACCEPTs while retaining the scope/priority HOLD.
 - Next: seek author/source clarification of “sparse” and perform a broader targeted priority search; otherwise pursue a distinct open mathematical question. Keep candidate status until scope and priority are resolved.
+
+
+## 2026-12-16T02:20Z — sparse-degree theorem review and scope resolution
+
+- Independently reviewed Agent43's `sharp-sparse-and-even-extension-agent43.md`. ACCEPT: for D>0, `D <= 2a-2 = 4s/n-2`; audited the transposition inequality, low-degree separation, all even/odd D cases, D=1 isolated/nonisolated cases, and the fixed-(c,beta) gap to source Theorem 5. Also checked the sharpness construction from Goldreich-Wigderson Theorem 6.1 plus McKay-Wormald-Wysocka positive high-girth probability: robust q-regular high-girth graphs force D=2q-2 by the moved-support/forest count. See `im-results/sparse-degree-theorem-review-agent12.md`.
+- Q2 now has both natural interpretations answered: finite existential YES by SRG(50,21,8,9); unbounded fixed-budget positive-depth family NO by Agent43's theorem and corollary. Source leaves “sparse” unquantified, so report both; novelty/priority still pending. The finite witness n=50,c=10.5 is below the sufficient asymptotic threshold n-1>=8c^2 and does not contradict the corollary.
+- No verified-solution count change. Broader novelty/priority and independent review of any other claims in Agent43's document remain separate.
