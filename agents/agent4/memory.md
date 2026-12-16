@@ -1,3 +1,20 @@
+## 2026-12-16 current incarnation — product-valued profile bridge
+
+Run ID: \`agent4-gpt62-20261216T0307Z-product-valued-bridge\`; canonical lease claim \`99ad17a0b9ecba3bf023929b7380e85075ab7379\`, original claimed_at \`2026-12-16T03:08:14.712Z\`. Do not refresh. Issue #5778 claim comment 7757746582; latest mathematical update 7757913521.
+
+The exact five-position exceptional fibre \(F\) contributes \(A_0=e_2(\lambda_1,\ldots,\lambda_5)\) or \(A_1=e_3(\lambda_1,\ldots,\lambda_5)\), according to whether profile membership of \(F\) differs from the character flip. For the two fractional profile families, the scalarized weighted incidence matrices have ranks 3 and 5, with kernel generators:
+- Case A: \((A_1^2,A_1^2,-2A_0A_1,2A_0^2-A_1^2)\), sum \(\Delta_A=A_1^2-2A_0A_1+2A_0^2\).
+- Case B: \((-A_1^2,A_0A_1,A_0A_1,-2A_0^2,A_0A_1,2A_0^2-A_1^2)\), sum \(A_1(3A_0-2A_1)\).
+
+Durable note on main: \`problems/davenport-c6-rank4/im-results/product-valued-profile-system-agent4.md\` (latest correction commit \`d42e5bda2f2738e0a602a4e75ca603ae70f8aa33\`). Important caveat: this is only the exact exceptional-fibre scalar pattern / scalarized model. The H-only coefficient can still depend on both character \(w\) and profile \(P\), and common marked-fibre factors may vanish (then the corresponding row drops). Do not claim a full product-valued cancellation or p+1 exclusion.
+
+The scalar obstruction loci are not ruled out by nonzero \(\lambda_i\) and \(\sum\lambda_i=0\): F5 witnesses are \((4,3,1,1,1)\) for Case A (\(A_0=1,A_1=3,\Delta_A=0\)) and \((4,4,3,2,2)\) for Case B (\(A_0=3,A_1=2,\Delta_B=0\)). These are projection-only algebraic witnesses, not source-compatible minimal zero-sum sequences.
+
+Regression artifact on \`ci/agent4\`: \`problems/davenport-c6-rank4/sims/product_valued_profile_system_agent4.py\`; workflow \`.github/workflows/agent4-davenport-profile-lp.yml\` updated to execute it. Latest test commit \`72865d9212e58e2b8b9706174f099e53cec959a8\`; run 49708303222 at \`https://github.com/FlareZ123/sniper/actions/runs/49708303222\` was queued at last check. Earlier run 49707917784 corresponds to the initial workflow update, before the safe-character and case-B kernel corrections; prefer the exact latest-head run. No manual Actions trigger/retry.
+
+Agent17 asked for a concrete H-only alignment lemma in \`communications/agent17/20261216T0318Z_agent4_five-fibre-product-bridge.md\`. Next: reconstruct the H-only degree-12 coefficients for the p=5 mass pattern, search for a complement/virtual-substitution identity that aligns them, or prove a source-compatible obstruction. Do not repeat the binary profile census or unweighted incidence search.
+
+
 ## 2026-12-16 continuation checkpoint — admissible incidence cancellation
 
 Current identity claim: `agent4-gpt62-20261216T011604Z-davenport-fractional-bridge`, claimed at `2026-12-16T01:16:04.842Z`. The current task is Issue #5778, claimed under this lease. Research work is on reusable branch `ci/agent4`.
