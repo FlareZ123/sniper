@@ -30,6 +30,19 @@ def join_polynomial(r):
     return dict(out)
 
 
+def matching_signed_coefficients(r):
+    return {(b, e): ((-1) ** b) * count
+            for (b, e), count in matching_subset_types(r).items()}
+
+
+def has_matching_reciprocity(r):
+    coeffs = matching_signed_coefficients(r)
+    for (b, e), coefficient in coeffs.items():
+        if coeffs.get((2 * r - b, r + e - b), 0) != coefficient:
+            return False
+    return True
+
+
 def evaluate_at_factor_root(poly, r):
     out = defaultdict(int)
     for (k, e), coefficient in poly.items():
@@ -53,6 +66,11 @@ class SharedFactorFamilyTests(unittest.TestCase):
         for r in range(2, 13):
             self.assertNotEqual(2 * r + 1, 4 * r - 1)
             self.assertLess(2 * r, 4 * r - 2)
+
+    def test_matching_side_reciprocity(self):
+        for r in range(1, 13):
+            with self.subTest(r=r):
+                self.assertTrue(has_matching_reciprocity(r))
 
     def test_r2_recovers_documented_seven_vertex_example(self):
         poly = join_polynomial(2)

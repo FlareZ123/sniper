@@ -182,3 +182,20 @@ For r>=2, \(|V(K_{2r+1})|=2r+1\) and \(|V(G_r)|=4r-1\), so the graphs are noniso
 ### Consequence for reconstruction strategies
 
 A factorization-based proof cannot assume that connected cograph polynomials have disjoint irreducible-factor supports, even on the subclass with no universal vertices. Any successful factor-multiset strategy must explain how repeated factors \(1+uv^r\) are allocated among distinct connected cotree components, or use information beyond these shared factors. The original injectivity question remains open.
+
+
+### Rigidity of the matching-side reciprocity
+
+The cancellation above has a useful structural explanation. For a graph M on 2r vertices, define its signed induced-edge polynomial
+\[
+F_M(x,v)=\sum_{B\subseteq V(M)}(-1)^{|B|}x^{|B|}v^{e(M[B])}.
+\]
+The matching M=rK_2 satisfies the reciprocal identity
+\[
+F_M(x,v)=v^r x^{2r}F_M((vx)^{-1},v),
+\]
+because \(F_{rK_2}(x,v)=(1-2x+vx^2)^r\). This identity is exactly what pairs the j and 2r-1-j terms in the join-family proof.
+
+Moreover, **among all simple graphs on 2r vertices, this reciprocal identity forces M=rK_2**. Indeed, comparing the coefficient of x^0v^0 forces e(M)=r. Comparing x^{2r-1}v^{r-1} forces all 2r vertex-deleted subgraphs M-v to have exactly r-1 edges: the right-hand coefficient comes from all 2r singleton subsets. Hence every vertex has degree e(M)-e(M-v)=1, so M is a perfect matching. Conversely every perfect matching has the displayed product formula and satisfies reciprocity.
+
+Thus the particular clean involution used for the infinite factor family is rigid: it cannot be generalized merely by replacing the matching with another graph on the same number of vertices while keeping this reciprocal mechanism. Other, non-termwise cancellations remain possible.
