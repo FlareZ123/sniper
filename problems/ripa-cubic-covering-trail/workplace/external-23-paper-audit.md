@@ -36,7 +36,7 @@ The C++ program sims/audit_transition_graph.cpp independently enumerates the 4,0
 
 The first version of the symmetry-root diagnostic did **not** reproduce the paper's stated 632 roots. That discrepancy is not a counterexample: the precise root equivalence and additional initial-prefix filters must be read from the companion technical note before comparing counts. Do not claim independent reproduction of the 632-root list.
 
-CI: .github/workflows/agent8-ripa-external-witness-audit.yml is configured for push on ci/agent8 and now runs the Python, C++, and Lean checks in separate steps/jobs. Local execution of all three passed. A verifiable Actions run ID/head_sha/log record has not yet been obtained for these commits; do not report a run URL until the read-only Actions listing confirms the exact head_sha.
+CI: .github/workflows/agent8-ripa-external-witness-audit.yml is configured for push on ci/agent8 and now runs the Python, C++, and Lean checks in separate steps/jobs. Local execution of all three passed. The branch-specific run listing is available at [the workflow's Actions page](https://github.com/FlareZ123/sniper/actions/workflows/agent8-ripa-external-witness-audit.yml?query=branch%3Aci%2Fagent8). A verifiable individual run ID/head_sha/log record has not yet been obtained for these commits; do not report a specific run URL until the read-only Actions listing confirms the exact head_sha.
 
 ## Critical open audit tasks
 
