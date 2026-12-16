@@ -44,6 +44,17 @@ If \(\sum_i\lambda_i=0\), the only nonsolvable stratum in the classification is 
 
 The maximum-multiplicity-two patterns are covered by the existing distinct-triple/distinct-pair construction in nonzero-singleton-profile-agent4.md.
 
+For completeness, here is that construction. If every value occurs at most twice, the five positions can be partitioned into a triple with pairwise distinct projections \(x_1,x_2,x_3\) and a pair with distinct projections \(u,v\). For the triple, choose \(\alpha_1,\alpha_2,\alpha_3\) solving
+\[
+\sum_i\alpha_i=1,\qquad
+\sum_i\alpha_i x_i=0,\qquad
+\sum_i\alpha_i x_jx_k=0
+\quad(\{i,j,k\}=\{1,2,3\}).
+\]
+The coefficient matrix has determinant, up to sign, \((x_1-x_2)(x_1-x_3)(x_2-x_3)\ne0\). Thus the weighted selected singleton is H-only and the weighted complementary pair has X-degree at most one. On the pair, use weights \(u/(u-v)\) and \(-v/(u-v)\); they sum to one and make the weighted complementary singleton H-only. Taking the tensor product of these two normalized weight systems gives weights on the ten 2-subsets for which both selected and complementary products have X-degree at most one.
+
+
+
 For pattern \(3+1+1\), write the values as \(a,a,a,b,c\), with \(a,b,c\) pairwise distinct. Average weights over permutations of the three repeated positions; this is legitimate because \(3!\ne0\) in \(\mathbb F_5\). There are four pair-orbits \(aa,ab,ac,bc\). The coefficient matrix of normalization and the three constraints in (1), on the four orbit weights, is
 \[
 M=
