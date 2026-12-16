@@ -81,7 +81,7 @@ Let (t) be the number of nonzero columns of a generator matrix for the collapsed
 
     t \le 2^{t-r}.
 
-For (r=3), this forces (t\ge 6); for (r=2), it forces (t\ge 4). For (r=1), it gives (t\ge1), and (t=2) is separately impossible because the unique nonzero codeword would then have weight two; hence (t=1) or (t\ge3). In the rank-eight specialization these apply to (m=5,6,7), respectively. The lower bounds are sharp as abstract codes: for r=2,t=4, take parity-check columns to be all four vectors of F_2^2; for r=3,t=6, take any six distinct vectors spanning F_2^3 with no coloop (for example 000,001,010,100,011,101). Pairwise distinctness gives no weight-two kernel vector. This is a cheap necessary cardinality condition worth testing as a SAT propagation cut once the active-class flags are exposed. It is not yet encoded in the current wrapper and is not an exclusion result.
+For (r=3), this forces (t\ge 6); for (r=2), it forces (t\ge 4). For (r=1), it gives (t\ge1), and (t=2) is separately impossible because the unique nonzero codeword would then have weight two; hence (t=1) or (t\ge3). In the rank-eight specialization these apply to (m=5,6,7), respectively. The bounds are sharp as abstract codes: for r=1,t=3, take parity-check columns 01,10,11; for r=2,t=4, take all four vectors of F_2^2; for r=3,t=6, take six distinct spanning vectors with no coloop (for example 000,001,010,100,011,101). Pairwise distinctness gives no weight-two kernel vector. This is a cheap necessary cardinality condition worth testing as a SAT propagation cut once the active-class flags are exposed. It is not yet encoded in the current wrapper and is not an exclusion result.
 
 ## Reproducibility and scope
 
