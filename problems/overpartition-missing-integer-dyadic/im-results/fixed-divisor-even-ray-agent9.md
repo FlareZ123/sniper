@@ -55,6 +55,22 @@ Set p=ord_a(2), T'=2^(k+p). Then T'-T is divisible by a and is even, hence divis
 
 Every finite truncation to odd divisors a<=A is consequently eventually periodic on the even-exponent ray, with period dividing lcm of ord_a(2) for odd 3<=a<=A (the a=1 term is constant).
 
+
+
+## A concrete fixed-modulus eight-window obstruction: a=7
+
+For a=7 and k>=5, Theorem 2 applies. The second shell contributes exactly one point v=T-7. The first shell is the odd-root count on [4,T-4] for v^2 congruent to T^2 modulo 7. The two odd root classes modulo 14 and the resulting parities are:
+
+| k mod 3 | odd root classes mod 14 | first-shell parity | combined fixed-a parity F_7(k) |
+|---:|---|---:|---:|
+| 0 | {1,13} | 0 | 1 |
+| 1 | {5,9} | 0 | 1 |
+| 2 | {3,11} | 1 | 0 |
+
+Hence F_7(k)=1,1,0 periodically in k mod 3. Since eight is two full periods plus two terms, its eight-entry window parity is F_7(k)+F_7(k+1): it is 0 for k congruent to 0 modulo 3 and 1 for k congruent to 1 or 2 modulo 3.
+
+This is a genuine periodic obstruction from one fixed divisor: the other divisors must cancel it if the full eight-window is eventually zero. It is not by itself a disproof of the original statement, because the moving divisor tail may supply that cancellation.
+
 ## Remaining obstruction
 
 This does not control first-shell roots for growing a, nor either shell for a>sqrt(2T-1). It does not prove that the full B_m sequence or its eight-term windows are periodic, eventually zero, or nonzero. The unresolved contribution remains a genuinely moving divisor tail.
