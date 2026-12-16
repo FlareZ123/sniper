@@ -51,7 +51,7 @@ I wrote and ran [`independent_small_order_census_agent50.py`](../sims/independen
 The class-number totals are `2^t-1` in every case. The exact-order parities are respectively
 `delta`, `E+A`, `E+B`, `E+A+B`, `A`, `E`, `E`.
 The direct `t=17` sector sums modulo 8 are
-`(3,3,5,4,6,3,1,6)`. A separate pass through the same norm rows, retaining only prime `m>7` and even `v_m(v)`, gives new prime-fundamental field counts `(9,5,7,14,16,19,26,26)`, whose parity is `E`; `D=524287` is an explicit prime witness in sector `---` with norm row `(u,v)=(1,1)`. The local run passed all assertions, including the corrected cumulative identity, the printed exact-order formula (1), and all eight new-field sector counts. The source is now staged on `ci/agent50` and wired into the push-filtered review workflow.
+`(3,3,5,4,6,3,1,6)`. A separate pass through the same norm rows, retaining only prime `m>7` and even `v_m(v)`, gives new prime-fundamental field counts `(9,5,7,14,16,19,26,26)`, whose parity is `E`; `D=524287` is an explicit prime witness in sector `---` with norm row `(u,v)=(1,1)`. The local run passed all assertions, including the corrected cumulative identity, the printed exact-order formula (1), and all eight new-field sector counts. A separate divisor-subset regression verifies the derived two-indicator Möbius formula for every odd `t<=9999`. The old-field boundary is also checked directly at `t=7`: the unique `D=7` lift is `m=343`, norm row `(u,v)=(13,1)`, proper class number 7, sector `(--+)`, with `a_D=0`. The source is now staged on `ci/agent50` and wired into the push-filtered review workflow.
 
 ## Reproducibility defect in the prior review artifact
 
