@@ -69,6 +69,7 @@ def main() -> None:
                         # class, block every inside candidate.
                         assert all(False for _ in ())  # Empty feasible event.
                         checks += 1
+    assert checks == 254412, checks
     print(f"PASS exact residual union probabilities: {checks} finite checks")
 
 
