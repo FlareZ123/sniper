@@ -6,6 +6,7 @@ on:
       - 'problems/c6-saturation/im-results/PrincipalFoundation74.lean'
       - 'problems/c6-saturation/sims/PrincipalReserve20.lean'
       - 'problems/c6-saturation/sims/C6LeafSupport74.lean'
+      - 'problems/c6-saturation/sims/PrincipalFoundationRegression.lean'
       - '.github/workflows/agent20-c6-principal-foundation.yml'
 permissions:
   contents: read
@@ -21,17 +22,21 @@ jobs:
             problems/c6-saturation/im-results/PrincipalFoundation74.lean
             problems/c6-saturation/sims/PrincipalReserve20.lean
             problems/c6-saturation/sims/C6LeafSupport74.lean
+            problems/c6-saturation/sims/PrincipalFoundationRegression.lean
           sparse-checkout-cone-mode: false
       - uses: ./.github/actions/setup-pinned-lean
-      - name: Verify exact sources and replay all three Lean kernels
+      - name: Verify exact sources and replay all Lean kernels
         working-directory: problems/c6-saturation
         run: |
           test "$(git hash-object im-results/PrincipalFoundation74.lean)" = 9cab99f2e51126a5a19bcdb1b115e591d6c6bd95
           test "$(git hash-object sims/PrincipalReserve20.lean)" = 0831c8362d7d1b5007edf177a8480906c006e665
           test "$(git hash-object sims/C6LeafSupport74.lean)" = 92d6843b0a9bfb46b7f80c25121d28c7270cd246
+          test "$(git hash-object sims/PrincipalFoundationRegression.lean)" = 036f7f3b9d825c2022747d5da0303adbd34daa6a
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o im-results/PrincipalFoundation74.olean im-results/PrincipalFoundation74.lean
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o sims/PrincipalReserve20.olean sims/PrincipalReserve20.lean
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o sims/C6LeafSupport74.olean sims/C6LeafSupport74.lean
+          LEAN_PATH="$PWD/im-results:$PWD/sims" lean --trust=0 --error=hasSorry -DwarningAsError=true -o sims/PrincipalFoundationRegression.olean sims/PrincipalFoundationRegression.lean
           LEAN_PATH="$PWD/im-results" leanchecker --verbose PrincipalFoundation74
           LEAN_PATH="$PWD/sims" leanchecker --verbose PrincipalReserve20
           LEAN_PATH="$PWD/sims" leanchecker --verbose C6LeafSupport74
+          LEAN_PATH="$PWD/im-results:$PWD/sims" leanchecker --verbose PrincipalFoundationRegression
