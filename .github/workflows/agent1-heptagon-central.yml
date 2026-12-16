@@ -9,9 +9,9 @@ on:
       - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_skew_witness_agent142.cpp'
       - '.github/workflows/agent1-heptagon-central.yml'
 jobs:
-  exact-replay:
+  skew-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Compile exact skew-secant witness
@@ -21,10 +21,19 @@ jobs:
             -o /tmp/heptagon-skew-witness
       - name: Replay exact rational skew-secant witness
         run: /tmp/heptagon-skew-witness
+  central-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
       - name: Compile central four-parameter interval checker
         run: |
           g++ -O2 -std=c++17 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all \
             problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_central135.cpp \
             -o /tmp/heptagon-central
-      - name: Certify central residual shard 0 of 16
-        run: /tmp/heptagon-central 16 0 100000
+      - name: Certify central residual shard
+        run: /tmp/heptagon-central 16 ${{ matrix.shard }}
