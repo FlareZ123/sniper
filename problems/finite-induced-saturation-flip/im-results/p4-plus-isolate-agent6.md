@@ -19,9 +19,19 @@ Fix any unordered pair \(uv\subseteq V(G-x)\). Toggle \(uv\) in \(G\). By induce
 This rules out isolated vertices in every host.
 
 
-## Additional minimal-host restriction: no universal vertex
+## Stronger reduction: every host contains a dominating P4
 
-If any finite \(H\)-induced-saturated host exists, choose one of minimum order. Such a host has no universal vertex. Indeed, if \(x\) were universal, then after toggling any pair \(uv\) outside \(x\), the required induced copy of \(H=P_4\dot\cup K_1\) cannot use \(x\): within a five-vertex copy, \(x\) would have degree four, whereas \(\Delta(H)=2\). Hence every toggle of a pair in \(G-x\) creates \(H\) inside \(G-x\), while \(G-x\) is itself \(H\)-free. This contradicts the minimum order of \(G\). Thus a minimum-order host, if one exists, has all degrees in \([1,n-2]\). This does not exclude such a host.
+**Proposition.** Every finite \\(H=P_4\\dot\\cup K_1\\)-induced-saturated graph contains an induced \\(P_4\\). Consequently every induced \\(P_4\\) in such a host is a dominating set, and the host is connected.
+
+**Proof.** First, a host cannot have an isolated vertex by the preceding proposition. Now suppose, for a contradiction, that \\(G\\) is \\(P_4\\)-free.
+
+If \\(G\\) is disconnected, each component has at least two vertices. Choose a component \\(C\\). It is finite and \\(P_4\\)-free, so by the Martin–Smith nonexistence theorem it is not \\(P_4\\)-induced-saturated. Hence some pair in \\(C\\) can be toggled without creating an induced \\(P_4\\) in \\(C\\). Toggling this pair in \\(G\\) cannot create a \\(P_4\\) spanning components, since the graph remains disconnected with no cross-edges, and no other component changes. Thus the toggle creates no \\(P_4\\) anywhere and in particular creates no \\(H\\), a contradiction.
+
+If \\(G\\) is connected and \\(P_4\\)-free, Seinsche's theorem says that \\(\\overline G\\) is disconnected. Thus \\(G=A\\vee B\\) for a nontrivial partition \\(V(G)=A\\sqcup B\\), with all cross-edges present. Choose a cross-edge \\(uv\\), where \\(u\\in A\\), \\(v\\in B\\), and delete it. Any induced \\(P_4\\) in \\(G-uv\\) must contain both \\(u,v\\), because otherwise it would already have been present in the (P_4)-free graph \\(G\\). Therefore this path meets both \\(A\\) and \\(B\\). Its fifth vertex \\(z\\), if an induced \\(P_4\\dot\\cup K_1\\) were created, lies in one of the two join parts. If \\(z\\in A\\), it is adjacent to every path vertex in \\(B\\), and at least one such vertex exists; the only deleted edge is \\(uv\\), and \\(z\\ne u\\), so this adjacency remains. The case \\(z\\in B\\) is symmetric. Hence \\(G-uv\\) contains no induced \\(P_4\\dot\\cup K_1\\), again a contradiction.
+
+So \\(G\\) must contain an induced \\(P_4\\). Since \\(G\\) is \\(H\\)-free, every vertex outside any such path has at least one neighbor on it; otherwise it would form the isolated vertex of an induced \\(P_4\\dot\\cup K_1\\). Thus every induced \\(P_4\\) dominates \\(G\\), and \\(G\\) is connected. \\(\\square\\)
+
+**Minimal-host refinement.** If a finite host exists, one of minimum order has no universal vertex. If \\(x\\) were universal, then no induced copy of \\(H\\) created by toggling a pair outside \\(x\\) could use \\(x\\), because \\(\\Delta(H)=2\\) while \\(x\\) has degree four in every five-vertex induced subgraph. Deleting \\(x\\) would therefore leave a smaller \\(H\\)-free graph in which every pair toggle creates \\(H\\), a contradiction. Thus a minimum-order host, if one exists, has all degrees in \\([1,n-2]\\).
 
 ## Exact finite census
 
