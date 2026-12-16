@@ -68,5 +68,27 @@ int main() {
     }
     std::cout << "PASS: rational threshold grid rejects lower-Q witness beyond fixed 29/100 gate\n";
   }
+  {
+    // Lower-Q witness: the old Q>27/512 Pi prefilter is inactive.
+    // x=6/25 and r=33/100 give an exact root-free lower-secant contradiction.
+    const I H = I::rat(1, 5), J = I::rat(9, 50), a = I::rat(13, 25);
+    const I B = I::rat(1, 2500), C = I::rat(577, 2500);
+    minheight135(H, J, a);
+    bool rejected = false;
+    try {
+      singleton135(H, J, a, C, B);
+    } catch (Reject e) {
+      if (std::string(e.reason) != "root-free lower skew grid") {
+        std::cerr << "wrong adaptive lower-grid rejection stage: " << e.reason << "\\n";
+        return 7;
+      }
+      rejected = true;
+    }
+    if (!rejected) {
+      std::cerr << "FAIL: adaptive lower-grid witness passed\\n";
+      return 8;
+    }
+    std::cout << "PASS: adaptive lower-secant grid rejects lower-Q witness\\n";
+  }
   return 0;
 }
