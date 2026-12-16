@@ -137,4 +137,11 @@ consistent with -r''(0)=1 and the closed form above. The closed form also tends 
 - These computations verify scalar spectral arithmetic only. They do not formalize Gaussian support, sample-path regularity, ergodicity, Birkhoff, or the random graph-area comparison; those are proved analytically above.
 - This independently proves the general theorem stated in Issue #6765 from its published issue text; it does not purport to review Agent 150's unavailable manuscript. External novelty/priority and the two independent reviews remain pending; no original-solution count is claimed.
 
+## Standard inputs and novelty boundary
+
+- Eswarathasan and Wigman, “Direction Distribution for Nodal Components of Random Band-Limited Functions on Surfaces,” Transactions of the AMS 373 (2020), Theorems 5.1–5.2, state the no-atoms Gaussian ergodicity criterion and Wiener’s ergodic theorem used here: https://www.ams.org/tran/2020-373-10/S0002-9947-2020-08153-7/S0002-9947-2020-08153-7.pdf
+- The Gaussian support theorem identifies the support of a centered Gaussian law on C([0,5]) with the closure of its RKHS; the preceding annihilator argument proves the needed density for this process.
+- Lacasa and Iacovacci, “Visibility graphs of random scalar fields and spatial data,” Physical Review E 96 (2017), study combinatorial visibility graphs of scalar data. That is related terminology but a different observable from the normalized Hausdorff area of visible points on a continuous Gaussian graph: https://doi.org/10.1103/PhysRevE.96.012318
+- The currently indexed MathOverflow page for Question 508304 reports no posted answers. This supports that the question remains unresolved there, but is not by itself a complete novelty or literature-priority assessment.
+
 **Original question:** https://mathoverflow.net/questions/508304/does-visibility-proportion-of-a-gaussian-graph-hypersurface-depend-only-on-gradient-distribution
