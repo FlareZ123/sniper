@@ -6,7 +6,7 @@ can sum to a vector with support Y exactly when
     M symmetric_difference N subset Y subset M union N.
 The script checks this identity over F_3 in small dimensions, exhausts all
 one-/two-mask families through five coordinates, and checks the exact
-integer inequalities/divisibility used in the two-co-singleton obstruction.
+integer inequalities/divisibility used in the one-/two-mask obstruction.
 """
 from itertools import product, combinations
 
@@ -98,17 +98,48 @@ def check_divisibility_elimination():
     return {"prime_triple": (q, r, s), "modulus": Q, "residue_pairs_checked": Q * Q}
 
 
+def check_ramanujan_patterns():
+    primes = (3, 5, 7, 11, 13)
+    q, r, s = primes[:3]
+    Q = 1
+    for p in primes:
+        Q *= p
+    full = set(range(5))
+    M = full - {0}
+    N = full - {1}
+
+    def R(mask, zero):
+        value = 1
+        for i in mask:
+            value *= primes[i] - 1 if i in zero else -1
+        return value
+
+    eps = (-1) ** 4
+    assert R(full, set()) == -1
+    assert R(full, {0}) - R(full, set()) == q
+    assert R(M, set()) == eps and R(N, set()) == eps
+    assert R(M, {0}) - R(M, set()) == 0
+    assert R(N, {0}) - R(N, set()) == -eps * q
+    assert R(M, {1}) - R(M, set()) == -eps * r
+    assert R(N, {1}) - R(N, set()) == 0
+    assert R(M, {2}) - R(M, set()) == -eps * s
+    assert R(N, {2}) - R(N, set()) == -eps * s
+    return {"thin_primes": primes, "Q": Q, "patterns": "PASS"}
+
+
 def check_spectral_bound():
     assert 4 * 33**2 < 6 * 28**2
+    assert 2**5 == 32
     assert 2 * (2**4) == 32
     return {"squared_comparison": "4*33^2 < 6*28^2",
-            "ratio_bound": "55/56 < 1", "P_M_plus_P_N_min": 32}
+            "ratio_bound": "55/56 < 1", "P_min": 32}
 
 
 def main():
     print({"F3_interval_cases": check_interval_identity(),
            "small_family_cases": check_small_families(),
            "divisibility_check": check_divisibility_elimination(),
+           "ramanujan_patterns": check_ramanujan_patterns(),
            "spectral_bound": check_spectral_bound(), "status": "PASS"})
 
 
