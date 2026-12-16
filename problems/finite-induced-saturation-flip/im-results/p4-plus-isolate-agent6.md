@@ -33,7 +33,7 @@ The accompanying C++ program enumerates every labeled graph on \(n\in\{5,6,7\}\)
 | 6 | 32,768 | 25,376 | 0 |
 | 7 | 2,097,152 | 1,112,480 | 0 |
 
-These are exhaustive finite computations, not a proof for arbitrary order. The Python regression recompiles the C++ source with warnings as errors and checks all three exact totals.
+These are exhaustive finite computations, not a proof for arbitrary order. The Python regression recompiles the C++ source with warnings as errors and checks all three exact totals. A second, deliberately naive Python implementation that checks every five-set after every toggle independently reproduces the n=5 and n=6 totals.
 
 ## Next proof obligations
 
