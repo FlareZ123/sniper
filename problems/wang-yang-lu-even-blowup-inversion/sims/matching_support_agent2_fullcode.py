@@ -56,14 +56,17 @@ FULL_CODE_CUT = r"""
  };
  auto add_or_and = [&](int out, int a, int b, int c0) {
    if (a) s.clause({-a, out});
-   s.clause({-b, -c0, out});
+   vector<int> forward = {-b};
+   if (c0) forward.push_back(-c0);
+   forward.push_back(out);
+   s.clause(forward);
    vector<int> reverse_b = {-out};
    if (a) reverse_b.push_back(a);
    reverse_b.push_back(b);
    s.clause(reverse_b);
    vector<int> reverse_c = {-out};
    if (a) reverse_c.push_back(a);
-   reverse_c.push_back(c0);
+   if (c0) reverse_c.push_back(c0);
    s.clause(reverse_c);
  };
  int linear[256][17] = {};
