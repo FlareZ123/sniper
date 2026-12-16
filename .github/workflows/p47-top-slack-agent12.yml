@@ -7,6 +7,7 @@ on:
     paths:
       - 'problems/stirling-lucky-polynomials/sims/check_top_slack143.py'
       - 'problems/stirling-lucky-polynomials/sims/independent_statewise_top_slack12.py'
+      - 'problems/stirling-lucky-polynomials/sims/check_one_b_coefficient_decomposition12.py'
       - 'problems/stirling-lucky-polynomials/sims/P47ReverseHistory143.lean'
       - 'problems/stirling-lucky-polynomials/sims/TopSlack143.lean'
       - '.github/workflows/p47-top-slack-agent12.yml'
@@ -33,6 +34,8 @@ jobs:
         run: python3 problems/stirling-lucky-polynomials/sims/check_top_slack143.py
       - name: Independently replay the one-B count for every admissible state
         run: python3 problems/stirling-lucky-polynomials/sims/independent_statewise_top_slack12.py
+      - name: Verify the exact next-to-leading coefficient binomial sum
+        run: python3 problems/stirling-lucky-polynomials/sims/check_one_b_coefficient_decomposition12.py
 
   lean-kernel:
     runs-on: ubuntu-latest
