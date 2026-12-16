@@ -424,3 +424,9 @@ Integrated two independently verified original tiling results absent under any c
 - Let m=12D+1 and P=product r^(v_r(m)/2) over r≡3 mod4. Gaussian norm C(a)^2+C(b)^2=2m gives P|U²−5,V²−5, where U=2a+5,V=2b+5. P is coprime to Pell inert product Q because gcd(m,384D+7)|25 and 5 is not Gaussian-inert.
 - For a partition Q=Q_UQ_V (q5 assigned to Q_U), Pell gives Q_U|U, Q_V|V, V²≡5 modQ_U, U²≡5 modQ_V. Combining gives V²≡5 modP Q_U and U²≡5 modP Q_V. This defines the stronger far-triangle capacity C_{P,Q}^far(h).
 - Concrete mixed example: h=45, (a,b)=(12,45), D=213696; m=11²·21193 so P=11, and N=7²·19²·4639 so Q=19. The combined CRT capacity is exactly 1, uniquely selecting U=29,V=95. The test script checks the factorizations, primality, and capacity.
+
+
+## 2026-12-16 02:45 UTC — second mixed CRT example
+
+- Added h=78, (a,b)=(45,78), D=1,960,936 as a second mixed Gaussian–Pell example. The exact factorization and products are recorded in the proof note; P=11 and Q=19, and the combined far-region CRT capacity is 1, uniquely selecting U=95,V=161.
+- Regression checks this example and the h=45 example, including their combined capacities. The main open obligation remains a global argument controlling C_{P,Q}^{far}(h) or the split-prime ideal counts uniformly.
