@@ -4,20 +4,15 @@
 
 ## Theorem
 
-There exist a symmetric, measurable, strictly positive graphon \(W\) and sample sizes \(n_j\to\infty\) such that, if \(f_{n,K}\) and \(g_{n,K}\) are respectively the first \(K\)-vertex-connected step and the first step of minimum degree at least \(K\), then
+There exist a symmetric, measurable, strictly positive graphon \(W\) and sample sizes \(n_j\to\infty\) such that, for every \(\varepsilon>0\),
 \[
-\frac{1}{\binom{n_j}{2}}\min_{1\le K\le K_j}
-\bigl(f_{n_j,K}-g_{n_j,K}\bigr)
-\ \xrightarrow{\Pr}\ \alpha^2,
+\Pr\!\left(\forall\,1\le K\le K_j:\ 
+f_{n_j,K}-g_{n_j,K}\ge(\alpha^2-\varepsilon)\binom{n_j}{2}\right)\longrightarrow1,
 \qquad
 K_j:=\left\lfloor\frac{\sqrt{n_j}}{j+2}\right\rfloor,
 \]
-where \(\alpha>0.99999899\) is the measure of the core block. In particular, with probability \(1-o(1)\), simultaneously for every \(1\le K\le K_j\),
-\[
-f_{n_j,K}-g_{n_j,K}\ge (0.999997-o(1))\binom{n_j}{2}.
-\]
-Since \(\log\log n_j=\Theta(j)\), the range is \(K_j=\Theta(\sqrt{n_j}/\log\log n_j)\). The lower bound is asymptotically a \(>99.9997\%\) fraction of the maximum possible number of edge steps.
-
+where \(\alpha>0.99999899\) is the measure of the core block, so \(\alpha^2>0.999997\). Since \(\log\log n_j=\Theta(j)\), the range is \(K_j=\Theta(\sqrt{n_j}/\log\log n_j)\). Thus a \(>99.9997\%\) fraction of all possible edge steps separates the hitting times, up to an arbitrarily small asymptotic error.
+ 
 ## Graphon
 
 Let

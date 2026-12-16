@@ -16,7 +16,9 @@ log_n = math.log(N1)
 def check() -> None:
     global log_n
     # Core mass: sum b_j <= b_1 + 2 b_2 < 2e-6.
-    assert 1.0 / math.sqrt(N1) + 2.0 / (N1 ** 1.5) < 2e-6
+    tail_bound = 1.0 / math.sqrt(N1) + 2.0 / (N1 ** 1.5)
+    assert tail_bound < 1.01e-6
+    assert 1.0 - tail_bound > ALPHA_LOWER
 
     for j in range(3, 26):
         h = j + 2
@@ -30,7 +32,7 @@ def check() -> None:
         log_mu_a = math.log(3.5) + log_n / 2.0 - math.log(h)
         assert log_mu_a >= math.log(3.0) + log_k
 
-        # Earlier blocks: mean internal degree >= 2 n^(5/6)/h,
+        # Earlier blocks: mean internal degree >= n^(5/6)/h,
         # much larger than K_j; Chernoff exponent dominates log n.
         log_mu_old = 5.0 * log_n / 6.0 - math.log(h)
         assert log_mu_old - math.log(2.0) > log_k
