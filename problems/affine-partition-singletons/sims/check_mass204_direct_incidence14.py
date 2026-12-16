@@ -1,45 +1,50 @@
 #!/usr/bin/env python3
-"""Exact integer replay of the mass-204 e<=8 pair-incidence contradiction.
+"""Check the local zero-pencil weight-identification witness and e=9 scalars.
 
-This checks only the finite arithmetic after the geometric zero-pencil
-interface has been established; it does not verify that interface.
+This is not a global counterexample to the AG(3,17) problem. It shows that
+quotient-line multiplicities 1/2 do not force aggregate normal weights 1/2.
 """
 
-EXPECTED = [
-    (0, 12, 25, 300, 660),
-    (1, 30, 38, 703, 1650),
-    (2, 48, 51, 1275, 3630),
-    (3, 66, 64, 2016, 3630),
-    (4, 84, 77, 2926, 4620),
-    (5, 102, 90, 4005, 5610),
-    (6, 120, 103, 5253, 6600),
-    (7, 138, 116, 6670, 7590),
-    (8, 156, 129, 8256, 8580),
-]
-
-
-def row(e: int) -> tuple[int, int, int, int, int]:
-    total_one_points = 12 + 18 * e
-    max_double_lines = (307 + 13 * total_one_points) // 18
-    max_line_pairs = max_double_lines * (max_double_lines - 1) // 2
-    min_line_pairs = 55 * total_one_points
-    return (e, total_one_points, max_double_lines, max_line_pairs, min_line_pairs)
+from math import comb
 
 
 def main() -> None:
-    actual = [row(e) for e in range(9)]
-    assert actual == EXPECTED, (actual, EXPECTED)
-    for e, total, h2, upper, lower in actual:
-        assert 0 <= total <= 307
-        assert 18 * h2 <= 307 + 13 * total
-        assert upper == h2 * (h2 - 1) // 2
-        assert lower == 55 * total
-        assert upper < lower, (e, upper, lower)
-        print(
-            f"e={e}: T={total}, H2<={h2}, "
-            f"C(H2,2)<={upper} < {lower}=55T; gap={lower-upper}"
-        )
-    print("PASS: all nine exact integer contradictions")
+    # r=11: ten unit quotient lines and one double quotient line.
+    # Group five (including the double) in one direction, and two in each
+    # of three other directions. This obeys the r11 class cap of five.
+    direction_classes = [
+        [1, 1, 1, 1, 2],
+        [1, 1],
+        [1, 1],
+        [1, 1],
+    ]
+    profile = [multiplicity for group in direction_classes for multiplicity in group]
+    aggregate_weights = [sum(group) for group in direction_classes]
+
+    assert len(profile) == 11
+    assert profile.count(1) == 10
+    assert profile.count(2) == 1
+    assert sum(profile) == 12
+    assert max(map(len, direction_classes)) == 5
+    assert len(direction_classes) >= 3
+    assert aggregate_weights == [6, 2, 2, 2]
+    assert sum(aggregate_weights) == 12
+    assert aggregate_weights.count(2) == 3
+    print(
+        "PASS: quotient profile (ten 1s, one 2) with class sizes "
+        f"{[len(g) for g in direction_classes]} gives aggregate weights "
+        f"{aggregate_weights}; p2=3"
+    )
+
+    # Exact scalar replay for the separate e=9 endpoint.
+    assert 150 * 19 <= 2958 < 150 * 20  # Cauchy bound forces F <= 19.
+    assert 27 * 18 < 497 <= 27 * 19  # E6 bounds force F >= 19.
+    possible_e6 = [x for x in range(-513, -496) if (x + 735) % 34 == 0]
+    assert possible_e6 == [-497]
+    assert 19 * 18 - comb(19, 2) == 171  # Bonferroni union lower bound.
+    assert 174 - 171 == 3
+    assert 3 * 2 < 58  # Remaining mass cannot supply V=58.
+    print("PASS: e=9 Cauchy, E6 congruence, union, and collision scalars")
 
 
 if __name__ == "__main__":
