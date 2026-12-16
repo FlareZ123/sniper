@@ -43,5 +43,5 @@ jobs:
         run: python3 problems/finite-induced-saturation-flip/sims/test_rook_local_extension3.py
       - name: Exhaustively classify degree-9 rook local extensions
         run: g++ -O3 -std=c++17 problems/finite-induced-saturation-flip/sims/classify_rook_degree9.cpp -o /tmp/rook-degree9 && /tmp/rook-degree9
-      - name: Check Paley and Kneser local neighborhood obstructions
+      - name: Check Paley, Kneser, and OA local neighborhood obstructions
         run: python3 problems/finite-induced-saturation-flip/sims/test_antitwin_neighborhood3.py

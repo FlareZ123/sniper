@@ -68,6 +68,31 @@ def check_kneser(m: int) -> None:
             assert not opposite, (m, a, b, "anti-twins")
 
 
+def check_oa_complement_local(q: int, forms: list[tuple[int, int]]) -> None:
+    r = len(forms)
+    assert q >= 3 * r - 2 and r >= 3
+    rows = [(x, y) for x in range(q) for y in range(q)]
+    values = {row: tuple((a * row[0] + b * row[1]) % q for a, b in forms) for row in rows}
+    base = values[(0, 0)]
+    vertices = [row for row in rows if all(v != b for v, b in zip(values[row], base))]
+    adj = {a: {b for b in vertices if a != b and all(x != y for x, y in zip(values[a], values[b]))} for a in vertices}
+    expected_size = (q - 1) * (q + 1 - r)
+    expected_degree = (q - r) ** 2 + r - 2
+    assert len(vertices) == expected_size
+    assert all(len(adj[a]) == expected_degree for a in vertices)
+    for i, a in enumerate(vertices):
+        for b in vertices[i + 1:]:
+            same = opposite = True
+            for z in vertices:
+                if z == a or z == b:
+                    continue
+                az, bz = int(z in adj[a]), int(z in adj[b])
+                same &= az == bz
+                opposite &= az + bz == 1
+            assert not same, (q, r, a, b, "twins")
+            assert not opposite, (q, r, a, b, "anti-twins")
+
+
 def main() -> None:
     primes = [p for p in range(17, 202) if p % 8 == 1 and is_prime(p)]
     for p in primes:
@@ -79,6 +104,11 @@ def main() -> None:
         check_kneser(m)
         print(f"m={m}: KG(m,2) local card twin/anti-twin free")
     print("PASS: Kneser local graphs checked exactly")
+
+    check_oa_complement_local(7, [(1, 0), (0, 1), (1, 1)])
+    print("PASS: OA(49,3,7,2) complement local graph")
+    check_oa_complement_local(11, [(1, 0), (0, 1), (1, 1), (1, 2)])
+    print("PASS: OA(121,4,11,2) complement local graph")
 
 
 if __name__ == "__main__":

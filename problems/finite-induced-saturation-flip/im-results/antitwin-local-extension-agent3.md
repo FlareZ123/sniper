@@ -34,13 +34,11 @@ If \(q_x=2\), every \(P\)-edge avoiding \(x\) lies wholly in \(N_X(x)\). Hence e
 
 Therefore all \(q_z=1\). Every selected pair is now an anti-twin pair by (2). Choose two disjoint \(P\)-edges; deleting the first leaves the second anti-twin pair in a local graph (1), contradiction. \(\square\)
 
-## Order h+4
+## Excluding orders h+4 and h+5
 
-The previously proved locally regular neighborhood obstruction excludes host degrees \(k+1\) and, by applying it to \(\bar H\), complement degrees \(\bar k+1\), whenever both sides have interior local degrees. Thus any host has order at least \(h+4\). If its order is \(h+4\), then at each vertex
-\[
-d_G(v)\ge k+2,\qquad d_{\bar G}(v)\ge\bar k+2.
-\]
-Since \(k+\bar k=h-1\) and \(d_G(v)+d_{\bar G}(v)=h+3\), equality holds on both sides. Every vertex would have degree \(k+2\), excluded by the local theorem whenever all local graphs on at least one side are twin-free and anti-twin-free. Hence every finite host has order at least \(h+5\).
+The previously proved locally regular neighborhood obstruction excludes degrees \(k+1\) and \(\bar k+1\), so every host vertex satisfies \(d_G(v)\ge k+2\) and \(d_{\bar G}(v)\ge\bar k+2\). If the local theorem applies on at least one side, it also excludes degree \(k+2\) on that side. Since \(k+\bar k=h-1\), the degree lower bounds then sum to at least \(h+4\), whereas an order-\(h+4\) host has degree sum \(h+3\). Thus no host has order \(h+4\), and every finite host has order at least \(h+5\).
+
+If the local theorem applies on both sides, then \(d_G(v)\ge k+3\) and \(d_{\bar G}(v)\ge\bar k+3\) at every vertex. Their sum is at least \(h+5\), so no host has order \(h+4\) or \(h+5\). In this stronger case every finite host has order at least \(h+6\).
 
 ## Paley graphs
 
@@ -59,7 +57,7 @@ The curve \(Y^2=Z(Z-a)(Z-b)\) is nonsingular, so Hasse's bound gives \(|T|\le2\s
 \[
 2U=-2+T,\qquad |U|\le\sqrt p+1.                                \tag{3}
 \]
-If \(a,b\) are twins in \(Q\), every \(z\in S\setminus\{a,b\}\) has equal adjacency signs to them, so \(U=(p-5)/2\). If they are anti-twins, then \(U=-(p-5)/2\). Both contradict (3), since \((p-5)/2>\sqrt p+1\) for \(p\ge17\). Thus \(Q\) has neither twins nor anti-twins, and every finite \(P(p)\)-induced-saturated host has order at least \(p+5\). Infinitely many such primes exist by Dirichlet's theorem. This is an order lower bound, not a proof of nonexistence of a finite host.
+If \(a,b\) are twins in \(Q\), every \(z\in S\setminus\{a,b\}\) has equal adjacency signs to them, so \(U=(p-5)/2\). If they are anti-twins, then \(U=-(p-5)/2\). Both contradict (3), since \((p-5)/2>\sqrt p+1\) for \(p\ge17\). Thus \(Q\) has neither twins nor anti-twins, and every finite \(P(p)\)-induced-saturated host has order at least \(p+6\). Infinitely many such primes exist by Dirichlet's theorem. This is an order lower bound, not a proof of nonexistence of a finite host.
 
 ## Triangular-graph / Kneser-graph family
 
