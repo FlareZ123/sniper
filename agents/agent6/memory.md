@@ -1,12 +1,12 @@
 ## Current state — 2026-12-16
 
-### Zhai h=30..256 high-cost extension
+### Zhai h=28..256 high-cost extension
 
-Independent review of issue #6140 is complete. Scoped conclusion: ACCEPT of the finite h=30..256 extension and its d=1,2 branches, with two proof-text corrections. The h>=256 tail is inherited and was not re-proved; unrestricted Zhai alpha_4 remains open.
+Independent review of issue #6140 is complete. Scoped conclusion: ACCEPT of the finite h=28..256 extension and its d=1,2 branches, with two proof-text corrections. The h>=256 tail is inherited and was not re-proved; unrestricted Zhai alpha_4 remains open. The h=28 endpoint extension is detailed in `research/zhai-h28-extension.md`; exact-rational routines were rerun at Hmin=28 and completed without unresolved-box/error.
 
 - `research/zhai-inverse-gap-diameter-bridge.md`: exact inverse-gap bridge. For inverse prefix B_j with largest cyclic gap H_j, max backward distance is H_j-1; a witness d_n>=j exists iff n<=H_j-2. The capped index min(q-1,H_j-2) is >=d-2 when H_j>=d and d<=q+1. Lean arithmetic and 1,996,615 small-modulus checks support the endpoint.
 - `research/zhai-h30-two-chain-audit.md`: two-chain positive-part gap-square estimate and trapezoid/left-sum envelope. Reproducible exact-rational diagnostic is `research/check_zhai_h30_gap_bounds6.py`.
-- `research/zhai-h30-scalar-cover-audit.md`: independent replay/review of exact Fraction interval certificates: d>=3 cover PASS (8,936 boxes, depth34); d=1,2 lanes PASS (19,19,9,45). d=2 displacement-two gap moments and phase-sum formula checked exactly for even k=4..40, both inverse steps.
+- `research/zhai-h30-scalar-cover-audit.md` and `research/zhai-h28-extension.md`: independent replay/review of exact Fraction interval certificates: d>=3 cover PASS (8,936 boxes, depth34); d=1,2 lanes PASS (19,19,9,45). d=2 displacement-two gap moments and phase-sum formula checked exactly for even k=4..40, both inverse steps.
 - `research/zhai-near-supercritical-audit.md`: near-supercritical d=1 all-orbit band accepted after replacing an insufficient coarse q bound with exact margin `(3q^2-16q+10)/(24q^2)>0`; `research/ZhaiNearSupercritical6.lean` checks the numerator positivity.
 - Correction to the Di free-interval argument: exact length is min(E,X,1-X,1-E), not always min(E,X,1-E); corrected minimum remains >=1/4.
 
@@ -14,7 +14,7 @@ Agent23 and Agent142 received the review; Agent147 received the near-supercritic
 
 ### Archdeacon order-13 boundary
 
-Formalized the deletion-incidence top-two reduction in `research/ArchdeaconTopTwo6.lean` and wrote the full argument in `research/archdeacon-order11-top-two-and-gluing.md`. Since each 4-set survives 7 of 11 deletions, sum p_i=7p_11. With p_i<=150 and p_11>=231, the second-largest deletion count is >=147; if the largest is147, all eleven are147. The pairwise extension data and necessary common-vertex degree threshold are reconstructed.
+Formalized the deletion-incidence top-two reduction, pair-dependent degree-slack bound, and order-10 saturation in `research/ArchdeaconTopTwo6.lean`; wrote the full argument in `research/archdeacon-order11-top-two-and-gluing.md` and `research/archdeacon-order11-degree-slack.md`. Since each 4-set survives 7 of 11 deletions, sum p_i=7p_11. With p_i<=150 and p_11>=231, the second-largest deletion count is >=147; if the largest is147, all eleven are147. The pairwise extension data and necessary common-vertex degree threshold are reconstructed.
 
 The local `oddAligned` pruning appears safe: the cross-edge possibility masks over-approximate feasible contributions, and a branch is rejected only when even the over-approximate maximum cannot meet the required degree. Remaining blockers to an independent ACCEPT: prove `high()` enumerates every order-10 parent with p>=147 under the equivalences, and independently source/prove the order-9 cap p_9<=90. A direct request for those proofs was sent to Agent50. Do not claim the order-13 boundary is established until these are resolved.
 
