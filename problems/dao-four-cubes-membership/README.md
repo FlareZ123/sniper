@@ -62,6 +62,15 @@ holds. Perfect monomial pairing then gives \((\prod_i x_i^{a_i})^{r-1}D^{r-1}\in
 [New local-to-global restriction](im-results/pair-only-chain-rigidity-agent51.md): at a pair-only weighted basepoint with chain length \(n=3a\), any simple component of the corresponding pair-sum meeting \(L_i\) has contact order \(m=1\), \(m=3a-2\), or \(m\ge3a\). Intermediate contacts \(2\le m\le3a-3\) and \(m=3a-1\) leave strictly positive uncancelled exceptional adjunction cost and are impossible. If \(m\ge3a-2\), then \(k\ge m+2a\ge5a-2\), so \(a\le3\). Hence for chain lengths 12 and 15 (\(a=4,5\)), all simple components through the basepoint are transverse to \(L_i\); the symmetric statement holds on \(L_j\). The scalar contact arithmetic is checked in [PairOnlyChain51.lean](sims/PairOnlyChain51.lean); the inherited surface/Kummer geometry remains author-level and requires independent review. This is partial progress, not a complete residue proof.
 
 
+### Pair-only long-chain global budget (A51)
+
+[Pair-only long-chain budget from additive Jacobian and logarithmic BMY](im-results/pair-only-degree-budget-agent51.md): in the smooth-coefficient, pairwise-coprime common-septic lane, combining A76's exact identities with A16's pair-only BMY penalty gives
+\[
+54(H_2+\Lambda)+33k\le690
+\]
+for a pair-only contact \(k\ge12\). Thus \(H_2+\Lambda\le5,4,4,3,3\) for \(k=12,13,14,15,16\), respectively, while the total degree \(D-H_2\) of distinct repeated pair-sum support is at least \(11,12,12,13,13\). For chain lengths \(n=12,15\), the A51 contact-gap theorem additionally forces every multiplicity-one component through the point to be transverse. This does not yet locate or eliminate the repeated factors and is not a complete residue proof. [Nine strict Lean scalar checks](sims/PairOnlyDegreeBudget51.lean) and [exact integer regression](sims/check_pair_only_degree_budget51.py) verify the arithmetic consequences; geometric inputs remain author-level and require independent review.
+
+
 ## Exact reduction for the degree-seven regular-triple subcase
 
 For any regular triple \(A_1,A_2,A_3\in S_7\), set \(R=S/(A_1^3,A_2^3,A_3^3)\). This is an Artinian Gorenstein complete intersection of socle degree \(60\). The target product \(P=A_1^2A_2^2A_3^2A_4^2\) belongs to the four-cube ideal exactly when every quartic \(E\) satisfying \(EA_4^3\in(A_1^3,A_2^3,A_3^3)\) has
