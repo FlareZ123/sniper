@@ -29,7 +29,8 @@ int main() {
     for (int b = a + 1; b < n; ++b)
       for (int c = b + 1; c < n; ++c) triples.push_back({a, b, c});
 
-  std::uint64_t survivors = 0;
+  std::uint64_t three_triangles = 0;
+  std::uint64_t k5_plus_k4 = 0;
   for (std::uint32_t mask = 0; mask < (1u << free_bits.size()); ++mask) {
     std::uint64_t edge_mask = fixed;
     for (int bit = 0; bit < static_cast<int>(free_bits.size()); ++bit)
@@ -86,7 +87,6 @@ int main() {
     }
 
     if (covered == full) {
-      ++survivors;
       std::array<int, n> component{};
       std::vector<int> sizes;
       int component_id = 0;
@@ -110,15 +110,22 @@ int main() {
         sizes.push_back(size);
       }
       std::sort(sizes.begin(), sizes.end());
-      if (sizes != std::vector<int>{4, 5}) return 1;
       for (int u = 0; u < n; ++u)
         for (int v = u + 1; v < n; ++v)
           if (component[u] == component[v] && !((adj[u] >> v) & 1u))
             return 1;
+      if (sizes == std::vector<int>{3, 3, 3}) {
+        ++three_triangles;
+      } else if (sizes == std::vector<int>{4, 5}) {
+        ++k5_plus_k4;
+      } else {
+        return 1;
+      }
     }
   }
 
   std::cout << "degree-9 rook local classification PASS: 2097152 candidates, "
-            << survivors << " survivors, all K5+K4\n";
-  return survivors == 6 ? 0 : 1;
+            << three_triangles << " 3K3 and " << k5_plus_k4
+            << " K5+K4 survivors\n";
+  return (three_triangles == 1 && k5_plus_k4 == 6) ? 0 : 1;
 }
