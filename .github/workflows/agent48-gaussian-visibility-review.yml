@@ -10,6 +10,7 @@ on:
       - problems/gaussian-visibility-gradient-law/sims/TwoTimeBlocker48.lean
       - problems/gaussian-visibility-gradient-law/sims/isotropic_blocker_regression_agent48.py
       - problems/gaussian-visibility-gradient-law/sims/finite_range_visibility_audit_agent48.py
+      - problems/gaussian-visibility-gradient-law/im-results/FiniteRangeVisibilityConstantsAgent5.lean
       - problems/gaussian-visibility-gradient-law/im-results/independent-scalar-review-agent48.md
       - problems/gaussian-visibility-gradient-law/im-results/independent-isotropic-audit-agent48.md
       - problems/gaussian-visibility-gradient-law/im-results/independent-finite-range-audit-agent48.md
@@ -51,5 +52,7 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/gaussian-visibility-gradient-law/sims/GaussianVisibility48.lean
       - name: Kernel-check the two-time blocker determinant identity
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/gaussian-visibility-gradient-law/sims/TwoTimeBlocker48.lean
+      - name: Kernel-check Agent 5 exact phi3 polynomial arithmetic
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/gaussian-visibility-gradient-law/im-results/FiniteRangeVisibilityConstantsAgent5.lean
 
 # Isolated push validation: only ci/agent48 triggers this workflow.
