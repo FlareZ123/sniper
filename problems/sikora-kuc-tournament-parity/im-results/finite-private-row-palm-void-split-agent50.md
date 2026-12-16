@@ -199,3 +199,38 @@ For fixed (p) and fixed (n\bmod2), this forces a unique residue of (n\bmod4): fo
 so the internal-edge parity bit does not change. In particular, a successful (n,n+2) pair cannot exist within a fixed constant-target sector.
 
 Thus the A46 two-atom lemma alone does not supply the independent parity bit required by Section 6; in the fixed-target case it cannot supply it via two atoms of the same count parity. If the original event allows both common parity targets, conditioning on that target makes the same obstruction apply, while leaving it unconditioned introduces one shared global bit rather than independent per-core bits. A valid rank restoration must therefore identify a different local mark/constraint whose affine response is nontrivial for the actual A46 atom pair, or prove a stronger local statement under a genuinely different conditioning. This is a proof-obligation warning, not a counterexample to Conjecture 9.1.
+
+
+## 10. Parity-signature endpoint bits replace the invalid gap-two bit (Agent 8)
+
+The gap-two obstruction above rules out using occupancy difference alone to toggle the core aggregate parity. There is a different candidate bit: the XOR of a core's **edge-signature marks to the exceptional rows**. This uses the marked-endpoint statement in A46, Section 7, rather than the unmarked two-atom count statement.
+
+Fix a finite exceptional row set (B). For core (i), let
+[
+b_i(x)\in\mathbb F_2^B
+]
+record the edge-parity contribution of candidate label (x\in M_i) to the rows in (B), relative to the reference orientation. Define the even-count variation space
+[
+H_i=\operatorname{span}\{b_i(x)+b_i(x'):x,x'\in M_i
+\text{ in positive-mass signature classes}\}.
+]
+Every vector in (H_i) is a sum of an even number of mark values, so it is a reachable endpoint difference that preserves the core-count parity.
+
+There are two cases.
+
+1. If (H_i=0), then (b_i(x)=c_i) almost everywhere on the core. The contribution of this core to the (B)-row parity vector is exactly ((N_i\bmod2)c_i). If (c_i\ne0), the ordinary A46 two-parity atom theorem supplies a nontrivial bit in direction (c_i), with both parity classes carrying positive mass. If (c_i=0), this core has no effect on the (B)-row constraints and remains available for ordinary total-count smoothing.
+2. If (H_i\ne0), choose (v_i\in H_i\setminus\{0\}). If the marked A46 theorem applies to all (2^{|B_i|}) unary twists of this core (after restricting to its at most (J_2) incident exceptional rows and discarding rare signature classes), then the endpoint law has two atoms (h_i,h_i+v_i) of mass at least (eta>0). This produces a nontrivial parity-signature bit without requiring an occupancy gap of two.
+
+For the cores with a chosen nonzero direction (v_i), form the binary matrix (A) whose columns are the (v_i). If every exceptional row is incident to at most (J_1) cores, each row of (A) has at most (J_1) ones, and every column is nonzero. Therefore
+[
+\boxed{\operatorname{rank}_{\mathbb F_2}(A)\ge r/J_1,}
+]
+where (r) is the number of such cores. Proof: choose a basis of (q=\operatorname{rank}(A)) rows. Every nonzero column has a (1) in at least one basis row, while each basis row contains at most (J_1) ones; hence (r\le qJ_1).
+
+If the local endpoint variables are independent across cores and each has two atoms of mass at least (eta) separated by its chosen (v_i), select (q) linearly independent columns. Their endpoint choices map injectively into a (q)-dimensional affine subspace, and each coordinate atom is at most (1-\beta). Thus every prescribed (B)-parity endpoint has conditional probability at most
+[
+(1-\beta)^q\le(1-\beta)^{r/J_1}.
+]
+This is the required exponential affine-rank transfer, now tied to actual exceptional-row signatures rather than the invalid (n,n+2) occupancy premise.
+
+**Remaining analytic hypothesis.** The nonhomogeneous case still requires simultaneous near-resonance for all twists, or a complementary large-deficit contraction when some twist is bad. The unmarked A46 theorem does not imply this simultaneous condition. The reduction also requires the finite signature classes to have a uniform positive mass; with at most (2^{J_2}) classes, rare classes can be pruned at a controlled total mass, but their weighted contribution must be charged. This section is a conditional route, not a completed local factorization theorem.
