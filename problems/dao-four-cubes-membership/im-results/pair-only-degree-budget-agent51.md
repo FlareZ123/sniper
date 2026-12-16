@@ -74,11 +74,19 @@ For each partition \(s\), its degree identity is \(25+H_{2,s}=\sigma_s+2D_s\). S
 Thus the longest pair-only chains force at least 11–14 degrees of distinct repeated support across the three pair sums, while the combined excess-above-double and Jacobian slack is at most 5–2. The integer divisibility of \(m\) and the presence of three pair partitions are essential: the coarser estimate \(m\ge2S\) loses one or two units in several contact orders.
 
 
-## A repeated factor is forced through p for k=14,15,16
+## A repeated factor is forced through p for k=12,13,14,15,16
 
 Assume \(a=4\) or \(5\) and \(12\le k\le16\). The simple-branch contact gap forces every multiplicity-one component through \(p\) to meet both \(L_i,L_j\) transversely. Let \(N_1,N_3\) denote the numbers of simple line and simple cubic components through \(p\). If no repeated component passes through \(p\), then
 \[
  k=N_1+N_3,\qquad \sigma_p\ge N_1+3N_3=k+2N_3.       \tag{3}
+\]
+
+### Flex tangents through a point on a smooth quartic
+
+For a smooth plane quartic \(C\) and \(p\in C\), let \(P_p(C)\) be the polar cubic with respect to \(p\). Bézout gives \(C\cdot P_p(C)=12\). The intersection multiplicity at \(p\) is at least \(2\): in local coordinates \(p=(0,0)\), \(C:y=f(x)\), the condition that the tangent at \((x,f(x))\) pass through \(p\) is \(xf'(x)-f(x)=0\), which vanishes to order at least \(2\). If \(q\ne p\) is a flex point whose tangent passes through \(p\), the same tangent condition has vanishing order at least \(2\) at \(q\) (at least \(m-1\) for contact order \(m\ge3\)). Thus every such flex point consumes at least two units of the polar intersection number, as does \(p\). Therefore
+\[
+ \boxed{\text{At most five flex tangent lines to }C\text{ through }p
+ \text{ can be tangent at points }q\ne p.}             \tag{4}
 \]
 
 ### Line-count lemma
@@ -95,30 +103,42 @@ If \(R\) meets a common point \(q\ne p\) of \(L_i,L_j\), the two intersection or
 1. It avoids \(L_i\cap L_j\setminus\{p\}\); then its residual intersections with both quartics are triple points, so it is a flex tangent to \(L_i\) at a point other than \(p\).
 2. It meets the residual common-intersection divisor with total multiplicity \(3\), consuming three units of \(B\).
 
-Distinct lines through \(p\) cannot share a residual common point. Hence there are at most \(\lfloor B/3\rfloor\) lines of type 2. The dual curve of a smooth quartic has degree \(12\), so the pencil of lines through \(p\) contains at most \(12\) tangent lines to \(L_i\). One is \(T_pL_i\), and none of the \(R\)'s is \(T_pL_i\) because they are transverse at \(p\). Thus at most \(11\) lines of type 1 occur. We obtain the uniform bound
+Distinct lines through \(p\) cannot share a residual common point. By (4), at most five lines of type 1 occur; there are at most \(\lfloor B/3\rfloor\) lines of type 2. Hence
 \[
- N_1\le 11+\left\lfloor\frac{16-k}{3}\right\rfloor. \tag{4}
+ N_1\le 5+\left\lfloor\frac{16-k}{3}\right\rfloor.    \tag{5}
 \]
 
-### Consequences for each contact order
+### Excluding every no-repeated-through-\(p\) case
 
-Combining (3), (4), and the global simple-degree upper bounds gives:
+Combining (3), (5), and the global simple-degree upper bounds gives:
 
-| \(k\) | \(\sigma_p\) upper bound | \(N_1\) upper bound | \(N_3\) upper bound from (3) | No-repeated-through-\(p\) consequence |
-|---:|---:|---:|---:|---|
-| 12 | 21 | 12 | 4 | \(N_3\in\{0,1,2,3,4\}\) remains possible |
-| 13 | 19 | 12 | 3 | \(N_3\ge1\); \(N_3=3\) is parity-impossible, so \(N_3\in\{1,2\}\) |
-| 14 | 19 | 11 | 2 | Impossible: \(N_3\ge3\) but \(N_3\le2\) |
-| 15 | 19 | 11 | 2 | Impossible: \(N_3\ge4\) but \(N_3\le2\) |
-| 16 | 17 | 11 | 0 | Impossible: \(N_3\ge5\) but \(N_3=0\) |
+| \(k\) | \(\sigma_p\) upper bound | \(N_1\) upper bound | \(N_3\) lower bound if no repeated factor | \(N_3\) upper bound from (3) |
+|---:|---:|---:|---:|---:|
+| 12 | 21 | 6 | 6 | 4 |
+| 13 | 19 | 6 | 7 | 3 |
+| 14 | 19 | 5 | 9 | 2 |
+| 15 | 19 | 5 | 10 | 2 |
+| 16 | 17 | 5 | 11 | 0 |
 
-For \(k=13,N_3=3\), (3) forces \(\sigma_p=19\); then \(T\le31\) and \(\sigma_{(3)}\ge12\) force the other two simple degrees to be \(12,12\). Hence \(S=43\), so \(H_2=\Lambda=0\), and \(25=\sigma_s+2D_s\) makes every simple degree odd, a contradiction.
+Every row is contradictory. Therefore a repeated component of \(P_{ij}\) must pass through \(p\) for every \(a\in\{4,5\}\) and \(k\in\{12,13,14,15,16\}\).
 
-We conclude that a repeated component of \(P_{ij}\) must pass through \(p\) whenever
+### Additional structure at \(k=16\)
+
+Here \(L_i,L_j\) meet only at \(p\). For any irreducible component \(R\) of the \(p\)-partition through \(p\), including a repeated component, let \(c=\deg R\), \(m_i=I_p(R,L_i)\), and \(m_j=I_p(R,L_j)\). On the normalization of \(R\), the divisor identity modulo \(3\) has disjoint supports away from the preimages of \(p\). Thus all intersection multiplicities away from \(p\) are multiples of \(3\). Since both pullback divisors have degree \(4c\),
 \[
- a\in\{4,5\},\qquad k\in\{14,15,16\}.
+ m_i\equiv m_j\equiv c\pmod3.                         \tag{6}
 \]
-For \(k=13\), the no-repeated-through-\(p\) case is reduced to one or two simple cubics through \(p\); for \(k=12\), it has at most four. The local type of the forced repeated component remains unresolved.
+Every simple component through \(p\) has \(m_i=1\) by the contact gap. Its degree is \(1\) or \(3\) by A16, and (6) forces degree \(1\). Hence all simple components through \(p\) are lines, all flex tangents to \(L_i\) away from \(p\). The polar bound gives \(N_1\le5\). Consequently the repeated components through \(p\), counted with their divisor multiplicities, contribute
+\[
+ R_{\mathrm{rep}}=16-N_1\ge11
+\]
+to the local contact.
+
+The partition budget also bounds the type of each repeated component. Since \(H_{2,s}\le2\), \(\sigma_s\ge13\), and \(25+H_{2,s}=\sigma_s+2D_s\), we have \(D_s\le7\). A repeated component of degree \(c\) and multiplicity \(r\) therefore satisfies
+\[
+ (r-1)c\le7,\qquad (r-2)c\le2.
+\]
+In particular \(r\le4\); if \(r=3\), then \(c\le2\); if \(r=4\), then \(c=1\); and if \(r=2\), then \(c\le7\). These are necessary conditions, not a classification.
 
 ## What remains open
 
