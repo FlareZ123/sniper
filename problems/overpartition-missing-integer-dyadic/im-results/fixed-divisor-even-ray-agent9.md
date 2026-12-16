@@ -86,6 +86,24 @@ Hence F_7(k)=1,1,0 periodically in k mod 3. For the four even-exponent entries i
 
 This is a genuine periodic obstruction from one fixed divisor: the other even-ray divisors must cancel it if the square-ray component of the full eight-window is eventually zero. It is not by itself a disproof of the original statement, because the moving divisor tail may supply that cancellation.
 
+
+
+## Exact 2-adic layer coordinate on the square ray
+
+For any odd factor pair a<b of M-v^2, put b=(M-v^2)/a and define the quarter-cone coordinate
+$
+d_0=\frac{a-b+2v}{4}.
+$
+Then
+$
+4a d_0=(v+a)^2-M.
+$
+On M=T^2 with T=2^k, write x=v+a. Since 0<x<2T and x is even, either x=T (the d_0=0 boundary) or nu_2(x)<k. In the latter case, the two terms x^2 and T^2 have distinct 2-adic valuations, so
+$
+\nu_2(d_0)=2\nu_2(x)-2.
+$
+Thus every nonboundary divisor pair has even 2-adic valuation in d_0, and the quarter-cone layer index j=nu_2(d_0)/2 is exactly nu_2(v+a)-1. The same even-root interval variable x=v+a therefore carries the 2-adic layer label: layer j is selected by x divisible by 2^(j+1) but not by 2^(j+2). This gives a direct route to a layer-resolved version of the root-interval evaluator and a possible bridge to the existing top-block period analysis. The boundary x=T must be handled separately.
+
 ## Remaining obstruction
 
 This does not control first-shell roots for growing a, nor either shell for a>sqrt(2T-1). It does not prove that the full B_m sequence or its eight-term windows are periodic, eventually zero, or nonzero. The unresolved contribution remains a genuinely moving divisor tail.
