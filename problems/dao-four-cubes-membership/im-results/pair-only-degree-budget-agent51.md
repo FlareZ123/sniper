@@ -170,7 +170,11 @@ in characteristic different from \(3\). For \(c=4,5\), this is a further divisib
 \[
  R\mid A_iD+3L_j\ell_1B^2.
 \]
-If \(r=4\), one further iteration yields another divisibility. These higher-order conditions are natural tests for the triple- and quadruple-factor profiles. Thus the elementary gonality bound does not itself rule out these candidates, but it may interact with the global pair-partition constraints. Singular \(R\), multiple branches above \(p\), and unequal contact orders require separate treatment.
+If \(r=4\), write \(A_iD+3L_j\ell_1B^2=RE\); one further iteration yields
+\[
+ R\mid A_iE+L_jB^3.
+\]
+These higher-order conditions are natural tests for the triple- and quadruple-factor profiles. Thus the elementary gonality bound does not itself rule out these candidates, but it may interact with the global pair-partition constraints. Singular \(R\), multiple branches above \(p\), and unequal contact orders require separate treatment.
 
 The next proof obligation is to combine these local constraints with the remaining pair-partition degree identities and the residual Jacobian factor, either to rule out the long-chain configuration or to derive a contradiction from the forced repeated component. This is a substantial partial reduction, not a complete proof of the original Dao four-cubes membership statement.
 
