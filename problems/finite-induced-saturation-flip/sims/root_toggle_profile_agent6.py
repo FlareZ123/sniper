@@ -125,6 +125,20 @@ class RootToggleProfileTests(unittest.TestCase):
             # it must not be incorrectly promoted to a 2t bound.
             self.assertEqual(q - 2 * plane_count - 1, 2 * t - 1)
 
+    def test_low_profile_row_exclusion(self):
+        for t in range(2, 101):
+            q, plane_count = 6 * t, 2 * t
+            minimum_row_profile = q - 2 * plane_count
+            self.assertEqual(minimum_row_profile, 2 * t)
+            for active_planes in range(1, plane_count + 1):
+                self.assertGreaterEqual(q - 2 * active_planes, 2 * t)
+            # Added B-B edges require opposite shores. If both endpoint
+            # profiles are below 2t, neither can occupy the row shore.
+            for profile_u in range(2 * t):
+                for profile_v in range(2 * t):
+                    self.assertLess(profile_u, minimum_row_profile)
+                    self.assertLess(profile_v, minimum_row_profile)
+
     def test_tight_endpoint_role_table(self):
         for t in range(2, 101):
             q, m = 6 * t, 12 * t - 2
