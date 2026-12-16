@@ -83,14 +83,16 @@ def main():
     for m0, m1 in cases:
         eps = min(m0 / 4, Fraction(1, 1000))
         check_cube_blocks_all_slopes(m0, m1, eps)
-        eps_opt, log_q = cube_lower_bound(float(m0), float(m1))
-        assert eps_opt > 0 and isfinite(log_q)
-        # The optimized unconstrained cube radius is the unique maximizer:
-        # derivative changes from positive to negative at eps_opt.
+        eps_feasible, log_q = cube_lower_bound(float(m0), float(m1))
+        root = optimized_epsilon(float(m0), float(m1))
+        assert eps_feasible > 0 and isfinite(log_q)
+        # The unconstrained cube radius is the unique maximizer; the actual
+        # choice is capped at m0/4 when that maximizer is infeasible.
         derivative = lambda e: 3 / e - (4000 * float(m1) + 18000 * e) / 47
-        assert derivative(eps_opt * 0.99) > 0
-        assert derivative(eps_opt * 1.01) < 0
-        print(f"interval [{m0},{m1}]: epsilon={eps_opt:.9g}, log(q*)={log_q:.9g}")
+        assert derivative(root * 0.99) > 0
+        assert derivative(root * 1.01) < 0
+        assert eps_feasible <= float(m0) / 4 and eps_feasible <= root
+        print(f"interval [{m0},{m1}]: epsilon={eps_feasible:.9g}, log(q*)={log_q:.9g}")
     print("uniform compact-slope cube and optimizer checks: PASS")
 
 
