@@ -83,7 +83,7 @@ Assume \(a=4\) or \(5\) and \(12\le k\le16\). The simple-branch contact gap forc
 
 ### Flex tangents through a point on a smooth quartic
 
-For a smooth plane quartic \(C\) and \(p\in C\), let \(P_p(C)\) be the polar cubic with respect to \(p\). Bézout gives \(C\cdot P_p(C)=12\). The intersection multiplicity at \(p\) is at least \(2\): in local coordinates \(p=(0,0)\), \(C:y=f(x)\), the condition that the tangent at \((x,f(x))\) pass through \(p\) is \(xf'(x)-f(x)=0\), which vanishes to order at least \(2\). If \(q\ne p\) is a flex point whose tangent passes through \(p\), the same tangent condition has vanishing order at least \(2\) at \(q\) (at least \(m-1\) for contact order \(m\ge3\)). Thus every such flex point consumes at least two units of the polar intersection number, as does \(p\). Therefore
+For a smooth plane quartic \(C\) and \(p\in C\), let \(P_p(C)\) be the polar cubic with respect to \(p\). Bézout gives \(C\cdot P_p(C)=12\). The intersection multiplicity at \(p\) is at least \(2\): in local coordinates \(p=(0,0)\), \(C:y=f(x)\), the condition that the tangent at \((x,f(x))\) pass through \(p\) is \(xf'(x)-f(x)=0\), which vanishes to order at least \(2\). If \(q\ne p\) is a flex point whose tangent passes through \(p\), choose local coordinates \(q=(0,0)\), \(T_qC=\{y=0\}\), \(C:y=f(x)=a_mx^m+\cdots\) with \(m\ge3\), and \(p=(u,0)\), \(u\ne0\). The condition that the tangent at \((x,f(x))\) pass through \(p\) is \(f(x)+f'(x)(u-x)=0\), which vanishes to order at least \(m-1\ge2\). Thus every such flex point consumes at least two units of the polar intersection number, as does \(p\). Therefore
 \[
  \boxed{\text{At most five flex tangent lines to }C\text{ through }p
  \text{ can be tangent at points }q\ne p.}             \tag{4}
