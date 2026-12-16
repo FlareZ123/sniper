@@ -36,6 +36,21 @@ def graph_polynomial(n, edges):
     return dict(out)
 
 
+def multiply_polynomials(left, right):
+    out = defaultdict(int)
+    for (a, e), x in left.items():
+        for (b, f), y in right.items():
+            out[a + b, e + f] += x * y
+    return dict(out)
+
+
+def polynomial_power(poly, exponent):
+    out = {(0, 0): 1}
+    for _ in range(exponent):
+        out = multiply_polynomials(out, poly)
+    return out
+
+
 def join_polynomial(r, d, base_polynomial):
     independent_size = 2 * r - d
     out = defaultdict(int)
@@ -59,6 +74,10 @@ def reciprocal_holds(poly, r, d):
         if signed.get((2 * r - b, d * r + e - d * b), 0) != coefficient:
             return False
     return True
+
+
+def complete_graph_4():
+    return graph_polynomial(4, [(a, b) for a in range(4) for b in range(a + 1, 4)])
 
 
 def complete_bipartite_33():
@@ -96,6 +115,19 @@ class RegularFactorFamilyTests(unittest.TestCase):
                 joined = join_polynomial(r, d, base)
                 self.assertEqual(evaluate_at_factor_root(joined, r), {})
                 self.assertEqual(max(k for k, _ in joined), 4 * r - d)
+
+    def test_two_no_universal_cographs_share_factor_but_not_P(self):
+        k4 = complete_graph_4()
+        k33 = complete_bipartite_33()
+        base_h = polynomial_power(k4, 3)       # 3 K4
+        base_j = polynomial_power(k33, 2)      # 2 K3,3
+        self.assertEqual(base_h[3, 0], 64)
+        self.assertEqual(base_j[3, 0], 76)
+        h = join_polynomial(6, 3, base_h)
+        j = join_polynomial(6, 3, base_j)
+        self.assertEqual(evaluate_at_factor_root(h, 6), {})
+        self.assertEqual(evaluate_at_factor_root(j, 6), {})
+        self.assertEqual(h[3, 0] - j[3, 0], -12)
 
     def test_r2_matching_join_has_14_edges(self):
         joined = join_polynomial(2, 1, matching_subset_types(2))

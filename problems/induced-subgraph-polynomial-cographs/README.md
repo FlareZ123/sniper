@@ -179,6 +179,30 @@ where the final exponent identity uses x=v^{j-r}. The binomial coefficients for 
 
 The factor \(1+uv^r\) is primitive and linear in u over \(\mathbb Q(v)\), hence irreducible in \(\mathbb Z[u,v]\); Gauss's lemma turns the root identity into divisibility. If M is a cograph then so is its join with an independent set. Each vertex of G has degree 2r, whereas |V(G)|-1=4r-d-1; for d<=2r-3 this is strictly larger, so G has no universal vertices. Its order 4r-d exceeds 2r+1, proving it is not the clique.
 
+
+### Two nonisomorphic no-universal connected cographs sharing the same factor
+
+The regular-graph theorem gives a sharper obstruction to pairwise coprimality within the connected no-universal subclass itself. For every m>=1, set
+\[
+H_m=(12m-3)K_1\vee 3mK_4,\qquad
+J_m=(12m-3)K_1\vee 2mK_{3,3}.
+\]
+The two base graphs \(3mK_4\) and \(2mK_{3,3}\) are both 3-regular cographs on 12m=2r vertices, where r=6m. Therefore both \(P_{H_m}\) and \(P_{J_m}\) are divisible by the same irreducible factor \(1+uv^{6m}\). Both joins are connected cographs, every vertex has degree 12m, and their order is 24m-3, so neither has universal vertices.
+
+They are nonisomorphic: their complements are respectively
+\[
+\overline{H_m}=K_{12m-3}\sqcup 12mK_1,\qquad
+\overline{J_m}=K_{12m-3}\sqcup 4mK_3.
+\]
+They are **not** a polynomial collision. The independence polynomials of the bases are
+\[
+I_{3mK_4}(x)=(1+4x)^{3m},\qquad
+I_{2mK_{3,3}}(x)=(1+6x+6x^2+2x^3)^{2m}.
+\]
+Their x^3 coefficients differ by exactly 12m (the second is larger). Since the independence polynomial of a join is the sum of the factor independence polynomials minus 1, the same difference persists for \(I_{H_m}\) and \(I_{J_m}\). As \(P_G\) determines \(I_G\), it follows that \(P_{H_m}\ne P_{J_m}\).
+
+This produces infinitely many pairs of nonisomorphic connected cographs without universal vertices whose polynomials share an irreducible factor, while explicitly showing why these pairs do not solve the original reconstruction problem.
+
 ### Consequence for reconstruction strategies
 
 Connected-cograph polynomials can have repeated irreducible factors even when the connected graphs have no universal vertices. A factorization-based proof must account for these repeated factors; pairwise coprimality or irreducibility of connected factors is unavailable. The regular-graph reciprocity identifies exactly the cancellation mechanism used here, but it does not rule out other ways to obtain the same factor. No equality \(P_G=P_H\) is produced, and the original reconstruction question remains open.
