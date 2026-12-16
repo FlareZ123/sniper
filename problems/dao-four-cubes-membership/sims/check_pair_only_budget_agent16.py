@@ -142,3 +142,26 @@ assert possible_common_degrees(1, 1, 0) == [0]   # k=16 line through p
 assert possible_common_degrees(3, 1, 0) == []    # k=16 cubic through p
 assert possible_common_degrees(3, 0, 0) == [0]   # k=16 cubic away from p
 assert possible_common_degrees(1, 0, 0) == []    # k=16 line away from p
+
+
+# Scalar-collapse simple-degree profiles and line/cubic consequences.
+profiles45 = [
+    (a, b, c)
+    for a in range(14, 18)
+    for b in range(a, 18)
+    for c in range(b, 18)
+    if a + b + c == 45 and b + c <= 31
+]
+profiles46 = [
+    (a, b, c)
+    for a in range(15, 18)
+    for b in range(a, 18)
+    for c in range(b, 18)
+    if a + b + c == 46 and b + c <= 31
+]
+assert profiles45 == [(14, 14, 17), (14, 15, 16), (15, 15, 15)]
+assert profiles46 == [(15, 15, 16)]
+for sigma in (14, 15, 16, 17):
+    assert min(c for c in range(10) if sigma <= 10 + 3*c) >= 2
+assert all(sigma <= 15 or min(c for c in range(6) if sigma <= 15 + 3*c) >= 1
+           for sigma in (14, 15, 16, 17))
