@@ -8,7 +8,7 @@ MathOverflow Question 508304 asks whether the expected normalized Hausdorff meas
 
 ## Theorem
 
-Let n >= 1. Let g_0,...,g_{n-1} be independent centered stationary real Gaussian processes with compactly supported atomless spectral measures, C1 modifications, and Var(g_j'(0))=1. Suppose the spectral measure of g_0 is absolutely continuous, mu_0(dxi)=rho_0(xi) dxi with rho_0 in L1, and rho_0 is positive almost everywhere on a nonempty interval. Fix any nonvertical direction with horizontal unit vector e and vertical-to-horizontal slope m != 0. Choose an orthogonal coordinate change R whose first horizontal axis is e, and define, in rotated coordinates y=R^T x,
+Let n >= 1. Let g_0,...,g_{n-1} be independent centered stationary real Gaussian processes with compactly supported atomless spectral measures and Var(g_j'(0))=1. Suppose the spectral measure of g_0 is absolutely continuous, mu_0(dxi)=rho_0(xi) dxi with rho_0 in L1, and rho_0 is positive almost everywhere on a nonempty interval. Fix any nonvertical direction with horizontal unit vector e and vertical-to-horizontal slope m != 0. Choose an orthogonal coordinate change R whose first horizontal axis is e, and define, in rotated coordinates y=R^T x,
   H_lambda(x) = lambda^{-1} g_0(lambda y_1)
                 + sum_{j=2}^n g_{j-1}(y_j).
 Then H_lambda is a stationary mean-zero Gaussian field and
@@ -31,7 +31,7 @@ The density integrates to one, is compactly supported and atomless, and is posit
   r(t) = 2(1-cos(sqrt(6)t))/(6t^2),  r(0)=1.
 The derivative variance is
   integral xi^2 rho_a(xi) dxi = a^2/6 = 1.
-The independent copies therefore have independent N(0,1) derivatives. Compact spectral support gives finite spectral moments of every order; Gaussian moment bounds and Kolmogorov give continuous modifications of all mean-square derivative fields, with compatible C-infinity versions.
+The independent copies therefore have independent N(0,1) derivatives. More generally, compact spectral support implies all spectral moments are finite. For every k, the mean-square derivative satisfies E|g_j^(k)(t)-g_j^(k)(s)|^2 <= |t-s|^2 integral |xi|^(2k+2) mu_j(dxi). Gaussian p-th moments then satisfy a constant-times-|t-s|^p bound for every p>=2. Kolmogorov gives continuous versions of every derivative; the mean-square derivative identities on rational points make these versions compatible, yielding a C-infinity modification. Thus C1 regularity is a consequence of the spectral-support assumption, not an extra hypothesis.
 
 ## Stationarity, full-rank gradient, and ergodicity
 
@@ -43,7 +43,7 @@ where r_j is the covariance of g_j. It depends only on x-z, so H_lambda is stati
 
 In these coordinates the gradient components are
   (g_0'(lambda y_1), g_1'(y_2), ..., g_{n-1}'(y_n)).
-They are independent centered unit-variance Gaussian variables at every fixed point. Thus the gradient is N(0,I_n); rotating back preserves this law. The C1 modifications are enough for the visibility and area arguments below.
+They are independent centered unit-variance Gaussian variables at every fixed point. Thus the gradient is N(0,I_n); rotating back preserves this law. These C-infinity modifications are enough for the visibility and area arguments below.
 
 For the unrotated box D=(0,L) x U, let V_lambda be the visible subset of the base. In each fibre x', a point x_1 is blocked exactly when there exists s with 0<s<L-x_1 and f_lambda(x_1+s)=f_lambda(x_1). The graph-area fraction is
   Q_lambda = (integral_{V_lambda x U} J_lambda(x_1,x') dx_1 dx')
