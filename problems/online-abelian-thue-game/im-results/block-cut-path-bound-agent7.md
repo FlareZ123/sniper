@@ -37,6 +37,24 @@ For a terminal block segment, only its entry articulation vertex is already coun
 
 If s is itself an articulation vertex, its initial contribution is its articulation-node weight 1. If s is not an articulation vertex, the path starts inside its root block; its initial vertex is counted by the outer +1, and the rest of that first-block segment is bounded by w(B)+1 when it is terminal, or by w(B) when the path exits through an articulation. Summing these contributions along Q gives |V(P)| <= L_G(s). QED.
 
+
+## Pair-specific block refinement
+
+For distinct entry and exit vertices a,b in a block B, define
+[
+w_B(a,b)=\min\{|B|-2,\;2\nu(B)-1,\;2\nu(B\setminus\{a,b\})+1\}.
+]
+If a simple path segment in B has endpoints a,b and k internal vertices, then k<=|B|-2. Alternating edges on the full segment give a matching of size floor((k+2)/2) in B, so k<=2nu(B)-1. The internal vertices themselves form a path in B\{a,b}; pairing consecutive internal vertices gives a matching of size floor(k/2), so k<=2nu(B\{a,b})+1. Thus k<=w_B(a,b), and a terminal segment contributes at most w_B(a,b)+1 new vertices beyond its entry.
+
+Let D_B(a) be the maximum number of additional path vertices after entering block B at a. The block-cut-tree recurrence is
+[
+D_B(a)=\max\left(\max_{x\in B\setminus\{a\}}(w_B(a,x)+1),\;
+\max_{b\in A(B)\setminus\{a\}}(w_B(a,b)+1+D_A(b,B))\right),
+]
+where D_A(b,B)=max(0,max_{C contains b, C!=B} D_C(b)). For a root articulation s, the path bound is 1+max_{B contains s}D_B(s); for a non-articulation root s, it is 1+D_B(s) in its unique block. The recurrence follows the unique root path in the block-cut tree. Since the pair-specific weight is at most the scalar block weight, it never weakens the scalar bound.
+
+The endpoint-deleted matching inequality is kernel-checked in PathMatchingAgent7.lean as SeedCube.internal_path_matching_bound (strict Lean 4.36.0-rc2, --trust=0, no sorry; only propext and Quot.sound). A deterministic Python prototype was checked against exact longest-simple-path DP on 1,164 connected induced-cube components (q<=5). It was safe in every tested start and strictly improved the scalar matching-weighted block-path bound at 493 starts, by up to two vertices. The production C++ generator and independent verifier now implement this mode-5 bound; a C++ harness includes the production translation unit and checks both bounds against exact path DP. The corresponding push-CI run is queued, so the C++ implementation and any q=7 improvement remain unverified.
+
 ## Seed-cube application
 
 For a fixed terminal seed and orientation in the q-dimensional discrepancy cube, remove the forbidden virtual predecessor vertices (including the origin). A safe continuation from a legal one-hot first exit u is a simple path in the induced allowed graph component C_u: each insertion toggles one discrepancy coordinate, and a repeated discrepancy would give an adjacent equal-Parikh factor. Apply L_{C_u}(u) to bound the number of discrepancy vertices in that path; the number of subsequent insertions is at most L_{C_u}(u)+1, accounting for the initial insertion into u.
