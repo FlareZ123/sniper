@@ -28,7 +28,7 @@ jobs:
       - name: Verify exact sources and replay all Lean kernels
         working-directory: problems/c6-saturation
         run: |
-          test "$(git hash-object im-results/PrincipalFoundation74.lean)" = c4a10e331170c809232c1339e5656feca0dd5fce
+          test "$(git hash-object im-results/PrincipalFoundation74.lean)" = a155a87e2502af151da6a0a6e660f9019d0ab01e
           test "$(git hash-object sims/PrincipalReserve20.lean)" = 0831c8362d7d1b5007edf177a8480906c006e665
           test "$(git hash-object sims/C6LeafSupport74.lean)" = 92d6843b0a9bfb46b7f80c25121d28c7270cd246
           test "$(git hash-object sims/PrincipalFoundationRegression.lean)" = 52ffdc3edc17843db135f060060ffdbfd97c21f9
