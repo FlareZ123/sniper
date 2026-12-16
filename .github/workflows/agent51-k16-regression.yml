@@ -1,0 +1,21 @@
+name: Agent 51 k16 regression
+on:
+  push:
+    branches:
+      - ci/agent51
+
+jobs:
+  arithmetic-and-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python degree-budget and local-pattern regression
+        run: python3 problems/dao-four-cubes-membership/sims/check_pair_only_degree_budget51.py
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: v4.36.0-rc2
+      - name: Lean degree-budget proof checks
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/dao-four-cubes-membership/sims/PairOnlyDegreeBudget51.lean
