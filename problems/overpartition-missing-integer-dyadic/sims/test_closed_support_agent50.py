@@ -87,6 +87,12 @@ def check_convolution(n, z):
 def main():
     checked = 0
     for n in range(7, 100_008, 8):
+        factors = factorization(n)
+        odd_base_product = 1
+        for p, e in factors:
+            if e & 1:
+                odd_base_product *= p
+        assert odd_base_product % 8 == 7, (n, factors, odd_base_product % 8)
         fast, literal = closed_low_support(n), literal_low_support(n)
         assert fast == literal, (n, fast, literal)
         checked += 1
