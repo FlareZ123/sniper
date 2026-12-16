@@ -58,6 +58,6 @@ The group-theoretic step needed for `c>=2` is to construct such a bounded except
 
 - Lean 4.36.0-rc2, strict command `lean --trust=0 --error=hasSorry -DwarningAsError=true ExceptionalTensor19.lean`: PASS.
 - `#print axioms tensor_vanishes_off_exceptional`: no axioms.
-- The Lean source is self-contained and does not import untrusted project declarations.
+- The self-contained core-Lean proof is present at `sims/ExceptionalTensor19.lean`; it states the additive operations and no-2-torsion condition explicitly, imports no project declarations, and compiles with `lean --trust=0 --error=hasSorry -DwarningAsError=true` under Lean 4.36.0-rc2. It has no axioms.
 
 Next mathematical step: derive the exceptional subspace from the augmentation filtration of `K_0`, then prove the skew hypothesis from equivariance and the orthogonality defining `K_0`. The decisive obstruction is the residual pairing `beta(I K_0,K)/Z`, which is automatic in the length-one case but not established for `c>=2`.

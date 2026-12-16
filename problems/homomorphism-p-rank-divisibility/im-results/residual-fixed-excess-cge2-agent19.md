@@ -39,12 +39,12 @@ If s>k, every primitive contribution has valuation at least s^2>=(k+1)^2, outsid
 | u | G(2u+6) |
 |---:|---:|
 | 0 | 8 |
-| 1 | 13 |
-| 2 | 20 |
-| 3 | 23 |
-| 4 | 30 |
-| 5 | 36 |
-| 6 | 39 |
+| 1 | 11 |
+| 2 | 17 |
+| 3 | 21 |
+| 4 | 27 |
+| 5 | 35 |
+| 6 | 38 |
 | 7 | 46 |
 
 together with G(n)<=M_2(n) and the standard estimate 2M_2(n)<=n(m+1), where m is the largest integer with T_m=m(m+1)/2<=n, show
