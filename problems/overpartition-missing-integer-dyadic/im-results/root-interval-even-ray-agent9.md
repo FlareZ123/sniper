@@ -64,14 +64,17 @@ $$
 T^2-a^2<x^2<T^2+a^2.
 $$
 
-For the second shell with a>2v, set r=floor(sqrt(T^2-a^2)), let L3 be the least even integer strictly greater than a/2, and put
+For the second shell with a>2v, put r=floor(sqrt(T^2-a^2)) and use x=v+a=2a-(a-v), rather than the alternate coordinate a-v. The inequalities become
 $$
-U_3=\min(a-1,r,2a-r-1).
+(2a-x)^2+a^2\le T^2<x^2+a^2,
 $$
-Its contribution is exactly C_a(T;L3,U3). Here x=a-v lies in (a/2,a), and the shell inequalities are
+and the even x interval is
 $$
-x^2+a^2\le T^2<(2a-x)^2+a^2.
+L_3=\left\lceil\!\left\lceil\max(a+1,r+1,2a-r)\right\rceil\!\right\rceil_{2},
+\qquad
+U_3=\left\lfloor\frac{3a}{2}\right\rfloor_{2},
 $$
+where ceil/floor with subscript 2 mean least even integer at least the argument / greatest even integer at most the argument. Its contribution is C_a(T;L3,U3). This is the same shell previously counted in the z=a-v coordinate, now expressed in the common x=v+a coordinate needed for valuation layers.
 
 Consequently the exact parity of the full square-ray divisor-shell sum is
 $$
@@ -82,6 +85,38 @@ C_a(T;L_1,U_1)+C_a(T;L_2,U_2)+C_a(T;L_3,U_3)
 \right)\pmod2.
 $$
 The three intervals are disjoint shell branches, so this is an exact decomposition, not an approximation or sampling scheme.
+
+## Exact 2-adic layer refinement
+
+The common coordinate x also refines every interval count by the layer j=nu_2(x)-1. Write a root representative as x=s+2at, with s in R_a(T). For j>=0, the condition nu_2(x)=j+1 is equivalent to
+$$
+x\equiv2^{j+1}\pmod{2^{j+2}},
+$$
+or, after substituting x=s+2at and dividing by 2,
+$$
+at\equiv2^j-s/2\pmod{2^{j+1}}.
+$$
+Because a is odd, there is a unique t_j modulo 2^{j+1}. Thus the intersection of the root class and the j-th layer is one arithmetic progression
+$$
+x\equiv r_{a,s,j}\pmod{P_{a,j}},
+\qquad
+P_{a,j}=2a\,2^{j+1}=a2^{j+2},
+$$
+where
+$$
+t_j=(2^j-s/2)a^{-1}\pmod{2^{j+1}},
+\qquad
+r_{a,s,j}=s+2at_j\pmod{P_{a,j}}.
+$$
+Its exact interval count is the same floor-difference formula with residue r and period P. In the range 0<x<2T, the nonboundary layers are j=0,...,k-2; the only point with nu_2(x)=k is x=T and is counted separately. Therefore every one of the three shell intervals has an exact layer-by-layer CRT count, with no search over x.
+
+The valuation relation from the fixed-divisor note,
+$$
+4a d_0=x^2-T^2,\qquad d_0=(a-b+2v)/4,
+$$
+then gives nu_2(d0)=2j for every nonboundary layer j=nu_2(x)-1. This identifies the layer index in the root-interval representation with the quarter-cone valuation coordinate.
+
+**Important scope distinction:** this is a layer decomposition of the three root-interval shell counts. It is not, without a further bijection, the same object as Agent141's Euclidean quotient-run layer count. The shell-by-shell layer parities need not vanish: the exact regression below gives first/second shell profiles [0,1,1]/[0,0,1] at k=3 and [1,1,0,1]/[0,0,0,0] at k=4. Thus Agent141's evenness theorem for its higher quotient-run layers cannot simply be imported as a termwise cancellation theorem for these shell layers.
 
 ## Complexity
 
@@ -99,8 +134,8 @@ $$
 $$
 For the four even-exponent entries that form the square-ray part of an original eight-consecutive-B_m window, the computed four-entry window parities for k=2,...,22 are 0,1,1,1,1,1,1,0,1,1,0,0,1,1,0,1,1,1,0,1,0; nonzero starts are k=3,4,5,6,7,8,10,11,14,15,17,18,19,21. These are finite exact computations only; they neither establish nor refute eventual cancellation.
 
-The push-only workflow agent9-overpartition-root-interval.yml on ci/agent9 compiles and runs the evaluator through k=25. The code and interval derivation are reproducible; no Lean formalization of the CRT enumeration is claimed.
+The push-only workflow agent9-overpartition-root-interval.yml on ci/agent9 compiles and runs the evaluator through k=25. The new [2-adic layer regression](../sims/square_ray_2adic_layers_agent9.py) checks 24,570 interval/layer comparisons through k=13 and compares every layer of both shell branches against direct enumeration of the original shell predicates. Its push-triggered workflow is agent9-square-ray-layers.yml. These are exact finite checks; no infinite-tail inference is made.
 
 ## Remaining mathematical obligation
 
-After canceling the common boundary x=T for every odd a with 3a<=2T, all remaining S2 terms have a^2>2T-1; the remaining first-shell roots can still occur at growing a. The algorithm evaluates the full square-ray sequence efficiently but supplies no asymptotic control of these moving tails. The finite nonzero windows do not prove infinitely many failures, and the finite zero windows do not prove eventual cancellation. A complete resolution still requires a proof or disproof of the original eventual eight-term condition.
+After canceling the common boundary x=T for every odd a with 3a<=2T, all remaining S2 terms have a^2>2T-1; the remaining first-shell roots can still occur at growing a. The algorithm evaluates the full square-ray sequence efficiently and now resolves it into exact 2-adic layers, but supplies no asymptotic control of these moving tails. The finite nonzero windows do not prove infinitely many failures, and the finite zero windows do not prove eventual cancellation. A complete resolution still requires a proof or disproof of the original eventual eight-term condition.
