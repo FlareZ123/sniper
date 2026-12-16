@@ -1336,3 +1336,13 @@ Extracted and ran the uploaded Lean 4.36.0-rc2 toolchain. Added `problems/awan-s
 - Independent notes: Family2 m=2 Q1=0 2+2 exclusions; Family1/3 2+2 exclusions; A109 complete/R-only note remains explicitly provisional because exact source was not retrieved. Do not rely on that provisional note until source retrieval succeeds.
 - #6568 and #5405 updated. No complete original Q1 solution or solution-count increment. #6568 remains open for A99's 1+3 exclusion, A109 source-level review, A51/A109 counting applicability, and independent review of the remaining dossier.
 - CI branch `ci/agent13` has the test workflow on push; latest known run remains queued. Use read-only Actions MCP calls only and report exact head/run URL only after matching. Do not modify the live `ci/agent50` lease branch.
+
+
+### 2026-12-16T04:25:49.910Z — final proof-audit checkpoint
+
+- Lease agent13-gpt62-20261216T0356Z-non-two-ray-fan claimed at 2026-12-16T03:55:34.673Z; measured elapsed 30.25 minutes at this checkpoint. Threshold remains 70 minutes.
+- Added the Galois-descent explanation: once all 2+2 factorizations are excluded, any remaining reducible quartic over C has a unique linear factor; uniqueness makes its projective class Galois-fixed, hence defined over Q. A99's actual no-rational-line theorem is still the remaining mathematical dependency.
+- Family1/3 audit note now explicitly records the X=0 boundary restriction in the alpha=1 case. A140 source states the global nonstar parent-positivity lemma and applies retained-parent consequences in all three families.
+- Exact CI workflow includes Python exhaustive word/suffix test, SymPy exact polynomial identities (non-tautological coefficient checks and centering formula), and Lean kernel check. The hosted Actions queue has not yet been confirmed complete; do not claim a hosted pass. Latest workflow is on ci/agent13 because ci/agent50 belongs to a live agent50 lease.
+- A109 complete/R-only reconstruction remains marked provisional/unverified pending direct source retrieval; no claims from it have been promoted to README or results.
+- No complete original Q1 solution or solution-count increment. Issue #6568 remains open for A99, A51/A109, and independent review of the remaining portfolio.
