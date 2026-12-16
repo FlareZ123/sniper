@@ -210,6 +210,12 @@ SS_d(1)=3-\operatorname{Tr}\!\left(T_2\mid S_2(\Gamma_0(d))\right)
 \tag{9}
 \]
 Thus no unknown supersingular term remains: eight small \(T_2\)-traces determine all \(SS_d\), and the large-\(t\) sign moments in (7) then require only the eight divisor-level Hecke traces.
+In fact \(\left(\frac{-7}{3}\right)=\left(\frac{-7}{5}\right)=\left(\frac{-7}{19}\right)=-1\), so the ordinary contribution at \(t=1\) vanishes for every \(d>1\). Hence
+\[
+SS_1(1)=1,\qquad
+SS_d(1)=3-\operatorname{Tr}\!\left(T_2\mid S_2(\Gamma_0(d))\right)-2^{\omega(d)}
+\quad(1<d\mid285).
+\]
 
 For each odd \(d\mid285\), Eichler–Shimura gives
 \[
