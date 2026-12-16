@@ -32,10 +32,33 @@
 
 5. **Low frequency.** Almost surely, continuity of grad G on the compact closure of D gives uniform convergence grad G(lambda x)->grad G(0). The scalar grad G(0) dot v-m is a nondegenerate normal (variance |v|^2), hence is almost surely nonzero. For all sufficiently small lambda the directional derivative of H_lambda(x)-m<x,v> has one strict sign throughout the convex domain, so every graph point is visible. Bounded convergence yields E[Q_lambda]->1.
 
+## Quantitative blocker bound
+
+The manuscript only needs positivity of p=P(X1>m, X2<2m), but the covariance matrix also gives an explicit lower bound. Let
+
+```
+Delta = beta(4 alpha-beta)
+T = 2(alpha+beta)
+B2 = (|m|+2)^2 + (2|m|+2)^2.
+```
+
+The two eigenvalues of the covariance matrix are positive, its largest eigenvalue is at most its trace T, and its smallest eigenvalue is at least Delta/T (because their product is Delta). Every point z in the unit-area rectangle [m+1,m+2] x [2m-2,2m-1] has squared norm at most B2. The bivariate Gaussian density throughout that rectangle is therefore at least
+
+```
+(1/(2*pi*T)) * exp(-B2*T/(2*Delta)).
+```
+
+Consequently
+
+```
+p_(n,v,m) >= exp(-B2*(alpha+beta)/Delta) / (4*pi*(alpha+beta)) > 0.
+```
+
+This bound is generally conservative, but makes the positive blocker probability quantitatively explicit in the two increment variances.
+
 ## Scope and caveats
 
 - The argument proves the fixed-(v,m) companion theorem as stated; it does not assert one common field/event bound uniform over all directions.
-- The probability p_(n,v,m) is strictly positive but is not given as an explicit numerical lower bound. This is not a gap in the strict inequality.
 - The multiparameter ergodic theorem and the Gaussian mixing implication are invoked as standard theorems, not formalized by the companion's Lean scalar file.
 - The proof is independent of the unavailable Agent 150 branch mentioned in Issue #6765. It does not review that branch or resolve external novelty/priority.
 
