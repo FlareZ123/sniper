@@ -168,7 +168,7 @@ At low frequency the same derivative-sign argument gives (\mathbb E Q_\lambda(1,
 
 ## References for the ergodic input
 
-- S. Eswarathasan and I. Wigman, *Direction distribution for nodal components of random band-limited functions*, Theorems 5.1–5.2. Theorem 5.1 states the no-atoms Gaussian ergodicity criterion (Grenander–Fomin–Maruyama); Theorem 5.2 states Wiener’s pointwise ergodic theorem for measurable \(\mathbb R^n\)-translation actions and integrable observables. [Author-accepted manuscript](https://kclpure.kcl.ac.uk/ws/portalfiles/portal/125995414/count_tangent_comps_v47a.pdf), especially pp. 18–19.
+- S. Eswarathasan and I. Wigman, *Direction distribution for nodal components of random band-limited functions on surfaces*, Theorems 5.1–5.2. Theorem 5.1 states the no-atoms Gaussian ergodicity criterion (Grenander–Fomin–Maruyama); Theorem 5.2 states Wiener’s pointwise ergodic theorem for measurable \(\mathbb R^n\)-translation actions and integrable observables. [Author-accepted manuscript](https://kclpure.kcl.ac.uk/ws/portalfiles/portal/125995414/count_tangent_comps_v47a.pdf), especially pp. 18–19.
 
 ## Singular-spectrum example: isotropic monochromatic Gaussian waves
 
