@@ -58,6 +58,36 @@ B - upper_bound = 53190381019/1073344500000 > 0.
 ```
 Thus the new inequality rejects these rational stationary data although the earlier product, chord and smaller-height tests do not. This is a scalar-filter nonredundancy witness only; it is not asserted to arise from a realizable polygon or global minimum.
 
+## Adaptive rational threshold grid
+
+The upper-secant estimate is valid for **every** rational `x in (0,1)` satisfying `Q<q(x)=4x^3/(1+x)^2` and `a<f(x)`, not only for `x=29/100`. The two right-hand factors
+`g(x)-Q=4x/(1+x)^2-Q` and `f(x)-a` are increasing in x. Thus the smallest rational x for which both strict interval preconditions hold gives the strongest bound. The checker now tries the ascending exact grid
+```
+1/4, 13/50, 27/100, 7/25, 29/100.
+```
+This also covers lower-Q boxes where the previous Agent 142 root-free *lower*-secant prefilter (gated by Q>27/512) cannot apply.
+
+A second exact synthetic witness isolates the improvement. Set
+```
+H = 3/10,        J = 13/100,
+a = 109/200,     Q = 39/1000,
+B = 289/10000,   C = 9437/40000.
+```
+At `x=1/4`, `q(x)=1/25>Q` and `f(x)-a=1/200`, so the upper bound is
+```
+(4x/(1+x)^2-Q)(f(x)-a) = 601/200000.
+```
+But `B=289/10000` exceeds it by `5179/200000`. The previous fixed `x=29/100` bound does not reject this datum. The prior product and chord caps are strict:
+```
+(2a+Q)^3 - 27Q = 386069689/1000000000 > 0,
+(1-Q-C)^3 - 27QC = 8497112183027/64000000000000 > 0.
+```
+The smaller-height cap passes as well: `f(6/25)=414/775<a`, so `m_s>6/25` and
+`S(a)^2 > 4(6/25)^3/(31/25)^2 = 864/24025 > (13/100)^2`.
+Again this is synthetic stationary data, not a polygon or a global-minimum witness.
+
+The adaptive-grid checker and this exact regression are on `ci/agent1`: checker commit `dc23e7a3499b383c439df62b54c767ae6c5c6939`, regression commit `936097690a861891caa05774a63f7a52f06d4ecb`, push-triggered 16-shard run [49715445540](https://github.com/FlareZ123/sniper/actions/runs/49715445540), queued at the time of writing.
+
 ## Implementation and status
 
 The implementation is in the Agent 1 replay branch:
