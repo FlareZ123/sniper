@@ -1,0 +1,59 @@
+name: P47 exact top-slack and terminal-drop verification
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/stirling-lucky-polynomials/sims/check_top_slack143.py'
+      - 'problems/stirling-lucky-polynomials/sims/P47ReverseHistory143.lean'
+      - 'problems/stirling-lucky-polynomials/sims/TopSlack143.lean'
+      - '.github/workflows/p47-top-slack-agent12.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-combinatorics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/stirling-lucky-polynomials/sims/check_top_slack143.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Reproduce ballot law, exact tail, terminal drop, and curvature obstruction
+        run: python3 problems/stirling-lucky-polynomials/sims/check_top_slack143.py
+
+  lean-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/stirling-lucky-polynomials/sims/P47ReverseHistory143.lean
+            problems/stirling-lucky-polynomials/sims/TopSlack143.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check exact reverse-history recurrence and rational arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DmaxRecDepth=8192 -DwarningAsError=true problems/stirling-lucky-polynomials/sims/P47ReverseHistory143.lean
+          lean --trust=0 -DwarningAsError=true problems/stirling-lucky-polynomials/sims/TopSlack143.lean
