@@ -6,6 +6,9 @@
 - Full mapping and limitations: problems/affine-partition-singletons/workplace/projective-rechart-lean-agent20.md. No A8/A5/A74/A70 component proof or full mass204 exclusion is claimed; no original solution count changes. Next step is to formalize the concrete finite PG(3,17) incidence counts and the rechart decomposition, then add pinned CI.
 - Local command: /tmp/lean/lean-4.36.0-rc2-linux/bin/lean /tmp/lean/ProjectiveRechartAgent20.lean. It compiled cleanly after replacing Finset with List because the supplied core distribution has no Mathlib.
 
+- Follow-up formalization: pairIncidenceSum_formula, line_pair_collision_formula, and dual_collision_from_pair_incidence derive the 306D+M(M-1) line-collision formula and primal/dual D equality once the actual PG(3,17) line sum is identified with the explicit 307-diagonal/one-off-diagonal recurrence. The only remaining incidence proof is this identification plus RechartLineDecomposition.
+- Latest CI checkpoint: run 49874855816 (https://github.com/FlareZ123/sniper/actions/runs/49874855816), head cf78039e3a4ebb7baa3c5829ef6629cc92eec650, status queued, conclusion pending; branch head cf78039e3a4ebb7baa3c5829ef6629cc92eec650. Failed jobs: none reported.
+
 ---
 
 ## 2026-12-16 — arbitrary-real-interval compact-slope extension
