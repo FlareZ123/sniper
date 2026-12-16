@@ -64,8 +64,8 @@ theorem k16_local_factor_patterns
     (q M t : Nat)
     (hLocal : 16 = q + 2 * M)
     (hSimpleAway : 15 - q = 3 * t)
-    (hFlex : q <= 11) :
-    (q = 0 /\ M = 8) \/ (q = 6 /\ M = 5) := by
+    (hFlex : q <= 5) :
+    q = 0 /\ M = 8 := by
   omega
 
 /-- Since off-point repeated support has degree divisible by three, its
