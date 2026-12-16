@@ -50,6 +50,13 @@ def selftest() -> None:
                 cases+=2
     assert "for (int a=1; a<256; ++a)" in patcher.FULL_CODE_CUT
     assert "auto add_or_and" in patcher.FULL_CODE_CUT
+    assert "if (x == -1 && y == -1) return 0;" in patcher.FULL_CODE_CUT
+    for x in (0,1):
+        for y in (0,1):
+            sx = -1 if x else 0
+            sy = -1 if y else 0
+            xor = 0 if sx == sy else -1
+            assert (xor == -1) == bool(x ^ y)
     assert "if (ge2) s.clause({-ge2, ge3});" in patcher.FULL_CODE_CUT
     print(f"PASS: {cases} full 8-bit row-space matrices; all 255 forms avoid weight two; cardinality counter exhaustive through 10 inputs")
 
