@@ -173,7 +173,7 @@ def check_inert_prime_pinning(limit=80):
             for a, b in pairs:
                 assert a in candidates or b in candidates
             assert len(pairs) <= len(candidates)
-            if p > (2*h + 5) / 3:
+            if 3*p > 2*h + 5:
                 assert len(candidates) <= 1
             if p > 2*h + 5:
                 assert not pairs
