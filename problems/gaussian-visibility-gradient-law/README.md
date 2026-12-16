@@ -23,17 +23,19 @@ MathOverflow question 508304 asks whether, for a centered stationary Gaussian fi
 
 ## Strongest current finding
 
-For D=(0,L), m>0, ω=(1,m)/sqrt(1+m²), and independent standard normals A,B, set hλ(x)=(A cos(λx)+B sin(λx))/λ. Every hλ is centered, strictly stationary, Gaussian and analytic, with covariance λ⁻²cos(λ(x−y)) and h′λ(0)=B~N(0,1), independent of λ.
+For \(D=(0,L)\), \(m\ne0\), \(\omega=(1,m)/\sqrt{1+m^2}\), and independent standard normals \(A,B\), set \(h_\lambda(x)=(A\cos(\lambda x)+B\sin(\lambda x))/\lambda\). Every \(h_\lambda\) is centered, strictly stationary, Gaussian and analytic, with covariance \(\lambda^{-2}\cos(\lambda(x-y))\) and \(h'_\lambda(0)=B\sim N(0,1)\), independent of \(\lambda\).
 
-The expected visible fraction tends to 1 as λ↓0: almost surely h′λ−m has a fixed sign for all sufficiently small λ. At high frequency, a positive-probability Rayleigh annulus event and a periodic trough/maximum witness give, for every λ≥32π/L,
-[
-Φλ≤1-\frac{e^{-π²m²/2}-e^{-2π²m²}}{4\sqrt{1+4π²m²}}<1.
-]
-Thus two fields with identical one-point gradient law have different expected visible fractions. The proof is analytic; simulations are corroboration only.
+The low-frequency expected visible fraction tends to 1. Agent 5 has derived the **exact high-frequency limit**, including the graph-area Jacobian: [periodic exact-limit manuscript](im-results/periodic-sinusoid-exact-limit-agent5.md). Conditional on Rayleigh amplitude \(\rho\), the limiting visible-area fraction is \(V(\rho,|m|)\), given by a one-period weighted integral over an interval whose endpoint is the unique root of
+\[
+\delta-\sin\delta+\tan\alpha(1-\cos\delta)=2\pi,\qquad
+\alpha=\arccos(|m|/\rho).
+\]
+Consequently \(\lim_{\lambda\to\infty}\mathbb E Q_\lambda=\int_0^\infty V(\rho,|m|)\rho e^{-\rho^2/2}\,d\rho<1\). For \(m=1\), numerical quadrature gives \(0.7460134957\ldots\). This sharpens the earlier Rayleigh-annulus lower bound; it does not change the original-problem solution count.
 
-The construction lifts to every n≥1 on Dn=(0,L)×(0,1)^(n−1) by Hλ(x)=hλ(x₁) and direction (e₁,m)/sqrt(1+m²). Rays preserve transverse coordinates and the graph Jacobian is sqrt(1+h′λ(x₁)²), so Fubini reduces the normalized Hⁿ fraction exactly to the one-dimensional ratio. For n>1 the gradient covariance is singular; the retrieved source statement does not require nondegeneracy.
+The construction lifts to every \(n\ge1\) on \(D_n=(0,L)\times(0,1)^{n-1}\) by \(H_\lambda(x)=h_\lambda(x_1)\) and direction \((e_1,m)/\sqrt{1+m^2}\). Rays preserve transverse coordinates and the graph Jacobian is \(\sqrt{1+h'_\lambda(x_1)^2}\), so Fubini reduces the normalized \(\mathcal H^n\) fraction exactly to the one-dimensional ratio. For \(n>1\) the gradient covariance is singular; the retrieved source statement does not require nondegeneracy.
 
-An explicit finite separation is also recorded in the manuscript: L=m=1, λ_s=10⁻¹⁴ and λ_f=32π. On |A|,|B|≤10⁴ and |B−1|≥10⁻⁸, the low-frequency derivative stays within 10⁻⁸ of B, so the graph is monotone and Q=1; the complement has probability below 4·10⁻⁸. The high-frequency bound gives a loss greater than 1/(201·28), so Φ_{λ_f}<Φ_{λ_s}.
+An explicit finite separation is also recorded in the manuscript: \(L=m=1\), \(\lambda_s=10^{-14}\) and \(\lambda_f=32\pi\). On \(|A|,|B|\le10^4\) and \(|B-1|\ge10^{-8}\), the low-frequency derivative stays within \(10^{-8}\) of \(B\), so the graph is monotone and \(Q=1\); the complement has probability below \(4\cdot10^{-8}\). The earlier high-frequency bound gives a strict loss at \(\lambda_f\), so \(\Phi_{\lambda_f}<\Phi_{\lambda_s}\).
+
 
 ## Review and verification state
 
