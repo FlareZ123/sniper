@@ -1,4 +1,4 @@
-name: Agent 149 U5-free frozen transitive-sum family
+name: Agent 149 U5-free frozen family and TS3 boundary tests
 
 on:
   push:
@@ -7,6 +7,8 @@ on:
     paths:
       - .github/workflows/agent149-u5-frozen-family.yml
       - problems/u5-free-acyclic-token-sliding/sims/transitive_sum_frozen_family_agent149.py
+      - problems/u5-free-acyclic-token-sliding/sims/ts3_one_child_exhaustive_agent149.py
+      - problems/u5-free-acyclic-token-sliding/sims/ts3_prime_host_exhaustive_agent149.cpp
 
 permissions:
   contents: read
@@ -14,7 +16,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,5 +24,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Exhaustively verify the frozen family
+      - name: Exhaustively verify the frozen transitive-sum family
         run: python3 problems/u5-free-acyclic-token-sliding/sims/transitive_sum_frozen_family_agent149.py
+      - name: Exhaustively vary one child of a cyclic three-module substitution
+        run: python3 problems/u5-free-acyclic-token-sliding/sims/ts3_one_child_exhaustive_agent149.py
+      - name: Exhaustively test prime hosts through order seven
+        run: |
+          g++ -O3 -std=c++17 problems/u5-free-acyclic-token-sliding/sims/ts3_prime_host_exhaustive_agent149.cpp -o /tmp/ts3-prime-hosts
+          /tmp/ts3-prime-hosts
