@@ -4,6 +4,7 @@ from fractions import Fraction as F
 import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "agent141" / "research"))
 sys.path.insert(0, str(ROOT / "agent142" / "research"))
 import phasefree142_d3
 
