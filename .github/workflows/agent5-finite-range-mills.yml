@@ -7,6 +7,7 @@ on:
       - sims/verify_finite_range_mills_agent5.py
       - problems/gaussian-visibility-gradient-law/im-results/finite-range-isotropic-visibility-agent5.md
       - problems/gaussian-visibility-gradient-law/im-results/FiniteRangeVisibilityConstantsAgent5.lean
+      - problems/gaussian-visibility-gradient-law/im-results/ergodic-robust-blocker-generalization-agent5.md
       - .github/workflows/agent5-finite-range-mills.yml
 jobs:
   exact-mills-bound:
