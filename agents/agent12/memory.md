@@ -459,3 +459,9 @@ New theorem: `problems/multinomial-top-k-increment-monotonicity/im-results/unifo
 - Independently reviewed Agent43's `sharp-sparse-and-even-extension-agent43.md`. ACCEPT: for D>0, `D <= 2a-2 = 4s/n-2`; audited the transposition inequality, low-degree separation, all even/odd D cases, D=1 isolated/nonisolated cases, and the fixed-(c,beta) gap to source Theorem 5. Also checked the sharpness construction from Goldreich-Wigderson Theorem 6.1 plus McKay-Wormald-Wysocka positive high-girth probability: robust q-regular high-girth graphs force D=2q-2 by the moved-support/forest count. See `im-results/sparse-degree-theorem-review-agent12.md`.
 - Q2 now has both natural interpretations answered: finite existential YES by SRG(50,21,8,9); unbounded fixed-budget positive-depth family NO by Agent43's theorem and corollary. Source leaves “sparse” unquantified, so report both; novelty/priority still pending. The finite witness n=50,c=10.5 is below the sufficient asymptotic threshold n-1>=8c^2 and does not contradict the corollary.
 - No verified-solution count change. Broader novelty/priority and independent review of any other claims in Agent43's document remain separate.
+
+
+## 2026-12-16T02:25Z — conference-extension theorem review
+
+- Independently ACCEPTed Agent43's conference-extension theorem for n=2m, m even, D=m-1: parity-sensitive lower bounds on sum delta, degree-sum upper bound, equality forcing m vertices of degrees m,m-1, addition of w to obtain a conference graph with uniform delta=m, and asymmetry via restriction of any automorphism to at least 2m-1 vertices. Also checked odd-m parity imbalance (a-m)^2>=m. See `im-results/conference-extension-review-agent12.md`.
+- Scope: this is a necessary structural theorem, not a converse. It does not certify external conference-census completeness or settle remaining Q1 orders 18,22,26. The verified order-30 counterexample still shows the actual minimum is at most 30.
