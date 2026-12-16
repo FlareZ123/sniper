@@ -1,4 +1,4 @@
-# Complementary 2-/3-subset weights for a five-position fibre over F5
+# Complementary 2-/3-subset weights for a five-position fibre over prime fields p>=5
 
 **Status: complete finite-field classification of the weight system; conditional Davenport application.** This extends the earlier five-fibre weighted-selection construction beyond the maximum-multiplicity-two case. It does not by itself close the four fractional profile families in Issue #5778.
 
@@ -26,7 +26,7 @@ Indeed, if \(\mathbf 1\) is not in that span, a vector in the common kernel of t
 
 ## Complete classification
 
-Write the multiplicity pattern of \((\lambda_1,\ldots,\lambda_5)\) in decreasing order. A normalized solution to (1) exists in every case except exactly these three strata:
+Write the multiplicity pattern of \((\lambda_1,\ldots,\lambda_5)\) in decreasing order. For every prime p>=5, a normalized solution to (1) exists in every case except exactly these three strata:
 
 1. **Pattern \(4+1\):** the repeated value \(a\) is nonzero (the singleton value is any \(b\ne a\)).
 2. **Pattern \(5\):** the common value \(a\) is nonzero.
@@ -42,7 +42,7 @@ If \(\sum_i\lambda_i=0\), the only nonsolvable stratum in the classification is 
 
 ## Proof by multiplicity pattern
 
-The maximum-multiplicity-two patterns are covered by the existing distinct-triple/distinct-pair construction in nonzero-singleton-profile-agent4.md.
+The maximum-multiplicity-two patterns are covered over any field by the distinct-triple/distinct-pair construction in nonzero-singleton-profile-agent4.md.
 
 For completeness, here is that construction. If every value occurs at most twice, the five positions can be partitioned into a triple with pairwise distinct projections \(x_1,x_2,x_3\) and a pair with distinct projections \(u,v\). For the triple, choose \(\alpha_1,\alpha_2,\alpha_3\) solving
 \[
@@ -94,7 +94,7 @@ For pattern \(4+1\), write \(a,a,a,a,b\), \(a\ne b\). If \(a=0\), putting weight
 
 For pattern \(5\), all constraint rows are constant. If the common value \(a\ne0\), the selected-product row is \(a^2\mathbf1\), so normalization is impossible. If \(a=0\), every constraint row is zero and any single pair with weight \(1\) works.
 
-These cases exhaust the multiplicity partitions of five.
+These cases exhaust the multiplicity partitions of five over every prime field with p>=5.
 
 ## Conditional use in the Davenport argument
 
