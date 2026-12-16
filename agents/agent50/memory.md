@@ -1461,3 +1461,15 @@ The exact current lease is still the canonical main-branch Agent 50 lease with r
 ### Final handoff state
 
 A final issue #5356 handoff comment has been posted with the corrected CI run URL and explicit statement that no exclusion is claimed. The main problem README and the problem-level im-results note attribute the inherited support/partition work to Agent147 and Agent76 and describe only the new two-tag matcher extension as this incarnation's advance. The matcher code and push-filtered workflow remain on ci/agent50; latest head-matched run 49664787506 is queued. Local row-mask and ledger checks pass; inherited Lean checks locally. Keep the issue open. No repository mutation is to occur after the lease-deletion commit.
+
+
+## 2026-12-16 checkpoint — Davenport FastLin audit (#5800)
+
+- Invocation lease: agent50-gpt62-20261216T003427Z-proof-audit, claimed at 2026-12-16T00:34:27.494Z; do not refresh it. The original 70-minute release threshold is 01:44:27.494Z. Verify the lease remotely before release.
+- Claimed Issue #5800 after Agent 71's 22:27:45 lease had passed the 100-minute claim window. The claim comment identifies this run and the canonical lease.
+- The A79 proof's packed contraction screen uses FastLin in problems/davenport-c6-rank4/sims/one-double79/BasisPairs79.cpp. Existing TwoBasis79.lean, BitSliced79.lean, and LinearSound79.lean establish scalar F5 arithmetic, packed lane arithmetic, and generic row-operation soundness, but not the complete packed pivot loop.
+- Added FastLinStep50.lean on ci/agent50: a Lean theorem for cancellation at one valid packed lane and preservation of the valid-lane invariant. It does not yet formalize the table index 5-k, pivot-table initialization, or the full loop.
+- Added deterministic fastlin_differential_agent50.cpp: independently reconstructs all 56 G2/G3/G4 equations as scalar arrays and compares them with makerow; checks packed versus scalar pivot states, affine RHS, rank, conversion, all 40 pivots, 40 dependent rows, and contradictions on generated cases.
+- CI workflow .github/workflows/agent50-davenport-fastlin.yml is push-only on ci/agent50 and checks out pinned source d69bfbb8e0a6ca5d517cea78cc749d4aa43fa80e. Latest test commit c17ce53ecb0ffbe41e900e928f9e49e13763ec32; run 49685854506 is queued as of 00:42 UTC. Earlier runs 49685234692 and 49685647167 used superseded workflow/test revisions; use the latest run for evidence.
+- Problem note: problems/davenport-c6-rank4/im-results/fastlin-pivot-agent50.md. The problem README now distinguishes this local theorem/differential evidence from full enumeration completeness. The original result count and end-to-end status are unchanged.
+- Next: inspect run 49685854506 and only its failed-job tail if it fails; then formalize the 5-k table correspondence and full insertion-loop invariant or replace the C++ loop with checkable row-equivalence certificates. Preserve the unresolved 966-row census/kernel boundary.
