@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Deterministic checks of the scalar rare-signature budget inequalities.
 
+CI-triggered exact revision: the branch-push workflow is registered on main.
+
 This does not test the probabilistic independence or analytic hypotheses in
 rare-signature-conditioning-agent149.md.
 """
