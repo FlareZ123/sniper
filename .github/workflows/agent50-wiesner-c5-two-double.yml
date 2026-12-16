@@ -40,4 +40,4 @@ jobs:
       - name: Run exact matcher shard
         run: /tmp/c5-rank-match /tmp/census309.txt /tmp/c5-ledger.txt $(( ${{ matrix.shard }} * 12 )) $(( (${{ matrix.shard }} + 1) * 12 )) 2000000 > /tmp/c5-output.txt
       - name: Validate exact allocations and survivor witnesses
-        run: python3 problems/wiesner-medial-magma-matching/sims/agent50/verify_c5_two_double_output50.py /tmp/c5-output.txt ${{ matrix.shard }}
+        run: python3 problems/wiesner-medial-magma-matching/sims/agent50/verify_c5_two_double_output50.py /tmp/c5-output.txt ${{ matrix.shard }} /tmp/census309.txt
