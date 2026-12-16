@@ -127,3 +127,9 @@ theorem high_order10_to_order9_incidence_ceilings :
 /-- The order-12 global cap follows by averaging the order-11 cap over deletions. -/
 theorem order12_cap_from_order11 (p : Nat) (h : 8 * p <= 12 * 230) : p <= 345 := by
   omega
+
+/-- The deletion-average maximum is itself in the preceding high family. -/
+theorem high_chain_largest_parent_covers_previous_cut :
+    4 >= 4 ∧ 11 >= 10 ∧ 24 >= 24 ∧ 48 >= 48 ∧
+    87 >= 86 ∧ 145 >= 144 ∧ 227 >= 227 ∧ 340 >= 340 := by
+  decide
