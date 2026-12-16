@@ -137,6 +137,28 @@ Every simple component through \(p\) has \(m_i=1\) by the contact gap. Its degre
 \]
 to the local contact.
 
+### Rigidity of the common-hyperflex-line branch
+
+Suppose the forced repeated component is a line \(R\) with \(I_p(R,L_i)=I_p(R,L_j)=4\). On \(R\simeq\mathbf P^1\), both quartic restrictions have divisor \(4p\). The restricted syzygy therefore supplies a scalar \(\mu\in\mathbf C^\times\) such that
+\[
+ A_j|_R=\mu A_i|_R,\qquad L_i|_R=-\mu^3L_j|_R.
+\]
+Thus \(R\mid(A_j-\mu A_i)\) and \(R\mid(L_i+\mu^3L_j)\). Write \(L_i+\mu^3L_j=RC\), with \(C\) cubic. Since \(L_i,L_j\) meet only at \(p\) with multiplicity \(16\), while \(R\cdot L_i=4p\), restriction to \(L_i\) gives \(\operatorname{div}(C|_{L_i})=12p=\operatorname{div}(R^3|_{L_i})\). Hence \(C-cR^3\) vanishes on the quartic \(L_i\) for some scalar \(c\); its degree is three, so \(C=cR^3\). The scalar is nonzero because \(L_i,L_j\) are not proportional. Consequently
+\[
+                         L_i+\mu^3L_j=cR^4.             \tag{7}
+\]
+
+Now write \(A_j-\mu A_i=R^tB\) with \(R\nmid B\). Neither \(A_i\) nor \(L_j\) is divisible by \(R\): otherwise \(R\mid A_i,A_j\), contrary to pairwise coprimality, or \(R\mid L_j\), contrary to smoothness. Expanding with (7) gives
+\[
+ P_{ij}=cR^4A_i^3+
+ L_j\bigl(3\mu^2A_i^2R^tB+3\mu A_iR^{2t}B^2+R^{3t}B^3\bigr).
+\]
+In characteristic zero the leading coefficient of the parenthesis is nonzero modulo \(R\). If \(t<4\), it follows that \(v_R(P_{ij})=t\). If \(t\ge4\), then \(v_R(P_{ij})\ge4\), and the already established global multiplicity bound \(r=v_R(P_{ij})\le4\) forces \(r=4\). In either case, because \(r\ge2\), we obtain
+\[
+                         R^r\mid A_j-\mu A_i.
+\]
+Thus a multiplicity-\(r\) common-hyperflex line is accompanied by a septic-pencil member vanishing to order at least \(r\) along that line, while the quartic pencil contains \(R^4\). This is a conditional structural restriction, not an exclusion of the hyperflex branch.
+
 The partition budget also bounds the type of each repeated component. Since \(H_{2,s}\le2\), \(\sigma_s\ge13\), and \(25+H_{2,s}=\sigma_s+2D_s\), we have \(D_s\le7\). A repeated component of degree \(c\) and multiplicity \(r\) therefore satisfies
 \[
  (r-1)c\le7,\qquad (r-2)c\le2.
