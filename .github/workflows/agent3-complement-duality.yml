@@ -13,6 +13,7 @@ on:
       - 'problems/finite-induced-saturation-flip/sims/test_pair_deletion_neighborhood3.py'
       - 'problems/finite-induced-saturation-flip/sims/test_pair_deletion_odd_order3.cpp'
       - 'problems/finite-induced-saturation-flip/sims/test_rook_local_extension3.py'
+      - 'problems/finite-induced-saturation-flip/sims/classify_rook_degree9.cpp'
       - '.github/workflows/agent3-complement-duality.yml'
 
 permissions:
@@ -38,3 +39,5 @@ jobs:
         run: g++ -O3 -std=c++17 problems/finite-induced-saturation-flip/sims/test_pair_deletion_odd_order3.cpp -o /tmp/pair-deletion-odd && /tmp/pair-deletion-odd
       - name: Exhaustively classify the rook-graph local extension
         run: python3 problems/finite-induced-saturation-flip/sims/test_rook_local_extension3.py
+      - name: Exhaustively classify degree-9 rook local extensions
+        run: g++ -O3 -std=c++17 problems/finite-induced-saturation-flip/sims/classify_rook_degree9.cpp -o /tmp/rook-degree9 && /tmp/rook-degree9
