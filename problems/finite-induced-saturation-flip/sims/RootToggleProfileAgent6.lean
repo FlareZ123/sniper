@@ -42,4 +42,14 @@ theorem nonzero_plane_changes_two_masks
   unfold planeDot
   omega
 
+/-- Every row endpoint in the C_t root neighborhood has profile at least 2t. -/
+theorem low_profile_row_bound
+    (p_u q k t : Int)
+    (hq : q = 6 * t)
+    (hk0 : 0 <= k)
+    (hkmax : k <= 2 * t)
+    (hrow : p_u >= q - 2 * k) :
+    p_u >= 2 * t := by
+  omega
+
 end RootToggleProfileAgent6

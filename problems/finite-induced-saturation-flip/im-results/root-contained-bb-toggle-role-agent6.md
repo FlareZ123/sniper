@@ -44,6 +44,11 @@ Also p_u >= q-2k and p_v <= q-2.
 `|P_u intersect P_v| = p_u-q+2k`.
 For a tight row endpoint p_u=q-1 this is exactly 2k-1.
 
+**Low-profile corollary.** Since k <= 2t, every B endpoint represented by a target row has
+`p_u >= q-2k >= q-4t = 2t`.
+Thus a B vertex with profile size below 2t can only occupy the column shore in an x-containing B-B witness. If u and v both have profile size below 2t and uv is a nonedge, their addition witness has uv as an edge and therefore needs opposite shores; neither endpoint can be the row. Hence every such low-low nonedge addition witness must avoid x. In particular, this applies to empty-profile pairs in the pointed construction.
+
+
 ## Punctured-frame pitfall
 
 The root-addition witness for xv does provide a punctured frame T_v of q-1 S-columns, but it does not yield a 2t lower bound on |P_u intersect T_v|. In the one punctured binary plane, the two remaining independent mask forms can both evaluate to 1 on a nonzero row difference, giving zero selected adjacencies in that plane. The other 2t-1 full planes each contribute at least one, so the only universal lower bound is 2t-1. This is already implied by the direct row-distance count |P_u intersect T_v| = q-2k-epsilon, with epsilon in {0,1}, because q-2k-1 >= 2t-1 for k <= 2t. No additional frame restriction is claimed.
