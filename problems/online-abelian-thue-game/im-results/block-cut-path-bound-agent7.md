@@ -71,3 +71,8 @@ The terminal certificate combines this with the existing parity and matching bou
 ## Reproduction
 
 The branch workflow runs `scripts/test_agent7_abelian_seed_graph.sh`, which strict-checks the Lean file, runs the Python block-cut regression (including the C++ exact harness), and then searches for a q=7 depth-15 certificate at target 115 before falling back to target 116. The exact branch head and run must be matched before reporting a computational result.
+
+
+## Why the block-cut projection is simple
+
+Let T be the block-cut tree of the connected component, with one node for each block and one node for each articulation vertex. A simple path P in the original graph alternates through a sequence of block and articulation nodes in T. No articulation node can occur twice, since P is simple. Nor can P visit a block B twice: between two visits it would leave B through an articulation x and re-enter through an articulation y. If x=y, P repeats x. If x≠y, the intervening subpath outside B gives an x-y route in T avoiding B, while x-B-y is another route, contradicting that T is a tree. Thus the projected sequence is a simple path in T. This justifies using a single parent block at each articulation in the rooted dynamic program.
