@@ -12,6 +12,7 @@ Aldo Roberto Pessolano and Marco Ripà, [*Covering hypercubic grids by polygonal
 
 Independent checks completed in this repository:
 - sims/audit_external_witnesses.py verifies by exact integer/rational incidence that the published 22-link chain covers exactly 63/64 points (omitting only (3,0,1)) and that the 23-link chain covers all 64 points. It also checks nondegenerate links and pairwise distinct supporting lines.
+- sims/WitnessAudit.lean independently formalizes point-on-segment incidence over Int and kernel-checks, by decidable finite computation, the 22-link coverage count, its unique omitted point, and the 23-link full coverage. Local Lean 4.36.0-rc2 compilation passes.
 - sims/audit_transition_graph.cpp independently reconstructs all 4,032 oriented strong-segment states and the paper's 54,624 admissible directed transitions using exact integer incidence, ray-order, and private-point tests.
 
 These checks validate the explicit constructions and local transition table, **not** the finite lower-bound exclusions. The 632-root reduction and the finite predicates in Lemma 3.1 still require independent reconstruction from the companion technical note. No solution-count increment is justified yet.
