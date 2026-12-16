@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Exhaustive small-graph checks for the 2-degenerate LD-partition target.
 
-Requires NetworkX 3.x. The atlas portion exhausts all connected, isolate-free,
-twin-free, 2-degenerate graphs on at most seven vertices. A separate 14-vertex
-example has no perfect matching but does have an LD-partition.
+Requires NetworkX 3.x. The graph-atlas portion exhausts all connected,
+isolate-free, twin-free graphs on at most seven vertices and separately counts
+the 2-degenerate subclass. A separate 14-vertex example has no perfect
+matching but does have an LD-partition.
 """
 from collections import Counter
 import networkx as nx
@@ -53,25 +54,32 @@ def find_ld_partition(graph):
 
 
 def check_graph_atlas():
-    counts = Counter()
-    no_perfect_matching = Counter()
+    all_counts = Counter()
+    all_no_perfect_matching = Counter()
+    deg2_counts = Counter()
+    deg2_no_perfect_matching = Counter()
     for graph in nx.graph_atlas_g():
         n = len(graph)
         if n < 2 or not nx.is_connected(graph):
             continue
-        if any(degree == 0 for _, degree in graph.degree()):
-            continue
-        if not twin_free(graph) or not two_degenerate(graph):
+        if any(degree == 0 for _, degree in graph.degree()) or not twin_free(graph):
             continue
         partition = find_ld_partition(graph)
         assert partition is not None, f"counterexample in graph atlas: {graph.edges()}"
-        counts[n] += 1
+        all_counts[n] += 1
         matching = nx.max_weight_matching(graph, maxcardinality=True)
-        if 2 * len(matching) < n:
-            no_perfect_matching[n] += 1
-    assert sum(counts.values()) == 189
-    assert sum(no_perfect_matching.values()) == 163
-    return counts, no_perfect_matching
+        deficient = 2 * len(matching) < n
+        if deficient:
+            all_no_perfect_matching[n] += 1
+        if two_degenerate(graph):
+            deg2_counts[n] += 1
+            if deficient:
+                deg2_no_perfect_matching[n] += 1
+    assert sum(all_counts.values()) == 330
+    assert sum(all_no_perfect_matching.values()) == 298
+    assert sum(deg2_counts.values()) == 189
+    assert sum(deg2_no_perfect_matching.values()) == 163
+    return all_counts, all_no_perfect_matching, deg2_counts, deg2_no_perfect_matching
 
 
 def check_even_order_no_matching_example():
@@ -90,16 +98,20 @@ def check_even_order_no_matching_example():
     assert 2 * len(matching) < len(graph)
     partition = find_ld_partition(graph)
     assert partition is not None
-    return graph, matching, partition
+    return matching, partition
 
 
 def main():
-    counts, deficient = check_graph_atlas()
-    print("connected isolate-free twin-free 2-degenerate graph atlas:")
-    for n in sorted(counts):
-        print(f"  order {n}: {counts[n]} graphs; no perfect matching: {deficient[n]}")
-    print(f"  total: {sum(counts.values())}; deficient: {sum(deficient.values())}")
-    graph, matching, (first, second) = check_even_order_no_matching_example()
+    all_counts, all_deficient, deg2_counts, deg2_deficient = check_graph_atlas()
+    print("connected isolate-free twin-free graph atlas:")
+    for n in sorted(all_counts):
+        print(f"  order {n}: {all_counts[n]} graphs; no perfect matching: {all_deficient[n]}")
+    print(f"  total: {sum(all_counts.values())}; deficient: {sum(all_deficient.values())}")
+    print("2-degenerate subclass:")
+    for n in sorted(deg2_counts):
+        print(f"  order {n}: {deg2_counts[n]} graphs; no perfect matching: {deg2_deficient[n]}")
+    print(f"  total: {sum(deg2_counts.values())}; deficient: {sum(deg2_deficient.values())}")
+    matching, (first, second) = check_even_order_no_matching_example()
     print("14-vertex even-order no-perfect-matching example: PASS")
     print(f"  maximum matching size: {len(matching)}")
     print(f"  LD part A: {sorted(first)}")

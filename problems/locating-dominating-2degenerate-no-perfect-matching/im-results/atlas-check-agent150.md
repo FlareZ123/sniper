@@ -4,19 +4,19 @@
 **Date:** 2026-12-16  
 **Classification:** finite exhaustive computation and explicit example; not a theorem.
 
-The script `../sims/exhaustive_small_graphs_agent150.py` enumerates NetworkX's complete unlabeled graph atlas through order seven. It filters to connected, isolate-free, twin-free, 2-degenerate graphs, then tests all vertex bipartitions (up to complement symmetry) against the exact LD-set definition on each side.
+The script `../sims/exhaustive_small_graphs_agent150.py` enumerates NetworkX's complete unlabeled graph atlas through order seven. It filters to connected, isolate-free, twin-free graphs and checks every partition against the exact LD-set definition on each side.
 
-Results:
+Results for all eligible graphs:
 
 | Order | Eligible graphs | Without a perfect matching |
 |---:|---:|---:|
 | 4 | 1 | 0 |
 | 5 | 5 | 5 |
-| 6 | 25 | 0 |
-| 7 | 158 | 158 |
-| **Total** | **189** | **163** |
+| 6 | 31 | 0 |
+| 7 | 293 | 293 |
+| **Total** | **330** | **298** |
 
-All 189 have an LD-partition. The 163 deficient cases include every eligible order-5 and order-7 graph.
+All 330 have an LD-partition. The 2-degenerate subfamily consists of 189 graphs (1, 5, 25, 158 by order 4–7), all of which also have LD-partitions; 163 of those 189 have no perfect matching.
 
 The script also checks a connected even-order example formed by a hub (c), a leaf adjacent to (c), and two disjoint odd cycles (C_5,C_7), each joined to (c) at one cycle vertex. It is twin-free and 2-degenerate, has 14 vertices and maximum matching size 6, but does admit an LD-partition:
 - (A={c,A_0,A_2,B_0,B_2,B_4});
