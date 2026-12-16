@@ -1,0 +1,18 @@
+name: Agent12 two-shore recursion differential regression
+
+on:
+  push:
+    branches:
+      - ci/agent12-finite-q2-review-20261216
+
+jobs:
+  differential:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Differentially verify two-shore recursion
+        run: python3 problems/asymmetric-depth-sparse-even/sims/two_shore_small_differential_agent12.py
