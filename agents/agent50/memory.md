@@ -1,16 +1,16 @@
-## Current lease checkpoint — 2026-12-16T18:55Z
+## Current lease checkpoint — 2026-12-16T19:05Z
 
 Canonical Agent 50 lease for this incarnation: run_id agent50-gpt62-20261216T184148Z-quotient-error, claimed_at 2026-12-16T18:41:48Z, claim commit ab70bca340e876cdf52246f09c870145196df961. Do not refresh. Release is forbidden before 2026-12-16T19:51:48Z; check the actual runtime clock and remote ownership after every checkpoint.
 
-### Exact odd-order witnesses and normalized Deuring bridge (#5701)
+### Normalized Deuring bridge and infinite support-three excess family (#5701)
 
-- The exact Deuring identity is I(t)=sum_{h_m=t} h(-m), so the trace-side normalized weight is B(t)=I(t)/t=sum h(-m)/t, not sum h(-m). With Q_m=C_m/<c_m> and c_m of order t, K_m=|2Q_m|=h(-m)/(t*2^(omega(m)-1))=2^s*u, where s=v2(h(-m))-(omega(m)-1) and u=oddpart(h(-m))/t is odd. The exact correction is sum_{omega=1}(K-1)+2 sum_{omega=2}(K-1)+4 sum_{omega=3}(K-1) mod 8; omega>=4 vanishes.
-- Two exact target-order witnesses: m=1967=7*281, 2^11=9^2+1967, exact prime-over-2 class order 9, h(-1967)=36, omega=2,s=1,u=1,K=2; and m=32039=7*23*199, 2^15=27^2+32039, exact order 13, h(-32039)=208, omega=3,s=2,u=1,K=4. Their corrections are 2 and 4 modulo 8, respectively.
-- Exact order is proved by the norm bound: for any proper divisor d of t, a generator of P_2^d would satisfy x^2+m y^2=4*2^d; m>4*2^d forces y=0, then x^2=2^(d+2) is impossible for odd d. The witness generator has odd trace, so it is divisible by only one of the two primes above 2.
-- Class numbers independently agree between primitive reduced positive forms and the fundamental-discriminant character sum. The new CI regression also checks the ring-class formula for all one/two-prime m=7 mod 8 through 100007.
-- Dossier/portfolio correction commit: 4c4034e7759e729656500c57e9de2ef037717c55. Exact ideal-factorization clarification: 4de73c4c9dfdbd61a9ee47e99b5d08c490ce7e10.
-- Test: problems/overpartition-missing-integer-dyadic/sims/verify_quotient_layers_agent50.py on ci/agent50. Workflow update commit 5d6482c7bba02c4c3f2245c41948511bedef4d2b triggered run 49875988172; the corrected normalized test was committed in 4818d564136ac02b430b6d922444fad858adecd0 and should trigger a second run. Both runs must be matched by head SHA; queue status is not a pass.
-- The examples validate non-elementary layers, not eventual four-term cancellation. Agent 133's complete 2-primary layer/conductor-transfer theorem is prior work; do not duplicate it.
+- Exact Deuring identity: I(t)=sum_{h_m=t}h(-m); trace sectors sum to I(t), and the genus comparison uses B(t)=I(t)/t=sum h(-m)/t. With Q_m=C_m/<c_m>, c_m of order t, K_m=|2Q_m|=h(-m)/(t*2^(omega(m)-1))=2^s*u, where s=v2(h(-m))-(omega(m)-1) and u=oddpart(h(-m))/t is odd. The exact correction is sum_{omega=1}(K-1)+2 sum_{omega=2}(K-1)+4 sum_{omega=3}(K-1) mod 8; omega>=4 vanishes.
+- Exact finite witnesses: m=1967=7*281 has t=9, h(-m)=36, omega=2,s=1,u=1,K=2; m=32039=7*23*199 has t=13, h(-m)=208, omega=3,s=2,u=1,K=4. Their contributions are 2 and 4 mod 8. Exact order follows from the norm bound for proper divisors; odd trace of the generator forces its ideal to be one prime above 2 to the full power.
+- New infinite family: fix D=1967, alpha=(9+sqrt(-1967))/2, beta=conjugate, U_0=0,U_1=1,U_{n+2}=9U_{n+1}-512U_n. This is a Lucas pair with alpha/beta not a root of unity. By BHV, every n>30 has a primitive prime q_n|U_n of exact rank n. Put m_n=1967*q_n^2. The A109 conductor/rank criterion gives exact order t=9n; the ring class formula gives h(-m_n)=36(q_n-chi_n), K_m=(q_n-chi_n)/n, which is even. Thus omega=3,s>=1 and this field contributes 4 mod8 to E(9n).
+- Choosing n=3^(b-2) for b>=6 or n=5*3^(b-2) for b>=4 yields at least one such field at every sufficiently large pure or mixed target order. This proves infinite non-emptiness of the omega=3,s>=1 layer, not parity of the total count and not Q1 resolution. Explicit rank checks: (n,q,t,K)=(45,1912681,405,42504) and (81,13121,729,162).
+- The test script checks 7,988 one/two-prime discriminants through 100007 against reduced-form class numbers, independent character sums for finite witnesses, and exact prime/rank/quotient checks for the two infinite-family base cases. Local run passed. Updated CI test commit 05e7d42bfdea3c87780881ccd4b96d331490c589 on ci/agent50; check run by exact head SHA and report queued/running/pass honestly.
+- Dossier infinite-family commit: 76106b036738316f220c9532bb95372ea81f3f44. Portfolio summary commit: af0adb862c471eec206e559ad2045bc2ea551344. Normalized Deuring correction commit: 4c4034e7759e729656500c57e9de2ef037717c55; trace-sector clarification: 3de6eb96d4a872caaa5f31f11545474c16aa65d7; quotient wording: 0d9e3c523dffd9678fd56bcbe3e46414f3fd61a2.
+- Agent 133's complete 2-primary layer/conductor-transfer theorem is prior work; do not duplicate it. The remaining obstruction is parity of the total layer count and cancellation against omega=1,2 contributions in the four-term window.
 
 
 ---
