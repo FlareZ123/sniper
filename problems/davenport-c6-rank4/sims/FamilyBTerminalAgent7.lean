@@ -43,15 +43,19 @@ theorem familyB_terminal_no_atom
     have hz : fs.length = 0 := by
       simpa using congrArg List.length he
     omega
-  have hbin : ∀ x ∈ ps, (blockSumCRT x).1 = (fun _ => 0) := by
+  let pairs := ps.map blockSumCRT
+  have hlenPairs : pairs.length = 13 := by simp [pairs, hpslen]
+  have hbin : ∀ x ∈ pairs, x.1 = (fun _ => 0) := by
     intro x hx
-    exact (hpair x hx).2
-  have hdom : ∀ x ∈ ps, (blockSumCRT x).2 ∈ domain := by
+    obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hx
+    exact (hpair b hb).2
+  have hdom : ∀ x ∈ pairs, x.2 ∈ domain := by
     intro x hx
-    exact hdomain x (hpair x hx).1
-  exact terminal_exclusion ps (fs.map Prod.snd) domain
-    hcompressed hbin hys hpslen hdom
-    (hterminal ps (fs.map Prod.snd) hcompressed hbin hys hpslen hdom)
+    obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hx
+    exact hdomain b (hpair b hb).1
+  exact terminal_exclusion pairs (fs.map Prod.snd) domain
+    hcompressed hbin hys hlenPairs hdom
+    (hterminal pairs (fs.map Prod.snd) hcompressed hbin hys hlenPairs hdom)
 
 #print axioms familyB_terminal_no_atom
 
