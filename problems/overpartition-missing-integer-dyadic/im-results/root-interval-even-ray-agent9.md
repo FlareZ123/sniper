@@ -68,13 +68,13 @@ For the second shell with a>2v, put r=floor(sqrt(T^2-a^2)) and use x=v+a=2a-(a-v
 $$
 (2a-x)^2+a^2\le T^2<x^2+a^2,
 $$
-and the even x interval is
+and the even x interval is [L3,U3], where
 $$
-L_3=\left\lceil\!\left\lceil\max(a+1,r+1,2a-r)\right\rceil\!\right\rceil_{2},
-\qquad
-U_3=\left\lfloor\frac{3a}{2}\right\rfloor_{2},
+L_3=\\operatorname{ceilEven}(\\max(a+1,r+1,2a-r)),
+\\qquad
+U_3=\\operatorname{floorEven}(3a/2),
 $$
-where ceil/floor with subscript 2 mean least even integer at least the argument / greatest even integer at most the argument. Its contribution is C_a(T;L3,U3). This is the same shell previously counted in the z=a-v coordinate, now expressed in the common x=v+a coordinate needed for valuation layers.
+with ceilEven(y) the least even integer at least y and floorEven(y) the greatest even integer at most y. Its contribution is C_a(T;L3,U3). This is the same shell previously counted in the z=a-v coordinate, now expressed in the common x=v+a coordinate needed for valuation layers.
 
 Consequently the exact parity of the full square-ray divisor-shell sum is
 $$
