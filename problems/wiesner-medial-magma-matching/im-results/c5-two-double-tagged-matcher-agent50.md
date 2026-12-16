@@ -45,6 +45,28 @@ The independent Python checker at [verify_c5_two_double_input50.py](https://gith
 | 1456 | 3 | 44 | 63 | 63 |
 
 The corrected row-domain sizes are respectively 160, 144, 160, 181, 166, 178, 168, 160, 154, 180, 176, and 170. The output verifier checks these strict counts and, when supplied the census, independently reconstructs each PASS witness's 14-arc mask against all eight colour constraints and confirms its tag exactly matches the two-arc group at z.
+
+## Exact physical-row cover census (rank-free)
+
+To determine whether the corrected row rules alone eliminate the slice, an independent exact-cover DP partitions all 14 support arcs into 8–11 nonempty physical rows, uses each of the two double-group tags exactly once, and enforces the all-eight-colour incidence constraints. It branches on the least uncovered arc, so every unordered partition is counted once. The reproducible [row-cover census script](c5-two-double-row-cover-census-agent50.py) reads the canonical 1,479-support census.
+
+| Support index | 8 nonempty rows | 9 rows | 10 rows | 11 rows | Total |
+|---:|---:|---:|---:|---:|---:|
+| 1382 | 30,012 | 12,358 | 2,338 | 198 | 44,906 |
+| 1385 | 30,672 | 12,470 | 2,344 | 198 | 45,684 |
+| 1395 | 34,650 | 13,640 | 2,488 | 204 | 50,982 |
+| 1401 | 37,350 | 14,112 | 2,514 | 204 | 54,180 |
+| 1402 | 36,160 | 13,902 | 2,502 | 204 | 52,768 |
+| 1407 | 35,306 | 13,774 | 2,496 | 204 | 51,780 |
+| 1412 | 30,964 | 12,532 | 2,348 | 198 | 46,042 |
+| 1417 | 34,650 | 13,640 | 2,488 | 204 | 50,982 |
+| 1418 | 29,616 | 12,266 | 2,332 | 198 | 44,412 |
+| 1442 | 36,536 | 13,970 | 2,506 | 204 | 53,216 |
+| 1455 | 40,202 | 15,096 | 2,648 | 210 | 58,156 |
+| 1456 | 34,434 | 13,604 | 2,486 | 204 | 50,728 |
+
+There are exactly 603,836 such row partitions across the 12 supports. This is a negative but useful result: physical-row incidence and tag constraints alone do not exclude any support. The rank-state and pair-deficit constraints are essential; these counts are not rank witnesses or magma witnesses.
+
 ## Exact cost/deficit ledger
 
 For each support, the restored active-star baseline has F=1. The admissible restoration colours in this slice are the star colour w=0 and the three nonstar colours with e_w=2, namely w=5,6,7. The local-cost vector c and pair-deficit budget D satisfy sum_z c_z + D = 5.
