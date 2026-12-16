@@ -1,0 +1,38 @@
+name: Agent 5 triangular-spectrum visibility
+
+on:
+  push:
+    branches:
+      - ci/agent5
+    paths:
+      - problems/gaussian-visibility-gradient-law/sims/triangular_spectrum_agent5.py
+      - problems/gaussian-visibility-gradient-law/formal/TriangularSpectrum5.lean
+      - .github/workflows/agent5-triangular-spectrum.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-spectrum-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Check patch whitespace
+        run: git diff --check HEAD^ HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Replay exact triangular spectral moments and covariance
+        run: python problems/gaussian-visibility-gradient-law/sims/triangular_spectrum_agent5.py
+      - name: Install pinned Lean with elan
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Kernel-check exact triangular spectral arithmetic
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/gaussian-visibility-gradient-law/formal/TriangularSpectrum5.lean
+
+# Isolated push validation: only ci/agent5 triggers this workflow.
