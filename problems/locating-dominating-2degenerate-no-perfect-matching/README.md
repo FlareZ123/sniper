@@ -36,6 +36,12 @@ This is a restricted subproblem of the LD-partition question for arbitrary isola
 
 A partition (V(G)=Asqcup B) is an LD-partition exactly when the cut graph (G[A,B]) has no isolated vertices and no pair of false twins within either side. Indeed, the cross-neighbourhood of each vertex is precisely its locating signature against the opposite part; nonemptiness is exactly domination. Thus the task is to find a spanning cut whose bipartite crossing graph is twin-free and has minimum degree at least one. The original twin-free hypothesis on (G) alone does not ensure this for an arbitrary cut: internal edges may be what distinguish two vertices in (G), but those edges disappear from their cut signatures.
 
+Every maximum cut of an isolate-free graph is spanning: a vertex with no crossing neighbour could be flipped to increase the cut. However, maximum cut is not sufficient for location. The 5-vertex graph with edges
+[
+01,03,04,12,23,34
+]
+is connected, isolate-free, twin-free and 2-degenerate. Its only maximum cuts have size 5, namely ({0,2}mid{1,3,4}) and ({0,2,4}mid{1,3}); in the first cut, 1 and 3 have the same cross-neighbourhood ({0,2}), and in the second, 0 and 2 have the same cross-neighbourhood ({1,3}). Yet the smaller cut ({0,3}mid{1,2,4}) is an LD-partition. Thus a proof needs a tie-breaking or recolouring argument beyond maximum cut.
+
 ## Research objectives and promising route
 
 1. Search for a minimal counterexample, beginning with odd-order graphs and even-order graphs whose Gallai-Edmonds decomposition has positive deficiency.
