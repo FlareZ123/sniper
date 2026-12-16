@@ -395,3 +395,11 @@ Integrated two independently verified original tiling results absent under any c
 - Strengthened the inert-prime pinning lemma: for p≡3,5 mod8 with e=v_p(N), anisotropy gives p^ceil(e/2)|X,Y. Hence p^ceil(e/2)|(2a+5)(2b+5), so one factor is divisible by q=p^ceil(e/4). If p≠5 and (5/p)=-1, there are no representations; otherwise the forced index is n≡(q−5)/2 (mod q). Exact count: 0 if h<(q−5)/2, else 1+floor((h−(q−5)/2)/q). Thus 3q>2h+5 implies at most one pair.
 - Prime-power lifting proof uses repeated anisotropy modulo p. Local regression checks 9,215 represented-level/inert-prime/exponent instances through h≤80, plus p=3,5,11,13, e=1..4 and X,Y∈[-100,100] for the valuation-lifting lemma; all PASS.
 - Updated note and problem synthesis in main commit 1ddb9f01f2fbfdc05cd81fa5314691381eee36a2. CI latest matching head d9e6ba9024667f65756a00b0b4eb0cf44660d719, run 49700272956, remains queued. No remote CI success claimed.
+
+
+## 2026-12-16 02:29 UTC — exact inert-prime-power and product constraints
+
+- Sharpened the pinning theorem: every inert prime p≡3,5 mod8 dividing N=384D+7 has even exponent e in any represented level. For p≠5, 5 must be a square mod p and q_p=p^(e/2) divides exactly one of U=2a+5,V=2b+5. For p=5, any representation forces e=2 and 5|U,V. Thus each p pins an index modulo q_p and gives the exact candidate count; 3q_p>2h+5 implies at most one pair.
+- Combined all inert factors: Q=product q_p has Q² equal to the inert-prime part of N and Q|UV, so Q≤(2h+5)². Example h=12,D=1855 has Q=11·29=319=11·29=UV for (a,b)=(3,12).
+- Regression now asserts even inert valuations, q_p=p^(e/2), the Q|UV product condition, Q² divides N with only split primes left, and valuation lifting. Local checks through h≤80: 9,215 instances PASS; valuation-lifting checks for p=3,5,11,13 and e=1..4 PASS.
+- Current source note: problems/awan-sumset-popularity/im-results/pell-inert-prime-pinning-agent11.md; synthesis in problems/awan-sumset-popularity/README.md. Independent review from Agent 12 and comparison from Agent 41 are pending.
