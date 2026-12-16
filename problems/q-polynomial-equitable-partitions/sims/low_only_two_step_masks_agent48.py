@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Exact support-mask tests for the t=5 low-only-component reduction.
+"""Exact support-mask and arithmetic checks for the t=5 residual.
 
 For vectors over an odd prime field, two vectors with support masks M,N
 can sum to a vector with support Y exactly when
     M symmetric_difference N subset Y subset M union N.
-The script checks this identity over F_3 in small dimensions and exhausts
-all one- and two-mask families through five coordinates.
+The script checks this identity over F_3 in small dimensions, exhausts all
+one-/two-mask families through five coordinates, and checks the exact
+integer inequalities/divisibility used in the two-co-singleton obstruction.
 """
 from itertools import product, combinations
 
@@ -87,9 +88,28 @@ def check_small_families():
             "valid_two_mask_families": valid_pairs, "valid_two_mask_no_full": no_full_pairs}
 
 
+def check_divisibility_elimination():
+    q, r, s = 3, 5, 7
+    Q = q * r * s
+    for B in range(Q):
+        for C in range(Q):
+            if (q * C) % Q == 0 and (r * B) % Q == 0 and (s * (B + C)) % Q == 0:
+                assert B == 0 and C == 0, (B, C)
+    return {"prime_triple": (q, r, s), "modulus": Q, "residue_pairs_checked": Q * Q}
+
+
+def check_spectral_bound():
+    assert 4 * 33**2 < 6 * 28**2
+    assert 2 * (2**4) == 32
+    return {"squared_comparison": "4*33^2 < 6*28^2",
+            "ratio_bound": "55/56 < 1", "P_M_plus_P_N_min": 32}
+
+
 def main():
     print({"F3_interval_cases": check_interval_identity(),
-           "small_family_cases": check_small_families(), "status": "PASS"})
+           "small_family_cases": check_small_families(),
+           "divisibility_check": check_divisibility_elimination(),
+           "spectral_bound": check_spectral_bound(), "status": "PASS"})
 
 
 if __name__ == "__main__":

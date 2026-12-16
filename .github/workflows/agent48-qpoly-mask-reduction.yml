@@ -24,6 +24,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Pin exact support-mask regression
-        run: test "$(git hash-object problems/q-polynomial-equitable-partitions/sims/low_only_two_step_masks_agent48.py)" = "a8f34fe3df28f5b59c6610d6c3f7e8b8973bc253"
+        run: test "$(git hash-object problems/q-polynomial-equitable-partitions/sims/low_only_two_step_masks_agent48.py)" = "22ee177269ff9f27e802a1b550defd3f9b3d5b1e"
       - name: Exhaust exact support intervals and one-/two-mask families
         run: python3 problems/q-polynomial-equitable-partitions/sims/low_only_two_step_masks_agent48.py
