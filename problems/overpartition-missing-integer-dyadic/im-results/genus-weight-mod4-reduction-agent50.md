@@ -158,7 +158,7 @@ where (D) is the squarefree part of the Frobenius discriminant. This identifies 
 
 ### Uniform nonramification of the three level primes
 
-For every odd (t), every odd (u), and (Delta=u^2-4\cdot2^t), one has (3\nmid\Delta) and (5\nmid\Delta). Indeed, (2^t\equiv-1\pmod3), so (Delta\equiv u^2+1\not\equiv0\pmod3). Modulo 5, (2^t\in\{2,3\}) and (4\cdot2^t\in\{3,2\}), whereas an odd square is (0,1,) or (4), so equality is impossible.
+For every odd (t), every odd (u), and (Delta=u^2-4\cdot2^t), one has (3\nmid\Delta) and (5\nmid\Delta). Indeed, (2^t\equiv-1\pmod3), so (Delta\equiv u^2+1\not\equiv0\pmod3). Modulo 5, (2^t\in\{2,3\}) and (4\cdot2^t\in\{3,2\}), whereas an odd square is congruent to 0, 1, or 4, so equality is impossible.
 
 For (t=5\cdot3^b) with (b\ge2), (operatorname{ord}_{19}(2)=18) and (3^b\equiv9\pmod{18}), hence (2^t\equiv-1\pmod{19}). Therefore (Delta\equiv u^2+4\not\equiv0\pmod{19}), since (-1) is a nonsquare modulo 19. Thus every discriminant in the target (c=1) ray is coprime to (3\cdot5\cdot19). Its fundamental discriminant part has the same three Legendre signs, all in ({\pm1\}), because its conductor is also coprime to these primes.
 
