@@ -5,6 +5,7 @@ on:
       - ci/agent15-two-norm
     paths:
       - 'problems/awan-sumset-popularity/sims/two_norm_box_bound_agent15.py'
+      - 'problems/awan-sumset-popularity/sims/convex_lattice_bound_agent15.py'
       - '.github/workflows/agent15-two-norm-box-bound.yml'
 jobs:
   exact-regression:
@@ -16,3 +17,5 @@ jobs:
           python-version: '3.12'
       - name: Run exact two-norm CRT regression
         run: python problems/awan-sumset-popularity/sims/two_norm_box_bound_agent15.py
+      - name: Run global convex-lattice regression
+        run: python problems/awan-sumset-popularity/sims/convex_lattice_bound_agent15.py
