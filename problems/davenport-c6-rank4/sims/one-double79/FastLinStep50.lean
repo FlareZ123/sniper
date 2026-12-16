@@ -84,6 +84,35 @@ theorem lane_pivot_cancel (x y : Packed) (i : Fin 64) (a : F)
       TwoBasis79.plane_scale_exact, TwoBasis79.plane_add_exact]
   rw [TwoBasis79.one_mul5, LinearSound79.neg_add_cancel5]
 
+/-- The C++ table index 5-k is represented by the additive inverse of
+    the nonzero coefficient k in Fin 5. -/
+def negTableIndex (a : F) (ha : a ≠ 0) : F :=
+  ⟨5 - a.val, by
+    have hv : a.val ≠ 0 := by
+      intro h
+      exact ha (Fin.ext h)
+    have hp : 0 < a.val := Nat.pos_of_ne_zero hv
+    omega⟩
+
+theorem negTableIndex_eq_neg (a : F) (ha : a ≠ 0) :
+    negTableIndex a ha = -a := by
+  apply Fin.ext
+  simp [negTableIndex, Fin.val_neg, ha]
+
+/-- Abstract table semantics: slot m stores the m-fold scalar multiple. -/
+def pivotMultipleTable (p : Packed) : F → Packed := fun m => pscale p m
+
+theorem lane_pivot_cancel_from_table (x y : Packed) (i : Fin 64) (a : F)
+    (ha : a ≠ 0)
+    (hx : lane x i = TwoBasis79.bits a)
+    (hy : lane y i = TwoBasis79.bits 1) :
+    lane (padd x (pivotMultipleTable y (negTableIndex a ha))) i =
+      TwoBasis79.bits 0 := by
+  change lane (padd x (pscale y (negTableIndex a ha))) i =
+    TwoBasis79.bits 0
+  rw [negTableIndex_eq_neg a ha]
+  exact lane_pivot_cancel x y i a hx hy
+
 /-- The same update preserves the valid-lane invariant across all 64 slots. -/
 theorem valid_pivot_cancel (x y : Packed) (i : Fin 64) (a : F)
     (hx : Valid x) (hy : Valid y)
