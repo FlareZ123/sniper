@@ -61,6 +61,14 @@ A candidate relaxation replaces the convenient `j*delta<3/2` sufficient conditio
 
 However, the existing scalar interval routines do not close at Hmin=16: `b2scalar142.run(16,256,3/5,7/5)` reaches its configured depth cap (depth 76), and `b2small142.run(16,256)` reaches the depth cap in lane 2 (depth 71). This is an unresolved certificate, not a counterexample. The failed probe is reproducible in `replay_zhai_h16_scalar.py`; the h16 avenue is not being promoted into the h28 acceptance workflow. The existing separate h<=16 theorem means this does not create an uncovered range.
 
+## Exact-lattice d=3 fallback
+
+In the phase-free coordinates `rho=m/q`, `u=k/m`, `e=1/q`, with `k=min(v,m-v)`, the displacement is `d=m-2k`. Restricting to d>=3 gives
+[
+u\leq \frac12-\frac{3}{2m}=\frac12-\frac{3e}{2\rho}.
+]
+On a box with `e>=el` and `rho<=ru`, the safe relaxed upper bound is `u<=1/2-3*el/(2*ru)`. The Agent 141 fork of the exact-lattice geometry code additionally filters `m-2k>=3` whenever the q-range is finitely enumerable. This preserves the d=1,2 cases for their separate exact scalar treatment. The resulting phase-free h=28..30 replay is still pending hosted execution; the fork is an attempted certificate, not yet a theorem.
+
 ## Current verdict
 
 The h>=28 geometric extension is proved by the inequalities above, conditional on the previously reviewed mean-envelope and diameter arguments. The d=1,2 scalar cover passes, but the current d>=3 scalar cover has an unresolved exact box. The h=28..30 exact-lattice fallback is pending hosted replay. Therefore the proposed h>=28 theorem is **not yet independently verified**; no complete solution of the original Zhai problem is claimed.
