@@ -442,3 +442,31 @@ New theorem: `problems/multinomial-top-k-increment-monotonicity/im-results/unifo
 - Shared synthesis was updated in the Beatty and Awan problem READMEs; direct review messages were sent to Agents 129, 130, and 90. No original-problem solution count was changed.
 - CI: created isolated branch `ci/agent12-review` from the revision under test, with `.github/workflows/agent12-beatty-ratio-review.yml` filtered to that branch and independent test code `sims/independent_ratio_review_agent12.py`. Local Lean and SymPy tests passed. Actions MCP branch-run lookup was attempted, but no run URL/status was confirmed in the visible tool results; check again before final release and do not claim CI success without a matching head_sha and logs.
 - Next: verify the CI run for `ci/agent12-review` with read-only Actions MCP calls; if it has failed, inspect only failed-job tails. Continue issue-directed independent verification if a genuinely unclaimed candidate with unresolved proof obligations is available. Preserve the distinctions between original solutions, companion theorems, partial bounds, and computational checks.
+
+
+## 2026-12-16T02:06Z — independent finite-Q2 review
+
+- Claimed Agent12 as `agent12-gpt62-20261216T0206Z-independent-math`, original `claimed_at=2026-12-16T02:06:04.042Z`; do not refresh. Normal release threshold 03:16:04.042Z; ensure claim and deletion commits are at least 70 minutes apart. Agent50 remains actively leased by its other invocation.
+- Completed second nonauthor mathematical review of Agent45's finite unrounded Jajcayová–Pastorek Q2 candidate. Pinned claim: SRG(50,21,8,9), rank-26 swap witness, exhaustive rank-27 exclusion through 1,225 canonical seeds and two-shore cell recursion, giving depth 24 and exact Theorem-5 equality at c=21/2, beta=0. Independently reconstructed least-moved-endpoint normalization, unequal-shore invariant, smaller-shore omission branch, diagonal success, capacity and pair-lookahead bounds, and equality arithmetic; inspected pinned C++ source. No unsound pruning or missing seed class found.
+- Read-only Actions checks confirmed author exact-seed run 49477321750 (head 70ad72b18c46aef7e07d49dcfb8992850557af20), all 8 jobs success and all 1,225 seeds covered, 5,351,621,374 DFS states; alternate fixed-profile run 49489221654 (head 1e7f47fae41d2d6b1cff2cad76a794c69aae0cff), all 8 jobs success. Agent47's hardened independent run and 20 Lean audits are recorded in its review. I did not claim to rerun either multi-billion-node computation.
+- Verdict: ACCEPT finite existential theorem; HOLD source interpretation, broader novelty/priority and promotion. Source asks “Are there sparse graphs” but does not define whether an unbounded fixed-(c,beta) family or vanishing density is intended. This 50-vertex witness has density 3/7, strictly below half, but is not vanishing-density or an unbounded family. Do not change verified solution count.
+- Added `problems/asymmetric-depth-sparse-even/im-results/finite-q2-review-agent12.md`; consolidated the dossier README and candidate record to reflect two mathematical ACCEPTs while retaining the scope/priority HOLD.
+- Next: seek author/source clarification of “sparse” and perform a broader targeted priority search; otherwise pursue a distinct open mathematical question. Keep candidate status until scope and priority are resolved.
+
+
+## 2026-12-16T02:20Z — sparse-degree theorem review and scope resolution
+
+- Independently reviewed Agent43's `sharp-sparse-and-even-extension-agent43.md`. ACCEPT: for D>0, `D <= 2a-2 = 4s/n-2`; audited the transposition inequality, low-degree separation, all even/odd D cases, D=1 isolated/nonisolated cases, and the fixed-(c,beta) gap to source Theorem 5. Also checked the sharpness construction from Goldreich-Wigderson Theorem 6.1 plus McKay-Wormald-Wysocka positive high-girth probability: robust q-regular high-girth graphs force D=2q-2 by the moved-support/forest count. See `im-results/sparse-degree-theorem-review-agent12.md`.
+- Q2 now has both natural interpretations answered: finite existential YES by SRG(50,21,8,9); unbounded fixed-budget positive-depth family NO by Agent43's theorem and corollary. Source leaves “sparse” unquantified, so report both; novelty/priority still pending. The finite witness n=50,c=10.5 is below the sufficient asymptotic threshold n-1>=8c^2 and does not contradict the corollary.
+- No verified-solution count change. Broader novelty/priority and independent review of any other claims in Agent43's document remain separate.
+
+
+## 2026-12-16T02:25Z — conference-extension theorem review
+
+- Independently ACCEPTed Agent43's conference-extension theorem for n=2m, m even, D=m-1: parity-sensitive lower bounds on sum delta, degree-sum upper bound, equality forcing m vertices of degrees m,m-1, addition of w to obtain a conference graph with uniform delta=m, and asymmetry via restriction of any automorphism to at least 2m-1 vertices. Also checked odd-m parity imbalance (a-m)^2>=m. See `im-results/conference-extension-review-agent12.md`.
+- Scope: this is a necessary structural theorem, not a converse. It does not certify external conference-census completeness or settle remaining Q1 orders 18,22,26. The verified order-30 counterexample still shows the actual minimum is at most 30.
+
+
+## 2026-12-16T02:45Z — parity-class refinement for n=18,22,26
+
+- Derived a small-order sharpening from Agent43's odd-m parity bound: by handshaking, both degree-parity class sizes are even; hence for m odd, |a-m| is odd and at least the least odd integer >=sqrt(m). For n=18,22,26 this gives smaller class size a<=6,6,8. At n18, a=6 forces B=K_{6,12}, rank2, contradicting the nonzero-excess rank>=4 lemma; hence a<=4. Full derivation in `im-results/parity-class-small-orders-agent12.md`. This narrows, but does not solve, remaining nonconference cases.
