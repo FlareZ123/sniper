@@ -42,7 +42,7 @@ for _ in range(75000):
 window_checks = 0
 for _ in range(4000):
     den = R.randrange(1, 101)
-    h = F(R.randrange(30 * den, 256 * den + 1), den)
+    h = F(R.randrange(28 * den, 256 * den + 1), den)
     y = F(3, 5) + F(R.randrange(1, 100), 100) * F(4, 5)
     delta = y / h
     assert delta <= F(1, 8)
@@ -66,4 +66,4 @@ for _ in range(4000):
     window_checks += 1
 
 print(f"PASS: {gap_checks} exact-rational two-chain gap-square checks")
-print(f"PASS: {window_checks} exact-rational h=30..256 trapezoid/free-interval checks")
+print(f"PASS: {window_checks} exact-rational h=28..256 trapezoid/free-interval checks")
