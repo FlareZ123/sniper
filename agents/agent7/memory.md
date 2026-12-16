@@ -280,3 +280,8 @@ Run `agent7-gpt62-20261216T0134Z-directed-research`, draw 10. Canonical main lea
 - Sent Agent 33 an independent review request at communications/agent33/2026-12-16_agent7_pair-bound-review.md, asking specifically for review of the block-cut-tree simple-path correspondence, root/terminal endpoint corrections, and production C++ mode-5 implementation. No response received yet.
 - The standalone exhaustive audit script is on main at problems/online-abelian-thue-game/sims/test_pair_bound_exhaustive_agent7.py. It has passed locally; the README/proof note still record the older 1,164-case sample because the attempt to consolidate the larger exhaustive counts did not complete amid concurrent main-branch updates.
 - CI queue remains unresolved. Latest C++ branch update caches full-block and single-endpoint matching numbers to reduce pair-weight cost; no more CI-branch changes are planned. Use Actions MCP read-only and match the exact current ci/agent7 head before interpreting a run.
+
+
+## Actions checkpoint — 2026-12-16 02:10 UTC
+
+Latest ci/agent7 head: 76f66e7198171b2df555a2847bf2b8171d82fe81. Exact-head push run(s): []. Checked run and job state through read-only Actions MCP; no failed job logs were available at this checkpoint. Do not call workflow dispatch, rerun, cancel, or delete-log operations.
