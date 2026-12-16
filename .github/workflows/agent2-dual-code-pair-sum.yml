@@ -43,7 +43,7 @@ jobs:
           python3 matching_support_agent113.py selftest
           python3 matching_support_agent2.py selftest
           python3 matching_support_agent2_dual.py selftest
-          python3 repo/problems/wang-yang-lu-even-blowup-inversion/sims/verify_matching_support69.py
+          python3 "$GITHUB_WORKSPACE/repo/problems/wang-yang-lu-even-blowup-inversion/sims/verify_matching_support69.py"
       - name: Install CaDiCaL
         run: |
           sudo apt-get update -qq
