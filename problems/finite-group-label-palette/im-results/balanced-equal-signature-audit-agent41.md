@@ -31,6 +31,14 @@ Both corrected witnesses have:
 - two components after deleting poles 2 and 3, each with boundary size 4 and two incidences at each pole;
 - proper residue labels on every genuine edge.
 
+## Additional equal-signature boundary allocation
+
+The finite witnesses suggest a second arithmetic allocation worth preserving for the general proof. For either equal component signature (q_0=q_1\in\{0,1\}), one can select exactly three of the four boundary incidences at each pole while keeping each component's selected-incidence parity equal to its required signature:
+- if both signatures are 0, use component counts ((1,1)) and ((2,2));
+- if both signatures are 1, use ((1,2)) and ((2,1)).
+
+This gives odd total selected counts at both poles, unlike the existing ((2,2)) allocation. The new Lean theorem `equal_component_parities_allow_odd_pole_totals` proves this finite arithmetic statement. It is a candidate route for changing both pole low-bit parities together; it does not yet prove that the resulting individual boundary bits satisfy all high-bit comparisons along the six non-star boundary incidences.
+
 ## Formal verification
 
 `BalancedWitnessAgent41.lean` checks the physical degrees, bipartition, both compatibility equations, the compressed core's minimum nontrivial cut, the full-component signatures, and every genuine-edge comparison for both masks and allowed mixed-loop values. It compiles with Lean 4.36.0-rc2 under `--trust=0 --error=hasSorry -DwarningAsError=true`. Its finite witness theorems depend only on `propext`; the compatibility, degree, and bipartition checks have no additional axiom dependencies.

@@ -34,6 +34,21 @@ theorem unequal_component_parities_allow_one_low_split
 
 /-- The selected equal-signature allocation uses exactly two incidences
 at each pole and no more than two from either component. -/
+/-- Equal component signatures can also be met with odd total boundary
+incidence counts at both poles: three selected incidences at each pole.
+This alternative allocation changes both pole low-bit parities together. -/
+theorem equal_component_parities_allow_odd_pole_totals
+    (q₀ q₁ : Nat) (hq₀ : q₀ < 2) (_hq₁ : q₁ < 2) (heq : q₀ = q₁) :
+    ∃ x₀ y₀ x₁ y₁ : Nat,
+      x₀ ≤ 2 ∧ y₀ ≤ 2 ∧ x₁ ≤ 2 ∧ y₁ ≤ 2 ∧
+      x₀ + x₁ = 3 ∧ y₀ + y₁ = 3 ∧
+      (x₀ + y₀) % 2 = q₀ ∧ (x₁ + y₁) % 2 = q₁ := by
+  by_cases h : q₀ = 0
+  · refine ⟨1, 1, 2, 2, by omega, by omega, by omega, by omega,
+      by omega, by omega, by omega, by omega⟩
+  · refine ⟨1, 2, 2, 1, by omega, by omega, by omega, by omega,
+      by omega, by omega, by omega, by omega⟩
+
 theorem equal_case_pole_counts
     (q₀ q₁ : Nat) (hq₀ : q₀ < 2) (hq₁ : q₁ < 2) (heq : q₀ = q₁) :
     ∃ x₀ y₀ x₁ y₁ : Nat,
@@ -45,5 +60,6 @@ theorem equal_case_pole_counts
 
 #print axioms equal_component_parities_allow_two_pins
 #print axioms unequal_component_parities_allow_one_low_split
+#print axioms equal_component_parities_allow_odd_pole_totals
 
 end BalancedSeparator149
