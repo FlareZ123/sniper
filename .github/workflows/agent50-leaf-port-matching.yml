@@ -1,0 +1,23 @@
+name: Agent 50 leaf-port matching regression
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/metric-dimension-cycle-rank/sims/test_leaf_port_matching_agent49.py'
+      - '.github/workflows/agent50-leaf-port-matching.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  leaf-port-matching:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Exhaustive small bipartite matching regression
+        run: python3 problems/metric-dimension-cycle-rank/sims/test_leaf_port_matching_agent49.py
