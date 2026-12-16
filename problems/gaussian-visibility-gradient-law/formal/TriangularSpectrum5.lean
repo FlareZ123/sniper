@@ -22,3 +22,13 @@ theorem triangular_covariance_quadratic_crossmult :
 
 theorem triangular_covariance_quartic_crossmult :
     6 * 6 * 2 * (6 - 5) * 10 = 24 * 5 * 6 := by decide
+
+
+theorem period_two_lower_margin :
+    2 * (-2 : Int) + 1 = -3 := by decide
+
+theorem period_two_upper_margin :
+    2 * (2 : Nat) - 1 = 3 := by decide
+
+theorem period_two_blocked_density_crossmult :
+    3 * 4 = 3 * 2 * 2 := by decide
