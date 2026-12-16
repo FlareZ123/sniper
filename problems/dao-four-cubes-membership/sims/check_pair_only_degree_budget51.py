@@ -26,6 +26,7 @@ def main():
     assert 16 + 2 * 1 > 17
     assert 25 - 12 == 13 and 13 % 2 == 1
     assert 14 > 12
+    assert 12 > 11
     assert 14 + 2 * 3 > 19
     assert 14 - 2 == 12
     assert (25 - 12) % 2 == 1
