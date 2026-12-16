@@ -99,14 +99,14 @@ Now let \(R\) be one of these simple line components. On \(R\simeq\mathbf P^1\),
 \]
 For \(k=16\), the quartics have no common point away from \(p\). For \(k=15\), they have exactly one such point \(q\), and \(I_q(L_i,L_j)=1\). In the latter case, if \(R\) passed through \(q\), its intersection orders with the two quartics at \(q\) would be congruent modulo \(3\) and at most \(3\). Orders \(1,1\) or \(2,2\) leave residual degree \(2\) or \(1\), which cannot be supported with all remaining multiplicities divisible by \(3\); orders \(3,3\) would force \(I_q(L_i,L_j)\ge3\). Thus \(R\) avoids \(q\). In either case, the residual divisors of \(L_i|_R\) and \(L_j|_R\), each of degree \(3\), have disjoint support. The congruence forces each residual divisor to be a single triple point. Hence \(R\) is a flex tangent to \(L_i\).
 
-The dual curve of a smooth plane quartic has degree \(4(4-1)=12\). The pencil of lines through \(p\) is a line in the dual plane, so it contains at most \(12\) distinct flex tangents to \(L_i\). This contradicts \(N_1\ge14\) for \(k=15\) or \(N_1=16\) for \(k=16\). Therefore:
+The dual curve of a smooth plane quartic has degree \(4(4-1)=12\). The pencil of lines through \(p\) is a line in the dual plane and contains the tangent line \(T_pL_i\). None of the \(R\)'s is \(T_pL_i\), since each is transverse to \(L_i\) at \(p\). Hence there are at most \(11\) other tangent lines through \(p\), in particular at most \(11\) flex tangents at points other than \(p\). This contradicts \(N_1\ge14\) for \(k=15\) or \(N_1=16\) for \(k=16\). Therefore:
 
 \[
  \boxed{\text{If }a\in\{4,5\}\text{ and }k\in\{15,16\},
  \text{ some repeated component of }P_{ij}\text{ passes through }p.}
 \]
 
-This is a local reduction, not a full exclusion. It uses the A16 line/cubic classification, the A51 contact gap, the exact three-partition budget, the divisor congruence on a simple line, and the Plücker degree of the dual quartic. The argument does not yet classify the repeated component or handle \(k=12,13,14\).
+This is a local reduction, not a full exclusion. It uses the A16 line/cubic classification, the A51 contact gap, the exact three-partition budget, the divisor congruence on a simple line, and the Plücker degree of the dual quartic. The argument does not yet classify the repeated component or handle \(k=12,13\).
 
 
 ### The \(k=14,a=4\) no-repeated-through-\(p\) exception
@@ -120,7 +120,7 @@ If no repeated component passes through \(p\), write \(14=N_1+N_3\). The global 
  (D_p,D_{s_2},D_{s_3})=(4,6,6),\quad
  (H_{2,p},H_{2,s_2},H_{2,s_3})=(1,0,0).
 \]
-In this exceptional profile the \(p\)-partition has exactly \(12\) simple lines through \(p\), all flex tangents to \(L_i\), and two simple cubics through \(p\). The two cubics must use the residual common-intersection support to satisfy the mod-\(3\) divisor congruence. This candidate is not yet excluded. Thus for \(k=14,a=4\), either a repeated component passes through \(p\), or this one explicitly described simple-only profile occurs.
+In this exceptional profile the \(p\)-partition would have exactly \(12\) simple lines through \(p\), all flex tangents to \(L_i\), and two simple cubics through \(p\). The two cubics must use the residual common-intersection support to satisfy the mod-\(3\) divisor congruence. But the \(12\) flex lines are all tangent at points other than \(p\), while the pencil through \(p\) also contains \(T_pL_i\); the degree-\(12\) dual curve therefore permits at most \(11\) such other tangent lines. This contradiction eliminates the no-repeated-through-\(p\) profile. Thus for \(a=4,k=14\), a repeated component also must pass through \(p\).
 
 ## What remains open
 
