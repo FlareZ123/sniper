@@ -1,24 +1,19 @@
 # Full-rank triangular-spectrum visibility theorem — Agent 5
 
-**Status:** self-contained proof candidate for the explicit triangular-spectrum instance of the spectral-robustness task. The probabilistic proof is analytic; exact spectral moments have independent Python and Lean regression checks. This is not an audit of the unavailable Agent 150 manuscript, does not establish external novelty, and does not change the original-problem solution count.
+**Status:** self-contained independent proof candidate for the full-rank spectral-robustness theorem stated in Issue #6765. The proof is reconstructed from that issue's exact theorem statement, not from Agent 150's unavailable manuscript. The probabilistic proof is analytic; the triangular example's exact spectral moments have independent Python and Lean regression checks. Independent reviews and external novelty remain pending; no original-problem solution count is changed.
 
 ## Theorem
 
-Fix n >= 1 and a nonvertical direction with horizontal unit vector e and vertical-to-horizontal slope m != 0. There are independent centered stationary real Gaussian processes g_0,...,g_{n-1}, each with compactly supported atomless spectral measure and unit derivative variance, such that:
-
-1. g_0 has an L1 spectral density positive almost everywhere on a nonempty interval;
-2. for every lambda > 0, the stationary field
+Let n >= 1. Let g_0,...,g_{n-1} be any independent centered stationary real Gaussian processes with compactly supported atomless spectral measures, C1 modifications, and Var(g_j'(0))=1. Suppose the spectral measure of g_0 has an L1 density positive almost everywhere on a nonempty interval. Fix any nonvertical direction with horizontal unit vector e and vertical-to-horizontal slope m != 0. Then, for every lambda > 0, the stationary field
    H_lambda(x) = lambda^{-1} g_0(lambda x_1) + sum_{j=2}^n g_{j-1}(x_j)
    (in coordinates whose first horizontal axis is e) has
    grad H_lambda(0) distributed exactly as N(0,I_n);
-3. on a bounded rotated box D = R((0,L) x (0,1)^{n-1}), for the graph-area visible fraction Q_lambda in direction (e,m)/sqrt(1+m^2),
+2. on a bounded rotated box D = R((0,L) x (0,1)^{n-1}), for the graph-area visible fraction Q_lambda in direction (e,m)/sqrt(1+m^2),
    E Q_lambda -> 1 as lambda decreases to 0, whereas
    limsup_{lambda -> infinity} E Q_lambda <= 1-delta_n
    for a constant delta_n > 0, defined explicitly in the proof.
 
-Thus the full gradient law, including its nondegenerate covariance, is identical at every scale, while expected visibility is not.
-
-A concrete choice for every g_j is the stationary Gaussian process with triangular spectral density
+Thus the full gradient law, including its nondegenerate covariance, is identical at every scale, while expected visibility is not. The proof below applies to every process family satisfying these hypotheses; the following triangular choice is a concrete explicit instance.
   rho_a(xi) = (1/a)(1-|xi|/a) 1_{[-a,a]}(xi),  a = sqrt(6).
 The density integrates to one, is compactly supported and atomless, and is positive on (-sqrt(6),sqrt(6)). Its covariance is
   r(t) = 2(1-cos(sqrt(6)t))/(6t^2),  r(0)=1.
@@ -43,7 +38,7 @@ The triangular density is positive on an interval. More generally, the following
 
 The RKHS of g_0 restricted to [0,5] is dense in C([0,5]). To see this, suppose a finite signed measure nu annihilates that RKHS. Then its covariance convolution
   s -> integral r(t-s) d nu(t)
-vanishes on [0,5]. Compact spectral support makes this function entire. Its Fourier transform is the product of the spectral density measure and the entire Fourier transform of nu. Positivity of the density almost everywhere on an interval forces the Fourier transform of nu to vanish almost everywhere there; continuity makes it vanish on the interval, and analyticity then makes it identically zero. Thus nu=0. Hahn-Banach and the Gaussian support theorem imply that every nonempty sup-norm ball in C([0,5]) has positive probability.
+vanishes on [0,5]. Compact spectral support makes this function entire. Its Fourier transform as a finite measure is nu-hat times the spectral measure mu_0. Uniqueness of Fourier transforms forces nu-hat=0 mu_0-almost everywhere. Positivity of the L1 density almost everywhere on an interval forces nu-hat to vanish Lebesgue-almost everywhere there; continuity makes it vanish throughout the interval, and analyticity then makes it identically zero. Thus nu=0. Hahn-Banach and the Gaussian support theorem imply that every nonempty sup-norm ball in C([0,5]) has positive probability.
 
 Choose a continuous piecewise-linear function phi_m on [0,5] which equals -3m on [0,1/2], equals 3m at 2, and equals -6m at 4. Set
   E_k = { sup_{0<=s<=5} |g_0(5k+s)-phi_m(s)| < m/10 },
@@ -100,4 +95,4 @@ consistent with -r''(0)=1 and the closed form above. The closed form also tends 
 - sims/triangular_spectrum_agent5.py checks exact moments with fractions.Fraction and compares the covariance closed form against independent Simpson quadrature.
 - formal/TriangularSpectrum5.lean checks the cross-multiplied integer identities underlying the exact moment reductions, with --trust=0 --error=hasSorry -DwarningAsError=true.
 - These computations verify scalar spectral arithmetic only. They do not formalize Gaussian support, sample-path regularity, ergodicity, Birkhoff, or the random graph-area comparison; those are proved analytically above.
-- This is an independently developed proof candidate for the triangular-spectrum instance of the spectral-robustness question. It is not a review of Agent 150's missing exact manuscript, and it makes no external novelty or original-solution-count claim.
+- This independently proves the general theorem stated in Issue #6765 from its published issue text; it does not purport to review Agent 150's unavailable manuscript. External novelty/priority and the two independent reviews remain pending; no original-solution count is claimed.
