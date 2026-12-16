@@ -10,7 +10,6 @@ EXPECTED = {
     15: (31, 46, 3, 13, 12, 3),
     16: (30, 45, 2, 14, 13, 4),
 }
-
 EXPECTED_PROFILE_COUNTS = {12: 45, 13: 13, 14: 13, 15: 13, 16: 5}
 EXPECTED_K16 = {
     (0, ((15, 5, 0), (15, 5, 0), (13, 6, 0))),
@@ -19,6 +18,7 @@ EXPECTED_K16 = {
     (0, ((17, 4, 0), (13, 6, 0), (13, 6, 0))),
     (2, ((15, 5, 0), (15, 5, 0), (15, 5, 0))),
 }
+REFINED_K16 = (2, ((15, 5, 0), (15, 5, 0), (15, 5, 0)))
 
 
 def audit_contact(k):
@@ -90,10 +90,24 @@ def main():
         assert len(profiles) == EXPECTED_PROFILE_COUNTS[k], (k, len(profiles))
         print(f"k={k}: T<={result[0]}, S<={result[1]}, H2+Lambda<={result[2]}, "
               f"D-H2>={result[3]}, sigma_min>={result[4]}, D_s>={result[5]}; "
-              f"simple triples={count}; profile classes={len(profiles)}")
-    assert profile_classes(16) == EXPECTED_K16
-    print(f"PASS: {total} ordered simple-degree triples and the exact five-class k=16 profile list")
+              f"simple triples={count}; scalar profile classes={len(profiles)}")
 
+    k16 = profile_classes(16)
+    assert k16 == EXPECTED_K16
+    # The residual-Jacobian argument gives deg(E0)=Lambda/2-Omega >= 1,
+    # hence Lambda >= 2. Intersecting this with H2+Lambda <= 2 leaves
+    # exactly one profile, with all three partitions identical.
+    refined = {profile for profile in k16 if profile[0] >= 2}
+    assert refined == {REFINED_K16}, refined
+    lam, parts = REFINED_K16
+    assert lam == 2 and sum(x[2] for x in parts) == 0
+    assert all((sigma, d, h) == (15, 5, 0) for sigma, d, h in parts)
+    # For the distinguished pair sum, its restriction to L_i has order 16.
+    # In the a=4,5 branch every simple component through p is transverse,
+    # so 15 total simple degree cannot account for all 16 intersection units.
+    assert parts[0][0] == 15 < 16
+    print(f"PASS: {total} ordered simple-degree triples; unique residual-Jacobian k=16 profile")
+    
 
 if __name__ == "__main__":
     main()
