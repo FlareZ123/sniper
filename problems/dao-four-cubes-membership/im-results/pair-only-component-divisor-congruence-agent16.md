@@ -73,3 +73,14 @@ For the k=15 nodal-cubic possibility, let \(q_1,q_2\in\widetilde R\) be the two 
 \]
 The congruence follows from the cube relation, and the minimum is one because \(I_q(L_i,L_j)=1\). The two node branches have distinct tangent directions, while \(L_i,L_j\) have distinct tangent lines at \(q\). Hence no branch is tangent to both quartics, and at most one branch can be tangent to \(L_i\) and at most one to \(L_j\). Since the cubic also meets each quartic simply at \(p\), any contact order exceeding one is at most \(10\) (the other branch contributes at least one and the total intersection degree is \(12\)); the possibilities are \(4,7,10\). This sharply constrains, but does not eliminate, the nodal-cubic case.
 
+
+## Simple-line count from the dual-cusp bound
+
+The simple-line incidence cases combine with the dual-quartic estimate \(N_{\rm flex}(x)\le5\) for flex tangents through any fixed point \(x\) on a smooth quartic:
+
+- For k=15, simple lines through \(p\) are flex tangents to \(L_i\) at other points; simple lines away from \(p\) pass through the unique residual point \(q\) and are also flex tangents. Hence there are at most \(5+5=10\) simple line components in \(P_{ij}\).
+- For k=14, simple lines through \(p\) contribute at most five; every simple line away from \(p\) passes through one unit of \(Q\), hence through one of at most two residual support points. This gives at most \(5+2\cdot5=15\) simple line components (and at most ten if \(Q\) is supported at one point).
+- For k=16, simple lines away from \(p\) are impossible; the at-most-five simple lines through \(p\) are eliminated by the sharper k16 divisibility pattern, subject to the local-budget hypothesis recorded in the k16 note.
+
+These are upper bounds on distinct irreducible line components, not on their multiplicities.
+
