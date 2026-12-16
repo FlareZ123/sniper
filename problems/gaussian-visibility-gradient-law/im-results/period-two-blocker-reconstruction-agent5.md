@@ -64,7 +64,7 @@ The low-frequency argument is unchanged: g_0'(0) is N(0,1), hence differs from t
 The robust inequalities reduce to
   -2 c_m + c_m/2 = -3 c_m/2,
    2 c_m - c_m/2 =  3 c_m/2,
-and the geometric density is (3/2)/2=3/4. The companion Lean and Python checks record these scalar identities; they do not formalize the support theorem, ergodicity, Birkhoff, or the area comparison.
+and the geometric density is (3/2)/2=3/4. The companion checks in ../sims/triangular_spectrum_agent5.py and ../formal/TriangularSpectrum5.lean record these scalar identities, together with the triangular spectral moments and covariance. They do not formalize the support theorem, ergodicity, Birkhoff, or the area comparison. The push-filtered CI workflow on ci/agent5 runs both files; the latest run status should be checked in Actions before claiming a remote pass.
 
 ## Scope and unresolved review item
 
