@@ -26,11 +26,11 @@ Fix any compact slope interval (0<m_0<m_1<\infty).
 \mathbb E Q_\lambda^{(n)}(m)
 \le 1-\frac{q_*(m_0,m_1)}{m_n}<1.
 ]
-In fact the pathwise lower bound is simultaneous in all (m\in[m_0,m_1]):
+In fact, on one probability-one event, the following bound holds for every slope in the interval:
 [
-\liminf_{\lambda\to\infty}\inf_{m\in[m_0,m_1]}
-(1-Q_\lambda^{(n)}(m))
-\ge \frac{q_*}{D_\perp}\quad\text{a.s.},
+\forall m\in[m_0,m_1],\qquad
+\liminf_{\lambda\to\infty}(1-Q_\lambda^{(n)}(m))
+\ge \frac{q_*}{D_\perp}.
 ]
 where \(D_\perp\) is the same finite positive random denominator integral as in Agent 5's accepted fibre-area proof. Its expectation is exactly \(m_n:=\mathbb E\sqrt{1+\chi_n^2}<\sqrt{n+1}\), since the transverse derivative coordinates are independent standard Gaussians and square root is strictly concave.
 
