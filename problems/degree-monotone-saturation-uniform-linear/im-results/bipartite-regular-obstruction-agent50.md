@@ -17,7 +17,7 @@ If H is endpoint-saturated on n vertices, then
 
 **Proof.** Suppose an independent set S has size at least \(\lfloor n/2\rfloor+2\). Choose distinct u,v in S. In either endpoint alternative, deleting one of u,v leaves an independent set of size at least \(\lfloor n/2\rfloor+1\) inside a Hamilton path on n−1 vertices. But a path on n−1 vertices has independence number \(\lceil(n-1)/2\rceil=\lfloor n/2\rfloor\). Contradiction. The vertex-cover bound follows from \(\tau(H)=n-\alpha(H)\). QED.
 
-This is a necessary condition for every endpoint-saturated graph, with no regularity or connectivity assumption.
+This is a necessary condition for every endpoint-saturated graph, with no regularity or connectivity assumption. For odd n, it improves by one the immediate bound obtained merely from the pair-deletion traceability consequence, because the endpoint condition places an independent set of size alpha−1 inside a path on n−1 vertices.
 
 ### Extremal independence case
 
