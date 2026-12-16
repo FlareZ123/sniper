@@ -43,7 +43,7 @@ jobs:
         run: python problems/davenport-c6-rank5/sims/stabilizer_322_global.py
       - name: Quotient all 50.9 million 3+2+2 candidates by the global C2^3 action
         run: python problems/davenport-c6-rank5/sims/pairfree_322_global_orbits152.py
-      - name: Independently verify the coupled C2^3 orbit count by Burnside
+      - name: Verify Burnside orbit count and exact stabilizer-subgroup lattice
         run: python problems/davenport-c6-rank5/sims/pairfree_322_burnside152.py
       - name: Install pinned Lean with elan
         shell: bash
@@ -51,7 +51,7 @@ jobs:
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/lean" --version
-      - name: Kernel-check exact 3+2+2 global orbit decomposition
+      - name: Kernel-check global incidence orbits and coupled C2^3 pure-set stabilizer
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank5/sims/GlobalOrbits322.lean
       - name: Kernel-check all six canonical projection forms
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank5/sims/SixCofactor152.lean

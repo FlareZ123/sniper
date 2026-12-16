@@ -117,3 +117,39 @@ The fixed-pair counts sum to **51,835,392**, so Burnside gives
 =6,479,424.
 \]
 This independently agrees with the prior stabilizer-intersection calculation. Reproduction: `sims/pairfree_322_burnside152.py`. The result validates the orbit count for the quotient/cofactor candidate set; it does **not** establish equivariance of the additional 216-by-51 lift system and does not exclude the (3,2,2) branch.
+
+
+## Exact stabilizer-subgroup distribution
+
+The same exact local histograms permit Möbius inversion on all 16 subgroups (H\le C_2^3). Let (F(H)) be the number of ordered candidate pairs fixed by every element of (H), and (E(H)) the number whose stabilizer is exactly (H). Then
+\[
+F(H)=\sum_{K\supseteq H}E(K),\qquad
+E(H)=F(H)-\sum_{K\supsetneq H}E(K).
+\]
+Because (C_2^3) is abelian, every point in an orbit has the same stabilizer (H), and such an orbit has size (8/|H|). The nonzero exact-stabilizer classes are:
+
+| Nonzero elements of (H) | (|H|) | ordered pairs with exact stabilizer (H) | orbit size | orbits |
+|---|---:|---:|---:|---:|
+| (arnothing) | 1 | 50,125,824 | 8 | 6,265,728 |
+| ({1}) | 2 | 88,704 | 4 | 22,176 |
+| ({2}) | 2 | 493,056 | 4 | 123,264 |
+| ({3}) | 2 | 43,776 | 4 | 10,944 |
+| ({4}) | 2 | 43,776 | 4 | 10,944 |
+| ({5}) | 2 | 2,304 | 4 | 576 |
+| ({6}) | 2 | 88,704 | 4 | 22,176 |
+| ({1,2,3}) | 4 | 21,888 | 2 | 10,944 |
+| ({1,4,5}) | 4 | 1,152 | 2 | 576 |
+| ({2,4,6}) | 4 | 21,888 | 2 | 10,944 |
+| ({3,5,6}) | 4 | 1,152 | 2 | 576 |
+| ({1,2,3,4,5,6,7}) | 8 | 576 | 1 | 576 |
+
+All other order-two and order-four subgroups have zero points with that exact stabilizer. The resulting orbit-size histogram is (8:6,265,728; 4:190,080; 2:23,040; 1:576), summing to 6,479,424. This refines the earlier orbit-size-only census and identifies the precise stabilizer types. The exhaustive subgroup-lattice inversion is included in `sims/pairfree_322_burnside152.py`.
+
+
+## Kernel-checked pure-set stabilizer action
+
+`sims/GlobalOrbits322.lean` now also checks the 3+2+2 pure-set stabilizer itself. Within the 16-element global incidence group, the stabilizer has order 8 and satisfies (t_0=a). In each two-pure block, the six nonpure positions ordered as ([4,5,2,3,6,7]) are acted on by three independent pair swaps; all eight swap codes occur in each block. The two codes are coupled by
+\[
+\phi(u_0,u_1,u_2)=(u_2,u_0+u_1+u_2,u_0),
+\]
+and Lean checks that (phi) is bijective and involutive. The file passed local Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry -DwarningAsError=true`. This kernel-checks the group action used by the quotient-orbit computation; it still does not establish equivariance of the additional 216-by-51 lift system.
