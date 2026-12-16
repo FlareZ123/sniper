@@ -6,6 +6,7 @@ on:
     paths:
       - problems/dual-server-nordhaus-gaddum/sims/audit_agent45_saving_event.py
       - problems/dual-server-nordhaus-gaddum/sims/audit_eight_target_agent2.py
+      - problems/dual-server-nordhaus-gaddum/sims/audit_residual_union_probability_agent2.py
       - .github/workflows/agent50-dual-server-saving-event-audit.yml
 permissions:
   contents: read
@@ -28,3 +29,5 @@ jobs:
         run: python3 problems/dual-server-nordhaus-gaddum/sims/audit_agent45_saving_event.py
       - name: Replay independent A75 eight-target incidence arithmetic
         run: python3 problems/dual-server-nordhaus-gaddum/sims/audit_eight_target_agent2.py
+      - name: Exhaustively check residual-witness union probabilities
+        run: python3 problems/dual-server-nordhaus-gaddum/sims/audit_residual_union_probability_agent2.py
