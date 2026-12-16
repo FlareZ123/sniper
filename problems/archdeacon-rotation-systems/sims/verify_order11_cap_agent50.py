@@ -44,8 +44,13 @@ for n, expected in expected_profiles.items():
     assert dict(by_p[n]) == expected, (n, dict(by_p[n]), expected)
 for path, uniform_flag in [(uniform, "uniform=1"), (nonuniform, "uniform=0")]:
     data = path.read_text()
-    assert f"odd {uniform_flag}" in data
-    m = re.search(r"odd result .*gapPassed=(\d+) assignments=(\d+) witnesses=(\d+)", data)
-    assert m and tuple(map(int, m.groups())) == (0, 0, 0), data[-2000:]
+    head = re.search(r"odd (uniform=[01]) groups=(\d+) rooted=(\d+) rootsAdded=(\d+)", data)
+    assert head and head.group(1) == uniform_flag
+    assert all(int(x) > 0 for x in head.groups()[1:]), data[:1000]
+    m = re.search(r"odd result pairs=(\d+) degreeReject=(\d+) aligned=(\d+) gapBlocks=(\d+) gapPassed=(\d+) assignments=(\d+) witnesses=(\d+)", data)
+    assert m, data[-2000:]
+    pairs, degree_reject, aligned, gap_blocks, gap_passed, assignments, witnesses = map(int, m.groups())
+    assert pairs > 0 and aligned > 0 and gap_blocks > 0
+    assert (gap_passed, assignments, witnesses) == (0, 0, 0), data[-2000:]
     assert "WITNESS " not in data
-print("PASS: complete high families 6-10 (including no order-9 p=89 class) and both order-11 branches.")
+print("PASS: complete high families 6-10, both nonvacuous order-11 branches, and no order-9 p=89 class.")
