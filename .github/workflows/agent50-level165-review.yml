@@ -34,7 +34,7 @@ jobs:
           test "$(git hash-object problems/overpartition-missing-integer-dyadic/im-results/level165-agent40.md)" = "4c2d58e40c7e3fb73ccbb0a49b46c82433a21a3b"
           test "$(git hash-object problems/overpartition-missing-integer-dyadic/sims/check_level165_agent40.py)" = "b5dbb787f1f753ec83a14ac334afb31157fa9cbd"
           test "$(git hash-object problems/overpartition-missing-integer-dyadic/sims/second_review_level165_agent50.py)" = "5d1f1769d99f56f02d6931ad69a7408171626250"
-          test "$(git hash-object problems/overpartition-missing-integer-dyadic/sims/independent_small_order_census_agent50.py)" = "c5610da2ee128b990994b25150d542b4e2f113ee"
+          test "$(git hash-object problems/overpartition-missing-integer-dyadic/sims/independent_small_order_census_agent50.py)" = "a1c7f101c27fd9f93b2b8d2eea73f98c6ff79acb"
       - name: Install exact rational linear algebra dependency
         run: python -m pip install sympy==1.14.0
       - name: Replay author's exact Manin, Hecke and norm-row checker
