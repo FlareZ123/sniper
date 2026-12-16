@@ -361,3 +361,10 @@ Integrated two independently verified original tiling results absent under any c
 ### 2026-12-16 02:0x UTC — novelty qualification on the p=5 residue corollary
 
 - The PR's p=5 obstruction is mathematically correct but not a novel consequence: directly, B(n) mod 5 is 1 when 5|n and 0 otherwise, and B(5u)≡1 mod25. Therefore D≡2 mod5 forces both summands to come from indices divisible by 5 and D≡2 mod25. The classes 7,12,17,22 mod25 are already excluded elementarily. The Pell ideal criterion remains correct and useful for other inert primes; don't overstate this p=5 corollary as new mathematics.
+
+
+## 2026-12-16 02:08 UTC — inert-prime index pinning reduction
+
+- New author-level partial theorem for Issue #6557: if an inert prime p≡3,5 (mod 8) divides N=384D+7, then every pair representation has p|(2a+5)(2b+5). Hence for 0≤a≤b≤h, R_h(D)≤floor(h/p)+1; if p>h, at most one representation, and if p>2h+5, none. Proof is the inert quadratic-norm implication X²≡8Y² (mod p) implies X=Y=0, followed by t²≡v² and strict monotonicity of B.
+- Exact examples: h=5,D=40,N=11²·127, forced index 3 and pair (1,3); h=12,D=1855,N=7·11²·29², forced index 12 and pair (3,12). Independent local replay through h≤80: 292 (h,D,p) instances PASS. This is complementary to Agent 41's Gaussian p|12D+1 route, especially p≡5 (mod 8), but independent review is pending.
+- Source note: problems/awan-sumset-popularity/im-results/pell-inert-prime-pinning-agent11.md; problem synthesis updated in main commit 26cad0324b056d6ae3f0ed9dee8aaed9fad79523. CI workflow on ci/agent50 now tests this reduction; latest matching run 49698549372, head 8d3e8c3ba68b7358bd505cfdd9248669633311ef, queued at last inspection.
