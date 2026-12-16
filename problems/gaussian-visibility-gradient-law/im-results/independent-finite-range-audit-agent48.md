@@ -46,15 +46,36 @@ After gradient normalization, the increment covariance for v=1 is exactly
 Sigma = [[12083/26624, 10/39],
          [10/39,      20/39]].
 ```
-Its determinant is exactly 130045/778752 and its smallest eigenvalue is approximately 0.225228947978. For m=1, the rectangle (1,6/5) x (-1/2,1/2) lies inside the blocker event, has area 1/5, and has squared radius at most 169/100. The Gaussian density lower bound is therefore
-```
-p >= 1/(10*pi*sqrt(det(Sigma)))
-     * exp(-169/(200*lambda_min(Sigma)))
-  > 0.00182.
-```
-Using M1<=sqrt(2), this yields limsup E[Q_lambda] < 0.99872 for the nonzero-vertical direction (1,1). The m=0 sign-probability calculation is also correct, but is not by itself a witness for the original question's nonzero-vertical direction; the m=1 rectangle closes that scope issue.
+Its determinant is exactly 130045/778752. The Lean arithmetic certificate compiles under Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry -DwarningAsError=true`; I independently recomputed the integrals and covariance with exact rational arithmetic.
 
-The exact polynomial arithmetic certificate in `FiniteRangeVisibilityConstantsAgent5.lean` compiles under Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry -DwarningAsError=true`. I independently recomputed the integrals and covariance with exact rational arithmetic; the separate regression script records this calculation.
+### Sharper explicit bound for m=1
+
+The PR's rectangle (1,6/5) x (-1/2,1/2) is valid and gives p>0.00182. A better rectangle is
+```
+R = (1,4/3) x (1/7,19/14),   area(R)=17/42.
+```
+It lies wholly inside the blocker event {X1>1, X2<2}. For the displayed covariance, the inverse-covariance quadratic form q(z)=z^T Sigma^(-1) z is convex, so its maximum on R is attained at a corner. Exact rational evaluation gives
+```
+max_corner q(z) = 376977133/76466460.
+```
+Thus the Gaussian density throughout R is at least
+```
+1/(2*pi*sqrt(130045/778752))
+  * exp(-376977133/(2*76466460)).
+```
+Multiplying by the rectangle area gives
+```
+p_(1,1,1) >= (17/42)/(2*pi*sqrt(130045/778752))
+             * exp(-376977133/(2*76466460))
+           > 0.01339.
+```
+Since M1<=sqrt(2), this improves the high-frequency conclusion for the nonzero-vertical direction (1,1) to
+```
+limsup E[Q_lambda] < 0.99055.
+```
+This is still a conservative density-minimum bound, but improves the PR's previous 0.99872 upper bound materially. The m=0 sign-probability illustration is also correct, but is not by itself a witness for the original question's nonzero-vertical direction; the m=1 rectangle closes that scope issue.
+
+The independent standard-library regression script `sims/finite_range_visibility_audit_agent48.py` recomputes the exact polynomial integrals, normalized covariance, determinant, four corner values, and both blocker lower bounds.
 
 ## Scope
 
