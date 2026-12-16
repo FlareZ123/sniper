@@ -17,6 +17,19 @@ def verify_two_domination(adj: dict[int, set[int]], chosen: set[int]) -> bool:
     return all(v in chosen or len(adj[v] & chosen) >= 2 for v in adj)
 
 
+def normalize_unit_margin(adj: dict[int, set[int]], side_a: set[int], side_b: set[int],
+                          removed: set[int], added: set[int]):
+    """Normalize any strict 2-domination exchange to margin one by monotonicity."""
+    if not removed <= side_a or not added <= side_b or len(removed) <= len(added):
+        raise ValueError("not a strict exchange across the supplied cut")
+    unit_removed = set(sorted(removed)[:len(added) + 1])
+    D = (side_a - unit_removed) | added
+    if not verify_two_domination(adj, D):
+        raise AssertionError("monotonicity normalization failed")
+    return {"removed": tuple(sorted(unit_removed)), "added": tuple(sorted(added)),
+            "dominating_set": tuple(sorted(D)), "improvement": 1}
+
+
 def find_connected_exchange(adj: dict[int, set[int]], side_a: set[int], side_b: set[int],
                             max_vertices: int = 12, max_states: int = 100000):
     if side_a & side_b or set(adj) != side_a | side_b:
@@ -40,13 +53,13 @@ def find_connected_exchange(adj: dict[int, set[int]], side_a: set[int], side_b: 
         if states > max_states:
             return {"status": "state-limit", "states_examined": states - 1}
 
-        if len(U) > len(S):
+        if len(U) == len(S) + 1:
             if all(len(cross[b] - U) >= 2 for b in side_b - S):
                 D = (side_a - set(U)) | set(S)
                 if verify_two_domination(adj, D):
                     return {"status": "found", "removed": tuple(sorted(U)),
                             "added": tuple(sorted(S)), "dominating_set": tuple(sorted(D)),
-                            "improvement": len(U) - len(S), "states_examined": states}
+                            "improvement": 1, "states_examined": states}
 
         if len(U) + len(S) >= max_vertices:
             continue
@@ -89,6 +102,9 @@ def random_small_regression():
         for a, a2 in combinations(sorted(A), 2):
             if rng.random() < 0.25:
                 adj[a].add(a2); adj[a2].add(a)
+        for b, b2 in combinations(sorted(B), 2):
+            if rng.random() < 0.25:
+                adj[b].add(b2); adj[b2].add(b)
         expected = brute_exchange_exists(adj, A, B)
         got = find_connected_exchange(adj, A, B, max_vertices=7)
         assert (got["status"] == "found") == expected, (adj, expected, got)
@@ -118,6 +134,19 @@ def exhaustive_three_by_three_regression():
     return checked
 
 
+def unit_margin_normalization_fixture():
+    A, B = set(range(6)), {6, 7}
+    adj = {v: set() for v in A | B}
+    for u, v in [(0, 3), (1, 4), (2, 5), (6, 0), (6, 1), (6, 2), (7, 3), (7, 4)]:
+        adj[u].add(v); adj[v].add(u)
+    U, S = {0, 1, 2}, {6}
+    D = (A - U) | S
+    assert verify_two_domination(adj, D)
+    normalized = normalize_unit_margin(adj, A, B, U, S)
+    assert len(normalized["removed"]) == len(normalized["added"]) + 1
+    assert verify_two_domination(adj, set(normalized["dominating_set"]))
+
+
 def fixtures():
     A, B = set(range(9)), set(range(9, 14))
     adj = {v: set() for v in A | B}
@@ -126,12 +155,13 @@ def fixtures():
         adj[u].add(v); adj[v].add(u)
     cert = find_connected_exchange(adj, A, B, max_vertices=8)
     assert cert["status"] == "found"
-    assert len(cert["removed"]) > len(cert["added"])
+    assert len(cert["removed"]) == len(cert["added"]) + 1
     assert verify_two_domination(adj, set(cert["dominating_set"]))
     random_small_regression()
+    unit_margin_normalization_fixture()
     assert exhaustive_three_by_three_regression() == 512
 
 
 if __name__ == "__main__":
     fixtures()
-    print("connected exchange search, 512 exhaustive and 300 seeded exact small-graph regressions: PASS")
+    print("connected unit-margin exchange search, normalization, 512 exhaustive and 300 seeded regressions: PASS")
