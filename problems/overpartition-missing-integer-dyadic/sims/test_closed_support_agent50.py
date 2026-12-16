@@ -114,8 +114,29 @@ def check_local_isogeny_dictionary():
             assert actual == expected, (t, u, 19, actual, expected)
 
 
+def check_supersingular_constant():
+    for p in (3, 5, 19):
+        assert legendre(-7, p) == -1, p
+        # The trace-zero Frobenius matrix on E0[p] squares to [-2].
+        M = ((0, -2), (1, 0))
+        M2 = tuple(tuple(sum(M[i][k] * M[k][j] for k in range(2)) % p
+                         for j in range(2)) for i in range(2))
+        expected = ((-2 % p, 0), (0, -2 % p))
+        assert M2 == expected, (p, M2, expected)
+        for y in range(p):
+            v = (1, y)
+            image = (M2[0][0] * v[0] + M2[0][1] * v[1],
+                     M2[1][0] * v[0] + M2[1][1] * v[1])
+            assert (image[0] * v[1] - image[1] * v[0]) % p == 0
+        v = (0, 1)
+        image = (M2[0][0] * v[0] + M2[0][1] * v[1],
+                 M2[1][0] * v[0] + M2[1][1] * v[1])
+        assert (image[0] * v[1] - image[1] * v[0]) % p == 0
+
+
 def main():
     check_local_isogeny_dictionary()
+    check_supersingular_constant()
     checked = 0
     for n in range(7, 100_008, 8):
         factors = factorization(n)
