@@ -79,6 +79,48 @@ def check_order(n):
                     assert n % 2 == 1 and all(d == 2 for d in p_degrees), (
                         n, lam, mask, pair_edges, p_degrees
                     )
+
+            for x in range(n):
+                q = degree[x] - lam
+                for u, v in pair_edges:
+                    if x not in (u, v):
+                        assert int(adj[x][u]) + int(adj[x][v]) == q
+                if q == 0:
+                    for y in range(n):
+                        if adj[x][y]:
+                            assert partners[y] == {x}
+                elif q == 2:
+                    for y in range(n):
+                        if y != x and not adj[x][y]:
+                            assert partners[y] == {x}
+                else:
+                    for u, v in pair_edges:
+                        if x not in (u, v):
+                            assert adj[x][u] != adj[x][v]
+
+            if all(d == lam + 1 for d in degree):
+                def bipartite():
+                    color = {}
+                    for root in range(n):
+                        if root in color:
+                            continue
+                        color[root] = 0
+                        stack = [root]
+                        while stack:
+                            u = stack.pop()
+                            for v in partners[u]:
+                                if v not in color:
+                                    color[v] = 1 - color[u]
+                                    stack.append(v)
+                                elif color[v] == color[u]:
+                                    return False
+                    return True
+
+                if not bipartite():
+                    p_degrees = [len(p) for p in partners]
+                    assert n % 2 == 1 and all(d == 2 for d in p_degrees), (
+                        n, lam, mask, pair_edges, p_degrees
+                    )
     return qualifying
 
 
