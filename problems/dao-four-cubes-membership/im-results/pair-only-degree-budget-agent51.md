@@ -138,7 +138,7 @@ The partition budget also bounds the type of each repeated component. Since \(H_
 \[
  (r-1)c\le7,\qquad (r-2)c\le2.
 \]
-In particular \(r\le4\); if \(r=3\), then \(c\le2\); if \(r=4\), then \(c=1\); and if \(r=2\), then \(c\le7\). These are necessary conditions, not a classification.
+In particular \(r\le4\); if \(r=3\), then \(c\le2\); if \(r=4\), then \(c=1\); and if \(r=2\), then \(c\le6\). Indeed, \(r=2,c=7\) would saturate \(D_s=7\), leave \(H_{2,s}=0\), and force \(\sigma_s=25-14=11\), contradicting \(\sigma_s\ge13\). These are necessary conditions, not a classification.
 
 ## What remains open
 
