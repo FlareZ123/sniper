@@ -52,7 +52,9 @@ def zero_rows(case):
     return {
         w: tuple(i for i, P in enumerate(case["P"]) if gap(case, P, w) == 0)
         for w in range(1, 16)
-        if any(gap(case, P, w) == 0 for P in case["P"])
+        if (any(gap(case, P, w) == 0 for P in case["P"])
+            and (any(hit(w, g) for g in case["C"])
+                 or (hit(w, case["S"]) and hit(w, case["F"]))))
     }
 
 
