@@ -61,7 +61,7 @@ print("PASS: exact covariance arithmetic, Mills bounds, positivity certificate, 
 generalization = Path("problems/gaussian-visibility-gradient-law/im-results/ergodic-robust-blocker-generalization-agent5.md").read_text()
 assert "Visibility functional and measurability" in generalization
 assert "Exact Gaussian increment nondegeneracy criterion" in generalization
-assert r"\\pi\\mathbb Z" in generalization
+assert r"\pi\mathbb Z" in generalization
 assert "Explicit non-finite-range example: squared-exponential covariance" in generalization
 v1 = 2 * (1 - exp(-0.5))
 v2 = 2 * (1 - exp(-2.0))
