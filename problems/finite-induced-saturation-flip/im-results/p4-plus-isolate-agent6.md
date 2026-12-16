@@ -33,6 +33,16 @@ So \\(G\\) must contain an induced \\(P_4\\). Since \\(G\\) is \\(H\\)-free, eve
 
 **Minimal-host refinement.** If a finite host exists, one of minimum order has no universal vertex. If \\(x\\) were universal, then no induced copy of \\(H\\) created by toggling a pair outside \\(x\\) could use \\(x\\), because \\(\\Delta(H)=2\\) while \\(x\\) has degree four in every five-vertex induced subgraph. Deleting \\(x\\) would therefore leave a smaller \\(H\\)-free graph in which every pair toggle creates \\(H\\), a contradiction. Thus a minimum-order host, if one exists, has all degrees in \\([1,n-2]\\).
 
+## Local witness taxonomy
+
+The all-pairs saturation condition can be rewritten as a finite list of local patterns. This is an exact consequence of the fact that the toggled pair must belong to the newly created copy.
+
+- **Adding a nonedge (uv):** the pair must become one of the three path edges of the (P_4); it cannot be incident with the isolated vertex. Before the addition, the five-set therefore induces either (P_3\dot\cup 2K_1) (if (uv) is an end-edge of the path) or (2K_2\dot\cup K_1) (if it is the middle edge).
+- **Deleting an edge (uv), both endpoints in the (P_4):** before deletion the five-set induces either (C_4\dot\cup K_1) (the added chord joins the path endpoints) or a paw\(\dot\cup K_1\) (the chord joins vertices at distance two on the path).
+- **Deleting an edge (uv), one endpoint the isolated vertex:** before deletion the five-set is a (P_4) with one pendant vertex attached to exactly one path vertex. Attaching at an endpoint gives (P_5); attaching at an internal path vertex gives the four-vertex fork plus its pendant.
+
+Thus every nonedge must lie in one of the first two patterns, and every edge must lie in one of the latter three patterns. This reformulation is not itself a contradiction, but it isolates the only witness types a global proof must handle.
+
 ## Exact finite census
 
 The accompanying C++ program enumerates every labeled graph on \(n\in\{5,6,7\}\) vertices. It tests all five-vertex subsets for an induced \(P_4\dot\cup K_1\), then, for each \(H\)-free graph and each unordered pair, checks all five-sets containing the toggled pair. This restriction is exact: any newly created copy must contain the toggled pair, since the starting graph is \(H\)-free.
