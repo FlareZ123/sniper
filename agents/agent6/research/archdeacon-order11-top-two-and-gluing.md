@@ -43,3 +43,11 @@ This reconstruction supports the top-two split and the pairwise extension search
 - that the concrete source implementation iterates every isomorphism and every insertion datum exactly as above, including all reversal conventions.
 
 Those are the remaining blockers to an independent ACCEPT of the order-13 computational boundary. The source and a finite CI pass do not replace a completeness proof for the root family.
+
+## Pair-dependent degree-slack sharpening
+
+Writing the common deletion counts as `p_3,...,p_11` and their degrees as `d_i=p-p_i`, the total excess over the baseline `p-p_2` is exactly
+`sum_(i=3)^11(d_i-(p-p_2))=p_1+10p_2-7p`.
+Since every term is nonnegative, `7p<=p_1+10p_2`. Thus p_2=147 forces p<=231, and any p>=232 requires p_2>=148. For p=231,p_2=147, the total degree excess is only p_1-147<=3. See `archdeacon-order11-degree-slack.md`.
+
+If p_1=150, then the ten order-9 deletions of that order-10 parent have sum 900 and each is <=90; hence all ten are exactly90 and the common order-9 system is extremal. The arithmetic consequences are kernel-checked in `ArchdeaconTopTwo6.lean`.
