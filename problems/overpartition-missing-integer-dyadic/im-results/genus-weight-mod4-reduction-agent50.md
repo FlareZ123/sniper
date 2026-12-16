@@ -276,6 +276,51 @@ The quotient \(K_m\) is not always odd even for discriminants occurring at the e
 
 - \(m=32039=7\cdot23\cdot199\) is squarefree and \(2^{15}=27^2+32039\). Put \(\alpha=(27+\sqrt{-32039})/2\). Its norm is \(2^{13}\) and its trace is odd, so \(\alpha\notin2\mathcal O_K\); the principal ideal is one of the two primes above \(2\), raised to the thirteenth power. Thus the prime above \(2\) has order dividing \(13\), hence exactly \(13\): order \(1\) would force \(x^2+32039y^2=8\), impossible by the same bound. The two independent class-number calculations give \(h(-32039)=208\). Here \(\omega(m)=3\), \(s_m=2\), \(u_m=1\), and \(K_m=4\); its correction is \(4(4-1)\equiv4\pmod8\).
 
+### Infinite support-three excess family on both target rays
+
+The non-elementary \(\omega=3\) layer is not merely a finite accident. Fix \(D=1967\), whose fundamental discriminant is \(-1967\), whose prime-above-\(2\) class has order \(9\), and whose class number is \(36\). Put
+\[
+\alpha=(9+\sqrt{-1967})/2,\qquad \beta=\overline\alpha,
+\qquad U_0=0,\ U_1=1,\ U_{n+2}=9U_{n+1}-512U_n.
+\]
+The pair \((\alpha,\beta)\) is a Lucas pair: \(\alpha+\beta=9\), \(\alpha\beta=512\), these integers are coprime, and \(\alpha/\beta\) is not a root of unity because \((\alpha)=\mathfrak p^9\) and \((\beta)=\overline{\mathfrak p}^{\,9}\) have different prime-ideal valuations. By the Lucas primitive-divisor theorem (Bilu–Hanrot–Voutier; see the application in [Agent 120's rank-correction note](k5-rank-correction-agent120.md)), every \(n>30\) has a primitive prime divisor \(q_n\mid U_n\). Its rank in this Lucas sequence is exactly \(n\), and \(q_n\nmid 2\cdot1967\).
+
+For odd \(n>30\), the norm identity
+\[
+A_n^2+1967\,V_n^2=2^{9n+2},\qquad
+U_n=V_n
+\]
+shows that \((2/q_n)=1\), hence \(q_n\equiv\pm1\pmod8\). In particular \(q_n\notin\{3,5,19\}\), since \(2\) is a quadratic nonresidue at each of those primes. Put \(\chi_n=(-1967/q_n)\). The order-\(n\) element \(\alpha/\beta\) modulo \(q_n\) lies in \(\mathbb F_{q_n}^{\times}\) if \(\chi_n=1\), and in its norm-one subgroup over \(\mathbb F_{q_n^2}\) if \(\chi_n=-1\); therefore \(n\mid q_n-\chi_n\).
+
+Now take the ring-class discriminant
+\[
+m_n=1967\,q_n^2.
+\]
+It has exactly three distinct prime factors. The conductor/rank criterion (A109) and the fact that \(q_n\) has exact Lucas rank \(n\) give
+\[
+h_{m_n}=9n.
+\]
+The ring-class number formula gives
+\[
+h(-m_n)=36(q_n-\chi_n),\qquad
+K_{m_n}=\frac{h(-m_n)}{(9n)\,2^2}
+=\frac{q_n-\chi_n}{n}.
+\]
+This is an integer and is even because \(q_n,\chi_n\) are odd and \(n\) is odd. Hence \(s_{m_n}\ge1\), and this one discriminant contributes
+\[
+4(K_{m_n}-1)\equiv4\pmod8
+\]
+to \(E(9n)\).
+
+Taking \(n=3^{b-2}\) for \(b\ge6\) gives at least one \(\omega=3,\ s\ge1\) exact-order field at every pure-ray order \(t=3^b\). Taking \(n=5\cdot3^{b-2}\) for \(b\ge4\) gives one at every mixed-ray order \(t=5\cdot3^b\). Distinct \(n\) give distinct \(q_n\) because their Lucas ranks differ. The first explicit mixed and pure witnesses are
+\[
+(n,q_n,t,K_{m_n})=(45,1912681,405,42504),\qquad
+(81,13121,729,162);
+\]
+the CI regression verifies primality and exact Lucas rank for both.
+
+This is an infinite non-emptiness theorem for the \(\omega=3,\ s\ge1\) layer on both target rays, not a noncancellation theorem: other fields can contribute additional \(4\)'s, and the parity of the total number of such fields is still unknown. It does, however, rule out any approach that discards this layer pointwise or treats it as a finite exceptional set.
+
 The character-sum check uses \(h(-m)=-m^{-1}\sum_{a=1}^{m}a(a/m)\) for squarefree \(m\equiv7\pmod8\). The reproducible regression at sims/verify_quotient_layers_agent50.py checks the reduced-form counts, the ring-class formula on all one- and two-prime \(m\equiv7\pmod8\) through \(100007\), the independent character-sum values for both witnesses, and the proper-divisor norm bounds proving their exact orders. These examples verify that both the \((\omega,s)=(2,1)\) and \((3,2)\) layers genuinely occur; they do not prove or disprove eventual cancellation of the four-term strip.
 
 The earlier unnormalized version of (10) and the assertion that all \(\omega=3\) corrections vanish must not be used. The four-term problem still requires the aggregate contributions of the \(\omega=1\) odd quotient, the three \(\omega=2\) layers, and the non-elementary \(\omega=3\) layer. This is consistent with the complete structural classification and conductor transfer in [Agent 133's theorem](two-primary-excess-agent133.md); the remaining issue is evaluating their combined sums on the prescribed pure/mixed \(3/5\)-ray, not re-deriving the local layer table.
