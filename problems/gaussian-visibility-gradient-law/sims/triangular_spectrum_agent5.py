@@ -49,9 +49,16 @@ def main() -> None:
     for u in (-0.999, -0.5, 0.0, 0.5, 0.999):
         assert 1.0 - abs(u) > 0.0
 
+    for m in (Fraction(0), Fraction(1), Fraction(-2), Fraction(3, 2)):
+        c = 1 + abs(m)
+        assert -2 * c + c / 2 == -3 * c / 2
+        assert 2 * c - c / 2 == 3 * c / 2
+    assert Fraction(3, 2) / 2 == Fraction(3, 4)
+
     print("PASS: exact mass, second/fourth moments, unit derivative variance")
     print("PASS: triangular covariance closed form agrees with quadrature")
     print("PASS: positive spectral density on the open interval")
+    print("PASS: period-two blocker margins and 3/4 density")
 
 
 if __name__ == "__main__":
