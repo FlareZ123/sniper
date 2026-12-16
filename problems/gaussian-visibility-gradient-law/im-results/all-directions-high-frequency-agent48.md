@@ -17,6 +17,16 @@ Equivalently, the pointwise parameter supremum over K has limsup at most 1-c_K (
 
 The constants may deteriorate as K approaches the vertical axis v=0 or becomes unbounded. For v=0, a vertical ray meets a graph at only its base point, so Q_lambda(0,m)=1.
 
+## Abstract robust-blocker lemma
+
+The compact-cover argument is not specifically Gaussian. It applies to any stationary C1 random field G with finite-range dependence, E[sqrt(1+|grad G(0)|^2)]<infinity, and the property that for every v!=0,m in R,
+
+```
+P(G(v)-G(0)>m, G(2v)-G(0)<2m)>0.
+```
+
+Gaussianity is used only to establish this positive-probability condition for the constructed field. The finite-range assumption supplies ergodicity for the finitely many robust local factors. Thus the proof gives a reusable criterion for simultaneous directional visibility loss, not merely a special Gaussian calculation.
+
 ## Proof
 
 Fix a compact parameter set K_r={ (v,m): 1/r<=|v|<=r, |m|<=r }, r a positive integer. Write
