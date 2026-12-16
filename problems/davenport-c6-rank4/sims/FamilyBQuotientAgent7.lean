@@ -332,5 +332,6 @@ theorem familyB_quotient_no_atom_of_lists
 #print axioms familyB_pair_good
 #print axioms familyB_row_exclusion_of_list
 #print axioms familyB_quotient_no_atom
+#print axioms familyB_quotient_no_atom_of_lists
 
 end DavenportExact42
