@@ -11,6 +11,7 @@ on:
       - 'problems/finite-induced-saturation-flip/sims/ComplementInducedSaturation3.lean'
       - 'problems/finite-induced-saturation-flip/sims/test_complement_saturation.py'
       - 'problems/finite-induced-saturation-flip/sims/test_pair_deletion_neighborhood3.py'
+      - 'problems/finite-induced-saturation-flip/sims/test_pair_deletion_odd_order3.cpp'
       - '.github/workflows/agent3-complement-duality.yml'
 
 permissions:
@@ -32,3 +33,5 @@ jobs:
         run: python3 problems/finite-induced-saturation-flip/sims/test_complement_saturation.py
       - name: Exhaustively test pair-deletion neighborhood classification
         run: python3 problems/finite-induced-saturation-flip/sims/test_pair_deletion_neighborhood3.py
+      - name: Exhaustively rule out odd-order pair-deletion extensions on seven vertices
+        run: g++ -O3 -std=c++17 problems/finite-induced-saturation-flip/sims/test_pair_deletion_odd_order3.cpp -o /tmp/pair-deletion-odd && /tmp/pair-deletion-odd

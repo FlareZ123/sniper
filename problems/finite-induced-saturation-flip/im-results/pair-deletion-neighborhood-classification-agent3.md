@@ -48,6 +48,52 @@ For \(x\in V(X)\), put \(q_x=d_X(x)-\lambda\in\{0,1,2\}\). Equation (1) says tha
 
 In particular, if \(d_X(x)=\lambda+1\) for every \(x\), then \(P-x\) is bipartite for every vertex. Consequently \(P\) is either bipartite or an odd cycle: if \(P\) has an odd cycle, deleting any vertex outside it would leave an odd cycle, so that cycle must span \(V(P)\); any chord would create a proper odd cycle, so no chord exists. This gives a useful dichotomy for the all-middle-degree case.
 
+## Theorem — no odd-order pair-deletion extension
+
+Let \(k\) be odd and \(0<\lambda<k-1\). There is no simple graph \(X\) on \(k+2\) vertices for which every vertex belongs to an admissible pair (a pair whose deletion leaves a \(\lambda\)-regular graph).
+
+**Proof.** Let \(P\) be the admissible-pair graph and retain \(q_x=d_X(x)-\lambda\in\{0,1,2\}\). The preceding theorem says \(P\) is not a star and has no isolated vertices. Since each admissible card has \(k\) vertices and is \(\lambda\)-regular, \(k\lambda\) is even. As \(k\) is odd, \(\lambda\) is even.
+
+Put \(Q=\sum_x q_x\). For any edge \(uw\in E(P)\), summing
+\[
+q_x=\mathbf1_{xu\in E(X)}+\mathbf1_{xw\in E(X)}
+\quad (x\notin\{u,w\})
+\]
+over \(x\) outside the pair gives
+\[
+Q=2\bigl(\lambda+q_u+q_w-\mathbf1_{uw\in E(X)}\bigr). \tag{2}
+\]
+Thus \(Q\) is even and the value
+\[
+c=Q/2-\lambda=q_u+q_w-\mathbf1_{uw\in E(X)}
+\]
+is the same for every admissible pair. Since \(k+2\) is odd and \(Q\) is even, not all \(q_x\) can equal \(1\); at least one vertex has \(q_x=0\) or \(2\).
+
+Suppose first that \(q_x=0\). Then \(A=N_X(x)\) has size \(\lambda\), and every \(y\in A\) is a leaf of \(P\) whose unique partner is \(x\). Since \(\lambda\) is even and positive, \(x\) has at least two neighbours in \(P\). For such a leaf \(y\), \(q_y\ne0\): otherwise every \(X\)-neighbour of \(y\), including \(x\), would have \(P\)-degree one, contradicting \(d_P(x)\ge2\). Also \(q_y\ne2\): because \(d_X(y)=\lambda+2\le k\), \(y\) has a non-neighbour other than \(x\), which would have to be a second \(P\)-neighbour of \(y\). Hence \(q_y=1\). The admissible pair \(xy\) in (2) gives \(c=0\).
+
+If instead \(q_x=2\), let \(A=V(X)\setminus(N_X(x)\cup\{x\})\). Its size is \(L=k-\lambda-1\), an even integer at least two. Every \(y\in A\) is a \(P\)-leaf partnered to \(x\). Such a \(y\) cannot have \(q_y=0\), since \(d_X(y)=\lambda\ge2\) and each of its \(X\)-neighbours would have to be a \(P\)-leaf partnered to \(y\), contradicting that \(y\)'s only partner is \(x\). It cannot have \(q_y=2\), since \(x\) is a non-neighbour of \(y\) and would then have \(P\)-degree one, whereas \(x\) has at least \(L\ge2\) partners. Thus \(q_y=1\), and (2) on \(xy\) gives \(c=3\).
+
+Consequently \(q=0\) and \(q=2\) vertices cannot both occur. If only \(q=0,1\) occur, then \(c=0\) and (2) forces every admissible pair to have a \(q=0\) endpoint: a pair with two \(q=1\) endpoints would require its adjacency indicator to equal \(2\). Let \(a\) and \(b\) be the numbers of \(q=0\) and \(q=1\) vertices. Then \(Q=b=2\lambda\), so \(b\) is even and \(a\) is odd. Each \(q=0\) vertex has \(\lambda\) distinct \(P\)-leaf neighbours with \(q=1\), and these leaf sets are disjoint. Hence \(b\ge a\lambda\), so \(a\le2\); as \(a\) is positive and odd, \(a=1\). Every edge of \(P\) is then incident to this unique \(q=0\) vertex, making \(P\) a star, a contradiction.
+
+If only \(q=1,2\) occur, then \(c=3\) and every admissible pair has a \(q=2\) endpoint, since two \(q=1\) endpoints make (2) impossible. Let \(a,b\) count the \(q=2,q=1\) vertices. Equations \(a+b=k+2\) and \(b+2a=Q=2\lambda+6\) give
+\[
+a=2\lambda+4-k,\qquad b=2(k-\lambda-1)=2L.
+\]
+Thus \(a\) is positive and odd. Each \(q=2\) vertex has \(L\) distinct \(P\)-leaf neighbours with \(q=1\), and these sets are disjoint, so \(b\ge aL\). Since \(b=2L\), \(a\le2\), hence \(a=1\). Every edge of \(P\) is incident to this unique \(q=2\) vertex, again making \(P\) a star. This final contradiction proves the theorem. \(\square\)
+
+## Corollary — an h+5 lower bound for odd-degree targets
+
+Let \(H\) be a strongly regular graph with parameters \((h,k,\lambda,\mu)\), where \(k\) is odd and
+\[
+0<\lambda<k-1,\qquad
+0<\bar\lambda=h-2-2k+\mu<\bar k-1,\quad \bar k=h-1-k.
+\]
+Then every finite \(H\)-induced-saturated host has at least \(h+5\) vertices.
+
+Indeed, the uniform-neighbourhood obstruction applied to \(H\) and its complement forces every vertex of a hypothetical order-\(h+4\) host to have degree exactly \(k+2\). The odd-order theorem just proved rules out degree \(k+2\), a contradiction.
+
+For example, the Latin-square graph of order \(6\), with strongly regular parameters \((36,15,6,6)\), satisfies both interior conditions: its complement has degree \(20\) and local degree \(10\). Therefore any finite induced-saturated host for this target has at least \(41\) vertices. This is an order lower bound, not a proof that a finite host does not exist.
+
 ## Application to induced-saturated hosts
 
 Let \(H\) be \(k\)-regular and suppose every neighbourhood \(H[N_H(a)]\) is \(\lambda\)-regular, with \(0<\lambda<k-1\). If a finite \(H\)-induced-saturated graph \(G\) has a vertex \(v\) of degree \(k+2\), put \(X=G[N_G(v)]\).
