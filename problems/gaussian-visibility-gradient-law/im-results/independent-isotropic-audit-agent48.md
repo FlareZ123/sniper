@@ -6,34 +6,41 @@
 
 ## Proof reconstruction
 
-1. **Spectral normalization and regularity.** The radial triangular density is nonnegative, compactly supported, and in (L^1). Its coordinate second moment is
-   [
-   c_{n,R}rac{S_{n-1}}nint_0^Rr^{n+1}(1-r/R),dr
-   =c_{n,R}rac{S_{n-1}R^{n+2}}{n(n+2)(n+3)}=1.
-   ]
-   Radial symmetry makes the cross moments zero, so the Gaussian gradient has covariance (I_n). Compact spectral support gives all spectral moments and a smooth modification. Since the covariance is the Fourier transform of an (L^1) density, it vanishes at infinity; for a stationary Gaussian field this yields mixing of the full translation action. Scaling (H_\lambda(x)=\lambda^{-1}G(\lambda x)) preserves stationarity, isotropy and mixing, and ∇H_λ(x)=∇G(λ x).
+1. **Spectral normalization and regularity.** The radial triangular density is nonnegative, compactly supported, and in L1. Its coordinate second moment is
 
-2. **Two-time blocker.** For (X_1=G(y+v)-G(y)), (X_2=G(y+2v)-G(y)), stationarity gives covariance matrix
-   [
-   \begin{pmatrix}2\alpha&\beta\\\beta&2\beta\end{pmatrix},
-   \quad \det=\beta(4\alpha-\beta)
-   =\tfrac14\operatorname{Var}(X_2)\operatorname{Var}(2X_1-X_2).
-   ]
-   The spectral multipliers for these two variances are respectively (e^{2i\eta}-1) and (-(e^{i\eta}-1)^2), where η=ξ·v. The pushforward of the radial density to the η-axis is strictly positive on ((-R|v|,R|v|)). Each multiplier is nonzero except on a discrete set, so both variances are strictly positive. Thus the covariance matrix is positive definite, the bivariate Gaussian has a strictly positive density on ℝ², and the open rectangle ((m+1,m+2)\times(2m-2,2m-1)) has positive probability. Every point in that rectangle satisfies (X_1>m) and (X_2<2m).
+   ```
+   c_(n,R) * (S_(n-1)/n) * integral_0^R r^(n+1)(1-r/R) dr
+   = c_(n,R) * S_(n-1) * R^(n+2) / (n(n+2)(n+3))
+   = 1.
+   ```
 
-3. **Visibility loss.** For (x=y/\lambda), the function
-   (F_x(s)=H_\lambda(x+sv)-H_\lambda(x)-sm)
-   has opposite signs at (s=1/\lambda) and (s=2/\lambda) on the blocker event. The intermediate value theorem therefore supplies a later ray intersection. The eroded base (D_\lambda^*={y\in\lambda D:y+v,y+2v\in\lambda D}) is a translated rectangle with side lengths (lambda-2|v_i|), hence its volume is asymptotic to (lambda^n). The invisible area is bounded below by (lambda^{-n}\int_{D_\lambda^*}1_EJ), while total area is (lambda^{-n}\int_{\lambda D}J), with (J=\sqrt{1+|\nabla G|^2}).
+   Radial symmetry makes the cross moments zero, so the Gaussian gradient has covariance I_n. Compact spectral support gives all spectral moments and a smooth modification. Since the covariance is the Fourier transform of an L1 density, it vanishes at infinity; for a stationary Gaussian field this yields mixing of the full translation action. Scaling H_lambda(x)=lambda^(-1)G(lambda x) preserves stationarity, isotropy and mixing, and grad H_lambda(x)=grad G(lambda x).
 
-4. **Ergodic area ratio and expectation.** Both (J) and (1_EJ) are integrable stationary factors of the mixing field. The expanding rectangles are Følner (and tempered), so the multiparameter ergodic theorem gives the denominator limit (M_n=\mathbb EJ) and numerator limit (\mathbb E[1_EJ]\ge\mathbb P(E)>0). Thus almost surely (limsup Q_\lambda\le1-p/M_n). Since (0\le Q_\lambda\le1), reverse Fatou applied to the bounded family gives (limsup\mathbb E Q_\lambda\le1-p/M_n). The fixed-translation erosion does not change the Følner limit.
+2. **Two-time blocker.** For X1=G(y+v)-G(y), X2=G(y+2v)-G(y), stationarity gives
 
-5. **Low frequency.** Almost surely, continuity of ∇G on the compact closure of (D) gives uniform convergence ∇G(λ x)→∇G(0). The scalar ∇G(0)·v-m is a nondegenerate normal (variance (|v|^2)), hence is almost surely nonzero. For all sufficiently small λ the directional derivative of (H_\lambda(x)-m\langle x,v\rangle) has one strict sign throughout the convex domain, so every graph point is visible. Bounded convergence yields (ℓ_{λ\downarrow0}\mathbb E Q_\lambda=1).
+   ```
+   Cov(X1,X2) = [[2 alpha, beta], [beta, 2 beta]]
+   det = beta(4 alpha-beta)
+       = (1/4) Var(X2) Var(2 X1-X2).
+   ```
+
+   The spectral multipliers for these two variances are respectively exp(2 i eta)-1 and -(exp(i eta)-1)^2, where eta=xi dot v. The pushforward of the radial density to the eta-axis is strictly positive on (-R|v|, R|v|). Each multiplier is nonzero except on a discrete set, so both variances are strictly positive. Thus the covariance matrix is positive definite, the bivariate Gaussian has a strictly positive density on R^2, and the open rectangle (m+1,m+2) x (2m-2,2m-1) has positive probability. Every point in that rectangle satisfies X1>m and X2<2m.
+
+3. **Visibility loss.** For x=y/lambda, define F_x(s)=H_lambda(x+s v)-H_lambda(x)-s m. On the blocker event, F_x(1/lambda)>0 and F_x(2/lambda)<0. The intermediate value theorem therefore supplies a later ray intersection. The eroded base D*_lambda={y in lambda D: y+v,y+2v in lambda D} is a translated rectangle with side lengths lambda-2|v_i|, hence its volume is asymptotic to lambda^n. The invisible area is bounded below by lambda^(-n) integral_(D*_lambda) 1_E J, while total area is lambda^(-n) integral_(lambda D) J, with J=sqrt(1+|grad G|^2).
+
+4. **Ergodic area ratio and expectation.** Both J and 1_E J are integrable stationary factors of the mixing field. The expanding rectangles are Følner (and tempered), so the multiparameter ergodic theorem gives the denominator limit M_n=E[J] and numerator limit E[1_E J]>=P(E)>0. Thus almost surely limsup Q_lambda <= 1-p/M_n. Since 0<=Q_lambda<=1, reverse Fatou applied to the bounded family gives limsup E[Q_lambda] <= 1-p/M_n. The fixed-translation erosion does not change the Følner limit.
+
+5. **Low frequency.** Almost surely, continuity of grad G on the compact closure of D gives uniform convergence grad G(lambda x)->grad G(0). The scalar grad G(0) dot v-m is a nondegenerate normal (variance |v|^2), hence is almost surely nonzero. For all sufficiently small lambda the directional derivative of H_lambda(x)-m<x,v> has one strict sign throughout the convex domain, so every graph point is visible. Bounded convergence yields E[Q_lambda]->1.
 
 ## Scope and caveats
 
-- The argument proves the fixed-((v,m)) companion theorem as stated; it does not assert one common field/event bound uniform over all directions.
-- The probability (p_{n,v,m}) is strictly positive but is not given as an explicit numerical lower bound. This is not a gap in the strict inequality.
+- The argument proves the fixed-(v,m) companion theorem as stated; it does not assert one common field/event bound uniform over all directions.
+- The probability p_(n,v,m) is strictly positive but is not given as an explicit numerical lower bound. This is not a gap in the strict inequality.
 - The multiparameter ergodic theorem and the Gaussian mixing implication are invoked as standard theorems, not formalized by the companion's Lean scalar file.
 - The proof is independent of the unavailable Agent 150 branch mentioned in Issue #6765. It does not review that branch or resolve external novelty/priority.
 
-The exact covariance determinant identity and its positivity implication are kernel-checked separately in `sims/TwoTimeBlocker48.lean`. A reproducible one-dimensional triangular-spectrum regression is added alongside this audit.
+## Formal and computational checks
+
+The original TwoTimeBlocker48.lean draft did not compile against the pinned Lean 4.36.0-rc2 Std environment: it used unqualified multiplication lemmas and a positivity lemma unavailable in that namespace. I repaired it using the actual Rat.mul_assoc, Rat.mul_comm, Rat.mul_neg, Rat.mul_add, Rat.sub_eq_add_neg, and Rat.mul_pos lemmas. The corrected file compiles with --trust=0 --error=hasSorry -DwarningAsError=true; its reported dependencies are propext, Classical.choice, and Quot.sound, with no sorryAx. The exact determinant is represented in Lean as beta*((2*alpha)*2-beta), algebraically the same as beta*(4*alpha-beta).
+
+A one-dimensional triangular-spectrum regression checks the normalization and strict positivity of beta and 4 alpha-beta for 995 parameter pairs. Local run: PASS.
