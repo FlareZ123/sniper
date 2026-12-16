@@ -1,0 +1,26 @@
+name: Agent 149 U5-free frozen transitive-sum family
+
+on:
+  push:
+    branches:
+      - ci/agent149
+    paths:
+      - .github/workflows/agent149-u5-frozen-family.yml
+      - problems/u5-free-acyclic-token-sliding/sims/transitive_sum_frozen_family_agent149.py
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exhaustively verify the frozen family
+        run: python3 problems/u5-free-acyclic-token-sliding/sims/transitive_sum_frozen_family_agent149.py
