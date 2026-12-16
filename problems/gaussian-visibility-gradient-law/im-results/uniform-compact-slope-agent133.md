@@ -67,23 +67,23 @@ It is positive definite. More quantitatively, the exact rational regression in `
 [
 \Sigma\succ\frac{148}{3125}I_3.
 ]
-It uses the alternating Taylor bounds through the (k=8) term for (sin 1) and (sin 2), and Sylvester's criterion: the first leading minor of (Sigma-\frac{47}{1000}I) is positive, the second exceeds (2), and the third exceeds (1/250). In particular (X) has a strictly positive Gaussian density throughout (C).
+It uses the alternating Taylor bounds through the (k=8) term for (sin 1) and (sin 2), and Sylvester's criterion: the first leading minor of (\Sigma-\frac{148}{3125}I) is positive, the second exceeds (2), and the third exceeds (1/200000). In particular (X) has a strictly positive Gaussian density throughout (C).
 
-Since ({\rm tr}(\Sigma)=9), AM–GM on its positive eigenvalues gives (det\Sigma\le27). The spectral bound above gives (\Sigma^{-1}\prec(1000/47)I). Hence for every (x\in C),
+Since ({\rm tr}(\Sigma)=9), AM–GM on its positive eigenvalues gives (det\Sigma\le27). The spectral bound above gives (\Sigma^{-1}\prec(3125/148)I). Hence for every (x\in C),
 [
 f_X(x)\ge
 \frac{1}{3\sqrt3(2\pi)^{3/2}}
-\exp\left(-\frac{500}{47}\left((m_1+4\varepsilon)^2+2\varepsilon^2\right)\right).
+\exp\left(-\frac{3125}{296}\left((m_1+4\varepsilon)^2+2\varepsilon^2\right)\right).
 ]
 The cube has volume (8\varepsilon^3). Consequently
 [
 \boxed{q_*(m_0,m_1)=
 \frac{8\varepsilon^3}{3\sqrt3(2\pi)^{3/2}}
-\exp\left(-\frac{500}{47}\left((m_1+4\varepsilon)^2+2\varepsilon^2\right)\right)>0.}
+\exp\left(-\frac{3125}{296}\left((m_1+4\varepsilon)^2+2\varepsilon^2\right)\right)>0.}
 ]
 The choice (\varepsilon_*) maximizes this certified cube-density lower bound before imposing (\varepsilon\le m_0/4): differentiating its logarithm gives
 [
-\frac3\varepsilon-\frac{4000m_1+18000\varepsilon}{47}=0,
+\frac3\varepsilon-\frac{25000m_1+112500\varepsilon}{296}=0,
 ]
 whose unique positive root is the displayed value.
 
