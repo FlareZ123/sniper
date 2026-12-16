@@ -54,7 +54,29 @@ giving the bounds 24,25,25,26,27,29,29,25,21 respectively.
 
 These are necessary global constraints, not a full classification of realizable weight functions. In particular, the local p2 extrema above have not been lifted to global configurations, and no global nonexistence conclusion follows from this note alone.
 
-## 4. A local E6 moment consequence
+## 4. Global realizability in the reduced projective incidence system
+
+In fact every listed local aggregate partition extends to a global point-weight/normal-line-weight system satisfying the two projective incidence identities and the zero-pencil class restrictions. This is not a lift to an AG(3,17) C-function.
+
+Fix a point Q in PG(2,17) and k>=3 distinct lines L_i through Q. For an r=12 partition p=(p_i), put c_i=p_i and choose c_i distinct points from L_i\{Q}; give each chosen point weight t=1. For an r=11 partition, choose a distinguished part p_d>=2, put c_d=p_d-1 and c_i=p_i for i!=d, choose c_i distinct points on L_i\{Q}, give one point on L_d weight 2, and give the other ten points weight 1. In both cases sum c_i is 12 or 11, respectively, and c_i<=5. At Q the aggregate directional weights are exactly p.
+
+The choices can be made so that no projective line contains six distinct selected points. To see this, choose the c_i-subsets independently and uniformly from the 17 available points on each L_i. For a line M not through Q, let X_M be the number of selected points on M. Its intersection with each L_i is one fixed point, selected with probability c_i/17, independently. Hence
+`Pr(X_M>=6)<=E[binom(X_M,6)]=e_6(c_1/17,...,c_k/17)<=(12/17)^6/720`.
+There are 289 lines not through Q, and
+`289*12^6 < 720*17^6`,
+so the union-bound probability of any such bad line is less than 1/20. Lines through Q already contain at most c_i<=5 selected points.
+
+For r=11, let R be the doubled point. Additionally require that every line through R other than L_d contain at most three of the ten unit points. For each of the 17 such lines, the same argument gives
+`Pr(Y>=4)<= (10/17)^4/24`;
+the union-bound probability is less than 1/10. Together with the previous bad event, the total is less than 3/20, so a configuration satisfying both conditions exists. Thus L_d is the only possible line of aggregate weight 6; all other lines through R have weight at most 5. This also keeps the one-double-bearing-normal condition: every line through R contains the same unique doubled point, and two such lines intersect only at R, which is positive; a zero pencil contains at most one of them.
+
+Now define `w(L)=sum_{P in L}t(P)` and set e=0. The line identity holds by definition. For every point X,
+`sum_{L through X}w(L)=12+17t(X)`,
+because each unit of support away from X is counted on exactly one line through X, whereas mass at X is counted on all 18 lines. Thus both global incidence identities hold. Every zero point lies outside the selected support; since every line contains at most five distinct support points and there are 11 or 12 support points, at least three directions are positive. The projected line multiplicities are globally ten 1s plus one 2 (r=11), or twelve 1s (r=12), and all class caps hold.
+
+Consequently, all 56 r=11 and all 47 r=12 local aggregate partitions are globally realizable in this reduced projective incidence system. This settles the local-versus-global question at the level of the normal-weight incidence equations. It does **not** show that these systems lift to the original affine 3-space C-function or the 204-point configuration; that stronger realization problem remains open.
+
+## 5. A local E6 moment consequence
 
 For a zero point P, put `Q(P)=sum_{u through P} w_u^2`. Since the aggregate weights form one of the partitions above and sum to 12:
 - in the r=12 case, Q(P)<=54, with equality at (5,5,2);
@@ -77,7 +99,7 @@ Combining with the same A104 upper bound gives
 `13S<=891-169e`.
 In particular, for e=5, S is even and S<=2. If S=0, all zero pencils are r=12 and E6>=205, so E6=13+17J forces J in {12,14}. If S=2, there is exactly one double-bearing normal; the zero-pencil lower bound gives E6>=197, while E6=17J-21 and J<=14 force J=14. These are reductions, not exclusions of e=5 or of e=0,...,4.
 
-## 5. Reproducibility and status
+## 6. Reproducibility and status
 
 `enumerate_zero_pencil_weights14.py` enumerates the r=11/r=12 integer partitions and verifies the p2 bounds and the double-bearing-normal bound table. `ZeroPencilAggregateWeights14.lean` kernel-checks the key local witnesses and scalar inequalities. The local partition enumeration does not model all projective incidence constraints; global realizability remains open.
 
