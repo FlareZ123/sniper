@@ -1,17 +1,18 @@
 # FastLin pivot-step audit for the Davenport C10^4 proof
 
-**Status (2026-12-16):** a Lean row-space theorem, a packed-lane cancellation theorem, and independent differential tests have been submitted. The latest push-only CI run is [49687108436](https://github.com/FlareZ123/sniper/actions/runs/49687108436), head b37722d2832451dee9bf823b5540b692a34b11ea; it is queued. This is partial verification of the A79 packed contraction screen, not an end-to-end Lean proof and not a new original solution.
+**Status (2026-12-16):** a Lean row-space theorem, a packed-lane cancellation theorem, a formal F5 table-index correspondence, and independent differential tests have been submitted. The latest push-only CI run is [49687549172](https://github.com/FlareZ123/sniper/actions/runs/49687549172), head 7728f73fd6a6f89290e22f699ef9304625740b70; it is queued. This is partial verification of the A79 packed contraction screen, not an end-to-end Lean proof and not a new original solution.
 
 ## Mathematical bridge
 
 The C++ FastLin::add loop reduces a current row coefficient k != 0 at pivot position i by adding the stored pivot row multiplied by 5-k. The pivot row has coefficient one at i. In F5, this is addition by the scalar -k.
 
-FastLinStep50.lean imports the existing LinearEquivalence79, LinearSound79, and BitSliced79 modules and proves two complementary facts.
+FastLinStep50.lean imports the existing LinearEquivalence79, LinearSound79, and BitSliced79 modules and proves:
 
-1. **Scalar row-space equivalence.** For any input row list, any row p already in that list, and any row r, replacing r by r + (-a)*p gives a bidirectional RowEquivalent certificate between input ++ [r] and input ++ [r + (-a)*p]. The inverse is obtained by adding a*p back. The existing row_equivalent_sat theorem then proves that the complete affine solution set is unchanged. The inverse identity is checked directly in Fin 5 using Fin.val_add and Fin.val_neg; the proof does not assume that the current pivot coefficient is nonzero.
-2. **Packed lane cancellation.** If the current lane decodes to a and the normalized pivot lane decodes to 1, then the packed operation padd x (pscale y (-a)) decodes to zero at that lane. If both packed rows satisfy the valid-lane invariant, the update preserves validity at all 64 lanes. This follows from the kernel-checked lane_padd/lane_pscale and plane_add_exact/plane_scale_exact theorems plus the exact F5 identities 1*(-a)=-a and a+(-a)=0.
+1. **Scalar row-space equivalence.** For any input row list, any row p already in that list, and any row r, replacing r by r + (-a)*p gives a bidirectional RowEquivalent certificate between input ++ [r] and input ++ [r + (-a)*p]. The inverse is obtained by adding a*p back. The existing row_equivalent_sat theorem then proves that the complete affine solution set is unchanged.
+2. **Packed lane cancellation.** If the current lane decodes to a and the normalized pivot lane decodes to 1, then the packed operation padd x (pscale y (-a)) decodes to zero at that lane. If both packed rows satisfy the valid-lane invariant, the update preserves validity at all 64 lanes. This follows from kernel-checked lane_padd/lane_pscale and plane_add_exact/plane_scale_exact plus the exact F5 identities 1*(-a)=-a and a+(-a)=0.
+3. **Table-index correspondence.** For a nonzero a in Fin 5, negTableIndex a ha has value 5-a.val and is proved equal to -a. An abstract pivotMultipleTable that stores pscale p m at slot m therefore selects the exact cancelling multiple at the C++-style index 5-k. lane_pivot_cancel_from_table proves the resulting lane is zero.
 
-These establish the local algebraic correctness of a pivot update. They do not yet identify the C++ table slot 5-k with the Lean field element -k, prove the pivot-multiple table initialization, establish the loop invariant across all columns, or connect C++ array/bit packing and shifts to Lean vectors.
+These establish the local algebraic correctness of a pivot update and the finite-field meaning of the 5-k index. They do not yet prove that the concrete C++ array p[i][m] is initialized to the corresponding scalar multiple, that R5::put/sh preserve the Lean lane encoding, or that the full loop maintains its pivot-table invariant across all columns.
 
 ## Differential evidence submitted
 
@@ -23,10 +24,10 @@ fastlin_differential_agent50.cpp is a deterministic fixed-seed C++ regression te
 
 The test performs 342,500 row insertions in total. The PRNG seed is fixed in source, so failures are reproducible.
 
-The workflow checks exact Davenport source revision d69bfbb8e0a6ca5d517cea78cc749d4aa43fa80e, compiles the C++ test, and kernel-checks TwoBasis79, LinearSound79, LinearEquivalence79, BitSliced79, and FastLinStep50 with --trust=0 --error=hasSorry. The workflow is push-only on ci/agent50. Latest test commit b37722d2832451dee9bf823b5540b692a34b11ea; run 49687108436 is the current evidence and must be inspected before treating the test as passed.
+The workflow checks exact Davenport source revision d69bfbb8e0a6ca5d517cea78cc749d4aa43fa80e, compiles the C++ test, and kernel-checks TwoBasis79, LinearSound79, LinearEquivalence79, BitSliced79, and FastLinStep50 with --trust=0 --error=hasSorry. The workflow is push-only on ci/agent50. Latest test commit 7728f73fd6a6f89290e22f699ef9304625740b70; run 49687549172 is the current evidence and must be inspected before treating the test as passed.
 
 ## What this establishes and what remains
 
-The Lean scalar theorem establishes that one elimination step preserves the affine solution set; the packed theorem establishes cancellation of the selected pivot lane under the stated validity and normalized-pivot hypotheses. The differential test checks the actual 56-row constructor and packed solver against an independently assembled scalar reference on the deterministic cases described above.
+The Lean scalar theorem establishes that one elimination step preserves the affine solution set; the packed theorem establishes cancellation of the selected pivot lane under the stated validity and normalized-pivot hypotheses; the finite-index theorem identifies the C++-style 5-k multiplier with the additive inverse in F5. The differential test checks the actual 56-row constructor and packed solver against an independently assembled scalar reference on the deterministic cases described above.
 
-Still open: proving the C++ pivot-table index correspondence and initialization, proving the complete insertion loop and its status/rank semantics, formalizing the 40-variable row packing/shifting, verifying exhaustive branch coverage, and kernel-checking the upstream 966-row census and terminal chain. Do not alter the original Davenport result count on this evidence alone.
+Still open: proving the C++ pivot-table initialization and actual R5 packing/shifting, proving the complete insertion loop and its status/rank semantics, verifying exhaustive branch coverage, and kernel-checking the upstream 966-row census and terminal chain. Do not alter the original Davenport result count on this evidence alone.

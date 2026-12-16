@@ -1523,3 +1523,11 @@ A final issue #5356 handoff comment has been posted with the corrected CI run UR
 - Strengthened the C++ differential harness: it independently builds the 56 equation descriptors, independently decodes labels and computes symmetric bilinear coefficients, compares makerow output, and checks packed/scalar echelon states. Total deterministic coverage: 342,500 row insertions.
 - Latest branch commit b37722d2832451dee9bf823b5540b692a34b11ea; Actions run 49687108436 queued. Earlier runs are superseded; use the newest run after each push.
 - Main synthesis commit a934e84d8add5eb3b0f6f8b633e7131692feeda9 recorded the initial audit. This update adds the scalar row-space theorem and the stronger equation-constructor test to the problem synthesis. No original result-count or end-to-end status change.
+
+
+## 2026-12-16 checkpoint update — F5 pivot-table index
+
+- Added negTableIndex / negTableIndex_eq_neg in FastLinStep50.lean: for nonzero a in Fin 5, the Fin 5 representative of the C++ integer table index 5-a.val is proved equal to -a. An abstract pivotMultipleTable maps slot m to pscale pivot m, and lane_pivot_cancel_from_table proves that this slot cancels the selected packed lane.
+- This closes the finite-field index identity at the Lean level. It does NOT prove the concrete C++ array initialization p[i][m]=scale5(t,m), the R5 bit-plane encoding/shifts, or the full FastLin insertion-loop invariant.
+- Latest branch commit 7728f73fd6a6f89290e22f699ef9304625740b70; Actions run 49687549172 is queued. The local Lean smoke test of the index and lane theorem passed with Lean 4.36.0-rc2; full import-graph CI remains pending.
+- Updated the problem README and im-results/fastlin-pivot-agent50.md to distinguish the new table-index theorem from the remaining C++ representation/loop obligations. Original Davenport result count unchanged.
