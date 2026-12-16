@@ -15,15 +15,17 @@ for line in high.read_text().splitlines():
     if line.startswith("N="):
         current = int(line.split()[0][2:])
     elif line.startswith("slack "):
+        assert current == 10
         m = re.fullmatch(r"slack (\d+) classes=(\d+) profiles=(.*) reps=\d+", line)
         assert m, line
         slack, count = int(m.group(1)), int(m.group(2))
         profiles = [(int(p), int(c)) for p, c in re.findall(r"\((\d+),(\d+)\)", m.group(3))]
-        assert profiles
+        assert profiles and len({p for p, _ in profiles}) == 1
         declared += count
-        for p, c in profiles:
+        p = profiles[0][0]
+        for _, c in profiles:
             assert slack == 84*comb(10, 7) + 10*comb(5, 2)*c - 4*comb(6, 3)*p
-            by_p[p] += count
+        by_p[p] += count
     elif line.startswith("class "):
         z = line[6:]
         assert current == 10 and len(z) == 90 and z not in classes
