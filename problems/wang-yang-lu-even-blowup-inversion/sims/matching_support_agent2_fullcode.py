@@ -32,6 +32,7 @@ FULL_CODE_CUT = r"""
  auto xor_literal = [&](int x, int y) -> int {
    if (!x) return y;
    if (!y) return x;
+   if (x == -1 && y == -1) return 0;
    if (x == -1) return -y;
    if (y == -1) return -x;
    return s.xor_(x, y);
