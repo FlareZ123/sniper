@@ -57,9 +57,10 @@ static void check(W comp,int q) {
     if(!(comp&(W(1)<<start))) continue;
     int actual=exact_longest(comp,start,q);
     int upper=block_component_bound(comp,1<<j,q);
-    if(upper<actual) {
-      std::cerr<<"FAIL q="<<q<<" start="<<start<<" actual="<<actual
-               <<" upper="<<upper<<" component="<<uint64_t(comp)<<"\n";
+    int pair=pair_component_bound(comp,1<<j,q,1000);
+    if(upper<actual+1 || pair<actual+1 || pair>upper) {
+      std::cerr<<"FAIL q="<<q<<" start="<<start<<" actual+1="<<actual+1
+               <<" scalar="<<upper<<" pair="<<pair<<" component="<<uint64_t(comp)<<"\n";
       std::exit(1);
     }
   }
