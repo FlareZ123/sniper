@@ -100,9 +100,9 @@ def parent(H):
     for a in range(3):
         for b in range(3):
             arcs.append((a, 3 + b))
-            arcs.append((6 + b, a))
         for c in range(len(H)):
             arcs.append((3 + a, 6 + c))
+            arcs.append((6 + c, a))
             arcs.append((6 + c, a))
     for i in range(len(H)):
         for j in range(i + 1, len(H)):
