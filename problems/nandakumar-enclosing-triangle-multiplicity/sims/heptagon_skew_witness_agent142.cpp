@@ -90,5 +90,26 @@ int main() {
     }
     std::cout << "PASS: adaptive lower-secant grid rejects lower-Q witness\\n";
   }
+  {
+    // The derivative upper bound is stronger than the rational x-grid here.
+    const I H = I::rat(1, 4), J = I::rat(1, 16), a = I::rat(2, 5);
+    const I B = I::rat(9, 256), C = I::rat(2529, 6400);
+    minheight135(H, J, a);
+    bool rejected = false;
+    try {
+      singleton135(H, J, a, C, B);
+    } catch (Reject e) {
+      if (std::string(e.reason) != "root-free Pi upper skew secant") {
+        std::cerr << "wrong derivative-upper rejection stage: " << e.reason << "\\n";
+        return 9;
+      }
+      rejected = true;
+    }
+    if (!rejected) {
+      std::cerr << "FAIL: derivative-upper witness passed\\n";
+      return 10;
+    }
+    std::cout << "PASS: derivative upper secant rejects data missed by the rational x-grid\\n";
+  }
   return 0;
 }
