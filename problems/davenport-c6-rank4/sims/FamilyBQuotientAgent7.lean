@@ -28,12 +28,38 @@ def pairQToVec (x : Quotient96.V) : Vec 5 := fun k =>
 theorem pairQToVec_pairVecToQ (x : Vec 5) :
     pairQToVec (pairVecToQ x) = x := by
   funext k
-  fin_cases k <;> rfl
+  have hk : k.val=0 ∨ k.val=1 ∨ k.val=2 ∨ k.val=3 := by omega
+  rcases hk with h|h|h|h
+  · have : k=0 := Fin.ext h
+    subst k
+    rfl
+  · have : k=1 := Fin.ext h
+    subst k
+    rfl
+  · have : k=2 := Fin.ext h
+    subst k
+    rfl
+  · have : k=3 := Fin.ext h
+    subst k
+    rfl
 
 theorem pairQToVec_zero :
     pairQToVec Quotient96.zero = (fun _ => 0) := by
   funext k
-  fin_cases k <;> rfl
+  have hk : k.val=0 ∨ k.val=1 ∨ k.val=2 ∨ k.val=3 := by omega
+  rcases hk with h|h|h|h
+  · have : k=0 := Fin.ext h
+    subst k
+    rfl
+  · have : k=1 := Fin.ext h
+    subst k
+    rfl
+  · have : k=2 := Fin.ext h
+    subst k
+    rfl
+  · have : k=3 := Fin.ext h
+    subst k
+    rfl
 
 theorem pairVecToQ_zero :
     pairVecToQ (fun _ => 0) = Quotient96.zero := rfl
