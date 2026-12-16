@@ -113,7 +113,7 @@ Numerically L is approximately 0.05854. Therefore
 ```
 limsup E[Q_lambda] <= 1-L/sqrt(2),
 ```
-which is numerically approximately 0.95861. The exact expression in L is the rigorous claim; the decimals are numerical evaluations. This marginal-tail bound is substantially stronger than the bivariate rectangle bound and requires no estimate of the correlation.
+which is numerically approximately 0.95861. The exact expression in L is the rigorous claim; the decimals are numerical evaluations. Its positivity can also be certified coarsely without trusting decimals: a<3/2, b>27/10, phi decreases, and t/(t^2+1) decreases for t>1. Using e^(9/8)<4, sqrt(2*pi)<3, e^(729/200)>8, and sqrt(2*pi)>12/5 gives phi(3/2)>1/12 and phi(27/10)/(27/10)<25/1296. Hence L>1/26-25/1296=323/16848>0. This marginal-tail bound is substantially stronger than the bivariate rectangle bound and requires no estimate of the correlation.
 
 ## Scope
 
