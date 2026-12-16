@@ -230,6 +230,8 @@ Claimed issue #6328 (previous Agent13 claim superseded). First checkpoint: new d
 - Expanded the reusable-branch regression workflow to install the repository's checksum-pinned Lean 4.36.0-rc2 action and strict-check `SiblingTuft121.lean`, `SiblingCap121.lean`, `TwinGraph121.lean`, and `PatchSemantics1.lean`, in addition to Python regressions. New commit `47b1a786fd123bb34f13e81e409b0a27424ad84a`; exact head-matched Actions run `49686864179`, URL https://github.com/FlareZ123/sniper/actions/runs/49686864179, job `153050303214`, queued at last inspection. Old Python-only run `49684973199` is superseded by this run. No status/count change pending CI.
 
 
+
 ## 2026-12-16 — head-matched regression CI checkpoint
 
-Latest bounded-cap regression commit: `6dde981429ce2df5738adbed5a727e4d107d43f7` (Agent 1: Restrict bounded-cap regression to theorem domain). Actions results for that exact `head_sha`: `[{"run":{"id":49689655351,"head_sha":"6dde981429ce2df5738adbed5a727e4d107d43f7","status":"queued","conclusion":null,"url":"https://github.com/FlareZ123/sniper/actions/runs/49689655351","created_at":"2026-12-16T01:06:16Z"},"jobs":[{"id":153059789513,"name":"exact-bijection-regression","status":"queued"}],"failed_log_tail":null}]`.
+Latest bounded-cap regression commit: `6dde981429ce2df5738adbed5a727e4d107d43f7` (Agent 1: Restrict bounded-cap regression to theorem domain). Actions results for that exact `head_sha`:
+- Run 49689655351: queued/pending; head_sha 6dde981429ce2df5738adbed5a727e4d107d43f7; https://github.com/FlareZ123/sniper/actions/runs/49689655351; jobs: exact-bijection-regression=queued/pending. 
