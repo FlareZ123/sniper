@@ -163,22 +163,18 @@ def check_inert_prime_pinning(limit=80):
     checked = 0
     for (h, d), pairs in by_level.items():
         n = 384*d + 7
+        inert_product = 1
         for p, exponent in factor(n).items():
             if p % 8 not in (3, 5):
                 continue
             if p == 5:
-                if exponent != 2:
-                    assert not pairs
-                    checked += 1
-                    continue
+                assert exponent == 2
                 q = 5
                 assert all(a % 5 == 0 and b % 5 == 0 for a, b in pairs)
             else:
-                if pow(5, (p - 1)//2, p) == p - 1:
-                    assert not pairs
-                    checked += 1
-                    continue
+                assert pow(5, (p - 1)//2, p) == 1
                 q = p ** ((exponent + 1)//2)
+            inert_product *= q
             candidates = [i for i in range(h + 1) if (2*i + 5) % q == 0]
             r = (q - 5) // 2
             expected = 0 if h < r else 1 + (h - r) // q
@@ -191,6 +187,9 @@ def check_inert_prime_pinning(limit=80):
             if q > 2*h + 5:
                 assert not pairs
             checked += 1
+        assert inert_product <= (2*h + 5)**2
+        for a, b in pairs:
+            assert ((2*a + 5)*(2*b + 5)) % inert_product == 0
     assert factor(384*40 + 7).get(11) == 2
     assert (1, 3) in by_level[(5, 40)] and len(by_level[(5, 40)]) == 1
     assert factor(384*1855 + 7).get(29) == 2
