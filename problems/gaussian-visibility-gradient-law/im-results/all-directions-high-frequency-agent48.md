@@ -6,18 +6,14 @@
 
 Let G be the stationary finite-range Gaussian field constructed by convolution of white noise with a radial compactly supported C-infinity kernel, normalized so grad G(0) has law N(0,I_n). Let D=(0,1)^n and H_lambda(x)=lambda^(-1)G(lambda x). For each direction parameter theta=(v,m) with v!=0, let Q_lambda(theta) be the visible graph-area fraction in direction (v,m).
 
-There exists a single event Omega of probability one such that, simultaneously for every v!=0 and every m in R,
-
-```
-limsup_(lambda -> infinity) Q_lambda(v,m) < 1.
-```
-
-More precisely, for each compact K contained in {(v,m):v!=0}, there is a deterministic c_K>0 such that on Omega_K,
+There exists a single event Omega of probability one such that, simultaneously for every v!=0 and every m in R, the high-frequency visible fraction is eventually bounded away from 1. More precisely, for each compact K contained in {(v,m):v!=0}, there is a deterministic c_K>0 such that on Omega_K, for all sufficiently large lambda,
 
 ```
 for every (v,m) in K:
-  limsup_(lambda -> infinity) Q_lambda(v,m) <= 1-c_K.
+  Q_lambda(v,m) <= 1-c_K/2.
 ```
+
+Equivalently, the pointwise parameter supremum over K has limsup at most 1-c_K (without needing to assert measurability of that supremum).
 
 The constants may deteriorate as K approaches the vertical axis v=0 or becomes unbounded. For v=0, a vertical ray meets a graph at only its base point, so Q_lambda(0,m)=1.
 
@@ -95,11 +91,10 @@ Q_lambda(v,m)
           / [lambda^(-n) integral_(lambda D)J].
 ```
 
-Taking the minimum over the finite family yields the common deterministic constant c_r=min_i(q_i/M_n)>0 and, on one probability-one event,
+Taking the minimum over the finite family yields the common deterministic constant c_r=min_i(q_i/M_n)>0. The minimum of the finitely many ergodic ratios converges to c_r, so eventually it is at least c_r/2. Hence, on one probability-one event, for all sufficiently large lambda and every (v,m) in K_r,
 
 ```
-for every (v,m) in K_r:
-  limsup_(lambda -> infinity) Q_lambda(v,m) <= 1-c_r.
+Q_lambda(v,m) <= 1-c_r/2.
 ```
 
 Finally intersect these events over the countable exhaustion K_1,K_2,... . The resulting event still has probability one and covers every v!=0 and m in R simultaneously. No uncountable intersection of direction-specific ergodic events is used; compactness plus robust blockers reduces each parameter set to finitely many events.
