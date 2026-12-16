@@ -1,0 +1,15 @@
+name: Agent 49 finite-range Gaussian visibility scalar audit
+on:
+  push:
+    branches:
+      - ci/agent49
+    paths:
+      - sims/independent_finite_range_constants_agent49.py
+      - .github/workflows/agent49-finite-range-visibility-review.yml
+jobs:
+  exact-rational-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct polynomial integrals and covariance exactly
+        run: python3 sims/independent_finite_range_constants_agent49.py
