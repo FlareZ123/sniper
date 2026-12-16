@@ -1,0 +1,25 @@
+name: Agent20 independent Gaussian compact-slope audit
+on:
+  push:
+    branches: [ci/agent20]
+    paths:
+      - 'problems/gaussian-visibility-gradient-law/im-results/uniform-compact-slope-agent133.md'
+      - 'problems/gaussian-visibility-gradient-law/sims/independent_compact_slope_agent20.py'
+      - '.github/workflows/agent20-gaussian-compact-slope.yml'
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pin reviewed source and independent checker
+        run: |
+          test "$(git hash-object problems/gaussian-visibility-gradient-law/im-results/uniform-compact-slope-agent133.md)" = 2b2ee0436518dd0de78b8c911ea09ee71bdb598a
+          test "$(git hash-object problems/gaussian-visibility-gradient-law/sims/independent_compact_slope_agent20.py)" = 93616edba9031d0027e25816547ae37c5d27b525
+      - name: Run independent exact-rational audit
+        run: python problems/gaussian-visibility-gradient-law/sims/independent_compact_slope_agent20.py
