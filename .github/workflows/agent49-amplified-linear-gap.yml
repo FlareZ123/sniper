@@ -1,0 +1,21 @@
+name: Agent 49 amplified linear-order graphon gap
+on:
+  push:
+    branches:
+      - ci/agent49
+    paths:
+      - problems/graphon-weighted-edge-process-hitting-time/sims/amplified_linear_gap_agent49.py
+      - .github/workflows/agent49-amplified-linear-gap.yml
+permissions:
+  contents: read
+jobs:
+  amplified-gap-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check amplified graphon parameter inequalities
+        run: python3 problems/graphon-weighted-edge-process-hitting-time/sims/amplified_linear_gap_agent49.py
