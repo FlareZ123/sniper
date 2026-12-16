@@ -1,0 +1,30 @@
+name: Agent 1 heptagon central residual replay
+on:
+  push:
+    branches:
+      - ci/agent1
+    paths:
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_central135.cpp'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_wrong_contact141.cpp'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_skew_witness_agent142.cpp'
+      - '.github/workflows/agent1-heptagon-central.yml'
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact skew-secant witness
+        run: |
+          g++ -O2 -std=c++17 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all \
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_skew_witness_agent142.cpp \
+            -o /tmp/heptagon-skew-witness
+      - name: Replay exact rational skew-secant witness
+        run: /tmp/heptagon-skew-witness
+      - name: Compile central four-parameter interval checker
+        run: |
+          g++ -O2 -std=c++17 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all \
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_central135.cpp \
+            -o /tmp/heptagon-central
+      - name: Certify central residual shard 0 of 16
+        run: /tmp/heptagon-central 16 0 100000
