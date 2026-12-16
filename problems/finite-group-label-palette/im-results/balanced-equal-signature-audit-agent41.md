@@ -22,7 +22,7 @@ The Agent 41 checker restores compressed edge `(8,9)`, includes every physical s
 The original incidence mask is `4292818687`. Two nearby masks give both equal-signature cases:
 
 - **Equal zero signature:** flip edge index 13, `(14,2)`, giving mask `4292810495`. The full signatures are (q_0=q_1=0). The labeling is proper for (L_{16}=1); (L_{16}=3) fails exactly edge `(16,7)`.
-- **Equal one signature:** flip edge indices 12 and 17, `(4,14)` and `(2,7)`, giving mask `4292687615`. The full signatures are (q_0=q_1=1). The labeling is proper for both allowed values (L_{16}=1) and (L_{16}=3).
+- **Equal one signature:** flip edge index 17, `(2,7)`, giving mask `4292687615`. The full signatures are (q_0=q_1=1). The labeling is proper for both allowed values (L_{16}=1) and (L_{16}=3).
 
 Both corrected witnesses have:
 - 22 vertices and 32 genuine edges;
