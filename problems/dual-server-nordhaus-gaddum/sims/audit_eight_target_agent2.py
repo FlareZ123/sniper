@@ -22,6 +22,10 @@ def intersection_square_upper_bound(excess: int) -> int:
 
 
 def main() -> None:
+    # Verify the only possible row-intersection sizes used by the bound.
+    for intersection in (1, 2, 3):
+        assert 2 * comb(intersection, 2) <= 3 * (intersection - 1)
+
     # Nineteen triple rows: total incidence 57 and minimum degree seven
     # force the target degrees to be (8,7,7,7,7,7,7,7).
     rows = 19
