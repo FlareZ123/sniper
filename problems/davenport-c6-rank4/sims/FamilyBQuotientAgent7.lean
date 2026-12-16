@@ -300,6 +300,35 @@ theorem familyB_quotient_no_atom
     ((Adapter96.total_eq l).symm.trans htotalQ)
     hgood
 
+/-- End-to-end family-B composition for one concrete generated A96 row.
+The caller supplies the finite row theorem and checks that its D, S, and
+Fbad data represent the pair domain and singleton-forbidden targets. -/
+theorem familyB_quotient_no_atom_of_lists
+    (xs : List CRTVec)
+    (fs : List (List CRTVec × CRTVec))
+    (domain : List (Vec 5))
+    (D Fbad : List Quotient96.V)
+    (S : Quotient96.V)
+    (ha : atomCRT xs)
+    (hlen : xs.length = 38)
+    (hf12 : fs.length = 12)
+    (hp : xs.Perm (fs.map Prod.fst).flatten)
+    (hf : ∀ f ∈ fs, ValidFiber f)
+    (hdomain : ∀ b : List CRTVec, b.length = 2 →
+      (blockSumCRT b).2 ∈ domain)
+    (hD : D = domain.map pairVecToQ)
+    (hS : S = pairVecToQ (neg5 (oddSum (fs.map Prod.snd))))
+    (hF : ∀ x, x ∈ Fbad →
+      familyBPairBad (neg5 (oddSum (fs.map Prod.snd)))
+        (fs.map Prod.snd) (pairQToVec x))
+    (hrow : ∀ l : List Quotient96.V, l.length = 13 →
+      (∀ x ∈ l, x ∈ D) → Quotient96.total l = S →
+      Quotient96.FullGood (fun x => x ∈ Fbad) l → False) :
+    False := by
+  apply familyB_quotient_no_atom xs fs domain ha hlen hf12 hp hf hdomain
+  exact familyB_row_exclusion_of_list (fs.map Prod.snd) domain D Fbad S
+    hD hS hF hrow
+
 #print axioms familyB_pair_good
 #print axioms familyB_row_exclusion_of_list
 #print axioms familyB_quotient_no_atom
