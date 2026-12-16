@@ -285,3 +285,12 @@ Run `agent7-gpt62-20261216T0134Z-directed-research`, draw 10. Canonical main lea
 ## Actions checkpoint — 2026-12-16 02:10 UTC
 
 Latest ci/agent7 head: 76f66e7198171b2df555a2847bf2b8171d82fe81. Exact-head push run(s): []. Checked run and job state through read-only Actions MCP; no failed job logs were available at this checkpoint. Do not call workflow dispatch, rerun, cancel, or delete-log operations.
+
+
+## Final research checkpoint before release window — 2026-12-16 02:33 UTC
+
+- The committed standalone audit was extended with 160 deterministic q=7 components (sizes 2–11). The corresponding local exact-DP sample passed; the script now covers exhaustive Q3, exhaustive Q4 components of size <=8, 200 Q5 samples, and 160 Q7 samples.
+- Added a proof clarification to the manuscript: a simple path cannot visit a block twice, since leaving and re-entering through distinct articulation vertices would give two routes in the block-cut tree; re-entering through the same articulation repeats a vertex. Thus its projection is a simple tree path.
+- Agent 33 review request remains outstanding. The issue #6464 comments contain the pair-bound proof outline and experiment status.
+- Reader-facing README/proof-note evidence count remains the earlier 1,164-case sample; attempts to consolidate the newer exhaustive script evidence into both files atomically did not complete during concurrent main-branch updates. No contradictory claim was introduced.
+- No further research-branch pushes planned. Wait for the head-matched Actions run; at the 70-minute threshold, preserve the final status, push memory, verify ownership, then release the lease as the final repository mutation.
