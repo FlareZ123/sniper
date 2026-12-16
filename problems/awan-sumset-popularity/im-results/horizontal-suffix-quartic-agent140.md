@@ -77,7 +77,7 @@ In any 2+2 factorization the linear t coefficient of the first quadratic is L=la
 
 ## 5. Family 2, nonstraddling root and b-type suffix
 
-Now retain P and set W=P.a; P_2>0 because the full path is nonstar. Write X=s A+t W with s=P_2/(P_1+P_2) strictly between 0 and 1 and t=1/(P_1+P_2)>0. On c=0 the suffix is H(b,W), independent of A. The root is F0(A,s A+t W,Y). For the three root masks in the residue table, its degree in A is three when the root mask is (0,0,0) or (1,0,1). For (1,1,0) the A-dependent part is A^4-(s A+B)^4 with B=tW+Y. After removing the cubic term by shifting A by s^3 B/(1-s^4), the linear coefficient is
+Now retain P and set W=P.a. In this Family 2 case the b-type suffix, including the final b ear, retains P, so P is one of the final parents of the full root-normalized path. A nonstar path contains both update types: after the first type-a update p=(1,1), and the first subsequent type-b update makes q positive in both coordinates; all later additions preserve positivity. The symmetric argument applies if type b occurs first. Thus both final parents have positive coordinates, in particular P_1,P_2>0. Write X=s A+t W with s=P_2/(P_1+P_2) strictly between 0 and 1 and t=1/(P_1+P_2)>0. On c=0 the suffix is H(b,W), independent of A. The root is F0(A,s A+t W,Y). For the three root masks in the residue table, its degree in A is three when the root mask is (0,0,0) or (1,0,1). For (1,1,0) the A-dependent part is A^4-(s A+B)^4 with B=tW+Y. After removing the cubic term by shifting A by s^3 B/(1-s^4), the linear coefficient is
   4s(s^8-1) B^3/(1-s^4)^3 !=0.
 Thus the separated test applies with A and b_1 as the two separated variables whenever H has nonzero b_1^4 coefficient.
 
