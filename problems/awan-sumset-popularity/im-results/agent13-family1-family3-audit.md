@@ -46,3 +46,8 @@ The root restriction is `X^4+Y^4-(X+Y)^4`, of degree three in Y. In the retained
 ## 5. Scope
 
 This audit reconstructs the 2+2 exclusions in Families 1 and 3 and verifies the parent-coordinate assumptions used for independence. It does not independently verify the A109 complete/R-only theorem, A99's rational leading-line exclusion for the remaining 1+3 possibility, or the effective counting results A51/A109. No complete original-problem solution or solution-count increment is claimed.
+
+
+## 6. Galois descent for the remaining 1+3 case
+
+For a quartic over Q with no 2+2 factorization, any reducible factorization over C must be 1+3; if the cubic also split, its factors could be grouped into a 2+2 factorization. Thus the linear factor is unique up to scalar. Every automorphism of C/Q preserves the quartic and must carry this unique linear factor to a scalar multiple of itself. Its projective coefficient ratios are therefore Galois-fixed and lie in Q, so the line is defined over Q. Consequently A99's exclusion of rational lines for the actual quartic rules out the remaining complex 1+3 factorization as well. This descent step is elementary; the applicability and correctness of A99's rational-line theorem remain to be independently checked.
