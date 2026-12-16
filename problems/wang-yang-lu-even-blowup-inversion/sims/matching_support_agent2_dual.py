@@ -63,7 +63,7 @@ DUAL_CODE_CUT = r"""
  int free_count = 0;
  for (int i=0; i<c.n; ++i)
    if ((c.freeMask >> i) & 1) free_index[i] = free_count++;
- if (free_count != c.D) throw runtime_error("free-coordinate section mismatch");
+ assert(free_count == c.D);
  int urow[17][4] = {};
  for (int i=0; i<c.n; ++i) if (free_index[i] >= 0)
    for (int b=0; b<4; ++b) urow[i][b] = Y[1<<b][free_index[i]];
