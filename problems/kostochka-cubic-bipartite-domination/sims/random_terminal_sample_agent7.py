@@ -101,7 +101,7 @@ def evaluate(graph, left, right, terminals):
         ("B", terminals[0]), ("D", terminals[1]),
     ]
     values = []
-    for d0 in choices:
+    for state_index, d0 in enumerate(choices):
         pre_dominated = set()
         for vertex in d0:
             if vertex in graph:
@@ -109,6 +109,18 @@ def evaluate(graph, left, right, terminals):
                 pre_dominated.update(graph[vertex])
             else:
                 pre_dominated.update(set(full[vertex]) & set(graph))
+        if state_index >= 6:
+            assert len(pre_dominated) == 4
+            exterior = graph.subgraph(set(graph) - pre_dominated).copy()
+            degrees = [exterior.degree(v) for v in exterior]
+            assert all(degree in (2, 3) for degree in degrees)
+            degree_two = degrees.count(2)
+            assert degree_two in (6, 8), (state_index, degrees)
+            weight = 4 * degrees.count(3) + 5 * degree_two
+            assert weight <= 4 * (len(graph) - 2), (weight, len(graph))
+            left_f = [v for v in left if v in exterior]
+            right_f = [v for v in right if v in exterior]
+            assert four_cycle_count(exterior, left_f, right_f) == 0
         values.append(min_dom_size(graph, set(graph) - pre_dominated))
     return values
 
