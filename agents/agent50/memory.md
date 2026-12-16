@@ -1511,3 +1511,11 @@ A final issue #5356 handoff comment has been posted with the corrected CI run UR
 - The theorem now proves that replacing r by r + (-a)*p preserves RowEquivalent in both directions and, through row_equivalent_sat, preserves the exact affine solution set for every derived pivot row.
 - The local Lean smoke test of the generalized row-space proof passed in a minimal model; full source imports remain subject to Actions. Latest code commit 5cd3c26fa6fb08ccdf5d13d9a641671e0054ac5f; run 49687549172 (head 7728f73) predates this generalization and remains queued.
 - Remaining implementation obligations: concrete p[i][m] table initialization, R5 packing/shifts, full insertion loop/rank semantics, exhaustive 966-row census and terminal chain.
+
+
+## 2026-12-16 checkpoint update — packed/scalar row representation
+
+- Added rowCoeff / Represents to FastLinStep50.lean: lanes 0..39 represent scalar coefficients, lane 40 represents the affine RHS, and lanes 41..63 are constrained to zero. Proved rowCoeff_plus and rowCoeff_scale, then represents_padd and represents_pscale, showing the abstract packed bit-plane operations correspond exactly to scalar row addition/scaling across all 64 lanes.
+- represents_pivot_update and packed_update_sound combine the representation theorem with pivot_update_sat: a packed FastLin update is the exact scalar row update and preserves the affine solution set, provided the pivot row is derived from the source equations. This is the strongest current local bridge.
+- The concrete C++ R5::put/sh encoding, bit shifts, table initialization, full loop invariant/status semantics, and 966-row exhaustive census remain outside the formalization.
+- Latest branch commit 88b9d1c9a8b1c6b5d8a1b56c15b92e9c3d6c6d71; Actions run 49688051429 queued. Local smoke tests passed for the packed representation lemmas and the row-space proof separately; full import-graph CI pending.
