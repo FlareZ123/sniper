@@ -79,3 +79,31 @@ This proves the conjecture for every disconnected cograph that is a disjoint uni
 It does not settle clique unions whose component-size gcd exceeds one, nor disconnected cographs with a component that is not complete. The source's stronger two-clique cases (equal sizes and gcd a power of two) remain separate known results; this proof does not extend those cases to three or more components.
 
 The proof uses the source paper's simplex and Minkowski-summand lemmas but supplies the gcd argument in arbitrary dimension. The regression script checks the exact exponent formula, simplex vertices, and lattice divisibility data for representative inputs. It does not mechanically certify irreducibility; that follows from the proof above.
+
+## Stronger arithmetic branch: gcd a power of two
+
+The same simplex argument also extends the power-of-two case of Theorem 9.5 to any number \(t\geq2\) of clique components:
+
+**Theorem.** If \(g=\gcd(a_1,\ldots,a_t)\) is a power of two, then \(J_D\) is irreducible over \(\mathbb Q\).
+
+Let \(e_k=e_k(a_1,\ldots,a_t)\) and \(h=\gcd(e_1,\ldots,e_t)\). The prime divisors of h are exactly the prime divisors of g. Indeed, if a prime p divides every a_i, it divides every e_k. Conversely, if p divides every e_k, then
+\[
+\prod_i(1+a_i x)=1+\sum_{k=1}^t e_kx^k\equiv1\pmod p.
+\]
+A product of linear polynomials \(1+a_i x\) over the integral domain \(\mathbb F_p[x]\) can be constant only if every factor is constant, so p divides every a_i. Thus g a power of two implies h is a power of two.
+
+The edge \([w_0,w_t]\) of the Newton simplex contains no exponent vector other than its endpoints. To see this, suppose \(\Phi_t(s)=\lambda\Phi_t(a)\) for \(0\leq s_i\leq a_i\). Put \(r_i=s_i/a_i\). Comparing the first and last elementary symmetric coordinates gives
+\[
+\lambda=\frac{\sum_i a_i r_i}{\sum_i a_i}=\prod_i r_i.
+\]
+The product is at most \(\min_i r_i\), which is at most the weighted average. Equality throughout forces either all \(r_i=0\) or all \(r_i=1\). Hence only the empty subset and the full subset lie on this edge.
+
+The corresponding face polynomial is therefore
+\[
+1+z_1^{e_1}\cdots z_t^{e_t}=1+T^h,
+\qquad
+T=\prod_k z_k^{e_k/h}.
+\]
+A nontrivial factorization of \(J_D\) would, by the simplex-summand lemma and restriction to this face, give a nontrivial factorization of \(1+T^h\) over \(\mathbb Q\), with positive factor degrees \(\lambda h\) and \((1-\lambda)h\). These are integers because the scaled face endpoints are lattice points. But \(1+X^h\) is irreducible over \(\mathbb Q\) when h is a power of two: for h>1, translating \(X\) by \(X+1\) gives Eisenstein's criterion at 2; h=1 is linear. Contradiction.
+
+This recovers the gcd-one theorem and proves the full power-of-two-gcd branch for any number of clique components. It does not cover arbitrary gcds with odd prime factors.

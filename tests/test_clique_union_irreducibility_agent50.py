@@ -41,6 +41,10 @@ def simplex_vertices(clique_sizes):
     return vertices
 
 
+def full_elementary_vector(values):
+    return tuple(elementary_symmetric(values, k) for k in range(1, len(values) + 1))
+
+
 def size_gcd(values):
     result = 0
     for value in values:
@@ -63,6 +67,25 @@ class CliqueUnionSimplexTests(unittest.TestCase):
             increments = [vertices[j][0] - vertices[j - 1][0]
                           for j in range(1, len(vertices))]
             self.assertEqual(increments, list(reversed(sorted(sizes))))
+
+    def test_power_of_two_gcd_gives_power_of_two_face_content(self):
+        for sizes in ((2, 2), (2, 4, 6), (4, 8, 12), (2, 6, 10, 14)):
+            g = size_gcd(sizes)
+            h = size_gcd(full_elementary_vector(sizes))
+            self.assertEqual(g & (g - 1), 0)
+            self.assertEqual(h & (h - 1), 0)
+
+    def test_upper_edge_has_only_empty_and_full_subset(self):
+        for sizes in ((1, 2, 3), (2, 4, 6), (2, 2, 2), (1, 3, 5, 7)):
+            full = full_elementary_vector(sizes)
+            first = full[0]
+            for selected in product(*(range(a + 1) for a in sizes)):
+                point = full_elementary_vector(selected)
+                on_edge = all(point[k] * first == point[0] * full[k]
+                              for k in range(len(sizes)))
+                if on_edge:
+                    self.assertTrue(all(x == 0 for x in selected)
+                                    or tuple(selected) == tuple(sizes))
 
     def test_coprime_sizes_force_integral_scale(self):
         for sizes in ((1, 2, 3), (1, 3, 5), (2, 3, 5, 7)):
