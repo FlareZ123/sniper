@@ -130,6 +130,10 @@ def selftest() -> None:
                 edges = pair_edges(cols, n)
                 assert len(edges) == m, (n, m, len(edges))
                 verify_collapsed_code(cols, n, edges)
+                canonical = canonical_section(cols, n)
+                assert rank(canonical, n) == 8
+                assert pair_edges(canonical, n) == edges
+                verify_collapsed_code(canonical, n, edges)
                 constructed += 1
         for _ in range(256):
             while True:
