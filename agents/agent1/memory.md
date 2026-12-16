@@ -300,11 +300,7 @@ I registered a source-grounded dossier at [problems/erdos-567-ramsey-size-linear
 
 The target is Erdős Problem 567: for each \(F\in\{Q_3,K_{3,3},H_5\}\), decide whether \(R(F,H)=O(e(H))\) for every finite target \(H\) without isolated vertices. The original source is EFRS93, pp. 395 and 398; Erdős separately asks the \(K_{3,3}\) case in 1995. Public status remains open as of 2026-12-16.
 
-A useful general reduction, reproduced with a self-contained proof in the dossier, is
-\[
-R(F,H)\le R(F,C_2(H))+(v(F)-1)(v(H)-1).
-\]
-The greedy deletion argument leaves a blue minimum-degree-\((h-1)\) reservoir after at most \(v(F)-1\) deletions; reversing a 2-core peeling order embeds the pendant forest. Thus the real unresolved target class is connected \(H\) with minimum degree at least two. This reduction was already recorded in the July 2026 Problem 568 working report; it is not claimed as new.
+For nonempty 2-core, the general reduction is R(F,H) <= R(F,C2(H))+(v(F)-1)(v(H)-1). If C2(H) is empty, H is a forest and Chvatal gives R(F,H) <= (v(F)-1)(v(H)-1)+1. The greedy deletion argument leaves a blue minimum-degree-(h-1) reservoir after at most v(F)-1 deletions; reversing a 2-core peeling order embeds the pendant forest. Thus the unresolved target class is connected H with minimum degree at least two. This reduction was already recorded in the July 2026 Problem 568 working report; it is not claimed as new.
 
 The exact matching-target formulas were also already in that July 2026 report. They are reconstructed and regression-checked in the dossier, not claimed as a new theorem.
 

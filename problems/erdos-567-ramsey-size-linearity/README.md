@@ -37,18 +37,17 @@ This target is not already registered in the repository portfolio as of the regi
 
 ### General reduction to the 2-core (known; proof reconstructed)
 
-For any fixed forbidden graph \(F\) on \(g\) vertices and any target \(H\) on \(h\) vertices with no isolated vertices,
+For any fixed forbidden graph \(F\) on \(g\) vertices and any target \(H\) on \(h\) vertices with no isolated vertices and nonempty 2-core,
 \[
 R(F,H)\leq R(F,C_2(H))+(g-1)(h-1), \tag{1}
 \]
-where \(C_2(H)\) is the 2-core obtained by repeatedly deleting vertices of degree at most one. This reduction is recorded in the [27 July 2026 working report for Erdős Problem 568](https://www.erdosproblemaday.com/report/568); the proof below makes the exact dependency explicit.
+where \(C_2(H)\) is obtained by repeatedly deleting vertices of degree at most one. This reduction is recorded in the [27 July 2026 working report for Erdős Problem 568](https://www.erdosproblemaday.com/report/568); the proof below makes the exact dependency explicit. If \(C_2(H)=\varnothing\), then \(H\) is a forest and Chvátal's tree Ramsey theorem gives \(R(F,H)\leq R(K_g,T_h)=(g-1)(h-1)+1\), where \(T_h\) is any tree on \(h\) vertices containing \(H\).
 
-**Proof.** Let \(N=R(F,C_2(H))+(g-1)(h-1)\), and consider a red-blue colouring of \(K_N\) with no red \(F\). Repeatedly choose a vertex having at most \(h-2\) blue neighbours in the current remaining set, and discard that vertex together with all its blue neighbours. Each step discards at most \(h-1\) vertices. If \(g\) steps were possible, the \(g\) chosen vertices would form a red \(K_g\), since every later chosen vertex survived the earlier vertex's blue-neighbour deletion. This contains \(F\), a contradiction. Thus the process stops after at most \(g-1\) steps, leaving a set \(B\) of at least \(R(F,C_2(H))\) vertices in which every vertex has blue degree at least \(h-1\). There is a blue copy of \(C_2(H)\) in \(B\).
+**Proof of (1).** Let \(N=R(F,C_2(H))+(g-1)(h-1)\), and consider a red-blue colouring of \(K_N\) with no red \(F\). Repeatedly choose a vertex having at most \(h-2\) blue neighbours in the current remaining set, and discard that vertex together with all its blue neighbours. Each step discards at most \(h-1\) vertices. If \(g\) steps were possible, the \(g\) chosen vertices would form a red \(K_g\), since every later chosen vertex survived the earlier vertex's blue-neighbour deletion. This contains \(F\), a contradiction. Thus the process stops after at most \(g-1\) steps, leaving a nonempty set \(B\) of at least \(R(F,C_2(H))\) vertices in which every vertex has blue degree at least \(h-1\). In particular \(|B|\geq h\). There is a blue copy of \(C_2(H)\) in \(B\).
 
 Now take the reverse of a 2-core deletion order for \(H\). Each vertex outside \(C_2(H)\), when reinserted, has at most one neighbour already embedded. If it has none, choose any unused vertex of \(B\). If it has one, choose an unused blue neighbour of the image of that neighbour. At most \(h-2\) vertices besides the parent have already been used, while every vertex of \(B\) has at least \(h-1\) blue neighbours. A valid choice always exists. This embeds all of \(H\) in blue. \(\square\)
 
 Since \(h\leq2e(H)\), (1) shows that a linear bound for \(R(F,C_2(H))\) implies a linear bound for \(R(F,H)\). Splitting the 2-core into connected components and using the standard disjoint-target sum reduction, it is enough to handle connected targets of minimum degree at least two. Thus the matching formulas below and all forest targets are supporting boundary cases; the unresolved core is connected \(\delta(H)\geq2\).
-
 
 ### A general matching-target lemma
 
