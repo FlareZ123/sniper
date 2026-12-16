@@ -19,7 +19,27 @@ under the critical order cap |H|<=3^(2k+7). The established vector-derived machi
 3. For a fixed rank h in a stratum, the number of primitives is at most 3^{M_2(c_h)}, where c_h=c+2(s-h).
 4. If q=0, the group is in the scalar-derived centralizer case and the all-cost coefficient envelope is G(c)=max(F(c),M_2(c-1)).
 
-Here M_d is the degree-d Macaulay raise. The all-rank tuple/stratum construction and one-rank-per-stratum argument are given in Section 2 of [the residual fixed-excess zero/one note](residual-fixed-excess-agent19.md); the M_3(q) shadow count is the A6 vector-derived lemma. Within a stratum, H_L has class at most three and C_L'<=Z. Applying the A6 central-derived count with the new rank-h marking gives 3^{M_2(c_h-h_0+1)}<=3^{M_2(c_h)}, where 3^{h_0}=|C_{H_L}(A_h)^{E_0}| and h_0>=1. The q=0 case instead uses A109's class-at-most-three total-cost envelope G(c), after verifying that the whole group has class at most three. Crucially, this c>=2 route does **not** use the global vector-derived G(l) root/cube count or any cube-translation injection across different strata. The M_3(q) estimate counts only solutions of the linear pair equations in K/L. Root/cube conditions are used only after fixing one occupied stratum and passing to H_L, where C_L'<=Z; there the central-derived M_2 count has no noncentral bracket correction. Thus the earlier correction term (1-g^2)[c,b] for arbitrary C is not being discarded. These are imported prior lemmas, not reproved in this note.
+Here M_d is the degree-d Macaulay raise. The all-rank tuple/stratum construction and one-rank-per-stratum argument are given in Section 2 of [the residual fixed-excess zero/one note](residual-fixed-excess-agent19.md); the M_3(q) shadow count is the A6 vector-derived lemma. Within a stratum, H_L has class at most three and C_L'<=Z. Applying the A6 central-derived count with the new rank-h marking gives 3^{M_2(c_h-h_0+1)}<=3^{M_2(c_h)}, where 3^{h_0}=|C_{H_L}(A_h)^{E_0}| and h_0>=1. The q=0 case instead uses A109's class-at-most-three total-cost envelope G(c), after verifying that the whole group has class at most three. Crucially, this c>=2 route does **not** use the global vector-derived G(l) root/cube count or any cube-translation injection across different strata. The M_3(q) estimate counts only solutions of the linear pair equations in K/L. Root/cube conditions are used only after fixing one occupied stratum and passing to H_L, where C_L'<=Z; there the central-derived M_2 count has no noncentral bracket correction. Thus the earlier correction term (1-g^2)[c,b] for arbitrary C is not being discarded. These are imported prior lemmas, not reproved in this note. 
+
+### The all-rank M_3(q) stratum count
+
+The all-rank tuple construction in Section 2 of the c=0,1 note maps every primitive to a tuple in
+\[
+T=\ker\Phi,\qquad
+\Phi:(K/L)^e\longrightarrow K^{\binom e2},\quad
+\Phi(c)_{ij}=x_i c_j-x_j c_i.
+\]
+The codomain is K, not K/L; the map is well-defined because x_i L=0. This distinction makes the count purely linear and avoids any root-cube injection between different strata. With N=K^\vee=U/J and IN=(IU+J)/J, duality identifies T^\vee with a quotient of (IN)^e by the relations
+\[
+e_j\otimes x_i v-e_i\otimes x_j v,\qquad v\in U/J.
+\]
+The weighted associated graded of IN starts in degree 3. In degree d>=3, write n_d=dim(gr_d IN), and let L_d be the kernel of Sym^d(X)->gr_d IN, where X=F_3^e. Pure x-monomials of degree d-1 lie in U; the displayed relations therefore symmetrize the coordinate index with all d polynomial indices. Consequently gr_d(T^\vee) is a quotient of Sym^{d+1}(X)/(X L_d), so Macaulay gives dim gr_d(T^\vee)<=M_d(n_d). Since sum_d n_d=q, Macaulay degree monotonicity M_d(n)<=M_3(n) for d>=3 and superadditivity of M_3 give
+\[
+\operatorname{length}(T^\vee)\le\sum_d M_d(n_d)
+\le\sum_d M_3(n_d)\le M_3(q).
+\]
+Thus |T|<=3^{M_3(q)} for every q and every fixed excess c; no c<=1 hypothesis enters this stratum bound. The cge2 proof uses only this linear count, not the global root/cube count whose noncentral correction was identified in the earlier audit.
+
 For clarity, write T_m=m(m+1)/2. For n>=1, let m be maximal with T_m<=n and put v=n-T_m (so 0<=v<=m). Then
 \[
 M_2(n)=\binom{m+2}{3}+\binom{v+1}{2},\qquad
