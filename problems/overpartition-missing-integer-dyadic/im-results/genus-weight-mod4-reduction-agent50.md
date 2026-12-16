@@ -58,6 +58,38 @@ end{aligned}}
 ]
 The pure-ray (2N_3) term vanishes after multiplication by (2), and all (omegage4) terms vanish modulo (4).
 
+## Exact even-u convolution
+
+The same multiplicative weight gives a useful relation between the odd-(u) ray and the unrestricted sum. For odd (n), define
+[
+S_n(z)=sum_{substack{u>0\u	ext{ odd}\u^2<2^n}}f_z(2^n-u^2),qquad
+T_n(z)=sum_{substack{u\0\le u^2<2^n}}f_z(2^n-u^2).
+]
+If (u=2^k w) with (w) odd, then
+[
+2^n-u^2=2^{2k}(2^{n-2k}-w^2).
+]
+Multiplicativity and the local factor (f_z(2^{2k})=1+kz) therefore give the exact convolution
+[
+T_n(z)=\frac{n+1}{2}z+
+\sum_{k=0}^{(n-1)/2}(1+kz)S_{n-2k}(z).
+\tag{4}
+]
+Writing (s_r(z)=S_{2r+1}(z)) and (t_r(z)=T_{2r+1}(z)-(r+1)z), the ordinary generating functions satisfy
+[
+\sum_{r\ge0}t_r(z)x^r
+=\left(\sum_{r\ge0}s_r(z)x^r\right)
+\frac{1-(1-z)x}{(1-x)^2}.
+]
+Thus
+[
+\sum_{r\ge0}s_r(z)x^r
+=\left(\sum_{r\ge0}t_r(z)x^r\right)
+\frac{(1-x)^2}{1-(1-z)x}.
+\tag{5}
+]
+At (z=2), the denominator is (1+x), explaining the alternating component in the odd-ray inversion. Equations (4)–(5) isolate that obstruction exactly and may connect the all-(u) ray to the low-support coefficient functions. They do not by themselves establish the required 3/5 cancellation.
+
 ## What this does and does not resolve
 
 Equation (3) removes the odd quotient sizes (K_m), individual Liouville signs, and higher-support fields from the *final* expression. The exact unresolved data are:
