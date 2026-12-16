@@ -69,7 +69,7 @@ and
 \frac{1}{|B(0,\lambda)|}\int_{B(0,\lambda)}J(y)\,dy
 \longrightarrow M:=\mathbb E J(0)>0.
 \]
-The first family of averaging boxes is a fixed translate of ((0,\lambda-4r)^n); its volume divided by (\lambda^n) tends to one, so the same ergodic theorem applies directly for real (\lambda\). No finite-range independence and no integer-scale interpolation are needed.
+The averaging sets are concentric balls, so Wiener's theorem applies directly; moreover (|B(0,\lambda-2r)|/|B(0,\lambda)|\to1). No finite-range independence or integer-scale interpolation is needed.
 
 For (y\in B(0,\lambda-2r)), all points (y,y+v,y+2v) lie in (B(0,\lambda)) for every (v) in (K_r), since (|v|\le r). If the corresponding robust event (E_i(y)) occurs, then for every parameter in its neighborhood the ray function has opposite signs at (s=1/\lambda) and (s=2/\lambda). By continuity, the base point (x=y/\lambda) is invisible. The graph-area ratio is consequently bounded by one minus the corresponding blocked-area ratio. Taking the minimum of the finitely many positive limits (q_i/M) proves the common eventual bound on (K_r). Intersecting the probability-one events over (r\in\mathbb N) gives the simultaneous all-nonvertical-direction conclusion. A measurable finite random threshold for the finite family gives the uniform expectation corollary exactly as in the finite-range proof.
 
