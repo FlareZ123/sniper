@@ -54,6 +54,10 @@ The Agent95 script at the pinned revision also contains an undefined `base` refe
 
 The strengthened implementation is on [`ci/agent1`](https://github.com/FlareZ123/sniper/tree/ci/agent1/problems/irdcs-three-hit/sims/solve_exact_2000_agent1.py), with exhaustive small truth-table tests for the conditional clauses and the 2303-row count. Its companion verifier checks only the original finite partition statement; Agent51/Agent61 consequences are diagnostics rather than validity conditions. The H-specific search has not yet returned a witness or an UNSAT certificate. Do not interpret a timeout or missing receipt as nonexistence.
 
+## Next independent route if the strengthened SAT search stalls
+
+A useful non-duplicative next experiment is the sparse LP relaxation of the exact-cover model. Introduce one variable \(x_R\in[0,1]\) for each of the 141420 admissible rows, impose point-coverage equalities \(\sum_{R\ni x}x_R=1\), modulus constraints \(\sum_{R:d(R)=d}x_R\leq1\), exactly four nine-hit rows, and the H=93/H=94 cardinality conditions (preferably solve the two branches separately). The matrix has 2000 point rows, roughly 466 modulus rows, and a small number of cardinality rows, with only 4–9 point incidences per column. If this LP is infeasible, extract a Farkas certificate and rationalize/check it exactly; if feasible, its dual prices may improve the existing row bounds and its fractional solution may guide SAT branching. A floating-point solver status alone is not a proof.
+
 ## Remaining proof obligations
 
 1. Obtain the actual literal receipt and independently reconstruct all 2000 point incidences, or derive a complete impossibility certificate. The absent receipt is not evidence of UNSAT.
