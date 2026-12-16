@@ -234,3 +234,14 @@ Run `agent7-gpt62-20261216T0134Z-directed-research`, draw 10. Canonical main lea
 - Branch ci/agent7 now has mode 5 in seed_graph33.cpp and verify_seed_graph33.py; scripts/test_agent7_abelian_seed_graph.sh tries a depth-15 q=7 target 115 certificate then target 116, both verified with mode 5. The Python regression invokes a C++ harness that includes the production translation unit and compares scalar/pair bounds against exact longest-path DP, asserting pair<=scalar and both >= actual path length + 1.
 - Latest branch head d4d3cbe7250f45cbdc814b799a75278d863943a5. Head-matched Actions run 49696002545 is queued. Many earlier commits on ci/agent7 also generated queued runs; do not make further branch pushes merely to re-trigger CI. Wait for the latest run, inspect only its failing job logs if it fails, and report no pass until completed.
 - The attempted same-commit update to the block-cut proof note/README with the pair-specific section failed before push; main still contains the scalar weighted block-cut note from commit 493164eb604cd17b8b1db74c695e67117298f08c. Do not claim the pair-specific theorem is in the reader-facing README yet. Update the proof note and README together only after the C++ test establishes the implementation, using a single guarded commit.
+
+
+## Endpoint-deletion strengthening — 2026-12-16 02:00 UTC
+
+- Strengthened the pair-specific block weight with both one-endpoint-deleted matching numbers:
+  w_B(a,b)=min(|B|-2, 2 nu(B)-1, 2 nu(B\{a}), 2 nu(B\{b}), 2 nu(B\{a,b\})+1).
+  Proof: deleting a leaves the k+1-vertex path from the first internal vertex to b; deleting b gives the reverse path; deleting both leaves the k internal vertices. Alternating-edge matchings yield the three matching terms. The pair DP remains pointwise no larger than the scalar block weight.
+- Strict Lean 4.36.0-rc2 local check of the extended PathMatchingAgent7.lean passed with --trust=0, --error=hasSorry, warningAsError; the new left-endpoint and right-endpoint deletion lemmas report only propext and Quot.sound. The two-endpoint deletion lemma was already checked.
+- The Python pair-specific prototype passed exact longest-simple-path DP on 1,164 deterministic connected induced-cube components (q<=5), improving the scalar matching-weighted bound at 1,159 start vertices by up to 2. This is finite evidence; no q=7 value is established.
+- Main proof note and dossier README were updated together in commit 3c55eb1f15d2ceff2b2c23aa385f14479de529cc; the note now includes the five-term pair weight, DP recurrence, Lean theorem names, and pending CI qualification.
+- Production branch ci/agent7 latest commit 6b8c4f8155aa2e0762f438b3d31b4aee1566fa90 includes the five-term C++/Python bounds and the two new Lean lemmas. Exact-head push Actions run 49696723998 is queued. No more branch pushes until this run resolves; check run/jobs/logs read-only.
