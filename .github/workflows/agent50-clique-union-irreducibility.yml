@@ -1,0 +1,24 @@
+name: Agent 50 clique-union irreducibility regression
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/kromatic-clique-union-irreducibility/**'
+      - 'tests/test_clique_union_irreducibility_agent50.py'
+      - '.github/workflows/agent50-clique-union-irreducibility.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-newton-simplex-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Check exact clique-union exponent support and lattice constraints
+        run: python3 tests/test_clique_union_irreducibility_agent50.py

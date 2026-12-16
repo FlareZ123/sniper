@@ -1,0 +1,81 @@
+# Join irreducibility for clique-union cographs
+
+**Status:** active partial theorem; the general conjecture remains open.
+
+## Exact target
+
+Let \(D\) be a cograph with at least two connected components. Define
+\[
+J_D(\mathbf z)=\sum_{S\subseteq V(D)}
+\prod_{k\geq1}z_k^{i_k(D[S])},
+\]
+where \(i_k(H)\) is the coefficient of \(x^k\) in the independence polynomial \(I_H(x)\).
+
+The open conjecture is:
+
+**Join irreducibility conjecture (Samanta, Conjecture 9.2).** For every disconnected cograph \(D\), \(J_D\) is irreducible over \(\mathbb Q\).
+
+This is a central sufficient condition for reconstructing all cographs from the Kromatic symmetric function. It is not the same as injectivity of the induced-subgraph edge polynomial \(P_G\).
+
+## Original source and known results
+
+Soham Samanta, *Kromatic Symmetric Functions and Cographs* (2026), §9.1–9.3, Conjecture 9.2 and Theorems 8.2–8.5, 9.5, Proposition 9.6. Source PDF: https://yau-assets.yau-science-awards.org/upload/202611/05/841308dcaf224f23ac04271f77217bb5.pdf
+
+The paper proves:
+- pairwise coprimeness of \(J_D,J_E\) for nonisomorphic disjoint unions of cliques (Theorem 8.5);
+- irreducibility for \(D=K_a\sqcup K_b\) when \(a=b\), when \(\gcd(a,b)\) is a power of two, or under the additional one-variable irreducibility condition (Theorem 9.5);
+- irreducibility for \(D=P_3\sqcup K_1\) (Proposition 9.6);
+- computational irreducibility for all disconnected cographs through order 12 (Section 9.5).
+
+The general conjecture remains unresolved in the source. The result below extends the gcd-one part of Theorem 9.5 from two clique components to any number of clique components.
+
+## New theorem: arbitrary number of clique components with gcd one
+
+Let
+\[
+D=K_{a_1}\sqcup\cdots\sqcup K_{a_t},
+\qquad t\geq2,\quad a_i\geq1.
+\]
+If
+\[
+\gcd(a_1,\ldots,a_t)=1,
+\]
+then \(J_D\) is irreducible over \(\mathbb C\), and hence over \(\mathbb Q\).
+
+### Proof
+
+Order the clique sizes \(1\leq a_1\leq\cdots\leq a_t\). For a selected subset meeting clique \(i\) in \(s_i\) vertices, its independence polynomial is
+\[
+\prod_{i=1}^t(1+s_i x).
+\]
+Thus
+\[
+J_D(\mathbf z)=
+\sum_{0\leq s_i\leq a_i}
+\left(\prod_i\binom{a_i}{s_i}\right)
+\prod_{k=1}^t z_k^{e_k(s_1,\ldots,s_t)},
+\]
+where \(e_k\) is the kth elementary symmetric polynomial. The Newton polytope is the \(t\)-simplex \(\Delta_a\) with vertices \(w_0=0,w_1,\ldots,w_t\), where \(w_j\) is the coefficient vector of
+\[
+\prod_{\ell=t-j+1}^{t}(1+a_\ell x)
+\]
+in degrees \(x,x^2,\ldots,x^t\). This simplex description is Theorem 8.2 of the source paper; its proof follows by placing every exponent vector in the simplex and noting that all vertices occur.
+
+Suppose \(J_D=AB\) is a nontrivial factorization over \(\mathbb C\). Setting \(z_1=0\) leaves only the empty subset, so \(J_D(0,z_2,\ldots,z_t)=1\). Hence both factors can be normalized to have the same specialization 1. Their Newton polytopes meet the hyperplane with first coordinate zero only at the origin.
+
+By the simplex-summand lemma (source Lemma 8.3), the Newton polytopes of A and B must be \(\lambda\Delta_a\) and \((1-\lambda)\Delta_a\), with \(0<\lambda<1\); the translations vanish because the origin is their only point with first coordinate zero.
+
+Every vertex of a Newton polytope is an integer vector. Therefore
+\[
+\lambda(w_j-w_{j-1})\in\mathbb Z^t
+\qquad (1\leq j\leq t).
+\]
+The first coordinate of \(w_j-w_{j-1}\) is \(a_{t-j+1}\). Thus \(\lambda a_i\in\mathbb Z\) for every i. Since the component sizes have gcd one, Bézout's identity gives \(\lambda\in\mathbb Z\), contradicting \(0<\lambda<1\). So no nontrivial factorization exists.
+
+### Scope and remaining work
+
+This proves the conjecture for every disconnected cograph that is a disjoint union of cliques with coprime component sizes, regardless of the number of components. It includes the two-clique gcd-one case and covers, for example, \(K_1\sqcup K_2\sqcup K_3\) and \(K_1\sqcup K_2\sqcup K_3\sqcup K_4\).
+
+It does not settle clique unions whose component-size gcd exceeds one, nor disconnected cographs with a component that is not complete. The source's stronger two-clique cases (equal sizes and gcd a power of two) remain separate known results; this proof does not extend those cases to three or more components.
+
+The proof uses the source paper's simplex and Minkowski-summand lemmas but supplies the gcd argument in arbitrary dimension. The regression script checks the exact exponent formula, simplex vertices, and lattice divisibility data for representative inputs. It does not mechanically certify irreducibility; that follows from the proof above.

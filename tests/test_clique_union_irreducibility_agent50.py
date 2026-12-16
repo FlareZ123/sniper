@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Exact exponent-support checks for clique-union J_D Newton simplices."""
+from fractions import Fraction
+from itertools import combinations, product
+from math import comb, gcd
+import unittest
+
+
+def elementary_symmetric(values, count):
+    return sum(_product(values[i] for i in subset)
+               for subset in combinations(range(len(values)), count))
+
+
+def _product(values):
+    result = 1
+    for value in values:
+        result *= value
+    return result
+
+
+def j_polynomial(clique_sizes):
+    t = len(clique_sizes)
+    out = {}
+    for selected in product(*(range(a + 1) for a in clique_sizes)):
+        exponent = tuple(elementary_symmetric(selected, k)
+                         for k in range(1, t + 1))
+        coefficient = _product(comb(a, s) for a, s in zip(clique_sizes, selected))
+        out[exponent] = out.get(exponent, 0) + coefficient
+    return out
+
+
+def simplex_vertices(clique_sizes):
+    t = len(clique_sizes)
+    ordered = sorted(clique_sizes)
+    vertices = [(0,) * t]
+    for j in range(1, t + 1):
+        chosen = ordered[t - j:]
+        coords = tuple(elementary_symmetric(chosen, k) if k <= j else 0
+                       for k in range(1, t + 1))
+        vertices.append(coords)
+    return vertices
+
+
+def size_gcd(values):
+    result = 0
+    for value in values:
+        result = gcd(result, value)
+    return result
+
+
+class CliqueUnionSimplexTests(unittest.TestCase):
+    def test_vertices_occur_in_exact_support(self):
+        for sizes in ((1, 2), (1, 2, 3), (1, 3, 5), (1, 2, 3, 4), (2, 3, 4, 5)):
+            with self.subTest(sizes=sizes):
+                support = j_polynomial(sizes)
+                for vertex in simplex_vertices(sizes):
+                    if vertex != (0,) * len(sizes):
+                        self.assertGreater(support.get(vertex, 0), 0)
+
+    def test_successive_vertex_first_coordinates_are_clique_sizes(self):
+        for sizes in ((1, 2, 3), (1, 2, 3, 4), (2, 3, 5, 7)):
+            vertices = simplex_vertices(sizes)
+            increments = [vertices[j][0] - vertices[j - 1][0]
+                          for j in range(1, len(vertices))]
+            self.assertEqual(increments, list(reversed(sorted(sizes))))
+
+    def test_coprime_sizes_force_integral_scale(self):
+        for sizes in ((1, 2, 3), (1, 3, 5), (2, 3, 5, 7)):
+            self.assertEqual(size_gcd(sizes), 1)
+            # If lambda*a_i are all integers, the denominator of lambda
+            # must divide every a_i and hence must be 1.
+            for denominator in range(2, 12):
+                for numerator in range(1, denominator):
+                    lam = Fraction(numerator, denominator)
+                    self.assertTrue(any((lam * a).denominator != 1 for a in sizes))
+
+
+if __name__ == "__main__":
+    unittest.main()
