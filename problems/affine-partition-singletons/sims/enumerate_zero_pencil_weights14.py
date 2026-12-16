@@ -75,11 +75,15 @@ def main() -> None:
     assert 18 * (1186 - 187 * 7) < 10 * (295 - 18 * 7)
     assert 18 * (1186 - 187 * 8) < 10 * (295 - 18 * 8)
     assert 9199 >= 1593 * 5 and 9199 < 1593 * 6
+    assert 891 - 169 * 6 < 0
+    assert 13 * 2 <= 891 - 169 * 5
+    assert 13 * 4 > 891 - 169 * 5  # S even, so e=5 gives S<=2.
 
     print(f"PASS: r12={len(r12)} partitions, r11={len(r11)} partitions, union=57")
     print("PASS: zero-pencil p2 range 0..6; t=1..5 upper bounds", p2_upper)
     print("PASS: double-bearing normal bounds for e=0..8:", double_normal_bounds)
     print(f"PASS: Qmax(r12)={qmax_r12}, Qmax(r11)={qmax_r11}; E6 moment forces e<=5")
+    print("PASS: refined global inequality 13*S <= 891-169*e; e=5 gives S<=2")
 
 
 if __name__ == "__main__":
