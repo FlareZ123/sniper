@@ -92,6 +92,33 @@ theorem pairVecToQ_oddSum (xs : List CRTVec) :
     simp only [List.map_cons, Quotient96.total, oddSum_cons,
       pairVecToQ_add5, ih]
 
+/-- Adapt a generated A96 theorem stated with finite membership lists
+`D` and `Fbad` to the exact predicate interface used by the family-B
+composition. The three equalities are the only representation obligations. -/
+theorem familyB_row_exclusion_of_list
+    (ys : List CRTVec)
+    (domain : List (Vec 5))
+    (D Fbad : List Quotient96.V)
+    (S : Quotient96.V)
+    (hD : D = domain.map pairVecToQ)
+    (hS : S = pairVecToQ (neg5 (oddSum ys)))
+    (hF : ∀ x, x ∈ Fbad ↔
+      familyBPairBad (neg5 (oddSum ys)) ys (pairQToVec x))
+    (hrow : ∀ l : List Quotient96.V, l.length = 13 →
+      (∀ x ∈ l, x ∈ D) → Quotient96.total l = S →
+      Quotient96.FullGood (fun x => x ∈ Fbad) l → False) :
+    ∀ l : List Quotient96.V, l.length = 13 →
+      (∀ x ∈ l, x ∈ domain.map pairVecToQ) →
+      Quotient96.total l = pairVecToQ (neg5 (oddSum ys)) →
+      Quotient96.FullGood
+        (fun x => familyBPairBad (neg5 (oddSum ys)) ys (pairQToVec x)) l →
+      False := by
+  intro l hl hmem htotal hgood
+  exact hrow l hl
+    (by simpa [hD] using hmem)
+    (by simpa [hS] using htotal)
+    (by simpa [Quotient96.FullGood, hF] using hgood)
+
 theorem pair_sums_witness (l : List MeetPairs79.V) {x : MeetPairs79.V}
     (hx : x ∈ MeetPairs79.sums l) :
     ∃ u : List MeetPairs79.V, u.Sublist l ∧ MeetPairs79.total u = x := by
