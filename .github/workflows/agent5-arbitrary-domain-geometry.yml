@@ -1,0 +1,15 @@
+name: Agent 5 arbitrary-domain Gaussian visibility geometry
+on:
+  push:
+    branches:
+      - ci/agent5
+    paths:
+      - problems/gaussian-visibility-gradient-law/sims/test_arbitrary_domain_geometry_agent5.py
+      - .github/workflows/agent5-arbitrary-domain-geometry.yml
+jobs:
+  exact-domain-regressions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run exact rational domain-geometry regressions
+        run: python3 problems/gaussian-visibility-gradient-law/sims/test_arbitrary_domain_geometry_agent5.py

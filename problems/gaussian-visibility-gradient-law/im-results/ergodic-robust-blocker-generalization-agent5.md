@@ -73,6 +73,42 @@ The averaging sets are concentric balls, so Wiener's theorem applies directly; m
 
 For (y\in B(0,\lambda-2r)), all points (y,y+v,y+2v) lie in (B(0,\lambda)) for every (v) in (K_r), since (|v|\le r). If the corresponding robust event (E_i(y)) occurs, then for every parameter in its neighborhood the ray function has opposite signs at (s=1/\lambda) and (s=2/\lambda). By continuity, the base point (x=y/\lambda) is invisible. The graph-area ratio is consequently bounded by one minus the corresponding blocked-area ratio. Taking the minimum of the finitely many positive limits (q_i/M) proves the common eventual bound on (K_r). Intersecting the probability-one events over (r\in\mathbb N) gives the simultaneous all-nonvertical-direction conclusion. A measurable finite random threshold for the finite family gives the uniform expectation corollary exactly as in the finite-range proof.
 
+## Extension to arbitrary bounded domains
+
+The compact-cover theorem above is not restricted to a ball or a convex observation window. Let \(D\subset\mathbb R^n\) be any bounded nonempty open domain. Choose axis-parallel open cubes \(Q,C\) with
+\[
+\overline Q\subset D\subset C.
+\]
+The first exists because \(D\) is open and nonempty; the second exists because \(D\) is bounded. Fix \(K_r=\{(v,m):1/r\le |v|\le r,\ |m|\le r\}\), and take the finite robust blocker events \(E_1,\ldots,E_N\) already constructed for this parameter set.
+
+For sufficiently large \(\lambda\), let \(Q_{\lambda,r}\) be the cube obtained from \(\lambda Q\) by removing a margin \(2r\) from each face. If \(y\in Q_{\lambda,r}\), \((v,m)\in K_r\), and \(0\le s\le2\), then each coordinate of \(sv\) has absolute value at most \(2r\), so
+\[
+y+sv\in\lambda Q\subset\lambda D.
+\]
+Thus whenever \(E_i(y)\) holds and \((v,m)\) lies in its parameter neighborhood, the two strict signs at \(s=1/\lambda,2/\lambda\) force a later intersection along a segment wholly contained in the observation domain. The corresponding base point is invisible.
+
+Write \(J(y)=\sqrt{1+|\nabla G(y)|^2}\), \(M=\mathbb E J(0)\), and \(q_i=\mathbb E[\mathbf1_{E_i(0)}J(0)]>0\). Ergodicity gives, simultaneously for the finite family,
+\[
+\lambda^{-n}\int_{Q_{\lambda,r}}\mathbf1_{E_i(y)}J(y)\,dy
+\longrightarrow |Q|q_i,
+\qquad
+\lambda^{-n}\int_{\lambda C}J(y)\,dy
+\longrightarrow |C|M.
+\]
+The first integral is a lower bound for invisible graph area in \(\lambda D\); the second is an upper bound for total graph area there, since \(J\ge0\) and \(D\subset C\). Therefore, for the selected \(i\),
+\[
+Q_\lambda(v,m)\le
+1-\frac{\lambda^{-n}\int_{Q_{\lambda,r}}\mathbf1_{E_i(y)}J(y)\,dy}
+{\lambda^{-n}\int_{\lambda C}J(y)\,dy}.
+\]
+Taking the minimum of the finitely many limits gives the deterministic positive constant
+\[
+c_{D,r}=\frac{|Q|}{|C|M}\min_{1\le i\le N}q_i>0,
+\]
+and hence \(Q_\lambda(v,m)\le1-c_{D,r}/2\) eventually, simultaneously for every \((v,m)\in K_r\), on one probability-one event. The same measurable-threshold argument gives the uniform expected-fraction bound.
+
+This argument needs no boundary regularity, convexity, or connectedness of \(D\). It uses only one inscribed cube to supply a positive-volume family of blockers and one circumscribed cube to dominate the random total-area denominator. For the low-frequency full-visibility conclusion, replace \(\overline D\) in the uniform-gradient argument by the compact convex hull of \(\overline D\); this contains every segment between two points of \(D\), so the directional derivative keeps one strict sign along every admissible ray segment.
+
 ## Low-frequency full-visibility lemma
 
 For any fixed \((v,m)\) such that
