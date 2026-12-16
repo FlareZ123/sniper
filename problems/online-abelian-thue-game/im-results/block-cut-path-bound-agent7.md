@@ -42,9 +42,9 @@ If s is itself an articulation vertex, its initial contribution is its articulat
 
 For distinct entry and exit vertices a,b in a block B, define
 [
-w_B(a,b)=\min\{|B|-2,\;2\nu(B)-1,\;2\nu(B\setminus\{a,b\})+1\}.
+w_B(a,b)=\min\{|B|-2,\;2\nu(B)-1,\;2\nu(B\setminus\{a\}),\;2\nu(B\setminus\{b\}),\;2\nu(B\setminus\{a,b\})+1\}.
 ]
-If a simple path segment in B has endpoints a,b and k internal vertices, then k<=|B|-2. Alternating edges on the full segment give a matching of size floor((k+2)/2) in B, so k<=2nu(B)-1. The internal vertices themselves form a path in B\{a,b}; pairing consecutive internal vertices gives a matching of size floor(k/2), so k<=2nu(B\{a,b})+1. Thus k<=w_B(a,b), and a terminal segment contributes at most w_B(a,b)+1 new vertices beyond its entry.
+If a simple path segment in B has endpoints a,b and k internal vertices, then k<=|B|-2. Alternating edges on the full segment give a matching of size floor((k+2)/2) in B, so k<=2nu(B)-1. Deleting a leaves a path on k+1 vertices, giving k<=2nu(B\\{a}); deleting b gives k<=2nu(B\\{b}). The internal vertices form a path in B\\{a,b}, giving k<=2nu(B\\{a,b})+1. Thus k<=w_B(a,b), and a terminal segment contributes at most w_B(a,b)+1 new vertices beyond its entry.
 
 Let D_B(a) be the maximum number of additional path vertices after entering block B at a. The block-cut-tree recurrence is
 [
@@ -53,7 +53,7 @@ D_B(a)=\max\left(\max_{x\in B\setminus\{a\}}(w_B(a,x)+1),\;
 ]
 where D_A(b,B)=max(0,max_{C contains b, C!=B} D_C(b)). For a root articulation s, the path bound is 1+max_{B contains s}D_B(s); for a non-articulation root s, it is 1+D_B(s) in its unique block. The recurrence follows the unique root path in the block-cut tree. Since the pair-specific weight is at most the scalar block weight, it never weakens the scalar bound.
 
-The endpoint-deleted matching inequality is kernel-checked in PathMatchingAgent7.lean as SeedCube.internal_path_matching_bound (strict Lean 4.36.0-rc2, --trust=0, no sorry; only propext and Quot.sound). A deterministic Python prototype was checked against exact longest-simple-path DP on 1,164 connected induced-cube components (q<=5). It was safe in every tested start and strictly improved the scalar matching-weighted block-path bound at 493 starts, by up to two vertices. The production C++ generator and independent verifier now implement this mode-5 bound; a C++ harness includes the production translation unit and checks both bounds against exact path DP. The corresponding push-CI run is queued, so the C++ implementation and any q=7 improvement remain unverified.
+The endpoint-deleted matching inequalities are kernel-checked in PathMatchingAgent7.lean as SeedCube.internal_path_matching_bound, internal_path_matching_bound_avoid_left, and internal_path_matching_bound_avoid_right (strict Lean 4.36.0-rc2, --trust=0, no sorry; only propext and Quot.sound). A deterministic Python prototype was checked against exact longest-simple-path DP on 1,164 connected induced-cube components (q<=5). It was safe in every tested start and strictly improved the scalar matching-weighted block-path bound at 1,159 starts, by up to two vertices. The production C++ generator and independent verifier now implement this five-term mode-5 bound; a C++ harness includes the production translation unit and checks both bounds against exact path DP. The corresponding push-CI run is queued, so the C++ implementation and any q=7 improvement remain unverified.
 
 ## Seed-cube application
 
