@@ -388,3 +388,10 @@ Integrated two independently verified original tiling results absent under any c
 
 - For an inert prime p≡3,5 (mod 8) dividing N=384D+7, X=Y=0 mod p. The first equation 4t²=5 mod p immediately forces (5/p)=1 unless p=5; if p≠5 and 5 is a nonresidue, there are no representations. Otherwise the pinning conclusion remains p|(2a+5)(2b+5), with exact candidate set n=(p−5)/2+kp.
 - Updated note and Q1 synthesis together in main commit db168747cc8f926a64fac1da2af7deb87e432e17. Local regression still passes 9,215 checks; ci/agent50 script adds this zero-case check. Latest branch head 89354fca382955384f36848d95d29fbe5facaf90, CI run pending.
+
+
+## 2026-12-16 02:19 UTC — prime-power pinning refinement
+
+- Strengthened the inert-prime pinning lemma: for p≡3,5 mod8 with e=v_p(N), anisotropy gives p^ceil(e/2)|X,Y. Hence p^ceil(e/2)|(2a+5)(2b+5), so one factor is divisible by q=p^ceil(e/4). If p≠5 and (5/p)=-1, there are no representations; otherwise the forced index is n≡(q−5)/2 (mod q). Exact count: 0 if h<(q−5)/2, else 1+floor((h−(q−5)/2)/q). Thus 3q>2h+5 implies at most one pair.
+- Prime-power lifting proof uses repeated anisotropy modulo p. Local regression checks 9,215 represented-level/inert-prime/exponent instances through h≤80, plus p=3,5,11,13, e=1..4 and X,Y∈[-100,100] for the valuation-lifting lemma; all PASS.
+- Updated note and problem synthesis in main commit 1ddb9f01f2fbfdc05cd81fa5314691381eee36a2. CI latest matching head d9e6ba9024667f65756a00b0b4eb0cf44660d719, run 49700272956, remains queued. No remote CI success claimed.
