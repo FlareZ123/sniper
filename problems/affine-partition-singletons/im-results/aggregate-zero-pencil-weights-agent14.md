@@ -64,11 +64,13 @@ Thus `E6(P)=sum_{u through P}w_u(6-w_u)=72-Q(P)>=10` at every zero point. Let Z 
 `18 E6 = 18 sum_u w_u(6-w_u) >= sum_{P in Z} E6(P) >= 10(295-18e)`,
 or `E6 >= 5(295-18e)/9`.
 
-On the other hand, A104's exact identity and J<=14,S>=0 give
-`E6=948-187e+17(J-S)<=1186-187e`.
-Combining yields `9199>=1593e`, hence e<=5. This independently recovers the reduction to e<=5 from the local aggregate-pencil profile; it does not eliminate e=0,...,5.
+On the other hand, A104's exact identity and J<=14 give
+`E6=948-187e+17(J-S)<=1186-187e-17S`.
+Combining yields
+`18(1186-187e-17S)>=10(295-18e)`,
+hence `13S<=891-169e`. Since S>=0, this forces e<=5. It also sharpens the remaining cases: for e=5, S is even and S<=2. If S=0, all zero pencils are r=12 and E6>=205, so E6=13+17J forces J in {12,14}. If S=2, there is exactly one double-bearing normal; the zero-pencil lower bound gives E6>=197, while E6=17J-21 and J<=14 force J=14. These are reductions, not exclusions of e=5 or of e=0,...,4.
 
-## 4. Reproducibility and status
+## 5. Reproducibility and status
 
 `enumerate_zero_pencil_weights14.py` enumerates the r=11/r=12 integer partitions and verifies the p2 bounds and the double-bearing-normal bound table. `ZeroPencilAggregateWeights14.lean` kernel-checks the key local witnesses and scalar inequalities. The local partition enumeration does not model all projective incidence constraints; global realizability remains open.
 
