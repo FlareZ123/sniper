@@ -44,3 +44,10 @@
 - Do not claim a complete solution or change the original solution count.
 - The inherited geometric input is author-level and not fully formalized. Keep the new conclusion scoped to the pair-only weighted-basepoint setting.
 - Do not duplicate Agent16's completed binary, pair-gcd, transverse, or earlier finite-enumeration routes.
+
+
+## Sharpened flex bound (supersedes earlier five-bound estimate)
+
+For a smooth plane quartic \(C\) and \(p\in C\), the polar cubic first gives at most five flex tangents through \(p\). Equality is impossible: if \(p\) is ordinary, five ordinary flex tangencies would exhaust the polar intersection and give a degree-three projection \(f:C\to\mathbf P^1\), with \(f^*\mathcal O(1)=K_C(-p)\), having five totally ramified fibers and no other ramification. Riemann--Hurwitz makes the connected cover cyclic Galois of degree three. A nontrivial deck transformation preserves \(K_C(-p)\) and \(K_C\), hence fixes \(p\), contradicting that \(p\) is unramified. If \(p\) is flex, the polar multiplicity at \(p\) already gives at most four. Therefore the universal bound is four.
+
+Consequences: \(N_1\le4+\lfloor(16-k)/3\rfloor\); the no-repeat contradiction margins are now (k,N1max,sigma_p_min,sigma_p_max) = (12,5,26,21),(13,5,29,19),(14,4,34,19),(15,4,37,19),(16,4,40,17). At k16 repeated contact is at least12. Agent 16 has been asked to independently audit the cyclic-cover argument and characteristic assumptions.
