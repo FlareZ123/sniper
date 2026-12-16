@@ -1,0 +1,20 @@
+name: Agent9 exact root-interval evaluation of square ray
+on:
+  push:
+    branches:
+      - ci/agent9
+    paths:
+      - '.github/workflows/agent9-overpartition-root-interval.yml'
+      - 'problems/overpartition-missing-integer-dyadic/sims/root_interval_even_ray_agent9.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact CRT root-interval evaluator
+        run: g++ -O3 -std=c++17 -Wall -Wextra -pedantic problems/overpartition-missing-integer-dyadic/sims/root_interval_even_ray_agent9.cpp -o /tmp/root-interval
+      - name: Compare both shell parities with direct enumeration and evaluate k through 25
+        run: /tmp/root-interval 25
