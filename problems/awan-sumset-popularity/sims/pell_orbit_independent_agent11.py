@@ -4,7 +4,7 @@
 This is a finite regression, not a proof of the all-exponent inequalities.
 """
 from collections import defaultdict
-from math import isqrt
+from fractions import Fraction
 
 
 def B(n):
@@ -72,29 +72,35 @@ def pell_ideal_count(n):
 
 def check_coordinate_transforms():
     # Independently multiply alpha=X+Y*sqrt(8) by epsilon^n and
-    # -conjugate(alpha)*epsilon^n, then compare with the claimed t^2,v^2.
+    # -conjugate(alpha)*epsilon^n, then compare with the claimed formulas.
     a_n, b_n = 3, 1
     for n in range(1, 80):
         for t in range(5, 22):
             for v in range(t - 4):
                 x, y = 4*t*t - 5, (3*t*t + v*v - 5)//2
-                xu, yu = a_n*x + 8*b_n*y, a_n*y + b_n*x
-                tu_num = xu + 5
-                vu_num = 2*yu - 3*(tu_num//4) + 5 if tu_num % 4 == 0 else None
                 A, C = a_n, b_n
-                tu_formula = (A + 3*C)*t*t + C*v*v - 5*(A + 4*C - 1)//4
-                vu_formula = -C*t*t + (A - 3*C)*v*v + 5*(4*C - A + 1)//4
-                assert tu_num % 4 == 0 and vu_num is not None
-                assert tu_num//4 == tu_formula and vu_num == vu_formula
+                if n % 2:
+                    assert (A*x + 8*C*y) % 8 not in (3, 7)
+                else:
+                    xu, yu = A*x + 8*C*y, A*y + C*x
+                    tu2 = Fraction(xu + 5, 4)
+                    vu2 = Fraction(2*yu, 1) - 3*tu2 + 5
+                    tu_formula = Fraction((A + 3*C)*t*t + C*v*v, 1) - Fraction(5*(A + 4*C - 1), 4)
+                    vu_formula = Fraction(-C*t*t + (A - 3*C)*v*v, 1) + Fraction(5*(4*C - A + 1), 4)
+                    assert tu2 == tu_formula and vu2 == vu_formula
 
-                xc, yc = -a_n*x + 8*b_n*y, a_n*y - b_n*x
-                tc_num = xc + 5
-                assert tc_num % 4 == 0
-                tc2 = tc_num//4
-                vc2 = 2*yc - 3*tc2 + 5
-                tc_formula = (-A + 3*C)*t*t + C*v*v + 5*(A - 4*C + 1)//4
-                vc_formula = (6*A - 17*C)*t*t + (A - 3*C)*v*v + 5*(20*C - 7*A + 1)//4
+                xc, yc = -A*x + 8*C*y, A*y - C*x
+                tc2 = Fraction(xc + 5, 4)
+                vc2 = Fraction(2*yc, 1) - 3*tc2 + 5
+                tc_formula = Fraction((-A + 3*C)*t*t + C*v*v, 1) + Fraction(5*(A - 4*C + 1), 4)
+                vc_formula = Fraction((6*A - 17*C)*t*t + (A - 3*C)*v*v, 1) + Fraction(5*(20*C - 7*A + 1), 4)
                 assert tc2 == tc_formula and vc2 == vc_formula
+                if n == 1:
+                    assert tc2 == v*v and vc2 == t*t
+                elif n == 2:
+                    assert (tc2 * 2).denominator == 1 and (tc2 * 2).numerator % 2 == 1
+                elif n >= 3:
+                    assert vc2 < 0
         a_n, b_n = 3*a_n + 8*b_n, a_n + 3*b_n
 
 
