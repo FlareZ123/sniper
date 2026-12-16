@@ -102,7 +102,7 @@ On M=T^2 with T=2^k, write x=v+a. Since 0<x<2T and x is even, either x=T (the d_
 $
 \nu_2(d_0)=2\nu_2(x)-2.
 $
-Thus every nonboundary divisor pair has even 2-adic valuation in d_0, and the quarter-cone layer index j=nu_2(d_0)/2 is exactly nu_2(v+a)-1. The same even-root interval variable x=v+a therefore carries the 2-adic layer label: layer j is selected by x divisible by 2^(j+1) but not by 2^(j+2). This gives a direct route to a layer-resolved version of the root-interval evaluator and a possible bridge to the existing top-block period analysis. The boundary x=T must be handled separately.
+Thus every nonboundary divisor pair has even 2-adic valuation in d_0, and the quarter-cone layer index j=nu_2(d_0)/2 is exactly nu_2(v+a)-1. The root classes in the interval evaluator can therefore be stratified by x divisible by 2^(j+1) but not by 2^(j+2). For the a>2v shell branch, the current interval uses z=a-v; switch to x=v+a=2a-z. Then a<x<3a/2 and the branch inequalities become (2a-x)^2+a^2<=M<x^2+a^2. With r=floor(sqrt(M-a^2)), its even x interval is [ceil_even(max(a+1,r+1,2a-r)), floor_even(3a/2)]. This gives a common x-coordinate for layer counts in all three shell intervals, and a direct route to a layer-resolved evaluator that can be compared with the existing top-block period analysis. The boundary x=T must be handled separately.
 
 ## Remaining obstruction
 
