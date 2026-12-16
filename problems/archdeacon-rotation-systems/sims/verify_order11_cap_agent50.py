@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Independent output audit for the order-11 two-branch cap computation."""
 from collections import Counter
-from itertools import combinations
 from math import comb
 from pathlib import Path
 import re
@@ -16,10 +15,10 @@ for line in high.read_text().splitlines():
     if line.startswith("N="):
         current = int(line.split()[0][2:])
     elif line.startswith("slack "):
-        m = re.fullmatch(r"slack (\\d+) classes=(\\d+) profiles=(.*) reps=\\d+", line)
+        m = re.fullmatch(r"slack (\d+) classes=(\d+) profiles=(.*) reps=\d+", line)
         assert m, line
         slack, count = int(m.group(1)), int(m.group(2))
-        profiles = [(int(p), int(c)) for p, c in re.findall(r"\\((\\d+),(\\d+)\\)", m.group(3))]
+        profiles = [(int(p), int(c)) for p, c in re.findall(r"\((\d+),(\d+)\)", m.group(3))]
         assert profiles
         declared += count
         for p, c in profiles:
@@ -35,7 +34,7 @@ assert declared == len(classes) == 26967, (declared, len(classes))
 for path, uniform_flag in [(uniform, "uniform=1"), (nonuniform, "uniform=0")]:
     data = path.read_text()
     assert f"odd {uniform_flag}" in data
-    m = re.search(r"odd result .*gapPassed=(\\d+) assignments=(\\d+) witnesses=(\\d+)", data)
+    m = re.search(r"odd result .*gapPassed=(\d+) assignments=(\d+) witnesses=(\d+)", data)
     assert m and tuple(map(int, m.groups())) == (0, 0, 0), data[-2000:]
     assert "WITNESS " not in data
 print("PASS: all 26,967 order-10 high classes replayed; both order-11 branches have zero survivors.")
