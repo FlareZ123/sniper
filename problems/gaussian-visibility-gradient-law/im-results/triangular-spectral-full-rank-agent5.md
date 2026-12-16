@@ -45,7 +45,9 @@ In these coordinates the gradient components are
   (g_0'(lambda y_1), g_1'(y_2), ..., g_{n-1}'(y_n)).
 They are independent centered unit-variance Gaussian variables at every fixed point. Thus the gradient is N(0,I_n); rotating back preserves this law. These C-infinity modifications are enough for the visibility and area arguments below.
 
-For the unrotated box D=(0,L) x U, let V_lambda be the visible subset of the base. In each fibre x', a point x_1 is blocked exactly when there exists s with 0<s<L-x_1 and f_lambda(x_1+s)=f_lambda(x_1). The graph-area fraction is
+For the unrotated box D=(0,L) x U and direction (e_1,m)/sqrt(1+m^2), the transverse terms are constant along each ray. The one-dimensional fibre function is
+  f_lambda(x_1) = lambda^{-1} g_0(lambda x_1) - m x_1.
+Let V_lambda be the visible subset of the base. In each fibre x', a point x_1 is blocked exactly when there exists s with 0<s<L-x_1 and f_lambda(x_1+s)=f_lambda(x_1). The graph-area fraction is
   Q_lambda = (integral_{V_lambda x U} J_lambda(x_1,x') dx_1 dx')
              / (integral_{D} J_lambda(x_1,x') dx_1 dx').
 The graph parametrization is injective and C1, so the area formula identifies these integrals with the corresponding Hausdorff measures.
