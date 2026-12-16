@@ -2,7 +2,7 @@
 """Finite log-domain regression for the near-maximal graphon gap.
 
 The checks cover parameter inequalities only; they do not prove probability
-limits. See im-results/near-maximal-all-edge-gap-agent49.md.
+limits. See ../im-results/near-maximal-all-edge-gap-agent49.md.
 """
 from __future__ import annotations
 
