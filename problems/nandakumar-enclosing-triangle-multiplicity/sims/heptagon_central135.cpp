@@ -89,6 +89,17 @@ void singleton135(I H,I J,I a,I C,I B){
  // then (lambda-P)(a0-a) >= (3/8-P)(-Pi)/M.
  I xrf=I::rat(29,100), qlo=I::rat(27,512), qhi=I::rat(3,8);
  I qcap=4*cube(xrf)/sq(1+xrf);
+ // Root-free upper skew-secant prefilter. The exact upper secant is
+ // B <= (Q/m0^2-Q)*(a0-a), with Q/m0^2=4*m0/(1+m0)^2.
+ // Since Q<qcap forces m0<29/100, both increasing factors are bounded
+ // above by their values at 29/100. No algebraic root is evaluated here.
+ I a0up=f135(xrf);
+ if(P.h<qcap.l && a.h<a0up.l){
+   I upperCoefficient=4*xrf/sq(1+xrf)-P;
+   needpos(upperCoefficient);
+   I upperSkew=upperCoefficient*(a0up-a);
+   if((B-upperSkew).l>0)throw Reject{"root-free upper skew secant"};
+ }
  I pi=4*sq(P)+(sq(a)+18*a-27)*P+4*cube(a);
  if(P.l>qlo.h&&P.h<qhi.l&&P.h<qcap.l&&pi.h<0){
    I a0up=f135(xrf);
