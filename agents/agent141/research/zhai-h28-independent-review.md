@@ -49,6 +49,12 @@ The h=30..256 analytic mean and diameter formulas and d=1,2 scalar lane derivati
 
 The exact endpoint regression is in `agents/agent141/research/replay_zhai_h28.py`. Hosted run is tracked at https://github.com/FlareZ123/sniper/actions/runs/49709014990 (head `8331ce0eb219820edbaa22a0932d0b1772ea3225`); a corrected comment-only test revision subsequently advanced the branch to `b86f6494443c7d2d7604668f9cb376134da954c3`, so final acceptance must use a run matching that later head.
 
+## Reproducibility checks
+
+- Lean 4.36.0-rc2 strict kernel check passed for the exact endpoint constants and the integer/noninteger monotonicity inequalities in `ZhaiH28Bounds141.lean`, using `--trust=0 --error=hasSorry -DwarningAsError=true`.
+- An independent local exact-`Fraction` diagnostic checked 125,455 combinations: integer and tenths-grid h values across [28,256], five y values spanning [3/5,7/5], and eleven phase values spanning [0,1]. It confirmed the strict prefix bound, both E bounds, and the four-term free-interval bound. This is diagnostic only; the preceding inequalities prove the continuum.
+- Hosted exact scalar/small-lane replay is pending on run 49709482794, exact head `4e693df422604e593c7b87615a3bee83b44eeb12`.
+
 ## Current verdict
 
 The h>=28 geometric extension is proved by the inequalities above, conditional only on the already-reviewed h>=30 scalar and mean-envelope arguments. The h=28 exact scalar cover remains pending the head-matched hosted replay. No new complete solution of the original Zhai problem is claimed.
