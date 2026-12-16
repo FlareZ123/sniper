@@ -61,6 +61,25 @@ The curve \(Y^2=Z(Z-a)(Z-b)\) is nonsingular, so Hasse's bound gives \(|T|\le2\s
 \]
 If \(a,b\) are twins in \(Q\), every \(z\in S\setminus\{a,b\}\) has equal adjacency signs to them, so \(U=(p-5)/2\). If they are anti-twins, then \(U=-(p-5)/2\). Both contradict (3), since \((p-5)/2>\sqrt p+1\) for \(p\ge17\). Thus \(Q\) has neither twins nor anti-twins, and every finite \(P(p)\)-induced-saturated host has order at least \(p+5\). Infinitely many such primes exist by Dirichlet's theorem. This is an order lower bound, not a proof of nonexistence of a finite host.
 
+## Triangular-graph / Kneser-graph family
+
+Let \(T(n)=L(K_n)\) be the triangular graph and \(KG(n,2)=\overline{T(n)}\) its complement. For \(n\ge8\), both are strongly regular, with
+\[
+ h=\binom n2,\quad k_{KG}=\binom{n-2}{2},\quad
+ \lambda_{KG}=\binom{n-4}{2},\quad
+ k_{KG}-\lambda_{KG}-1=2n-8.
+\]
+The local graph of \(KG(n,2)\) at a vertex \(A\in\binom{[n]}2\) is exactly \(KG(n-2,2)\), induced on the two-sets disjoint from \(A\). Put \(m=n-2\ge6\). The graph \(KG(m,2)\) has degree \(\binom{m-2}{2}\) and has neither twins nor anti-twins:
+
+- If distinct two-sets \(A,B\) intersect, write \(A=\{a,b\}\), \(B=\{a,c\}\), and choose \(d\notin A\cup B\). Then \(C=\{b,d\}\) intersects \(A\) but is disjoint from \(B\), so its adjacency to \(A,B\) differs. If \(A,B\) are disjoint, choose \(e\notin A\cup B\) and take \(C=\{a,e\}\) for \(a\in A\); again it is adjacent to exactly one. Thus no pair are twins.
+- Since \(|A\cup B|\le4\) and \(m\ge6\), there is a two-set \(C\) disjoint from both \(A\) and \(B\). It is adjacent to both, so no pair are anti-twins.
+
+For \(n\ge8\), \(\lambda_{KG}\ge2\) and \(k_{KG}-\lambda_{KG}-1\ge2\). The complement \(T(n)\) is also locally regular with interior local degree \(n-2\). Applying the order-bound corollary on the Kneser side excludes order \(h+4\) for both complementary targets. Consequently every finite induced-saturated host for either \(T(n)\) or \(KG(n,2)\) has order at least
+\[
+                         \binom n2+5.
+\]
+This is another infinite family of all-host order bounds, not a proof of nonsaturation.
+
 ## Reproducibility
 
 The exact finite regression is in [test_antitwin_neighborhood3.py](../sims/test_antitwin_neighborhood3.py). It checks the local degree, twin/anti-twin exclusion, and character-sum/Hasse inequalities for every prime \(p\equiv1\pmod8\) through 200. The infinite conclusion follows from Hasse's bound, not from the finite scan.
