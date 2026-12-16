@@ -1,0 +1,82 @@
+name: Agent 2 dual-code no-weight-two pair-sum audit
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/verify_dual_code_no_weight_two_agent2.py'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/matching_support_agent2_dual.py'
+      - '.github/workflows/agent2-dual-code-pair-sum.yml'
+permissions:
+  contents: read
+jobs:
+  dual-code-matching:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        order: [16, 17]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      ORDER: ${{ matrix.order }}
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: ci
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 745033e68cc50def49b246640aa5d2eb5f195b07
+          path: repo
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wang-yang-lu-even-blowup-inversion/sims
+      - name: Run independent dual-code theorem regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd ci/problems/wang-yang-lu-even-blowup-inversion/sims
+          python3 -m py_compile matching_support_agent113.py matching_support_agent2.py matching_support_agent2_dual.py verify_dual_code_no_weight_two_agent2.py
+          python3 matching_support_agent113.py selftest
+          python3 matching_support_agent2.py selftest
+          python3 matching_support_agent2_dual.py selftest
+          python3 repo/problems/wang-yang-lu-even-blowup-inversion/sims/verify_matching_support69.py
+      - name: Install CaDiCaL
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Generate pinned shapes and build dual-code solver
+        working-directory: repo/problems/wang-yang-lu-even-blowup-inversion/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 sharp_core_shapes58.cpp -o shapes
+          if [[ "$ORDER" == "16" ]]; then
+            COUNT=2841
+            HASH=961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf
+          else
+            COUNT=4368
+            HASH=cd5a135a4c819bf14cd2abfcb3a8a12741bfb72ff044bc15a7ddaecbbde8376d
+          fi
+          ./shapes "$ORDER" > "shapes${ORDER}.txt"
+          echo "$HASH  shapes${ORDER}.txt" | sha256sum --check
+          python3 "$GITHUB_WORKSPACE/ci/problems/wang-yang-lu-even-blowup-inversion/sims/matching_support_agent2_dual.py" patch --source sharp_core_deletion142.cpp --output "$RUNNER_TEMP/cover_matching_dual.cpp"
+          g++ -O3 -std=c++20 "$RUNNER_TEMP/cover_matching_dual.cpp" -lcadical -lpthread -o cover_matching_dual
+      - name: Run dual-code matching shard
+        working-directory: repo/problems/wang-yang-lu-even-blowup-inversion/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          COUNT=2841
+          if [[ "$ORDER" == "17" ]]; then COUNT=4368; fi
+          ./cover_matching_dual "shapes${ORDER}.txt" "$SHARD" 8 "$COUNT" 30 10000000 | tee "$RUNNER_TEMP/dual-code-shard-${ORDER}-${SHARD}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent2-dual-code-order${{ matrix.order }}-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/dual-code-shard-${{ matrix.order }}-${{ matrix.shard }}.log
+          if-no-files-found: warn
+          retention-days: 7
