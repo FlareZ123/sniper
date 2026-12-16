@@ -47,8 +47,6 @@ jobs:
         run: python3 problems/davenport-c6-rank4/sims/product_valued_profile_system_agent4.py
       - name: Exhaustively classify five-fibre complementary weights over F5
         run: python3 problems/davenport-c6-rank4/sims/five_fibre_complement_weights_agent4.py
-      - name: Exhaustively classify five-fibre complementary weights over F5
-        run: python3 problems/davenport-c6-rank4/sims/five_fibre_complement_weights_agent4.py
       - name: Kernel-check admissible-profile enumeration
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank4/sims/ProfileAdmissibilityAgent4.lean
       - name: Kernel-check rational certificates
