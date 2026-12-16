@@ -4,7 +4,7 @@ from sage.all import *
 
 N = 3 * 5 * 19
 R = Integers(16)
-targets = {5 * 3**b for b in range(2, 6)}
+targets = {1, 3, 5, 7, 9, 15, 17} | {5 * 3**b for b in range(2, 6)}
 divs = [1, 3, 5, 15, 19, 57, 95, 285]
 
 M = ModularSymbols(Gamma0(N), 2, sign=1)
@@ -58,7 +58,7 @@ for d in divs:
     A = matrix(Rmom, Azz)
     Tprev = identity_matrix(Rmom, dimd)
     Tcurr = A
-    traces_d = {}
+    traces_d = {1: Integer(Tcurr.trace())}
     for n in range(1, max(targets)):
         Tnext = A * Tcurr - 2 * Tprev
         Tprev, Tcurr = Tcurr, Tnext
@@ -95,3 +95,22 @@ for t in sorted(targets):
             total += (-1) ** (len(Sset) - len(Tset)) * term
         sectors[tuple([3, 5, 19][i] for i in sorted(Tset))] = total % 32
     print("t", t, "ordinary_split_sector_class_number_sums_mod32", sectors)
+
+
+# Independent reduced-form audit of the Deuring point-count formula.
+# This checks the actual class-number weights, not just the local
+# invariant-line dictionary, against the modular-symbol point counts.
+import sys
+sys.path.insert(0, "problems/overpartition-missing-integer-dyadic/sims")
+from test_deuring_trace_bridge_agent50 import direct_ordinary_moments
+
+audit_targets = (1, 3, 5, 7, 9, 15, 17)
+for t in audit_targets:
+    direct = direct_ordinary_moments(t)
+    for d in divs:
+        ss_count, cusp_count, traces_d = level_data[d]
+        point_count = (pow(2, t, 256) + 1 - traces_d[t]
+                       - cusp_count - ss_count) % 256
+        assert point_count == direct[d] % 256, (
+            "Deuring/modular-symbol mismatch", t, d, point_count, direct[d])
+    print("PASS direct reduced-form Deuring vs X0(d) point counts mod256, t", t)
