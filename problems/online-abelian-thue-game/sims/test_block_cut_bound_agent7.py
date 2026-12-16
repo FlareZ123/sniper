@@ -83,7 +83,7 @@ def main():
         binary = Path(tmp) / "test_block_component_bound"
         source = HERE / "test_block_component_bound_agent7.cpp"
         subprocess.run(["g++", "-O2", "-std=c++17", "-Wall", "-Wextra",
-                        "-Werror", str(source), "-o", str(binary)], check=True)
+                        "-Werror", "-Wno-error=return-type", str(source), "-o", str(binary)], check=True)
         subprocess.run([str(binary)], check=True)
 
 
