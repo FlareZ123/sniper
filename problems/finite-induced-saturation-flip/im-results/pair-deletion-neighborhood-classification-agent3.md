@@ -83,14 +83,13 @@ Thus \(a\) is positive and odd. Each \(q=2\) vertex has \(L\) distinct \(P\)-lea
 
 ## Corollary — an h+5 lower bound for odd-degree targets
 
-Let \(H\) be a strongly regular graph with parameters \((h,k,\lambda,\mu)\), where \(k\) is odd and
+Let \(H\) be a strongly regular graph with parameters \((h,k,\lambda,\mu)\), and put \(\bar k=h-1-k\), \(\bar\lambda=h-2-2k+\mu\). Assume
 \[
-0<\lambda<k-1,\qquad
-0<\bar\lambda=h-2-2k+\mu<\bar k-1,\quad \bar k=h-1-k.
+0<\lambda<k-1,\qquad 0<\bar\lambda<\bar k-1,
 \]
-Then every finite \(H\)-induced-saturated host has at least \(h+5\) vertices.
+and that at least one of \(k,\bar k\) is odd. Then every finite \(H\)-induced-saturated host has at least \(h+5\) vertices.
 
-Indeed, the uniform-neighbourhood obstruction applied to \(H\) and its complement forces every vertex of a hypothetical order-\(h+4\) host to have degree exactly \(k+2\). The odd-order theorem just proved rules out degree \(k+2\), a contradiction.
+Indeed, the uniform-neighbourhood obstruction applied to \(H\) and its complement forces every vertex of a hypothetical order-\(h+4\) host to have degrees exactly \(k+2\) in \(G\) and \(\bar k+2\) in its complement. Apply the odd-order theorem to \(H\) if \(k\) is odd, or to its complement if \(\bar k\) is odd, to rule out the corresponding degree.
 
 For example, the Latin-square graph of order \(6\), with strongly regular parameters \((36,15,6,6)\), satisfies both interior conditions: its complement has degree \(20\) and local degree \(10\). Therefore any finite induced-saturated host for this target has at least \(41\) vertices. This is an order lower bound, not a proof that a finite host does not exist.
 
