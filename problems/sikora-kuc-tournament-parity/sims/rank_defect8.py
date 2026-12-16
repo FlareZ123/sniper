@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact GF(2) regressions for incidence-rank and private-incidence bounds."""
+"""Exact GF(2) regressions for incidence-rank and parity-gap claims."""
 import random
 
 
@@ -74,6 +74,19 @@ def check_incremental_proof_cases(n):
                 assert 0 >= -penalty
 
 
+def check_fixed_target_gap_obstruction(limit=10000):
+    for target_parity in (0, 1):
+        for count_parity in (0, 1):
+            feasible = [n for n in range(limit + 1)
+                        if n % 2 == count_parity
+                        and ((n * (n - 1) // 2 - n * target_parity) & 1) == 0]
+            for n, nxt in zip(feasible, feasible[1:]):
+                assert (nxt - n) % 4 == 0
+                assert ((n * (n - 1) // 2) & 1) == (((nxt * (nxt - 1) // 2) & 1))
+            for n in feasible:
+                assert (((n + 2) * (n + 1) // 2 - (n + 2) * target_parity) & 1) == 1
+
+
 def main():
     total = tight = 0
     for n in range(1, 5):
@@ -85,7 +98,8 @@ def main():
     random_multihypergraphs(16, 20000, 0xB17)
     for n in range(1, 65):
         check_incremental_proof_cases(n)
-    print(f"PASS: exhaustive={total}, tight={tight}, random=40000, induction-cases=87360, private-incidence bridge checked")
+    check_fixed_target_gap_obstruction()
+    print(f"PASS: exhaustive={total}, tight={tight}, random=40000, induction-cases=87360, private-incidence bridge checked, fixed-target gap obstruction checked")
 
 
 if __name__ == "__main__":
