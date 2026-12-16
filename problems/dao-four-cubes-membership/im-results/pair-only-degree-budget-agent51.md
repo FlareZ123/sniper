@@ -73,6 +73,41 @@ For each partition \(s\), its degree identity is \(25+H_{2,s}=\sigma_s+2D_s\). S
 
 Thus the longest pair-only chains force at least 11–14 degrees of distinct repeated support across the three pair sums, while the combined excess-above-double and Jacobian slack is at most 5–2. The integer divisibility of \(m\) and the presence of three pair partitions are essential: the coarser estimate \(m\ge2S\) loses one or two units in several contact orders.
 
+
+## A repeated factor is forced through p for k=15,16
+
+Assume \(a=4\) or \(5\) and \(k\in\{15,16\}\). The contact-gap theorem forces every multiplicity-one component through \(p\) to meet both \(L_i,L_j\) transversely. Suppose, for contradiction, that no repeated component passes through \(p\). Let \(N_1,N_3\) be the numbers of simple components through \(p\) of degrees \(1,3\), respectively. The A16 classification gives no other simple degrees, and the local intersection order is
+\[
+ k=N_1+N_3.
+\]
+If \(\sigma_p\) is the total simple degree in the pair partition containing \(p\), then
+\[
+ \sigma_p\ge N_1+3N_3=k+2N_3.
+\]
+The three-partition bounds above give \(\sigma_p\le19\) for \(k=15\), and \(\sigma_p\le17\) for \(k=16\). Hence \(N_3\le2\) for \(k=15\), and \(N_3=0\) for \(k=16\).
+
+The remaining \(k=15,N_3=2\) case is arithmetically impossible. It would force \(\sigma_p=19\) and the other two simple degrees to be \(12,12\), because \(T\le31\) and the smallest simple degree is at least \(12\). Thus \(S=43\), so \(H_2=\Lambda=0\). Each partition then has
+\[
+ 25=\sigma_s+2D_s,
+\]
+which forces every \(\sigma_s\) to be odd, contradicting the two values \(12\). Consequently \(N_3\le1\) and \(N_1\ge14\) for \(k=15\); for \(k=16\), \(N_1=16\).
+
+Now let \(R\) be one of these simple line components. On \(R\simeq\mathbf P^1\), the identity \(L_iA_i^3=-L_jA_j^3\) gives the divisor congruence
+\[
+ \operatorname{div}(L_i|_R)\equiv
+ \operatorname{div}(L_j|_R)\pmod 3.
+\]
+For \(k=16\), the quartics have no common point away from \(p\). For \(k=15\), they have exactly one such point \(q\), and \(I_q(L_i,L_j)=1\). In the latter case, if \(R\) passed through \(q\), its intersection orders with the two quartics at \(q\) would be congruent modulo \(3\) and at most \(3\). Orders \(1,1\) or \(2,2\) leave residual degree \(2\) or \(1\), which cannot be supported with all remaining multiplicities divisible by \(3\); orders \(3,3\) would force \(I_q(L_i,L_j)\ge3\). Thus \(R\) avoids \(q\). In either case, the residual divisors of \(L_i|_R\) and \(L_j|_R\), each of degree \(3\), have disjoint support. The congruence forces each residual divisor to be a single triple point. Hence \(R\) is a flex tangent to \(L_i\).
+
+The dual curve of a smooth plane quartic has degree \(4(4-1)=12\). The pencil of lines through \(p\) is a line in the dual plane, so it contains at most \(12\) distinct flex tangents to \(L_i\). This contradicts \(N_1\ge14\) for \(k=15\) or \(N_1=16\) for \(k=16\). Therefore:
+
+\[
+ \boxed{\text{If }a\in\{4,5\}\text{ and }k\in\{15,16\},
+ \text{ some repeated component of }P_{ij}\text{ passes through }p.}
+\]
+
+This is a local reduction, not a full exclusion. It uses the A16 line/cubic classification, the A51 contact gap, the exact three-partition budget, the divisor congruence on a simple line, and the Plücker degree of the dual quartic. The argument does not yet classify the repeated component or handle \(k=12,13,14\).
+
 ## What remains open
 
 The inequality does not locate the repeated factors at \(p\), nor does it exclude a configuration in which many simple components pass transversely through \(p\) while the repeated support is elsewhere. The exact unresolved task is to combine the local pair-only chain valuations with the location and multiplicity of the repeated components and the residual Jacobian factor. In particular, do not infer that every repeated component through \(p\) is ruled out by the simple-branch contact gap: that theorem applies to multiplicity-one components.
