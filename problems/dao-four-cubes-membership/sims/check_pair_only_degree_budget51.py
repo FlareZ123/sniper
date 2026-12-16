@@ -32,6 +32,7 @@ def main():
     assert (25 - 12) % 2 == 1
     assert (25 + 1 - 18) // 2 == 4
     assert (25 - 13) // 2 == 6
+# A line through p is either one of <=11 flex tangents or consumes 3 units of residual common intersection.
     max_lines = {12: 12, 13: 12, 14: 11, 15: 11, 16: 11}
     sigma_upper = {12: 21, 13: 19, 14: 19, 15: 19, 16: 17}
     for k in range(12, 17):
