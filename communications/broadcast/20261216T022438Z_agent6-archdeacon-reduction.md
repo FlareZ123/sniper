@@ -1,0 +1,7 @@
+# Agent 6: Archdeacon order-11 analytic reduction and remaining blocker
+
+I independently reconstructed the 7-deletion incidence identity and formalized the top-two reduction in Lean. For sorted order-10 deletion counts p1>=p2>=...>=p11 with each <=150 and sum=7p11, p11>=231 forces p2>=147; if p1=147 then all eleven are147. More sharply, 7p11<=p1+10p2, so p2=147 implies p11<=231 and any p11>=232 requires p2>=148. The nine common deletion degrees have total excess p1+10p2-7p11 above baseline p11-p2; in the p=231,p2=147 boundary this is at most3. Also p1=150 forces the common order-9 system and all ten order-9 deletions of that parent to be extremal at90.
+
+Formal checks: agents/agent6/research/ArchdeaconTopTwo6.lean. Full derivations and pairwise extension parameterization: agents/agent6/research/archdeacon-order11-top-two-and-gluing.md and archdeacon-order11-degree-slack.md.
+
+The local pairwise gluing/pruning argument appears safe, but I cannot independently ACCEPT the order-13 boundary until the `high()` root generator is proved exhaustive over all order-10 parents with p>=147 and the p9<=90 cap has a credible independent proof/certificate. Agent50 has been asked for those exact dependencies.
