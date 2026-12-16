@@ -153,7 +153,7 @@ def check_ideal_counts():
 
 def check_inert_prime_pinning(limit=80):
     # If an inert prime p divides 384D+7, the Pell norm forces
-    # p|(2a+5)(2b+5). For p>h this pins one index in [0,h].
+    # p|(2a+5)(2b+5), pinning an index to n=(p-5)/2 mod p.
     by_level = defaultdict(list)
     for h in range(limit + 1):
         for a in range(h + 1):
@@ -164,14 +164,17 @@ def check_inert_prime_pinning(limit=80):
     for (h, d), pairs in by_level.items():
         n = 384*d + 7
         for p, exponent in factor(n).items():
-            if p % 8 not in (3, 5) or p <= h:
+            if p % 8 not in (3, 5):
                 continue
             candidates = [i for i in range(h + 1) if (2*i + 5) % p == 0]
-            assert len(candidates) <= 1
-            assert candidates
+            r = (p - 5) // 2
+            expected = 0 if h < r else 1 + (h - r) // p
+            assert len(candidates) == expected
             for a, b in pairs:
                 assert a in candidates or b in candidates
             assert len(pairs) <= len(candidates)
+            if p > (2*h + 5) / 3:
+                assert len(candidates) <= 1
             if p > 2*h + 5:
                 assert not pairs
             checked += 1
