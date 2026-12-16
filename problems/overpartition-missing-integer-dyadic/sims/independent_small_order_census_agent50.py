@@ -68,7 +68,8 @@ def prime_field_counts(t):
             m = rem // vv
             if m <= 7 or m % 8 != 7 or not is_prime(m):
                 continue
-            # For prime m>7, h_m divides prime t and cannot be 1 (D=7 is unique).
+            # For prime m>7, the norm row has order 17 and h_m cannot be 1.
+            assert proper_class_number(m) == 17, (m, proper_class_number(m))
             e = tuple(legendre(-m, p) for p in PRIMES)
             a_D = 0
             z = v
