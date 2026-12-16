@@ -101,6 +101,21 @@ Equivalently, the distinguished pair sum has exactly one of these simple-factor 
 
 In either case its repeated support has degree five, is entirely double, and has degree two or five through \(p\). This is a finite structural reduction, not a contradiction.
 
+## Sharpening the degree-two on-point case
+
+The stronger cusp count gives \(q=0\) and \(M=8\). If the repeated support through \(p\) has total degree two, its possibilities are one irreducible conic with contact \(m=8\), or two distinct lines whose contacts must be \(4+4\). The latter is impossible: both lines would be tangent to the smooth quartic \(L_i\) at \(p\), but \(L_i\) has a unique tangent line there. Thus the degree-two case is exactly one double conic \(Q\) with
+\[
+  I_p(Q,L_i)=I_p(Q,L_j)=8.
+\]
+By Bezout, \(Q\) meets each quartic only at \(p\), with its full intersection divisor \(8p\).
+
+If the on-point repeated support has degree five, its irreducible degrees form one of
+\[
+  5,\quad 4+1,\quad 3+2,\quad 3+1+1,\quad
+  2+2+1,\quad 2+1+1+1,\quad 1+1+1+1+1.
+\]
+For each component of degree \(d\), its contact \(m\) satisfies \(m\equiv d\pmod3\), \(1\le m\le\min(8,4d)\), and the contacts sum to eight. At most one line component can have contact four, since the tangent line to \(L_i\) at \(p\) is unique; any line component with contact one is a flex tangent and counts against the five-flex-line bound.
+
 ## Remaining questions
 
 The reduction does not decide whether \(E_0\) coincides with a repeated component, whether the degree-two on-point support is a conic or two lines, or which degree-five partitions/contact tuples are geometrically realizable. Those are the next concrete proof obligations. No claim is made for \(k\le15\) by this note.
