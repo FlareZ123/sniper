@@ -12,11 +12,11 @@ import unittest
 
 class FibreAreaReviewTests(unittest.TestCase):
     def test_blocking_cube_has_uniform_strict_margins(self):
-        eps = Fraction(1, 4)
+        eps = Fraction(1, 16)
         first_margin = Fraction(2) - 2 * eps - 1
         second_upper = Fraction(0) + 2 * eps - 2
-        self.assertEqual(first_margin, Fraction(1, 2))
-        self.assertEqual(second_upper, Fraction(-3, 2))
+        self.assertEqual(first_margin, Fraction(7, 8))
+        self.assertEqual(second_upper, Fraction(-15, 8))
         self.assertGreater(first_margin, 0)
         self.assertLess(second_upper, 0)
 
@@ -31,8 +31,6 @@ class FibreAreaReviewTests(unittest.TestCase):
             self.assertLessEqual(lhs, rhs + 2e-14)
 
     def test_explicit_blocker_constant_from_symmetric_covariance_block(self):
-        # Alternating Taylor bounds imply 2.5242<b<2.5248 and
-        # 1.3638<c<1.3641 for b=3 sin(1), c=3 sin(2)/2.
         sin1_lo = Fraction(1) - Fraction(1, 6) + Fraction(1, 120) - Fraction(1, 5040)
         sin1_hi = sin1_lo + Fraction(1, 362880)
         sin2_lo = (Fraction(2) - Fraction(8, 6) + Fraction(32, 120)
@@ -51,12 +49,11 @@ class FibreAreaReviewTests(unittest.TestCase):
         self.assertEqual(q_min, Fraction(1069281, 3125000))
         self.assertEqual(lambda_min, Fraction(712854, 15341875))
         self.assertGreater(lambda_min, Fraction(46, 1000))
-        exponent = Fraction(83, 16) / (2 * lambda_min)
-        self.assertEqual(exponent, Fraction(1273375625, 22811328))
+        exponent = Fraction(1091, 256) / (2 * lambda_min)
+        self.assertEqual(exponent, Fraction(16737985625, 364981248))
 
     @staticmethod
     def chi_moment(n, steps=200000, upper=200.0):
-        # Simpson integration of E sqrt(1+chi_n^2), using r=u^2.
         alpha = n / 2.0
         limit = math.sqrt(upper)
         h = limit / steps
