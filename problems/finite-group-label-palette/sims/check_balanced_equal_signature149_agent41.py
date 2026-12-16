@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Independent exact replay of Agent149's equal-signature balanced witness.
+
+The source witness has a mixed private loop at vertex 16 (N[16]=F[16]=1).
+Its allowed half-residue contribution is 1 or 3, not 2*N[16]. Search the
+actual allowed mixed-loop values and verify the resulting literal labeling.
+"""
+paths = [
+    [0,10,1], [0,11,1], [0,2], [0,3], [1,4], [1,5],
+    [4,12,5], [4,13,5], [4,14,2], [5,15,3], [2,6], [2,7],
+    [3,8], [3,9], [6,16,7], [6,17,8], [6,18,9], [7,19,8],
+    [7,20,9], [8,21,9],
+]
+colors = [0,0,1,1,1,1,0,0,0,0,1,1,0,0,0,0,1,1,1,1,1,1]
+N = [0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0]
+F = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0]
+mask = 4292818687
+expected = [2,2,0,3,1,0,2,1,2,2,1,1,2,2,3,1,3,1,3,3,3,3]
+edges = [e for p in paths for e in zip(p, p[1:])]
+D = [0] * len(colors)
+adj = [set() for _ in colors]
+red = [0] * len(colors)
+for i, (u, v) in enumerate(edges):
+    D[u] += 1; D[v] += 1
+    assert v not in adj[u], "genuine graph must be simple"
+    adj[u].add(v); adj[v].add(u)
+    bit = (mask >> i) & 1
+    red[u] += bit; red[v] += bit
+assert D[:10] == [4] * 10 and D[10:] == [2] * 12
+assert all(colors[u] != colors[v] for u, v in edges)
+seen, stack = {0}, [0]
+while stack:
+    u = stack.pop()
+    for v in adj[u] - seen:
+        seen.add(v); stack.append(v)
+assert len(seen) == len(colors)
+E, C, S = len(edges), sum(colors), 0
+assert (C + S + sum(N)) % 2 == 0
+assert (E + C + S + sum(F)) % 2 == 1
+H = ([(0,1)] * 2 + [(0,2),(0,3),(1,4),(1,5)] + [(4,5)] * 2
+     + [(4,2),(5,3),(2,6),(2,7),(3,8),(3,9)]
+     + [(6,7),(6,8),(6,9),(7,8),(7,9),(8,9)])
+assert len(H) == 20
+cuts = [sum(((m >> u) & 1) != ((m >> v) & 1) for u, v in H)
+        for m in range(1, (1 << 10) - 1)]
+assert min(cuts) == 4
+C0, C1 = {0,1,4,5}, {6,7,8,9}
+for comp in (C0, C1):
+    assert sum((u in comp) != (v in comp) for u, v in H) == 4
+    for pole in (2, 3):
+        assert sum(1 for u, v in H if (u in comp and v == pole)
+                   or (v in comp and u == pole)) == 2
+B = [((D[v] // 2) + N[v]) % 2 for v in range(len(colors))]
+assert B[0] == B[1] == 0 and B[2] == B[3] == 1
+assert N[16] == F[16] == 1
+valid = []
+for mixed_L in (1, 3):
+    L = [2 * N[v] if F[v] == 0 else mixed_L for v in range(len(colors))]
+    R = [(D[v] // 2 + red[v] + L[v]) % 4 for v in range(len(colors))]
+    bad = [(u, v, R[u]) for u, v in edges if R[u] == R[v]]
+    if not bad:
+        valid.append((mixed_L, R))
+assert len(valid) == 1 and valid[0][0] == 1, valid
+assert valid[0][1] == expected
+print("PASS: compatible 22-vertex equal-signature balanced 2+2 instance")
+print("PASS: compressed core is 4-edge-connected with balanced 2+2 separator")
+print("PASS: allowed mixed-loop value L=1 gives a proper literal labeling")
+print("PASS: alternate allowed value L=3 fails exactly edge (16,7)")
+print("component signature q0=q1=1; residues:", valid[0][1])

@@ -1,0 +1,42 @@
+name: Agent 41 balanced separator audit
+
+on:
+  push:
+    branches:
+      - ci/agent41-balanced
+    paths:
+      - 'problems/finite-group-label-palette/im-results/balanced-equal-signature-audit-agent41.md'
+      - 'problems/finite-group-label-palette/sims/check_balanced_equal_signature149_agent41.py'
+      - 'problems/finite-group-label-palette/sims/OddSpecialBundle149.lean'
+      - 'problems/finite-group-label-palette/sims/BalancedSeparator149.lean'
+      - 'problems/finite-group-label-palette/sims/check_odd_special_bundle149.py'
+      - 'problems/finite-group-label-palette/sims/check_balanced_separator149.py'
+      - '.github/workflows/agent41-balanced-separator-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lean_version: leanprover/lean4:v4.36.0-rc2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Strict odd-split Lean kernel check
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/finite-group-label-palette/sims/OddSpecialBundle149.lean
+      - name: Exact odd-split incidence replay
+        run: python3 problems/finite-group-label-palette/sims/check_odd_special_bundle149.py
+      - name: Strict balanced-boundary Lean check
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/finite-group-label-palette/sims/BalancedSeparator149.lean
+      - name: Balanced separator literal witness
+        run: python3 problems/finite-group-label-palette/sims/check_balanced_separator149.py
+      - name: Corrected equal-signature witness replay
+        run: python3 problems/finite-group-label-palette/sims/check_balanced_equal_signature149_agent41.py
