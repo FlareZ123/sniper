@@ -45,7 +45,7 @@ If n is odd, then a=b+1 with b≥2 (since n≥5). Choose distinct u,v in the sma
 
 Finally, K_(1,3) has no Hamilton path. Every nonedge is a pair of leaves u,v, and deleting v leaves a P3 with a Hamilton path ending at u. Thus K_(1,3) is endpoint-saturated, proving sharpness. QED.
 
-The proof uses only the maximum independent-set size of a path and the alternating-side property of bipartite paths. It applies to all bipartite graphs, not just regular or connected ones.
+The proof uses only the maximum independent-set size of a path and the alternating-side property of bipartite paths. It applies to all bipartite graphs, not just regular or connected ones. Relative to the pair-deletion criterion, the endpoint-specific alpha bound improves the immediate odd-order bound by one; in the bipartite case it also closes the residual one-vertex smaller-part case (the five-vertex star K_(1,4) already fails endpoint saturation).
 
 ## Theorem 3 — exact disconnected classification
 
