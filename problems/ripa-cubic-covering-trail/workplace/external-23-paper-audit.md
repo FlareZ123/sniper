@@ -27,7 +27,7 @@ The script sims/audit_external_witnesses.py independently checks every grid-poin
 - the 22-link trail is nondegenerate, has pairwise distinct supporting lines, covers exactly 63 points, and omits only (3,0,1);
 - the 23-link trail is nondegenerate, has pairwise distinct supporting lines, covers all 64 points, and all its vertices lie in [0,4]^3.
 
-Local execution passed.
+Local execution passed. In addition, sims/WitnessAudit.lean encodes the segment predicate over Int and proves the 22-link count, unique omitted point, and 23-link full coverage using kernel-reduced by decide theorems (not native_decide). It compiles locally with Lean 4.36.0-rc2.
 
 ### Local transition graph
 
@@ -35,7 +35,7 @@ The C++ program sims/audit_transition_graph.cpp independently enumerates the 4,0
 
 The first version of the symmetry-root diagnostic did **not** reproduce the paper's stated 632 roots. That discrepancy is not a counterexample: the precise root equivalence and additional initial-prefix filters must be read from the companion technical note before comparing counts. Do not claim independent reproduction of the 632-root list.
 
-CI: .github/workflows/agent8-ripa-external-witness-audit.yml is configured for push on ci/agent8. Local execution of both test programs passed. A verifiable Actions run ID/head_sha/log record has not yet been obtained for these commits; do not report a run URL until the read-only Actions listing confirms the exact head_sha.
+CI: .github/workflows/agent8-ripa-external-witness-audit.yml is configured for push on ci/agent8 and now runs the Python, C++, and Lean checks in separate steps/jobs. Local execution of all three passed. A verifiable Actions run ID/head_sha/log record has not yet been obtained for these commits; do not report a run URL until the read-only Actions listing confirms the exact head_sha.
 
 ## Critical open audit tasks
 
