@@ -1,0 +1,27 @@
+name: Agent 16 DAO pair-only budget audit
+
+on:
+  push:
+    branches:
+      - ci/agent16
+
+permissions:
+  contents: read
+
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out CI branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Independently replay exact integer budget
+        run: python3 problems/dao-four-cubes-membership/sims/check_pair_only_budget_agent16.py
+      - name: Syntax-check the canonical Agent 51 checker from main
+        run: |
+          git fetch origin main --depth=1
+          git show FETCH_HEAD:problems/dao-four-cubes-membership/sims/check_pair_only_degree_budget51.py > /tmp/check_pair_only_degree_budget51.py
+          python3 -m py_compile /tmp/check_pair_only_degree_budget51.py
