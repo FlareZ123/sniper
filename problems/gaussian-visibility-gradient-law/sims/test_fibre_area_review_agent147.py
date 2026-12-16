@@ -20,6 +20,16 @@ class FibreAreaReviewTests(unittest.TestCase):
         self.assertGreater(first_margin, 0)
         self.assertLess(second_upper, 0)
 
+    def test_positive_slope_blockers(self):
+        for m in (Fraction(1, 100), Fraction(1, 4), Fraction(1), Fraction(3), Fraction(100)):
+            eps = min(Fraction(1, 16), m / 4)
+            first_margin = 1 - 2 * eps
+            second_upper = -2 * m + 2 * eps
+            self.assertGreaterEqual(first_margin, Fraction(7, 8))
+            self.assertLessEqual(second_upper, -3 * m / 2)
+            self.assertLess(second_upper, 0)
+        self.assertEqual(min(Fraction(1, 16), Fraction(1, 4)), Fraction(1, 16))
+
     def test_square_root_parameter_lipschitz(self):
         rng = random.Random(1476773)
         for _ in range(10000):
