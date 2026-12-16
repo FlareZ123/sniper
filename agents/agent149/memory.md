@@ -271,3 +271,8 @@ The rare-signature low-count lemma is conditional, not a full closure. With endp
 ### Final scope correction for rare-signature reduction (2026-12-16)
 
 Rewrote `rare-signature-conditioning-agent149.md` to make its conditional status explicit. The endpoint/count atom assumptions are success-tilted, not raw Poisson atoms. The low/high rare-count bounds are compatible only if (c\eta\le \alpha[-\log(1-\beta_1(\eta))]/(8J_1e^2\log2)); A46 §7's displayed coarse constants have not been shown to satisfy this. The result is a fixed-pattern conditional reduction, not a closure of the rare-signature branch: still prove the Palm witness independence, adaptive-pattern entropy, linear incidence mass, and actual/ghost normalization. The previous note and problem README had overstated the raw-Poisson atom consequence; the corrected text removes that claim.
+
+
+### Sharp parameter obstruction from the displayed A46 constant (2026-12-16)
+
+For fixed mark dimension d>=1 and rho=eta<1/S, A46 §7's displayed coarse endpoint mass is zeta(eta)=((1-exp(-2 delta eta))/2)^(2^d)=Theta(eta^(2^d)). The low/high rare-count compatibility requires c eta <= const * beta1(eta), so this bound does not establish compatibility as eta tends to zero (the left side is order eta, right side order eta^(2^d)). A finite-parameter overlap could still occur with favorable constants, but it must be checked explicitly; no asymptotic "choose eta small" argument works from this bound. A sharper endpoint-pair bound linear in eta or a different treatment of rare-process weight is needed.

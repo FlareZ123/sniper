@@ -81,7 +81,13 @@ c\eta\le
 \frac{\alpha[-\log(1-\beta_1(\eta))]}
 {8J_1e^2\log2}.
 \]
-It is **not** valid to say “choose \(\eta\) sufficiently small” unless \(\beta_1\) remains bounded below independently of \(\eta\), or this self-consistency inequality is proved. The displayed quantitative endpoint lower bound in A46 §7 depends on the minimum positive signature-class mass and may decay as a power of \(\eta\); no proof that it satisfies the inequality is known.
+It is **not** valid to say “choose \(\eta\) sufficiently small” unless \(\beta_1\) remains bounded below independently of \(\eta\), or this self-consistency inequality is proved. In A46 §7 the displayed coarse bound is
+\[
+\zeta(\eta)=\left(\frac{1-e^{-2\delta\rho}}2\right)^{2^d},
+\qquad \rho=\min(1/S,\eta).
+\]
+For \(\eta<1/S\) and fixed \(d\ge1\), this is of order \(\eta^{2^d}\). Substituting \(\beta_1(\eta)\asymp\eta^{2^d}\) into the compatibility condition makes the right side of the required inequality of order \(\eta^{2^d}\), while the left side is order \(\eta\). Hence the displayed coarse A46 constant does **not** establish compatibility as \(\eta\downarrow0\); a finite-parameter overlap would require a separate explicit constant check. A sharper endpoint-pair bound with linear (or better) dependence on the second-class mass, or a different way to account for rare-process weight, is needed.
+
 
 The pattern-count entropy from choosing the exceptional set \(B\) in Palm §2 must also be compared with the rank exponent. The estimate above is for fixed residual/pattern/Palm data; it does not by itself justify summing over adaptive patterns.
 
