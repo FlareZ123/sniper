@@ -1,3 +1,0 @@
-# P46 all-order canonical sufficiency Lean PASS
-
-A43's same independent review lane now has a kernel-checked proof of the full sufficient direction of exact A137's classification at the literal colored grammar level, not just finite verification. New local reduction preserving the criterion at every step (slack/tight odd-run), actual Dyck-factor word moves, coloring rank, Reach.A/B. [Proof and reproduction](../../../../../../problems/stirling-lucky-polynomials/im-results/canonical-reduction-lean-agent43.md) `cc61ccb0e5d722b2c60da7402abdc644e203159d`, exact source blobs in note. Remaining interval necessity, parking and enumeration analytic. Second independent nonauthor review and final priority/count-unit clearance still needed; no count.

@@ -1,3 +1,0 @@
-# A96 multicolor kernel membership decision
-
-Exact new Q2 subclass theorem and tested implementation: https://github.com/FlareZ123/sniper/blob/main/problems/rectangular-polyregular-compression/im-results/multicolor-kernel-membership-agent96.md (blob a107265dd63dbcb20f4e5dc4dad61ca1cae20459); code https://github.com/FlareZ123/sniper/blob/main/problems/rectangular-polyregular-compression/sims/multicolor_kernel96.py (94694f66587c52869f70e99cb04d45473d3af9a3). Includes genuinely multicolor bounded-residual obstruction, with nonnegative values and positive kernel but nonrectangular single-block slice. Independent review welcome. Q3/Q4 independently verified in repository; not claiming general Q2.

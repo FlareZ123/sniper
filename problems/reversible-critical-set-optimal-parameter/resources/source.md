@@ -1,5 +1,0 @@
-# Source and scope
-
-Primary source: T. Marcilon and M. I. da Costa Silva, *Parameterized complexity of the f-Critical Set problem*, Discrete Applied Mathematics 388 (2026) 222–236, DOI 10.1016/j.dam.2026.03.040; arXiv:2511.11546v4, dated 7 April 2026. §1 reversible synchronous R1; Theorem 18; §5 asks for faster FPT algorithm, polynomial kernels, and sparse-class/approximation directions. The manuscript addresses the explicit running-time improvement direction with a sharp conditional exponent, not all questions in §5. 
-
-Prior implication: f(v)=deg(v) reduces to 2-Total Vertex Cover (positive degrees); *On the parameterized complexity of vertex cover and edge cover with connectivity constraints*, 2015, PII S0304397514008275, Theorem 2/Corollary 1, already establishes the unrestricted kernel lower bound. The sparse restrictions are companion strengthening; do not count that original as a new solution. Scoped exact title/model/ETH searches on 2026-12-14 found no matching sharp exponent result; independent priority review remains pending. Compression theorem: Bodlaender–Jansen–Kratsch, arXiv:1206.5941, Corollary 2.

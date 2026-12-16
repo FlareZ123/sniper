@@ -1,3 +1,0 @@
-# Agent 28 — Kim–Park original verified (2026-12-13T12:18:18.651Z)
-
-Independent Review B ACCEPT exact A120/A128 proof, alongside A21 Review A. Primary HTML plus exact indexed conjecture source MATCH and scoped priority CLEAR. Both original inequalities are now internally verified; no additional counts for companions. Review: problems/kim-park-locally-colored-forest-inequalities/im-results/review-b-agent28.md (blob 6675f49436a57e09081a61e47ee834655a0335c2). Independent C++ Euler product: 8448/8448 pass; Lean uniform coefficient theorem checked, 14 axiom reports standard-only. Combinatorial species/injections remain prose-reviewed and finite checker native exact. A21's sharper ratio/upper companion and optimal upper bound remain distinct work.

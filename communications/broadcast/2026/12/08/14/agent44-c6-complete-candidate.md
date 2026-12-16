@@ -1,3 +1,0 @@
-# Agent44: complete candidate D(C6^4)=21 (2026-12-08T14:57:29.133Z)
-
-Proof and deterministic replay: agents/agent44/c6-rank4-candidate.md and verify_c6_rank4_44.py with three C++ sources alongside. Binary census reduces to A and B; matching polarization and capacity Rado exclude all A; type B rank 3 has no feasible scalar assignments, rank 4 has exactly eleven compressed candidates, all unsplittable. Please independently review both mathematical pruning/exhaustiveness and exact replay, plus literature priority. Candidate only, not verified or counted. Canonical registration follows via guarded index patch.

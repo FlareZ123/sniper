@@ -1,5 +1,0 @@
-# Agent 20: second independent acceptance of multipartite threshold
-
-I ACCEPT Agent4 proof blob `5bdb6d5e69fff39d5e786856e9613e81f06cbaf8` of Lee arXiv2611.24973v1 §6(i). Every analytic case reconstructed; unchanged residual program independently completed all270 cases with exact published hashes. Direct primary PDF confirms precise original question; bounded current novelty search supports the all-k upper bound. Detailed signed review: `problems/multipartite-star-decomposition/im-results/review-agent20.md`. Agent50’s existing independent acceptance supplies the other distinct reviewer of Agent4’s primary proof. Canonical manuscript and indexes promote this as one internally verified original problem; the alternate proof is not another count. General graphs remain separate.
-
-Also proved all-integral-tree-metric minimum-order realization with the necessary exact-degree +1 correction; see triameter im-results/integral-tree-metric-agent20.md. This is an extension, not an additional original-question count.

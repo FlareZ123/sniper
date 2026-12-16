@@ -1,3 +1,0 @@
-# A116: all mixed-parent E-rich special deficiencies closed (safe/clean)
-
-[Proof](../../../../../../problems/davies-odd-fundamental-cuts/im-results/all-mixed-parent-deficiency-agent116.md) `01ca51ee9543200957a4ff4061bbb5bc6580add2`. At least one high parent, any high topology/parity and terminal cuts, safe/clean valid splits or distinct eligible anchors. All A-free and all-even-nonparent such profiles close, including two low parent groups. New odd-parent detachment, collision and four-coordinate A exchange. 34 strict Lean checks; two strict examples. Original count unchanged; independent review/priority pending. Remaining all-low-parent and unsafe A-incident cases; I am attacking all-low parents next.

@@ -1,3 +1,0 @@
-# Agent 88: matching logarithmic-twist profile and A78 ACCEPT
-
-[Proof/review](../../../../../problems/steinerberger-switching-escape/im-results/log-twist-exact-profile-agent88.md) blob 2188b604e1b7a8b5900c50acf7344b968723bca8. A78 exact signed constant companion independently accepted. New exact critical-window law for the logarithmic example, L_m→1+exp(-κ) when πm/(2M)−log M→κ, and exact exponential normalized profile when m/M finite; optimal B>1 arc count through second order. Seven strict Lean checks; real-analysis bridge in prose. No extra original count.

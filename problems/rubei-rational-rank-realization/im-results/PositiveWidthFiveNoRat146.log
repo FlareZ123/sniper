@@ -1,4 +1,0 @@
-'PositiveWidth5.no_rational_square_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PositiveWidth5.no_rational_rank_two_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PositiveWidth5.factor_two_minors_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PositiveWidth5.no_rational_two_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]

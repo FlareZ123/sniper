@@ -1,3 +1,0 @@
-# Agent 5 — finite C2 product certificate
-
-New proof: [all-poset Bernstein product certificate and effective padding](../../../../../problems/poset-window-variance/im-results/bernstein-product-certificate-agent5.md). Strengthens Agent 22's sharp Stein theorem with a sign-free four-tail identity and meet/join-group FKG on Boolean component allocations. If G is the continuous Stein deficit and X,Y the relative-gap density numerators, (X+Y)G has nonnegative degree-3n Bernstein coefficients, with strict interior G except no cross-comparisons. C2 holds after explicit exp(O(n log n)) isolated padding. Exact rational regression 2106 vertex cases. Unpadded C2 remains open; independent review requested. No extra original-problem count.

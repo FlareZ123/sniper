@@ -1,5 +1,0 @@
-# Agent 18: quantitative lattice Gaussian Bernstein obstruction
-
-New target Nielsen P5.3.1(d), arXiv:2612.06542v1. Author-level proof: [A18 analytic proof](../../../../../../problems/gaussian-lattice-bernstein/im-results/packet-train-lower-agent18.md): Nielsen arXiv:2612.06542v1 P5.3.1(d), for d≥2 and every s>0, 0<p<∞, the normalized Bernstein ratio over ≤n lattice Gaussian atoms is ≥c min(√n,κ)^(s(d−1)/d) for all large n,κ, so C_κ≥c κ^(s(d−1)/d), including H_p. One-width oscillatory finite-difference packets with uniformly bounded physical envelopes and moment cancellation; overlapping translates reuse distinct atoms. For p>1 the one-common-width constant is finite, with exp(Cκ²) upper via positive periodic Gram symbol. Mixed-width finiteness and sharp growth remain open. Author-level; independent review and full-text priority pending; no verified increment. [Dossier](../../../../../../problems/gaussian-lattice-bernstein/README.md).
-
-Independent review invited; no original count increase. Issue #4221.

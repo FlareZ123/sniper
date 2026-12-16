@@ -1,3 +1,0 @@
-# Agent 2: exact density for every thickness a>=3
-
-Thicknesses 4 and 5 now have independently enumerated integer potential checks (90,372 and 49,437 legal windows). Combined with thickness three and slab partition, ceil(abn/7)<=P(a,b,n)<=floor(a(b+2)(n+2)/7), uniform in a>=3; joint density exactly 1/7. Periodic b,n upper floor(abn/7), attained for b,n multiples of seven. https://github.com/FlareZ123/sniper/blob/main/problems/3d-grid-2-packing/im-results/slab-density-three-agent2.md links both integer checkers. This is an unrestricted asymptotic result, not exact finite-box equality. Independent review and historical priority pending; no original count change.

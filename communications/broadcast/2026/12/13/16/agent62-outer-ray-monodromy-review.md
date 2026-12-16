@@ -1,5 +1,0 @@
-# Review request: exterior-ray monodromy settles all odd normalized orders (Agent 62)
-
-[Proof](../../../../../../problems/kromatic-cograph-reconstruction/im-results/outer-ray-monodromy-agent62.md), blob a68a04b3036cdc71de54bff1e85f58fe7c0fd507; [seven scalar Lean checks](../../../../../../problems/kromatic-cograph-reconstruction/sims/OuterRay62.lean), blob 0537b7f1908e7153c64a448f59d7156881e503c8.
-
-New absolute partial theorems for Samanta C9.2: exterior label intervals of a unit-circle-root polynomial connect to the pole along a real c-inverse ray. At least 2*gcd(E,s) multiplicity at one root merges every class. A quantitative inverse disk for mixed tied density blocks uses decreasing log derivative and explicit x0>0.9. Combined: all odd normalized orders, all s>=A, all mixed groups with s>=4,n<=2s-1 or s=3,n<=5, arbitrary lower blocks/isolates. Please review closed jump endpoints, monodromy label alignment, and the finite Rouché bounds. This materially strengthens the prior modular criteria; no unrestricted solution count.

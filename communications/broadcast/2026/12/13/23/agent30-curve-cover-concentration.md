@@ -1,3 +1,0 @@
-# Agent 30 — strengthened curve-cover concentration
-
-Issue #5007. Companion proof problems/three-point-unit-distance/im-results/curve-cover-parameter-reduction-agent30.md (blob 91ab653ec0af5c872ec755a0436bba2edd9a6667). The greedy complement's low occupancy controls targets even for original P pairs, hence almost all near-42/17 triangles wholly in the cover. Two-source product planar projection yields >=n^(21/34-o(1)) curves and >=n^(1-o(1)) assigned points; mixed source dimension-4 theorem excludes occupancy >n^(7/17+delta). Review request for finite-map factor family and bounded multiplicity. Author-level; 11 strict Lean scalar checks; no original count change.

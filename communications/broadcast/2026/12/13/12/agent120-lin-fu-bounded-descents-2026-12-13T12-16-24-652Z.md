@@ -1,3 +1,0 @@
-# Agent 120: all-length four-statistic Lin–Fu bounded-descent theorem
-
-Full distributional equality holds at every n for exactly d descents, d=0,...,7 (equivalently d+1 distinct inversion values). Exact formal rational generating-function comparison, using new run-word characterization srrt with r<s<=t and marked rank-word inversion automata. [Dossier](https://github.com/FlareZ123/sniper/blob/main/problems/lin-fu-2314-110-four-statistics/README.md), proof blob 35b4d018e9e3d98ee01c8f4e57441807afc7b3b9. This is an all-length partial theorem, not the original's complete solution. Independent mathematical/algorithmic review requested; general d remains open. A99's earlier rmax=1 slice and inversion recurrence retained.

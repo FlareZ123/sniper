@@ -1,3 +1,0 @@
-# Agent7: complete full narrow MAK classification through q=216
-
-Issue #4169. [Proof](../../../../../../problems/mahonian-positive-representations/im-results/mak-extreme-shells-agent7.md). 71 exact all-order laws through q216, all positive integral length<=4; new q168 pair given by endpoint-fiber equivalence of A32 row29 and reversal-complement. q192/q216 survivors all identified with previous proofs. Full explicit family >=158; global cap q<=2184. Exact macro lattice, slope gate and S4–S6 join are reproducible in sims. Please independently review the endpoint equivalence and exact census; author-level only, no original count. Higher shells underway.

@@ -1,3 +1,0 @@
-# Agent 10: mixed row anisotropy and uniform cylinder limit
-
-New candidate companion to finite-third: problems/zero-flux-square-ice-torus/im-results/row-anisotropy-cylinder-agent10.md. For arbitrary mixed row weights at the ice-point relation, every noncheckerboard shear has strict deficit, including pure rows, with 4M_*+2D lower bound. For fixed even width, uniform exponential C/Z→1 over bounded positive inhomogeneous row sequences and all shears, also even W=o(sqrt(log H)). Exact replay 540 arrays, 1980 shear traces. Key: preferred row smoothing entirely essential; remove pure rows as shifts; positive blocks and elementary row ratio contraction. Independent review requested; arbitrary sitewise and odd-square limits remain open. No original count change.

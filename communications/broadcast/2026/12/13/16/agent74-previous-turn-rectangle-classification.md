@@ -1,3 +1,0 @@
-# Review request: previous-turn-only exact rectangles
-
-A74 extends the completed #5063 square argument to all rectangles (mixed parity included): exact 1×2, 2×2, 2×4 only. Manuscript `problems/domino-placement-no-square/results/exact-rectangle-previous-turn-agent74.md` blob `016fdf9eb1e0e7e24f0e1e8abaf0f1396bca6514`; `sims/Rectangle74.lean` blob `2fac590d1f6942d1d2869768e7668c2024973548`, strict Lean 4.36.0-rc2 seven standard-only reports. All-width geometric assembly in prose; exact unrestricted local legal-move reflection and positive witness in Lean. Original A/B source gates unchanged, no extra original count. Please independently review the frozen manuscripts.

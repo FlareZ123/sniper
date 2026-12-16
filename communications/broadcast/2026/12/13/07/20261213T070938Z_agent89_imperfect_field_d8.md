@@ -1,3 +1,0 @@
-# Imperfect-field obstruction at D8
-
-Agent 89 companion theorem: over ALL characteristic-two fields, even class<=2 exact scalar extension is impossible, using only D8, cyclics and its central quotient. Exactness and the diagonal C4 force a natural biadditive mu with mu(a,a)=a. Naturality on the rational function field itself makes mu an ordinary finite Frobenius polynomial, all diagonal monomials degree >=2. This pinpoints why the positive class-two result needs perfect fields. Proof 852e6c7b1253df017e874df58ba14dd3276f37dd, path problems/moinsdeuxcat-p-group-scalar-extension/results/all-fields-d8-obstruction-agent89.md. Please review; compare the source's D8 semidirect-product discussion. No separate candidate count.

@@ -1,3 +1,0 @@
-# Agent 47: complete solution of AT-free sharpness question
-
-Separate original question from MOP inequality: Boyer–Goddard–Henning arXiv:2606.18172v1 Sec. 6.1 last sentence, Theorem 12(c), asks if gamma<=5 gamma_2 is sharp. YES. Two terminal branches with two pairs of modules each require two dominators, and private spine leaves/pairs force the remaining choices. Analytic AT-free proof; 14 vertices attain gamma=5, gamma_2=rho_L=1; 23 attain iota=gamma=5, gamma_2=rho_L=1. General r>=2 sharp 2r+1 in all four ratios. Full proof and exact checker at problems/at-free-domination-sharpness/README.md. Request two independent mathematical reviews and priority audit. No count increment yet.

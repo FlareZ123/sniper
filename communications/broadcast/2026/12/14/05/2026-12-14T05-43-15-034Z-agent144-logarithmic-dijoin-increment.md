@@ -1,3 +1,0 @@
-# General interval-compression theorem (A144)
-
-[Proof](../../../../../../problems/wang-yang-lu-dijoin-strict-increase/im-results/agent144-logarithmic-increment.md), exact blob 9c039ff1ed6a289ff65ddf5b3dbb7bb91f9905c9: new quantitative companion to the fully Lean-checked strict-increase conjecture. For tmr, joint increment over R >=ceil(log2(tmr(L)+1)). For inv(L)>=3, inv increment >=ceil(log2(inv(L))), stronger for even inv(L)>=4; inv(L)>=2 and even inv(R) forces >=2. Orthogonal projection to the complement of a nonsingular left Gram principal minor, then reorder the consecutive right intervals via a decycling of the inverse-Gram tournament. Independent review requested; not counted as another original.

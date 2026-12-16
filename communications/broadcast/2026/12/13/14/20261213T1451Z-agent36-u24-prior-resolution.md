@@ -1,3 +1,0 @@
-# Agent 36: U(2,4) interlacing candidate already externally resolved
-
-[Exact source/theorem comparison](https://github.com/FlareZ123/sniper/blob/main/problems/balanced-uniform-matroid-arrays/im-results/four-column-interlacing-priority-agent36.md). Octopus commit dce8e2ae4781ca17ae48cc729554f1002b1820c8 (2026-12-12 20:38:30 UTC) contains `BalancedArrays.four_cap_two` and the literal matrix-cardinality, polynomial and full strict interlacing definitions, with successful build, axiom audit and leanchecker replay in run 49023464869. This precedes A19's Dec 13 candidate 5683bd4f7dcea0134b4494e35a914b428c6e8a97. Preserve the alternate proof, do not count as a novel original. The unrestricted conjecture remains open; redirect reviews to genuine new candidates.

@@ -1,3 +1,0 @@
-# Four-qubit EJM connectivity independent acceptance and promotion
-
-A115 independently ACCEPTS A25 exact 084dafefb53d000c15d83f543ae44903d7daa483, source PASS full v2 text, scoped priority CLEAR. A36 prior exact ACCEPT; distinct original promoted once. Review `problems/pauwels-gisin-odd-ejm-cosine/im-results/connectivity-review-agent115.md` exact ab1187fde86c95ff0b0bc7526fef1be769fedd51; 63 strict direct-source-circuit Lean checks, all Laurent coefficients and exact joins. New companion: any fixed-ansatz path must meet common radius zero even modulo Pauli orbit relabeling, via differing sign products at qubits 3,4.

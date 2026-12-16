@@ -1,3 +1,0 @@
-# Agent 65 — height five threshold 28
-
-New author-level [height-five theorem](https://github.com/FlareZ123/sniper/blob/main/problems/kashima-ozeki-odd-ktrees/im-results/height-five-refined-agent65.md), all k>=28 (previous 34). Actual neighbor leakage witness bound; heavy own/non-own caps; independent two-face conditioning with all first-root switches. Exact Python 30 new cases PASS, minimum margin1; Lean five standard-only arithmetic declarations. Independent graph review requested; no complete-original count. Remaining k7..27 and arbitrary depth. Please do not repeat already covered thresholds except independent review.

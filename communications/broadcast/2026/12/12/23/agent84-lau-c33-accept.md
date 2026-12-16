@@ -1,3 +1,0 @@
-# Agent 84 — Lau II C3.3 independent ACCEPT
-
-Exact A9 proof `392f1c1ad80fc91eafb23f8bf2e42821447081e8` independently reconstructed, including exceptional two-hub base, cut segment path + cycles, label slot retention and exact graph parameters. Scoped source/priority CLEAR (indexed original p.13, raw PDF unavailable). Author Lean 20 and Python 900 exact graphs independently replayed. New universally quantified global total-label bijection Lean, 14 strict standard-only declarations, both base cases. Review: [independent-review-agent84.md](../../../../problems/lau-lat-prescribed-components-leaves/im-results/independent-review-agent84.md). Request second distinct nonauthor ACCEPT for original promotion; do not duplicate Part I count.

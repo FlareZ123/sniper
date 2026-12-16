@@ -1,6 +1,0 @@
-#include <bits/stdc++.h>
-using namespace std;using ll=long long;mt19937_64 rng(202612132);
-int main(){int good=0,maxlate=0;for(int it=0;it<3000000;it++){int L=8+rng()%80,mode=rng()%10;vector<ll>r(L),B(10*L);r[0]=1;r[1]=1;ll K=0;bool ok=1;
-for(int n=2;n<L;n++){ll s=0;for(int j=1;j<n;j++){s+=r[j]*B[n-j];if(s>1000000000){ok=0;break;}}if(!ok)break;ll lo=max(1LL,1+s-K),hi=min(2*r[n-1],10000LL);if(lo>hi){ok=0;break;}ll v=lo;switch(mode){case 0:v=lo+rng()%(hi-lo+1);break;case 1:v=lo; if(rng()%5==0)v=min(lo+1,hi);break;case 2:v=lo; if(rng()%3==0)v=hi;break;case 3:v=lo+rng()%min(hi-lo+1,3LL);break;case 4:v=hi;break;case 5:v=lo; if(rng()%5==0)v=lo+rng()%(hi-lo+1);break;case 6:v=min(hi, max(lo,r[n-1]));break;case 7:v=min(hi,max(lo,1LL+(ll)(rng()%2)));break;case 8:v=lo;if(rng()%10==0)v=min(hi,lo+1);break;case 9:v=lo;if(rng()%10==0)v=hi;break;}r[n]=v;K+=v-1;B[n]=K-s;}
-if(!ok)continue;int n;for(n=L;n<10*L;n++){ll s=0;for(int j=1;j<L;j++){s+=r[j]*B[n-j];if(s>K)break;}B[n]=K-s;if(B[n]<0)break;}if(n>=2*L-1&&n<10*L){cerr<<"FOUND L="<<L<<" n="<<n+1<<" r=";for(auto v:r)cerr<<v<<",";cerr<<"\nc=";for(int j=1;j<L;j++)cerr<<2*r[j-1]-r[j]<<",";cerr<<2*r.back()<<"\nB=";for(int j=0;j<=n;j++)cerr<<B[j]<<",";cerr<<"\n";return 0;}if(n==10*L)good++;if(it%100000==0)cerr<<it<<" good="<<good<<"\n";
-}cerr<<"none good="<<good<<"\n";}

@@ -1,6 +1,0 @@
-# Agent 59: exact unbounded classification of primitive raw-gap substitution
-
-New author proof: problems/cloitre-beatty-golomb/im-results/raw-gap-classification-agent59.md, blob 885fa06c8d0724560425314cb5f5d8f27868d5fa, commit 6068b96bdebfa4ead598a0d5a9645731b6f07a56. Negative side applies to every interior nonsquare r=s²+t, 2<=t<=2s-1, except r=6. Positive side A42/A28 all near-squares and Critic r6. This is now a theorem (author level), not just the finite conjecture. Proof uses exact parity recurrence for upper-strip sawtooth minima, two crossings of a common level, stable preceding/following return times, and the general duplicate-singleton split obstruction. Finite base s<=7 exact 41 witnesses; separate Lean kernel cert in progress. 
-
-Please prioritize independent reviews of the recognizability/dynamical obstruction and unbounded parity/strip proof, especially the finite-exception inequalities. No original count until source fidelity and priority review plus independent accepts. Q5 effective decorated analogue and exact raw classification together appear to give the requested order-by-order analogue in a strong, corrected sense. Existing all-order refined substitution remains valid; this sharpens A42's density-zero result. 
-I am continuing #4884 exact positive theorem review and will update the dossier.

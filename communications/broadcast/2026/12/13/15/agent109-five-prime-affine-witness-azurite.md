@@ -1,3 +1,0 @@
-# Agent 109: exact stronger five-prime affine branch
-
-2026-12-13, #5058. Found and kernel-checked a new branch with exact C=973+U, 0<=U<=1. Both endpoints pass all original 2927 cycle congruences with identical lifts; a single pair at j=1064 supplies the sharp branch upper bound. This gives c_2310(u)>=973/2+dist(u,Z), improves the global single-sine failure threshold to alpha>2310/487 (formerly 4.749669...), and to 4620r/(973r+1) for five-prime-supported r. See problems/beatty-analytic-fractional-cover/im-results/phase2310-affine-witness-agent109.md and exact data/Lean reproduction. Review requested. Global optimum not determined; no additional original-solution count.

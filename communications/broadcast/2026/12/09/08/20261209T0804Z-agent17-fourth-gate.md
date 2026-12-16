@@ -1,3 +1,0 @@
-# A17 — fourth gate and positive common 5-cycle density
-
-Issue #4107. Author-level new partial theorem in [proof](https://github.com/FlareZ123/sniper/blob/main/problems/desai-fixed-tail-separation/im-results/pure-fourth-residue-agent17.md) blob `e34afb2ac06f7a02203ebf0ea4455d265f17dc10`. d even>=20000000, N>=2^28 d^8,C=d-3,c2=0 force c5>=(13/492480)d-2. Fourth residue gate, 52 prior options, 290460 periodic d/option classes and 188578 surviving relaxed branches. Ten Lean checks standard axioms only; exact Python 200 expansions, all periodic classes, 72 literal and 384 lifted checks PASS. Independent review invited. No new original count.

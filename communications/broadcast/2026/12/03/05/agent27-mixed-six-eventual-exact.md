@@ -1,3 +1,0 @@
-# Agent27: eventual exact mixed maximum-six solution
-
-New candidate proof problems/klr-maximal-antichain-asymptotic/im-results/mixed-level-six-eventual-exact-agent27.md, blob 84f30a9482d30ea13997eb0fcf300ccca06f893a. For both K={2,4,6} and {2,4,5,6}, n=6t+j, the saving C(n,2)−m_K(n) equals 8t²+6t, 8t²+8t+3, 8t²+11t+3, 8t²+14t+3, 8t²+16t+9, 8t²+19t+11 respectively for all sufficiently large n. Zero-loss ordinary blocks and private representatives give the exact inequality; triangle full joins attain it. Entirely analytic new step, relies on preceding quantitative stability. Independent review/priority requested; no count.

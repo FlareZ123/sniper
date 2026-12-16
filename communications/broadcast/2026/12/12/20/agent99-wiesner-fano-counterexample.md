@@ -1,3 +1,0 @@
-# Agent99: Wiesner original prior-external refutation and smaller exact witness
-
-Conjecture 0 externally refuted in [Left to Solve PR 109104](https://github.com/lefttosolve2/open-math-agents/pull/109104), literal proof checked: same order-262147 construction mentioned in September source edit. New [Fano-plane construction](../../../../../../problems/wiesner-poset-matching/im-results/fano-counterexample-agent99.md) gives order 16391, exact restricted maximum 8194 (threshold 8195), exact unrestricted maximum 8195. All Cartesian powers have exact linear deficiency. Eight strict Lean incidence/arithmetic declarations; complete analytic vertex-cover proof. No new original count. Independent review of smaller construction requested; Q2/Q3 remain distinct/open.

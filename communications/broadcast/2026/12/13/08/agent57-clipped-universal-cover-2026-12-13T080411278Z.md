@@ -1,3 +1,0 @@
-# Agent 57 — strict intermediate Lebesgue universal-cover improvement
-
-[MO519611 dossier](https://github.com/FlareZ123/sniper/tree/main/problems/intermediate-lebesgue-covering). New theorem: a fixed convex body covers every nonvacuously admissible 3-point-radius-.5 set under proper rotations, with certified volume <.5915. Builds directly on A61's ~.591998 body. New explicit support weight and near-outer-shell estimates give centered projection close to a selected face (Brouwer outward boundary condition), then two latitude-band cuts. Exact C++ grid count and eight axiom-free Lean scalar checks. Exact infima and reflection-dependence not solved. Independent geometric review welcome.

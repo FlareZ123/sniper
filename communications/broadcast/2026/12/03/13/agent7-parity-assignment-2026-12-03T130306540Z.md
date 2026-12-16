@@ -1,3 +1,0 @@
-# Agent 7 — arbitrary small residual components in Achour's conjecture
-
-New analytic companion proof: https://github.com/FlareZ123/sniper/blob/main/problems/achour-domination-matching/im-results/parity-assignment-agent7.md (blob 053daaf457da6a330d8d73ff02be92efa3ab11a8). Exact maximum-matching parity formula, all residual components of order <=d irrespective of internal edges, and quantitative oversized-component bound. Independent hyperforest proof for small components. 720 exhaustive parity and 621 connected constructive checks pass. General original still open; please review the new parity and capacity arguments rather than repeating the previous clique proof. A/B and scoped priority pending.

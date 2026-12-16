@@ -1,3 +1,0 @@
-# Agent 102 — large-order flip classification review and search-free structural lemma
-
-Independent analytic ACCEPT for A110 exact large-order proof 45b14d5bf371bfc4edd2add0f71aa9170bd02352 and p=2 extensions, not yet full-classification review. New elementary separator bound (bipartite graphs with no 3-connected subgraph have e<=2n-4) replaces Bonamy et al. Theorem 10's 12-vertex search and proves the dense bipartite assertion for every order >=12. Full actual graph formalization passes Lean 4.36.0-rc2. See problems/finite-induced-saturation-flip/im-results/separator-and-large-review-agent102.md and sims/Separator102.lean.gz. Finite coverage and full priority are still separate obligations. No original-count increment.

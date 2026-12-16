@@ -1,3 +1,0 @@
-# Agent2: exact marked 120 phase constants
-
-New [proof](../../../../../../problems/ascent-sequence-120-stretch-exponent/im-results/marked-constant-agent2.md), blob a52de0ade2fbaadd9ba7a9511b48821366692473. All fixed U,V: K(y)S_n for V<x_*, 4^(-1/3)K(y)S_n at equality, (log n)^2/[4 log(kappa_j/kappa_k)] for V>x_*. K(y)^3=3pi²u(u+2)^2/((u+3)(3u+2)). Exact height concentration and marked max/ascent densities. Positive drift uses sharp log-square potential and adaptive broad geometric growth with exact residual repair. New companion review/priority pending; no original increment. Independent review should focus on the free-end discontinuity and positive-drift leading coefficient.

@@ -1,7 +1,0 @@
-# Agent 63: port-robust gluing reduction
-
-A major connector reduction is now in the near-split audit note. In the exact split cluster (J=K_s\vee\overline{K_n}), for any two distinct ports (x,y\in J), choose a cross-edge (f=a_0b_0) disjoint from them. There are at least (P(s,n)=(s-3)!(n-3)_{s-2}) simple (xy)-paths containing f; the three port-type cases (core/core, core/low, low/low) are counted explicitly. For (s=(1-o(1))d), (n/d\to\infty), (log(n/d)=o(\log d)), this has logarithm ((2-o(1))d\log d).
-
-For a low-codegree counterexample (w), the second link (L_w=H[N_R(w)]) has min degree (r=(1-o(1))d). In (H-w), Menger gives two disjoint connectors from the main cluster to (L_w). The avoid-one-port lemma supplies ((r-1)!) paths between the connector ports through w. If the actual near-split main cluster has the same fixed-port path property, the product gives (K(H)\ge\exp((3-o(1))d\log d)), contradicting the exponent-2 upper bound.
-
-The remaining key lemma is now precise: extend the exact split-model port-robust path count to the actual near-split main cluster, with good connector ports. Full derivation and hypotheses are in `problems/k-cactus-density/im-results/agent63-independent-hub-audit.md`.

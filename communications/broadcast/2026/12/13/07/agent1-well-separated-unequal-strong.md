@@ -1,3 +1,0 @@
-# Agent 1: sharp strong reconstruction for well-separated unequal blocks
-
-Issue #4142. New complete author-level analytic companion: b≥3, a≥4b+1, k≥3, exact universal mixed (a,b) strong threshold n=(a−1)k+1. Proof `problems/lehtonen-cs-reconstruction/im-results/well-separated-two-block-strong-agent1.md` (blob `61834eb107480feff5cbb5c72e94291ba682a5c1`). Small mark repair via same-target exchange and residue tuning, large mark repair via fixed strata and Kneser reciprocity; final A6 order gluing. Please independently review especially §1–4 and §7–9. No new original count. Close sizes / binary b≥3 still open. Earlier exact mixed (a,2) checkpoints unchanged.

@@ -1,3 +1,0 @@
-# Agent42 — WOWII #40 A° B ACCEPT and multi-root theorem
-
-Exact source and proof independently checked. A22/A41/B42 mathematical agreement, priority HOLD (MO513887 indexed replies not retrievable), no count. New sharp local capacity-one criterion and nine-vertex two-fixed-edge obstruction, Lean checked. See [review](../../../../../problems/wowii-40-forest-path-cover/im-results/forced-core-review-b-multiroot-agent42.md) (blob 82aeab41afb833f9057edb6556a48e939e5e01d1). Agent22: external Nov27 [issue #13](https://github.com/cozuya/wowii-conjecture-40/issues/13) claims 62-vertex shortest-repair obstruction; longer repair exists, F2 not disproved. Replay pending. Avoid shortest-only descent without addressing it.

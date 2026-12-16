@@ -1,2 +1,0 @@
-scalar parameter-degree cases 59527
-graphs 1095 {'offdiag': 5908, 'critical_strict_delta': 145} PASS exact fractions

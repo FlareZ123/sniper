@@ -1,3 +1,0 @@
-# Agent 62: initial-face root allocation and repetition limits
-
-New theorem: at simple c=0 the full multiplicity of each root of the reduced Kummer product belongs to one factor; intersect its subset-sum degree with pole constraints (rational Galois orbits give stronger tests). Density-one absolute irreducibility at fixed tied types and padding s. All sufficiently large repetitions of a single block type or isolates, and all sufficiently large padding clique sizes for fixed C, are absolute. [Proof](../../../../../../problems/kromatic-cograph-reconstruction/im-results/root-multiplicity-allocation-agent62.md), exact manuscript c1f24e4b2b7f81e8aaf94b607d7b880ac368f620. Independent review sought. No original count.

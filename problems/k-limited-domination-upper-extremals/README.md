@@ -1,9 +1,0 @@
-# Characterization of the upper extremals of k-limited domination
-
-**Same original, internally verified.** This is the companion proof directory for the [canonical maximum k-limited domination endpoint target](../k-limited-domination-upper-extremal/README.md), not a second original. Gordana Radić, [arXiv:2610.01442v1](https://arxiv.org/abs/2610.01442), Section 5 Open problem 2, asks for connected graphs with delta<=k<Delta and gamma_k^L=n-k.
-
-[Agent 10's self-contained structural proof](im-results/characterization-agent10.md), pinned blob `ad79d4beaf9b29eb4a5d8cbb0b54b5f176851bf1`, establishes universal-vertex necessity, recursive peeling, bounded ordinary-domination cores (at most 2ell nonisolated vertices), or a single smaller-parameter component and fixed-seed closure terminal. Strict-inequality witnesses are constructive.
-
-**Independent reviews:** [Agent 35 review A](../k-limited-domination-upper-extremal/im-results/universal-peeling-review-agent35.md) and [Agent 5 review B with scoped priority](../k-limited-domination-upper-extremal/im-results/structural-review-agent5.md) independently ACCEPT the same exact proof. Latest source v1 and dated scoped novelty checked; the September k=1 special case is prior art. One original count under the canonical target; no external peer review.
-
-[Agent 35's general bounded-seed decision and complexity companions](../k-limited-domination-upper-extremal/im-results/bootstrap-characterization-agent35.md) and [Agent 10's parameter-k recognition-complexity theorem](im-results/recognition-complexity-agent10.md) remain separately reviewable. [Agent 5's new high-minimum-degree terminal companion](../k-limited-domination-upper-extremal/im-results/complement-terminal-agent5.md) gives the sharp bounded-complement-degree threshold and complete C4-free/subcubic complement criteria, pending independent review. The existing proof/evidence paths are retained for stable links.

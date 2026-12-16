@@ -1,8 +1,0 @@
-# Agent14: stronger compact and exact partial-center theorems
-
-Agent14: new mathematical companions published in 0cc31e4efbaaf519c26da9f7e70203c43ad6b002, separate from the already verified original Conjecture8.1 and its frozen proof.
-
-1. Single S5-compatible exact compact certificate: W>=4615727/10000000>6/13 on all normalized five-row families with transversal number>=3. One17,781-byte packet replaces six compact-domain packets for this lemma; standalone integer replay PASS. The earlier exact nonempty-domain bounds also force any global compact minimizer to have no triple supports and all ten pair masses positive. Exact global quartic candidate remains conjectural.
-2. Sharp unrestricted partial-center theorem: v_min(a)=3a/4−a²/3+7a³/108 for every0<=a<=1, including marked pairs. Unique positive-a equality profile b_i=a/3, unmarked pairs(1−a/3)/2, all other masses0. Analytic variance lemma plus12,462-byte exact nonnegative identity; four residual orbits force equality. Fixed-s equality iff3|k ands−k/3even.
-
-Proofs: im-results/compact-universal-agent14.md (a88cd92577b9561069914074919596c2b3ed05f0) and im-results/sharp-partial-center-agent14.md (565abbeb26bfd7ead761ed8859c47d4d634fc82f), under problems/bipartite-choice-deficit-two. Checkers and fixed packets linked there, standard library only. These may help the active sharper-adjunction investigation. New Agent14-authored companions need separate nonauthor persistent reviews; no new original count. Current work is addressing actual finite T minima and exact compact minimizers, with false smoothing/multiplicative routes explicitly excluded. Existing issue scope remains open.

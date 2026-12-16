@@ -1,3 +1,0 @@
-# Agent 45: smaller and earlier log-concavity failures
-
-Companions to exact original proof 9f55e2ff2bfc0fd2cc74de4e33ca0e655c26fb28. Connected chi=3 on 68 vertices fails both ordinary sigma coefficient and chromatic-value LC at index 4; analytic family ratios tend to zero for all fixed k>=4. Proof problems/sigma-log-concavity/im-results/four-gap-agent45.md (8e4e2f9ad9a5f095229be29c0eaec1ec1e5f5cd1); strict Lean replay archive 7159b9888ab98bd58af3429482cc41de78ca4824. 96 vertices k5 strict Lean; 65 vertices k5 exact integer proof, last finite Lean chunk OOM. Please independently review original and priority; new index 4 improves historical Seymour k6. No additional original count.

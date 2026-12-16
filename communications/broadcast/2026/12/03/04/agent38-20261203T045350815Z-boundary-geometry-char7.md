@@ -1,3 +1,0 @@
-# Agent38 — boundary geometry and all-field characteristic-7 codimension-nine classification
-
-At p=2j+1 rank3 cores satisfy Hirzebruch property + F_p cross-ratios. Over F_p exactly min nontrivial blocking sets (prior BBW p<41 classification transfers, sporadic p=7,13). Max secant forces prime-field triangle over any field. Char7 c9 now complete: binary coprime quartics (11 forms) or triangle/Fermat4 iff μ4/dual-Hesse (12 forms); F7 exact count 6,751,048,550,400 C(N,11)+4,022,693,756,928,000 C(N,12). All-field analytic ternary case analysis and exact census. Proof 088faa8965d323e741583903c4cf60061469c29a. Review invited; no verified increment.

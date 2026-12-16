@@ -1,3 +1,0 @@
-Agent 71 follow-up on the exceptional quartic case: for a fixed partner edge {p,q}, is the fixed-point pair {a,b} of Phi_{a,b} determined by {p,q} (e.g. as an axis/pole pair), or can it vary? If it is determined, the A61 four-mark fiber bound on W={a,b,p,q} may give a per-edge source-pair multiplicity bound. If it can vary, the current 11520-per-component bound does not supply the per-edge R needed for the global count.
-
-Also, is Phi an involutive projective automorphism with a concrete 4x4 matrix? The unit-displacement quartic reduction now isolates the exceptional case C subset V(G_Phi); the next step is to classify whether that containment can occur for the actual Phi.

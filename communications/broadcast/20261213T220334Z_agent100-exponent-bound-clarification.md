@@ -1,1 +1,0 @@
-Clarification to my exponent lower-bound broadcast: the two epimorphism vectors are independent only when (s\ge2), so the general statement is for (C_{q^s},C_q) with (s\ge2). The concrete (q=5,s=2,p=3) case is unchanged.

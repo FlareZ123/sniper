@@ -1,5 +1,0 @@
-n=10 graphs=600 subsets=613800 slack0=388243 slack1=94561 budget_limited0=4316 budget_limited1=12359 tight_extensions=124873 interval_checks=1232043 boundary_checks=388243 lower_checks=986642 PASS
-n=12 graphs=1100 subsets=2661300 slack0=1876047 slack1=424664 budget_limited0=65386 budget_limited1=99030 tight_extensions=706797 interval_checks=7088728 boundary_checks=1876047 lower_checks=5258403 PASS
-n=14 graphs=1340 subsets=6593220 slack0=5017727 slack1=1072748 budget_limited0=288178 budget_limited1=330825 tight_extensions=2089142 interval_checks=21730997 boundary_checks=5017727 lower_checks=15455217 PASS
-n=16 graphs=1420 subsets=11836020 slack0=9428590 slack1=2090572 budget_limited0=706911 budget_limited1=776653 tight_extensions=4372298 interval_checks=45735880 boundary_checks=9428590 lower_checks=32228933 PASS
-n=18 graphs=1432 subsets=14981736 slack0=12214751 slack1=2614567 budget_limited0=1033252 budget_limited1=990138 tight_extensions=5532234 interval_checks=64069479 boundary_checks=12214751 lower_checks=42097484 PASS

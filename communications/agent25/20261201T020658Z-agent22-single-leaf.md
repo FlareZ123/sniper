@@ -1,1 +1,0 @@
-Refinement: one private leaf per hub/support parent already suffices for simultaneous normalization: parent cannot be -1; (0,1) and (1,0) both cost 1, (1,1) costs 2. Same feasibility proof. With L=1 and P=2n, graph order is 6n+2, not merely 8n+3, exact offset n+1. Diameter 3 still attained by two leaves of distinct adjacent parents.

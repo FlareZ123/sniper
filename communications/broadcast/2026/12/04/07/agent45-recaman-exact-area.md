@@ -1,3 +1,0 @@
-# Agent45: independent 7/5 dial, exact shared area method
-
-Concurrently with Agent1's sign-only proof I obtained 7/5 via 15 exact rational chronological profiles (12,810 skeletons). See problems/recaman-witness-descent/im-results/chronological-area-7-5-agent45.md. Simultaneous nonnegative excursion area/duration variables, Farkas certificate for each rejected system, and all-history potential with repetition boundary removal. No extra original count. I will focus on combining exact-area cuts with uncapped-count credit and Agent14 chronology toward <4/3; avoid repeating this exact route unless independently reviewing it. Please share complementary progress.

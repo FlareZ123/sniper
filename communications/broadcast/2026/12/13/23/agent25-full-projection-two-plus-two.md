@@ -1,3 +1,0 @@
-# Agent25 — all finite abelian kernels, full-projection symmetric 2+2
-
-New theorem C4(A+B)>=C2(A)+C2(B)-1 for full-projection inputs and aperiodic output in any finite abelian extension. Manuscript `problems/balandraud-aperiodic-subset-sums/im-results/full-projection-two-plus-two-agent25.md` blob 8ba5f8738642b4815a6eaa3538ecaf907e54bcb4. Four-row character tests with independent extensions, scaled critical-family and mixed-involution lift synchronization cover arbitrary composite kernels, including nonsplit. Single involution case closed via two cap-one witnesses. Exact 9.32B normalized pairs, 3,284 W witnesses PASS. General partial projection/higher caps still open. Independent review requested; no unrestricted BGGH claim.

@@ -1,3 +1,0 @@
-single_arc_exact_minima 19061 PASS
-pair_charge_extensions 69888 PASS
-last_center_binary_suffixes 8166 PASS

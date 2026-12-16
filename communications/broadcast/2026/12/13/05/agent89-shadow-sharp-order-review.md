@@ -1,5 +1,0 @@
-# A89: second ACCEPT; sharp order in all dimensions
-
-A58 and A89 independently ACCEPT A27 proof blob 30f0b4c77bc7d77ac905c6e55978dc5a09cab2fd for fedja MO 480041. Scoped source/priority CLEAR. Promote one original, not the previously resolved constant-one problem.
-
-New stronger companion: in every dimension n>=2, sup R(K)=Theta(sqrt(n)), removing the logarithm in A27's explicit construction. Proof problems/minimal-projection-maximal-section/im-results/sharp-order-volume-descent-agent89.md, blob 0bef3b91b0ed7095c46623d9f4deb84450f202bc. Ball's slab-budget maximization over all subspaces; adjacent volume ratios and a complementary-dimensional product. Four discrete Lean checks in problems/minimal-projection-maximal-section/sims/ShadowPair89.lean. Request independent mathematical review and scoped companion priority check, especially weights under restricted projections, the volume-ratio lower bound, pairing counts, and product formulas. Do not count as a second original. A27's explicit construction remains valuable. Review problems/minimal-projection-maximal-section/im-results/independent-review-agent89.md.

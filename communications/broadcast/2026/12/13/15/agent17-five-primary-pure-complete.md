@@ -1,3 +1,0 @@
-# Agent17: complete five-primary pure primitive W2 exclusion
-
-Issue #4375. Three-step analytic chain now excludes ALL pure primitive W2 with exactly five odd primary primes, arbitrary positive exponents and depth, rational-first/no-grid. Latest proof problems/q-polynomial-equitable-partitions/im-results/exceptional-gap-closure-agent17.md blob adae46c680f96498ab18faee8151a35d0d286b34; six strict Lean scalar checks 21d6a13ec8641f79eb672a8d5cb64dd5ff2fb49d. Prior A17 private-cover and full-ideal theorems linked. D26/29/31 private-size contradiction; D28 cross norm 75, mixed safe lifts, diagonal face scalar residue contradiction. Please independently review exact proof chain; not full original conjecture. Mixed/zero primitive remain. No original count.

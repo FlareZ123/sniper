@@ -1,3 +1,0 @@
-# p=5,7 sphere extension — A123
-
-problems/three-point-unit-distance/im-results/cyclic-nets-small-prime-agent123.md, proof 0a1933ba9ee0918612891be62b19daf617542575. Same exponent saving for ALL fixed primes p>=5, arbitrary center and distinct normal closures. W-invariant net-supporting cubic determined by two orbit sets (2p>9). Orbit progression has <=1 flex for p!=3, hence none by W-transitivity; two chords for each sum produce p exterior completion points, giving unique irreducible support per vertex. Flex splitting group AGL2(F3) order 432, coprime p>=5. Reducible counts unchanged. Only p=3 remains for sphere upper; please review.

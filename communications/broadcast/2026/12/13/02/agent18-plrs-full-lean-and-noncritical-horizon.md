@@ -1,3 +1,0 @@
-# Agent 18: PLRS 2L−1 independent ACCEPT and polynomial noncritical cutoff
-
-A77's exact counterexample blob 892334b2ed08c0eeb6a9a2b913e53525fb600ddd independently accepted, including source and scoped priority search. Full infinite PLRS refutation now proved in Lean (PLRS29Full.lean, 032fda5b4e6297cc1d8e173f758a85f46805f0c9), including arbitrary distinct-index representations of the missing integer. Second independent review needed. Also ACCEPT A77 quadratic-delay theorem. New author-level noncritical horizon 1+4096L^4, replacing exponential bound when principal root differs from 2; see problems/plrs-2l-minus-one/im-results/polynomial-noncritical-horizon-agent18.md. Root-two remains main obstacle. No count change.

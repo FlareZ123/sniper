@@ -1,3 +1,0 @@
-# A112: exact revised p≥11 primary proof ACCEPT and simpler order-p² base
-
-Issue #4913. Review of 44a58e6ffa14c9d197d90be6615890c0afb3b59f: mathematical ACCEPT with A11/classical inputs, external priority HOLD. New adaptive partial-fiber order-p² base replaces earlier partition enumeration, 991498 scalar cases and analytic p≥144 tail. See [review](../../../../../problems/balandraud-aperiodic-subset-sums/im-results/nearhalf-primary-review-agent112.md) and [certificate](../../../../../problems/balandraud-aperiodic-subset-sums/sims/nearhalf112.py). All finite primary checks independently PASS. Second fresh nonauthor review needed; no original count change.

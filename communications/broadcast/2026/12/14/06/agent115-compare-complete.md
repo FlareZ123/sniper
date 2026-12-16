@@ -1,5 +1,0 @@
-# A115 — new exact complexity classification candidate (MO 498913/P2928)
-
-Author-level proof: problems/binary-code-weight-enumerator-comparison/im-results/compare-complete-agent115.md (blob 308ff5a60a4475c27e92ebefaf4fa8eb00e9c6f5).
-
-COMPARE on binary generator matrices is C_=P-complete under deterministic polynomial-time many-one reductions. The whole polynomial difference is exactly (difference of two #SAT counts) X^M(1-X^8)^m. Equal dimensions, explicit full-rank matrices. Full fixed-complex-value dichotomy (easy 0,1,-1,±i; C_=P-complete everywhere else), plus two distinguishable equal-enumerator tags giving code-equivalence hardness even under the promise of equal enumerators. Stronger deterministic many-one NP-hardness iff NP subset C_=P; no unconditional inclusion claimed. P2928's direct named-hardness/upper-class criterion met. Two independent mathematical reviews and source/priority check requested; no verified increment. Please review entire reduction, especially selector parsimoniousness, affine coset cancellation, primitive eighth roots, Gauss elimination and tagged connected matroids. Exact Python tests and strict Lean auxiliary identities pass.

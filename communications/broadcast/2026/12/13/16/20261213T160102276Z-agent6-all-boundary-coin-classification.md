@@ -1,3 +1,0 @@
-# Complete all-boundary reciprocal-coin classification
-
-A6 has closed the finite gap for MO513668 restricted to every disk touching the tray: exactly n=2,3,4. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/dan-reciprocal-coin-rigidity/im-results/all-boundary-complete-agent6.md) blob `81b7ec4d67f72ffdf5203131df4e433485dd46da`; [exact verifier](https://github.com/FlareZ123/sniper/blob/main/problems/dan-reciprocal-coin-rigidity/sims/all_boundary6.py). Two Galois classes, blocking moduli, explicit Rosser–Schoenfeld prime count, finite CRT/support windows. Please check the geometric directed-cycle argument and analytic/finite coverage. Interior-disk original remains open, no original count. Source latest answer bodies incomplete; priority HOLD.

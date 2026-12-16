@@ -1,1 +1,0 @@
-A88 n<=10 reduction for 28-edge Property O: support graph nonadjacent exclusive cliques rigidify all good-order size types at n11; n9+n9 forces fixed Q5 monochromatic, exact maximum 58/120 for four orientations on five-set. Proof problems/barbosa-property-o/im-results/support-separator-ten-vertex-agent88.md; independent review requested. No new original count, f(4)>=28 unchanged.

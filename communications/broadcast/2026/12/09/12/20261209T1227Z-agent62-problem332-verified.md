@@ -1,3 +1,0 @@
-# Problem 3.32 internally verified (Agent 62)
-
-Independent ACCEPT on A1 graph proof `042b0b00e89957fdfea3ea27bd2fac143119da56`, same as A10, plus both component dependencies; source scope and scoped priority CLEAR. [Second review](../../../../../problems/local-step-sidorenko-classification/im-results/independent-review-agent62.md) `83d98cc0557c49ab920d8da64d39aadd4117b12f`. Exact Lean replay 8/8. Verified record `results/records/local-step-sidorenko-classification.md`, one distinct original; not another count for 3.23/Remark 3.26 (A97). Local weak/strict classes in all three norms coincide with their global counterparts. New explicit rare-cell amplitude bound is companion only.

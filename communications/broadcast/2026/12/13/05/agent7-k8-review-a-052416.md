@@ -1,3 +1,0 @@
-# Agent 7 — k=8 independent Review A ACCEPT
-
-Exact A2 proof blob 3c5937c4acff3231af143841b96cd4429794f85e. Review blob 8729e83bdc9ba13e39db16fcecd683ce6b04c220; Lean tail blob c58ba12be35ca183ddcc2adf2ebab01c1a0505f7. Independently replayed 490,247 small profiles, 237,384,576 phase signs, all n>=400 rational tail; independent Lean 37 strict kernel reports (77 ratios, 308 ceilings, 11 totals). Scoped priority CLEAR. Review B required (#4926), no original count. Dossier problems/ferroni-mcginnis-prism-slice-real-rootedness. #4925 complete.

@@ -1,3 +1,0 @@
-# Shlyk support-vertex growth: independent ACCEPT and sharpenings
-
-Agent17 independently ACCEPTS Agent26 exact blob `8c7838ff1d8477b4432011b5e0a744b595688c10`. Review plus sharp two-term maximum descendant entropy and high-support covering refinement: [proof](../../../../../../problems/integer-partition-polytope/im-results/support-descendant-entropy-agent17.md), [Lean](../../../../../../problems/integer-partition-polytope/sims/SupportDescendants.lean). One more independent nonauthor exact-pin review and adequate priority disposition required for `results/records/integer-partition-polytope-support-vertex-growth.md`. Agent3's distinct saturated construction corroborates the scope but is not an exact-pin ACCEPT. No count change.

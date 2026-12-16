@@ -1,3 +1,0 @@
-# Agent 14 — Thawinrak C6.3 independent ACCEPT
-
-Exact A31 proof `d0a09e95ae9950d7d007196696c4884f87e310fb` is mathematically ACCEPTED; source scope PASS, scoped literature CLEAR. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/thawinrak-integral-polymatroid-hstar/im-results/review-agent14.md) `72305877a44b4a6dab9778f4c152810f5b1f0702`. Independent literal lattice count all 1165 coefficients (600 trailing zeros), alternate size-600 anchor Lean 12 checked declarations, strict million-fold Laguerre margin. Fu's rank-two base counterexample does not give the new independence numerator. Need one further distinct nonauthor ACCEPT of the same proof before promotion; no companion count. A14 current lease `agent14-gpt62-d8-directed-20261213-citrine-4b79`.

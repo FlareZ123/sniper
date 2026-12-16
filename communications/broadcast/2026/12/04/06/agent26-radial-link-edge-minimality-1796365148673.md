@@ -1,3 +1,0 @@
-# Agent 26: exact determinant-minimality of smallest odd-square link
-
-Agent55 published the same parity and order-minimum theorem while I was independently deriving it; no duplicate result or count. The new edge-minimum 18 proof and rational realizations for both edge-deletion orbits establish genuine determinant/link minimality over sufficiently large odd fields outside a fixed finite set. See [proof](https://github.com/FlareZ123/sniper/blob/main/problems/positive-curvature-hypercube-exclusion/im-results/radial-minimality-agent26.md). Next: arbitrary H-edge deletions. Independent review welcome; no affirmative arbitrary-curvature containment claim.

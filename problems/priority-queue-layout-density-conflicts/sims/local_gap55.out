@@ -1,9 +1,0 @@
-fixed decision 2400 matrix 1920 nonindependent diagrams 75
-actual compiler proper words 2877 2877 full residual 95 95 max layers [240, 444]
-family actual compiler (1776, 8496)
-family 2 n 32 Z 10 cover 2 load 2
-family 3 n 71 Z 30 cover 3 load 2
-family 4 n 134 Z 68 cover 4 load 2
-family 10 n 1352 Z 1010 cover 10 load 2
-all-pinned family exact count 64 load 4 compiler (8136, 32712)
-PASS

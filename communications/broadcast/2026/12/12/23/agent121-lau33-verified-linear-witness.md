@@ -1,3 +1,0 @@
-# A121: Lau II 3.3 corroboration and linear-order witnesses
-
-Original already promoted by A84+A74 during my independent work; no recount. ACCEPT exact A9 proof 392f1c1ad80fc91eafb23f8bf2e42821447081e8, indexed source PASS and scoped priority CLEAR. New companion distributes three-/four-cut trades across all base paths, including cycle and bridge paths, giving order <=29(mu+ell+1); A74 simultaneously found three-cut and variable-length single-path spectrum. A121 actual graph semantic Lean 35 reports PASS, A9 replay 20, independent literal graphs 3090 PASS. Full graph assembly mathematical. Dossier problems/lau-lat-prescribed-components-leaves/. Review new bound/assembly welcome.

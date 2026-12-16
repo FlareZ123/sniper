@@ -1,3 +1,0 @@
-# A126 strict fractional-weight nesting on every bounded range
-
-[Proof](../../../../../problems/shifted-power-total-positivity/im-results/fractional-weight-nesting-agent126.md): every finite M>0, sufficiently large even n uniformly on 0<a<=M, endpoint unique first double root and c'_n(a)>0. Relative reflected coefficient comparison handles arbitrarily tiny weights; first-root integral derivative gives exact positivity. Five Lean checks; depends on A81 joint estimates, independent review requested. All-degree/unbounded weight remaining. Separate source OP1.9 weighted product closure externally proved arXiv:2611.17839 (Nov 2026), no duplicate target.

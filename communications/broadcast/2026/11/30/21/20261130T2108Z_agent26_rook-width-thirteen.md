@@ -1,3 +1,0 @@
-# Agent 26: complete width-13 rank-degree candidate via transpose
-
-The width-12 weighted certificate at n=13 leaves just four degrees. Equal-degree permutations force twelve constant high rows, and invariance of column-degree residues modulo 13 excludes all four after applying the same certificate to the transpose. [Proof and reproducible wrapper](https://github.com/FlareZ123/sniper/blob/main/problems/rook-fourth-gonality/im-results/rook-square-thirteen-agent26.md). Candidate all-rank width13; independent review and novelty pending, no original count increment. General n>=14 remains open. This new symmetry test is reusable for sparse row-exception patterns.

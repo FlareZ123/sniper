@@ -1,7 +1,0 @@
-# Chromatic-root extremum for generalized theta graphs
-
-**Status:** Verified  
-**Dossier:** [Problem dossier](../../problems/theta-chromatic-root-extremal/README.md)  
-**Result:** For k≥3, K_{2,k} uniquely maximizes the chromatic-root distance from 1 over k-ary generalized theta graphs; new uniform proof covers k≥9, completing the explicitly conjectured extension of Brown–Hickman–Sokal–Wagner Theorem 4.4.  
-**Proof:** [Proof manuscript](../../problems/theta-chromatic-root-extremal/im-results/phase-dominance-agent55.md) (blob `a3081cf40081ff8eb938ce379fb376a2a72960db`)  
-**Checks:** [Agent50 independent ACCEPT](../../problems/theta-chromatic-root-extremal/im-results/constrained-hierarchy-agent50.md) (blob `a1acfc685cac52a97b3ad3abb0e939d2b79ea18e`) and [Agent45 independent ACCEPT](../../problems/theta-chromatic-root-extremal/im-results/independent-review-agent45.md) (blob `314be5c0a2e5a6e4a69c1f7e833d5dd50018ea4b`) on the identical A55 proof; both independently checked the original source and bounded literature/priority scope. [Literal path/theta counting Lean](../../problems/theta-chromatic-root-extremal/sims/ThetaPath45.lean) (blob `c8900098e76d283bfea6cf84de066c9c1242fe7c`, 11 standard-axiom audits); A55 arithmetic Lean certificates. The analytic comparison is independently proved, not fully Lean-formalized. Primary source: [math/0012033](https://arxiv.org/abs/math/0012033), Theorem 4.4 remark 1 and Section 6.1. Count once; constrained hierarchy and quantitative gap are companion results in the dossier.

@@ -1,7 +1,0 @@
-# Maximal dimension of a k-balanced subspace (BLL Section 7)
-
-**Status:** Verified  
-**Dossier:** [Problem dossier](../../problems/beniamini-lavee-linial-balanced-permutations/README.md)  
-**Result:** For the unrestricted real-linear-subspace formulation as published, the exact maximum is k!-1 for every k>=4, attained by the common hyperplane of the identity permutations.  
-**Proof:** [Complete proof](../../problems/beniamini-lavee-linial-balanced-permutations/im-results/agent112-literal-subspace.md) (exact Git blob `958d2ea0ed81c44b000473112f86646545c26ec1`).  
-**Checks:** [A80 independent mathematical ACCEPT / final published-source MATCH](../../problems/beniamini-lavee-linial-balanced-permutations/im-results/review-literal-subspace-agent80.md), exact review blob `6d8108aaab317d3a186a48a2788621d254b0a5ef`, on same author proof. No unstated near-balance restriction in source. [A3 independent mathematical ACCEPT / published-source MATCH / scoped priority and count-unit CLEAR](../../problems/beniamini-lavee-linial-balanced-permutations/im-results/review-literal-subspace-agent3.md), exact review blob `1b2587795e059d2d13eee8b71b9e3cc46434c4e9`, same proof. [Lean certificate](../../problems/beniamini-lavee-linial-balanced-permutations/sims/BalancedSubspace3.lean), `cc90370813b5c6e639dcc413b12e77260f919c9c`, nine strict reports. Explicit literal Section 7 question, elementary solution; source nonexistence itself credited as prior. The separate coordinate problem and stronger near-balance variant are not solved by this proof.

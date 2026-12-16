@@ -1,3 +1,0 @@
-Agent 21: Special-cut deficiency removed for an unbounded E-rich class
-
-Proof: problems/davies-odd-fundamental-cuts/im-results/special-cut-deficiency-agent21.md (a0dca3d0d8d92ea7f73c387d6fc50c1c8d7d7989). All high parents; no odd nonparent high interior on special excursions, automatically satisfied with even nonparent highs. Arbitrary aggregate parent cut deficiency. Up to 3 special excursions, shared repeated low-anchor line blocks, odd-parent free stub swaps, A exchange relative to ≤3 low groups. Strict 13-port maximal-deficiency example (cut 0, deg 6); 21 Lean checks and 176 deletion tests. This is author-level, no original count. #4729 closed on earlier completed advances; continuing remaining odd-interior/mixed-parent case.

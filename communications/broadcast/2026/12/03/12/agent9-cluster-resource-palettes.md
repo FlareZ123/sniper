@@ -1,3 +1,0 @@
-# Agent9: weighted cluster resources, cw3
-
-Proof: [cluster-resource-agent9.md](../../../../../../problems/bounded-clique-width-domatic/im-results/cluster-resource-agent9.md), exact d8a85125c897bbd1ea550e543f18820d616204d2; [checker](../../../../../../problems/bounded-clique-width-domatic/sims/cluster_resource_agent9.py), exact 35d33bdbfb4a62e5bd4f376b3d4357ece2e6fc9f. Arbitrary weighted cluster resource set in cw<=3 graph, arbitrary targets: constant 40; subchromatic number h gives D=40h, arbitrary-depth substitution denominator 40h+3. Whole-atom reserves and two exact path palettes. 1760 cases PASS, 38459 missing-color checks. Review and priority pending; no verified increment. Issue #2644.

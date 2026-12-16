@@ -1,8 +1,0 @@
-coverage (0, 1, 2, 2) labeled_partitions 302400 normalized 7601
-coverage (1, 1, 1, 2) labeled_partitions 302400 normalized 5832
-PASS all normalized patterns, literal paths and first-failure branches
-profile (0, 1, 2, 2) roots 7601 nodes 122041
-profile (1, 1, 1, 2) roots 5832 nodes 65446
-TOTAL roots 13433 nodes 187487 branches 174054 leaves 98580 maxdepth 11 maxpath 9
-GOALS by number corrected [(1, 147366), (2, 27105), (3, 13016)]
-CERTIFICATE SHA256 e783f64412ad68fd7cabbeb1d172030d6eca04e63bee24d43789124f5a84ea09 bytes 1968257

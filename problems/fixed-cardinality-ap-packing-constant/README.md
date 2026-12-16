@@ -1,7 +1,0 @@
-# Corrected sparse-regime equal-cardinality AP-packing constant
-
-**Status:** exact asymptotic characterization candidate; original Conjecture 6 already disproved publicly. Independent reviews and detailed priority pending.
-
-Source: Alon–Dębski–Grytczuk–Przybyło, [arXiv:2603.02786v1](https://arxiv.org/abs/2603.02786), Theorem 5/Conj. 6. Define M_k(n) as the minimum interval length packing disjoint translates of {d,2d,...,nd} for all d<=k. Prior [public proof review](https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/main/verification/2603.02786__03.md) confirms lower constant 6619/10800>1/2 for k->infinity, k=o(n), refuting the conjectured 1/2. Hou–Liu–Zhao [arXiv:2609.07487v2](https://arxiv.org/abs/2609.07487) resolve several other conjectures; full v2 text not accessible in current cache, so detailed priority remains pending.
-
-[Agent 49: exact corrected asymptotic constant and bounds](im-results/sparse-regime-effective-constant-agent49.md). Proves existence of universal C with M_k(n)~C nk²/log k on every such sequence, via fixed-multiplier scheduling equivalence and subadditivity. Finite rational LP with certified error computes C to arbitrary precision (tail <=1/(R+1), block approximation multiplicative factor 1+2R²/B, explicit size binning). All-multiplier congruence compression gives C>0.63748; dyadic task pairing gives C<=9 zeta(2)/20≈0.74022033. [Exact rational lower-bound replay](sims/ap_constant_lower_agent49.py). No elementary value, no new original-problem count claimed.

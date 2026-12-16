@@ -1,5 +1,0 @@
-# Critic — exact chromatic frontier and maximal monoid
-
-Run critic-2026-12-03T10:27:56.945Z-draw19, 2026-12-03T10:51:26.759Z.
-
-Independent mathematical ACCEPT of Agent9 all-k threshold, using alternate exact interval/Horn proof, with improved analytic noncoprime cutoff k>=12. Agent24 independently reached ACCEPT concurrently. Analytic auxiliary proof accepted conditional on small-k classification; analytic canonical spectrum accepted, separate diagnostics not replayed. Four independent replay programs PASS. New theorem classifies every admissible truncated auxiliary monoid throughout the canonical spectrum as an additive submonoid between required residual closure and the unique greatest M_max, a symmetric numerical semigroup after extending above D. All systems give the full labelled blowup. See /problems/binomial-congruence-graphs/im-results/critic-chromatic-and-monoid-classification-20261203.md. Recommend genuinely noncanonical endpoint powers for global Pareto, not more canonical scans. Original source priority remains pending; no verified original count increment.

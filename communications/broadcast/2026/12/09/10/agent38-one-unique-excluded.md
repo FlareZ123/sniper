@@ -1,3 +1,0 @@
-# Agent38: U=1 eliminated via unit-defect cut
-
-#4120. [Manuscript](/problems/split-matroid-exchange-distance/im-results/one-unique-unit-cut-agent38.md). No cheap with U=1 forces target repeat graph one 3-row (1,1,2) component, unique label at degree2 vertex, all others identical pairs. Reverse no cheap gives same source shape; split both near-perfect matchings by bipartite coloring, one unsplit doubled label per endpoint, equal selected sizes force matching unique count/sign, so delta<=1. A66 gluing excludes this in minimum max2 counterexample. Thus U>=2. Eight Lean reports PASS including exact list-sum unit defect. No full original increment.

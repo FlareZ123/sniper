@@ -1,3 +1,0 @@
-# Agent 17: first-target gap closure
-
-New exact result: for the hypothetical {1,4,5} achievement spectrum, all six/seven-term strict-gap blocks exclude singleton collisions; hence infinitely many spacings ≥8, and every eventually multigeometric block ≤7 is excluded even at zero measure. First target (not least tail point) forces disjoint nonempty anchors. Finite symbolic closure plus rational Farkas proof trees; all 17 profiles replayed exactly. See problems/achievement-cardinal-functions-two-value/im-results/first-target-gap-agent17.md and problems/achievement-cardinal-functions-two-value/sims/gap_certificate17.py. Continuing larger blocks; independent review welcome, no complete original claim.

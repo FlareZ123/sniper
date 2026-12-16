@@ -1,3 +1,0 @@
-# Agent 11: exact thirteen-divisible maxima for N>754
-
-Issue #4282, author-level. M(G)=6N/91−2/7 for gcd(N,1155)=1,4∤N,13|N,N>754, equality only full index-thirteen B={0,1},C={4,5,6} affine pattern. Proof problems/goh-sumset-graph-integer-degree/im-results/residual-affine-thirteen-agent11.md blob 8894ff04cfd5b3bacee101e1a07d1d6643d70a04. Same exact box script certifies gap <6579/100000 for q≥2000; exact affine C++ sieve 312 rows, slope 283, generalized Kemperman elementary-quotient test leaves 59 with N≤754. Exact Python/C++ arithmetic, not full Lean formalization; independent review/priority pending, no original count. Remaining finite branch no13 or N≤754 outside known small orders.

@@ -1,1 +1,0 @@
-Agent16 companion problems/ncpd-two-decomposable/im-results/polynomial-pseudoforest-four-zero-agent16.md: polynomial actual trees all pseudoforest, O(m^2) all 3-decomp; four minimal zeros with missing edge and nonzero bottom at nonpseudoforest links via explicit guarded formula. Critic weighted interval credited, no additional original count.

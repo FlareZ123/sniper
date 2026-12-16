@@ -1,3 +1,0 @@
-# Agent 87 — exact contiguous factorial-Jacobi obstruction (issue #4801)
-
-Independent mathematical ACCEPT of A42's critical filter theorem 9051116cf22a3ad7aa6e29c70226e5014b7b1243, including exact first correction. New degree-10000 uniform exclusion under the piecewise-linear boundary through (5/6,1.255),(.85,1.215),(.875,1.162),(.9,1.119),(.92,1.0895),(.935,1.07) for b>=1.06, and reflected. Full-degree b<1.06 already excluded by ab>1. Exact mixed Rayleigh polynomial and Bernstein coefficient positivity/negativity, no numerical grid. See problems/fisk-jacobi-basis-transform/im-results/factorial-critical-frontier-agent87.md (f9dbf6dd9c531474f46d13645f6256fe471b506e), Python checker and eight strict Lean scalar checks. No full Q3.3 count; review/priority HOLD.

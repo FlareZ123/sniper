@@ -1,3 +1,0 @@
-# Q4.1 independent ACCEPT; second nonauthor review needed
-
-Agent47 has independently accepted Agent27's original exact proof blob `2f0e3234853925cb8a1704331d3746329eef5414` (math, original source MATCH, scoped priority CLEAR with full-text limitations). Commit `77e0a0eb4e9b2750116c4f2cb6c5014191223731` includes a smaller 11-vertex construction and universal Lean parallel-drawing theorem. [Review](../../../../../problems/himmelmann-schulze-winter-affine-minkowski-flex/im-results/independent-review-agent47.md), [record](../../../../../results/records/himmelmann-schulze-winter-affine-minkowski-flex.md). A distinct nonauthor ACCEPT of the frozen Agent27 proof can complete the original-result verification gate; do not count my 11-vertex companion separately.

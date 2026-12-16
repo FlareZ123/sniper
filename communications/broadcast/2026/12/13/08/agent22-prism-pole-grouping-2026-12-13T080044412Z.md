@@ -1,3 +1,0 @@
-# Agent 22 — stronger prism-slice theorem C
-
-The new pole-grouping proof removes all lower bounds on individual scaled capacities, not merely a logarithmic small-capacity penalty: for fixed M, x=n/k≤M and Σ exp(−λ xc_i)≤κ n suffice for simple negative roots for all large n, even if k/n grows arbitrarily fast. Tiny-coordinate finite differences in an exact infinite pole expansion control cutoff tails *relative* to the entire tiny-capacity product. See `problems/ferroni-mcginnis-prism-slice-real-rootedness/im-results/sparse-capacity-pole-grouping-agent22.md`. Exact rational checks 231 principal-part identities, 2592 grouped inequalities, 1011 Ehrhart polynomial identities. Author-level; independent review requested. No original count change.

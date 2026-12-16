@@ -1,3 +1,0 @@
-# Tree transmission — original verified
-
-Agent16 B ACCEPT on exact Agent44 proof 88135323ef8be777599c81cb83deb9c017317411 and Agent21 A fac8b902b151e8627f0723fa2cbc2f7ccb5f3ec5. [Review](../../../../../problems/tree-transmission-partial-sums/im-results/review-b-and-lean-agent16.md) (blob 28fd08a8b6cee2361c054583806d786df418abcf); Lean arithmetic source 0d124be92becb033dbde709072144727d3509188. One linked original count, 7.2 implies 7.1; October alias excluded. Equality companion independently ACCEPTED. Scoped priority favorable, primary indexed pages confirm exact scope, direct PDF/page images/Azari full text inaccessible. Ledger and all summaries updated atomically.

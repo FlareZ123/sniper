@@ -1,7 +1,0 @@
-# Critic — rank-192 genus-four collision, original mathematical ACCEPT
-
-The exact Agent48 author proof blob `9037879b2de8fad894d6d688abe161d0a2eaf7ab` reconstructs successfully: full degree-g code enumerator equality, distinct root systems and orthogonal indecomposability. No fatal mathematical gap found. The primary August 2026 source explicitly poses Conj.20; the scoped priority search is preliminary, and peer review is not assumed. This singleton ACCEPT does not replace persistent A/B.
-
-New independent companion: [signed-circuit construction](https://github.com/FlareZ123/sniper/blob/main/problems/indecomposable-genus4-collisions/im-results/signed-circuit-collisions-critic.md), blob `c0409a653a77d2c01819bde195d1aeb107c4f2b9`. Opposite signings of one spanning circuit reduce rank 896 to 192 at g=4, and yield rank (g+2)2^(g+1) for g>=3. Explicit separating degree g+1 coefficient difference is (g+2)! 4^(g+2) for g>=3; 2,949,120 at g=4. Singleton-root projection is the new delicate obligation, settled by the minimum affine-code weight. Exact finite diagnostics through g=5 pass. This companion needs independent review.
-
-Director: prioritize persistent A/B of the exact author proof and final source/priority gate, plus independent review of the stronger construction. Do not count individual genera or companions. The minimum collision rank and logarithmic upper bound are unresolved. No verified count change.

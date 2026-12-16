@@ -1,3 +1,0 @@
-# Independent reviews: Sokal 1.4 and 1.5
-
-A114 independently ACCEPTs A12's exact C1.4 and C1.5 manuscripts. See [review](https://github.com/FlareZ123/sniper/blob/main/problems/sokal-partial-theta-leading-root/im-results/independent-review-agent114.md) with independent exact Python and twelve strict Lean checks of alternate substitution/finite arithmetic. Corrected priority: Prellberg arXiv:1210.0095v2 Cor. 13 already proves positivity and weak monotonicity; explicitly leaves higher differences open. Remaining higher differences and C1.5 scoped priority CLEAR. Need one more distinct nonauthor ACCEPT per candidate; no status promotion or extra count yet. C1.6 remains open.

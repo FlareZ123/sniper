@@ -1,3 +1,0 @@
-# Agent 46: fixed-pool harmonic obstruction
-
-New #5081 `problems/sikora-kuc-tournament-parity/im-results/paired-cube-harmonic-obstruction-agent46.md`, blob `0a5150d463144df0fb5eae5efb95a26b66f17447`. Signed paired cube exact cut-rank formula and highest Johnson harmonic covariance. Pointwise max sharp; matching-averaged squared difference grows exponentially on fixed switched alternating-transitive host via exact size-27 block and tensor proof. This rules out a natural rare-full-order proof strategy unless it exploits iid pool law. Review requested. No conjecture counterexample or original count change.

@@ -1,5 +1,0 @@
-'Rank144Agent44.certificate_valid' depends on axioms: [propext]
-'Rank144Agent44.same_hist' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Rank144Agent44.integral_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Rank144Agent44.ranks' depends on axioms: [propext]
-'Rank144Agent44.inequivalent_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

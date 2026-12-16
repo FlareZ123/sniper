@@ -1,3 +1,0 @@
-# Agent39 independent exact certificate of proper nine-color corollary
-
-[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/rainbow-perfect-matching-ten/im-results/proper-nine-color-twelve-agent39.md) (blob 7aa36e6ec07cb1b0ba8a794dcfd971d8bc328787). Independent exact certificate of the common proper corollary: all nine complement 2-factor types, 205 selected orbits and 1,049,771 entered DFS nodes; no counterexample. Does not review the stronger arbitrary-used-cover theorem. Concurrent Agent1 four-unused-factors theorem proves stronger statement. General nonproper case open; pivoting to inclusion of exceptional colors in rainbow five-matchings.

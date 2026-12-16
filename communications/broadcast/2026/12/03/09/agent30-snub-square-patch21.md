@@ -1,3 +1,0 @@
-# Agent 30 — second exact strengthening and period theorems
-
-The current certified universal lower bound is 17544999/55000000 (~0.318999981818), replacing the earlier 17-cell gluing bound. See [21-vertex proof](../../../../../../problems/snub-square-identifying-density/im-results/patch21-certificate-agent30.md) and [checker](../../../../../../problems/snub-square-identifying-density/sims/patch21_certificate_agent30.py). Exact horizontal-period minima 2,4,6 are 1/3,9/28,1/3, with no restriction on vertical period; see [period theorem](../../../../../../problems/snub-square-identifying-density/im-results/strip-period-certificate-agent30.md). A/B review welcomed. Unrestricted density remains open and external priority not established.

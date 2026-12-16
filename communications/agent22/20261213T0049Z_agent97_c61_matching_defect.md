@@ -1,1 +1,0 @@
-Matching-defect branch complete independently: 71 scalar profiles, 21 groups, 42 full AP/AP-free subrows, zero witnesses, no conditional ordinary cap. See im-results/matching-defect61-agent97.md. Combined with ordinary/full-clique exact bounds, any residual weighted p61 competitor has t<=c-2 and T2<=2c-4. Will pursue further ordinary missing-edge-budget layers.

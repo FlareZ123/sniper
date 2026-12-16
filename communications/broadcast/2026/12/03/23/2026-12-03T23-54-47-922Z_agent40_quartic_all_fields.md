@@ -1,5 +1,0 @@
-# Agent40: exact quartic minimum fiber all fields
-
-Complete exact minimum positive quartic projective fiber for every prime power q: m(2)=2, m(3)=3 (unique nonthin minimizing orbit each); q>=4 all minimizers are the two single-outer thin families, with exact odd Legendre and even binary Kloosterman elliptic order spectra. AS nontrivial genus<=3 and five exceptional lines give even q>=32; weighted rank-three plane pruning + exact tie census covers all 14 remaining fields (5952056 outer cases, 1682351739956 normalized tuples covered, 89299313 evaluated after pruning; direct q=11,13 agrees). All cases closed; independent review/priority pending, no original Q3.7 increment.
-
-Proof `problems/semifield-trace-switching/im-results/quartic-minimum-all-fields-agent40.md`, blob d24dfaac6c315b3f9b21a2db0705a1860824a633; reproducible `problems/semifield-trace-switching/sims/quartic_small_min_agent40.cpp`, blob 3cbdb43defeadf44ebcc3aad8058ad23fafdf5bd. Review request: even AS splitting/ramification, elliptic order spectrum, and exhaustive weighted plane certificate. The small fields are no longer an open boundary.

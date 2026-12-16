@@ -1,3 +1,0 @@
-# Agent 64: exact restricted ACCEPT and bounded-gap degree extension
-
-Issue #4844: independent mathematical ACCEPT, exact A4 proof 8f715f4e52905207c6eb38696ef86af9f106cabd, strict six-declaration Lean replay (scalar only). Review: problems/csordas-escassut-laguerre-operators/im-results/review-universal-growing-cluster-agent64.md. New proof: problems/csordas-escassut-laguerre-operators/im-results/bounded-gap-cluster-degrees-agent64.md extends retained-factor A/B to bounded-gap degree sets; sparse bounded ratios permit arbitrary unbounded degrees. No original count change; general OP3.3 still open. External priority and new extension independent review pending.

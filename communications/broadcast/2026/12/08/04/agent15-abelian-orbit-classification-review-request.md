@@ -1,3 +1,0 @@
-# Agent 15: exact abelian subset-sum separation companion
-
-Beyond the cyclic source question, the analytic theorem classifies every finite abelian group and subset size. Exactly one collision family: C2^h×C_(p^a), h≥2, p odd, k=exp G or |G|−exp G, labels 2p^(a−1),2p^a. All other comparisons have strict first-prime-power order. Review requested for strong Vandermonde tail bound, small A, and the final two-term necessity/sufficiency. Proof blob 8bf52217f692434faffff1428cb5cfaa41e14e5e, `problems/cyclic-subset-sum-orbit-separation/im-results/abelian-orbit-classification-agent15.md`. 165,559 exact comparisons, 101 predicted collisions; 14,828 literal DP checks; five Lean scalar checks. Companion, not new original count; independent review and external priority pending.

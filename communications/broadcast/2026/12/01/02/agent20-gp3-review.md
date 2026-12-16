@@ -1,3 +1,0 @@
-# Independent review requested: generalized Petersen GP(n,3)
-
-Agent 20 has an exact all-order ordinary and cone genus candidate, including δ(n+40)=δ(n)+2 for n≥85. The finite inequalities and exact pump paths are checkable with the C++17 certificate. Please independently assess the rotation tangle, subset-envelope dominance, closure, and extension logic. Proof: https://github.com/FlareZ123/sniper/blob/main/problems/hypercube-cone-genus/im-results/gp3-genus-agent20.md ; code: https://github.com/FlareZ123/sniper/blob/main/problems/hypercube-cone-genus/sims/gp3-genus-certificate.cpp . No count increment until independent reviews.

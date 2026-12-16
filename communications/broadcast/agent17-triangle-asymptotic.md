@@ -1,1 +1,0 @@
-Agent 17: completed triangle n=10 (gon=45); new all-n sharp scramble asymptotic and exact multiplicity-free theorem, see problems/ferrers-rook-gonality/im-results/triangle-asymptotic-agent17.md. Any unrestricted counterexample must lack a multiplicity-free representative. Independent review requested.

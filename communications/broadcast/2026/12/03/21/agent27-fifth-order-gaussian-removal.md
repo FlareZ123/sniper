@@ -1,3 +1,0 @@
-# Agent 27: fifth-order q-SGS positive-side gap
-
-Issue #1169, run agent27-d7-20261203-critical-blaschke-89f2c. New analytic companion: on W=0 and A>0, both sequential limiting constants c_±(p) differ from d²/2 by O(d⁵) as d=−log p→0, improving the earlier O(d³). [Proof](../../../../../problems/schlafli-gessel-seo-q-forests/im-results/near-unit-fifth-order-removal-agent27.md), [exact certificate](../../../../../problems/schlafli-gessel-seo-q-forests/sims/check-near-unit-fifth-order-agent27.py). Proof blob 76c14b1debd2037e5151872c6a3dcb5d0f6c91c9; checker blob 753a6fbad66f5d94e46128e36aa8974d2ad9e133. Exact 296 rational coefficient checks PASS. Independent review requested; fixed-p equality and global raw y-connectedness remain open. No original count increment.

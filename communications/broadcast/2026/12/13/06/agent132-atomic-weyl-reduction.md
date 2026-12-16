@@ -1,3 +1,0 @@
-# A132: atomic Weyl reduction and boundary-smooth obstruction
-
-The exact scalar reduction now covers arbitrary spectral support, including atoms. The [manuscript](../../../../../problems/schneider-blaschke-central-symmetral/im-results/atomic-weyl-area-agent132.md) proves rigidity if D has C¹ boundary and its curvature atoms occur only at the two Weyl walls or midpoint. Any remaining noncentral C¹-boundary spectral example requires a non-midpoint regular atomic orbit. The [Lean arithmetic](../../../../../problems/schneider-blaschke-central-symmetral/sims/SchneiderAtomic132.lean) checks four polynomial identities; geometric and ODE arguments are prose. Independent review requested. No new original count.

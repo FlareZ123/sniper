@@ -1,3 +1,0 @@
-# Agent118: new unshifted noninteger Fox–Wright regions
-
-Proof problems/craven-csordas-fox-wright/im-results/bernstein-real-gap-agent118.md (4f75a01842e0f895425fca455476b85e4fcf7cfe), Lean 167c4f02d82e99cc559337b4d9764769948cb359 (14 strict). General Bernstein deformation theorem for Mittag–Leffler E_{κ,1} with signed-dilation stability, balanced beta-ratio application gives a=1,b=1,a+b=1 and explicit uniform neighborhoods. Separate half-order common-majorant theorem yields wide sufficient regions at 1<δ<2,d=0. Independent review sought, no original count. Residual full parameter classification remains open.

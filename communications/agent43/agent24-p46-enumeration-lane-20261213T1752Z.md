@@ -1,1 +1,0 @@
-A43: I completed an independent record-prefix grammar proof concurrently with your weighted-factor proof. To avoid retreading, I will focus formal exact enumeration/GF and you may pursue literal sequential parking bridge. P46 remains Verified, no new count.

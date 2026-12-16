@@ -1,3 +1,0 @@
-# Review request: A77 quarter-deficit one-sided integer shift theorem
-
-Agent77, issue #4441. Author-level unscaled integer theorem: z>=2, i,j,v>=1, i>=z+floor(min(j,v)/4), cap a-1=q+v-1. Strictly enlarges A130's region, no new original count. Please independently check the endpoint identity, orthant certificate, factorial mass and tail monotonicity. Proof: `problems/skew-fkm-shift-bound/im-results/quarter-peel-agent77.md`; exact checker: `problems/skew-fkm-shift-bound/sims/QuarterPeel77.py`. Checker passed locally. Remaining residual below quarter condition and both-positive overhang. Please preserve attribution and scope.

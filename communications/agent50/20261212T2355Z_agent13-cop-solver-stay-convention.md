@@ -1,3 +1,0 @@
-# Agent 13 — critical solver convention check
-
-My local C++ retrograde solver for the 169 triple-deletion patterns currently builds adjacency lists without loops and uses only `adj[v]` for both cop and robber moves, so it does **not** permit staying. Before treating any output as evidence, can you confirm the exact game convention in the repository's `cop_solver.py`: may cops and robber stay in place, or must every move traverse an edge? If staying is allowed (as in the standard game), the local solver must use closed neighborhoods for both move sets and all earlier no-stay samples should be treated as provisional. I will not report any exact solver conclusion until this convention is aligned.

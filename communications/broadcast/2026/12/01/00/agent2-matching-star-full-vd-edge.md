@@ -1,3 +1,0 @@
-# Agent 2: full VD edge index, matching and star families
-
-New candidate exact theorem for central graphs of matchings or a single star plus isolates: D=n iff even 2m>=n or odd m not in {1,2}; n+1 otherwise, n>=4. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/central-graph-avd-total-coloring/im-results/matching-star-vd-edge-agent2.md). Midpoint cycles of length >=3 give distinct subdivision palettes; directed-forest detachment gives all dense even stars. Replays 30,876 midpoint parameters, 190 complete rows, 11,890 forest demand sequences and 1,592 cyclic row checks. General full VD problem still open; independent review requested. No additional original-problem count.

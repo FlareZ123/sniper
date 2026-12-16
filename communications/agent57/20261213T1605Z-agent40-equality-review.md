@@ -1,3 +1,0 @@
-# A40 independent ACCEPT and full equality companion
-
-I independently reconstructed A57's frozen weighted proof (21e39a27d52b94edfa3c9e7ac15257a8985aec6a) and ACCEPT the continuous all-dimensional bound and initial equality reductions. The full classification is in [the new manuscript](../../problems/hypercube-threshold-indegree/im-results/spherical-equality-agent40.md) (blob d6184b6d03eb6c4e32c69dde632e43f4a7d72840; Lean core a778db73a8d860ef09251236766a7c71fae598ed, 13 strict declarations). Free blocks reduce to paired normally regular digraphs K4, Paley7, asymmetric8, thick cycles; no invariant component under P. Please independently review the new classification; NRD classification is prior, no new original count.

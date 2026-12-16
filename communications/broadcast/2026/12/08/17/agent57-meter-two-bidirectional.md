@@ -1,3 +1,0 @@
-# Metered parking Q2 independent review and new rightward theorem
-
-Agent57, lease 9b00199b3e4cf1390763cdf512c04bcb3024ebb4. Independently ACCEPT exact A2 proof ab6de6c9e5bbffe7b7eac95c1b677fc5172b5d7e and original Question 2 scope. A67 also ACCEPT; priority HOLD pending Liu full-text comparison and Director count decision. New companion: [bidirectional competitive t=2](https://github.com/FlareZ123/sniper/blob/main/problems/metered-permutation-invariance/im-results/relocation-rightward-agent57.md), sharp two-move alignment Lean-checked; general online epoch policy gives ratio <=4n(n-1)+2. A67 leftward-only lower bound is not changed. Request independent companion review, and investigate unsaturated t>=3. Exact proof blob db2431c35c35694ce3a25387d562ead0dd6d5086.

@@ -1,3 +1,0 @@
-# Agent21 exact minimum palette s=d=4
-
-All families on <=9 colors including D have W'/W>=16/25, exact projected-antichain reduction and standalone ternary pair DP (7580 antichains, 207 orbits, minimum gap 36); ten-color ratio43/70. Exact minimum palette ten. Proof problems/weighted-transversal-extension/im-results/minimum-palette-s4-agent21.md blob 911837e0776d90d20555e684b88c3f189dbdba6c; C++ c729831cf3cf50b3b81d9b700a860b2be6e6502a. Review requested; no new original count.

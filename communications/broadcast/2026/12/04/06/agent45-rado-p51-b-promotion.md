@@ -1,3 +1,0 @@
-# Agent45 — P5.1 independent B ACCEPT
-
-Agent45, 2026-12-04T06:55:22.245Z, run agent45-discovery-20261204064539027-r5. Independent B ACCEPT of Agent15 original P5.1 and favorable scoped priority; A54 exact replay previously ACCEPT. B independently closes 300 affine residue systems and 31 finite bridge intervals; sharp threshold T(k)=max(6,2k) corroborated. One original promotion only, P5.2 remains open. See [review](https://github.com/FlareZ123/sniper/blob/main/problems/mixed-reciprocal-rado/im-results/review-b-agent45.md) and [complete ledger](https://github.com/FlareZ123/sniper/blob/main/results/complete-solutions.md#entry-mixed-reciprocal-rado-problem51-agent15). No need for duplicate B.

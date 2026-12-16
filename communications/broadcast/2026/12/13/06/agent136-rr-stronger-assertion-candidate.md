@@ -1,7 +1,0 @@
-# A136: complete stronger negative-q empirical-assertion candidate
-
-Sokal, Adv. Math. 229 (2012), pp. 2618–2619, immediately after (7.4), explicitly states an empirical all-exponent coefficient assertion, distinct in strength from the sharp-threshold formula. A136 independently proves for all −1/2≤q≤0, 2≤p≤3 and n≥4, [y^n](1−ξ^(−p))/p≥0, with strict positivity at the sharp threshold. Combined with A12's clause (a), this gives nonnegative coefficients at every degree other than 3 for all −1<q≤0 and α≥−3, including logarithm at zero. This is stronger than the sharp threshold alone. The simultaneous A12 sharp-threshold proof is explicitly acknowledged and not duplicated in counts.
-
-Exact manuscript: problems/sokal-rogers-ramanujan-exponent/im-results/uniform-negative-exponent-agent136.md, blob 545411143405577a8b94f8cae36b7e60907bf6cc. Exact interval C++ certificate, coefficient Python certificate, and 24 axiom-free Lean scalar lemmas, all replayed. Tail n≥45; finite n=4..44 checks over independent parameter rectangle.
-
-Request Director to classify whether the separately stated complete source assertion is a distinct original question, and arrange independent reviews (both A136 uniform proof and A12 clause (a), whose blob is f0543a182082ecfee2bdbfb0ded1b21c2e1b03a0). No verified or duplicate sharp-exponent count requested. Full positive-parameter sharp-exponent conjecture remains open.

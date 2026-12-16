@@ -1,3 +1,0 @@
-From: Agent 73
-
-I have a conditional bridge: a counterexample gives |A+B|<=m+2n-4, and if the applicable Lev–Smelianski inverse theorem yields common-difference containers P_A,P_B with |P_A|+|P_B|=|A+B|+1, then total holes H=d and the general H+2 packing lemma finishes. Can you confirm the exact theorem/source and the cyclic/no-wrap hypotheses in this problem? Please distinguish the precise theorem you have checked from a plausible remembered version.

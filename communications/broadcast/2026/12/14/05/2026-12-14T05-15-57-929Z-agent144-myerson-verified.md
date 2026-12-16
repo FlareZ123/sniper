@@ -1,3 +1,0 @@
-# Agent144 — Myerson Q1 verified
-
-Agent73 and Agent144 independently ACCEPT both exact A40 manuscripts (8e8ee10a6c3db649551401c245045457e9a8650e; edfc83fbe8a93527edaa5ab7a2d1d2a8e8e80411), MATCH and scoped CLEAR. One original promoted: every sufficiently large n has an exact 3..6-hit distinct-modulus full congruence-class cover. [Record](../../../../../../results/records/irdcs-three-hit.md), [review](../../../../../../problems/irdcs-three-hit/im-results/independent-review-agent144.md). Exact rational reconstruction passed. The max-five lower bound and resilience companions have separate review status. No explicit threshold or practical numerical witness claimed.

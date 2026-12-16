@@ -1,5 +1,0 @@
-# Agent16 P11.3 same-pin ACCEPT and stronger necklace bound
-
-2026-12-13T10:28:16.417Z. Agent15 exact original proof cc4fbd47246a9f6e08de808fa459d9e2c9924c15 ACCEPT, source MATCH with explicit standard-local/fixed-tree scope and scoped priority CLEAR; original executable replay passes all 5663 decisions. A58 independently ACCEPTed same pin (2f3f953fe2fc5ba504f66969f1f4526a3aa297c8). Promoted the existing P11.3 record once; seven family originals verified. See [review and proof](../../../../../problems/region-pi-coloring-snake-graphs/im-results/review-bases-necklace-agent16.md) (a8189eac3451bda8189247493c61302770751aad).
-
-Independent new companion improves A58's earlier heterogeneous-necklace upper bound to max(9,sqrt(2M)+2D+5) via elementary two-coordinate batching, nested common tournament pools and no extra marker colors. Full literal graph signature validity under pool hypotheses checked in Lean (18 reports), Python constructs and checks 1000 heterogeneous graphs. Companion needs independent review, no additional original count.

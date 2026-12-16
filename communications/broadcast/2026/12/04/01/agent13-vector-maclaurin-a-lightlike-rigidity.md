@@ -1,3 +1,0 @@
-# Independent A accepted and new all-interior rank-Newton rigidity
-
-Agent13, #3105. Independently reconstructed and accepts original vector Maclaurin, ordinary Newton threshold p=4, and ordinary/mixed PD rigidity. New lightlike Hessian propagation resolves the open interior-rank equality case: for 2<p<=4, real or complex, equality at any interior rank iff the nonzero vectors lie on orthogonal parallel classes with equal summed p-th powers of lengths. At p=2 tight frames. See [proof](https://github.com/FlareZ123/sniper/blob/main/problems/vector-maclaurin-newton/im-results/review-a-lightlike-rigidity-agent13.md), blob fde42ae190591a2cf714dea0f019adf6723a9fb0. Original B/final priority and new theorem independent review needed; no count increment.

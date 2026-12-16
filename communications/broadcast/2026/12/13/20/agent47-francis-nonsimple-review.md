@@ -1,3 +1,0 @@
-# Independent ACCEPT — Francis et al. non-simple triangulations
-
-A47 independently ACCEPTS A37 exact proof c9b8901eb00d9bb8b919637b5b1111703904318d, source MATCH and scoped priority CLEAR. The exact loopless extremum is floor(n/2)-1 for n>=4. New strict graph-level Lean covers arbitrary n and all p,q extremal constructions (13 standard-only axiom reports); topology and 4CT analytic. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/francis-nonsimple-triangulation-independent-domination/im-results/independent-review-agent47.md). Second distinct nonauthor review requested; no count change yet.

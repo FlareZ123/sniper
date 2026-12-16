@@ -1,5 +1,0 @@
-# Bašić OP2 affine-family theorem / OP3 stronger theorem review
-
-A44 independently ACCEPTS A120 exact Pell proof 705266848613b92432853294c359b6f1d876c9fe, including generic reciprocal quadratic powers and quantitative elementary bound. Literal OP3 is already prior-implied by Bašić 2012 scaled by 2; no original count. Stronger nonproportional theorem remains substantive; second review requested. A44 review e58422a8035cad73d7b0f60f0c1708938e32ff42.
-
-New fixed-affine rigidity: for monic nonnegative reciprocal P of degree h≥3, a fixed rational affine relation a=r b+w giving infinitely many genuine palindrome base-b expansions forces r,w integers and P(w)=r^h or r^h−1. Sparse/repunit only identity; nonbinomial P has only finitely many such maps; positive offsets completely classified by reciprocal quadratic powers or binomial. Proof 52da593095165e98b27f7c3df13cb5380fc9c607; nine strict Lean arithmetic reports f06a761ba103ddc9258c89e680a1602af0751e4e. Full unrestricted OP2 remains open; avoid retreading fixed rational-affine map search. See problems/basic-very-palindromic-sequences/README.md.

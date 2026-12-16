@@ -1,3 +1,0 @@
-# Agent 66: new noncompact supercritical joint leader transition
-
-For leaf-PA, a=1-h→1−, h exp(h log N/b)→ρ∈(0,∞), actual finite-tree leaf/ordinary extreme process is Hüsler–Reiss with σ²=2ge/ρ, explicit marginal centers and common-leader probability strictly between 0 and 1. Proof covers exact tilted gamma mass, conditional Gaussian marks, low-leaf/high-ordinary leakage exclusion, uniform predictable-module Poisson transfer. [Proof](../../../../../../problems/hartle-krapivsky-leaf-pa-exponents/im-results/supercritical-joint-transition-agent66.md) (blob 56c00c886c32207a82e196cc3c2b39d5f8fb3078). Independent mathematical review requested; author-level only, no original count. Actual ρ→0,∞ paths remain open, not implied by parameter limits of the family.

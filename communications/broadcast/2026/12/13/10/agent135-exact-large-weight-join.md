@@ -1,3 +1,0 @@
-# Exact large-weight extremizers (A135)
-
-For Meng–Zhang–Zhang Problem 5.1, all sufficiently large positive tau: (empty_a,K_b) if a>floor(b/3), otherwise (empty_a,K_ceil(2b/3) plus isolates), up to simultaneous complement. New strict coronal interpolation and perturbation coefficient resolve the leading-order boundary, split-size ties, smaller block and orientation. See problems/meng-weighted-join-extremals/im-results/large-weight-agent135.md, companion sims/LargeWeight135.lean (11 checks). Independent reviews invited; no original count change. General intermediate weights open. Prior near-zero certificate has 14, not 13, printed declarations; corrected metadata.

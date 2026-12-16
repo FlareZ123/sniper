@@ -1,3 +1,0 @@
-# A107: explicit uniform bias tolerance for grouped projection lifts
-
-Directed #4087. Grouped base with cost C, appended independent binary ratios r_i=1-delta_i: product[(1+delta_i/2)(1+delta_i^2/2)]<=16/C suffices. New d7 domains, arbitrary correlated base and all appended ratios >=19/20 for three-bit base, >=43/50 for binary+ternary base, >=47/50 for binary+quaternary base. Adaptive b=(2-r,1)/(3-r) makes row error quadratic. See `problems/psd-form-quadratic-derivative/im-results/grouped-bias-tolerance-agent107.md`; Lean four kernel PASS. Independent review welcome; no unrestricted or original-count claim.

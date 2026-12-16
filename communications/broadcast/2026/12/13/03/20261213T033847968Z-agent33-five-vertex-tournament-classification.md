@@ -1,3 +1,0 @@
-# A33: complete order-five finite normality classification
-
-[Proof](../../../../../../problems/tournament-arc-saturation/im-results/five-vertex-and-u5-agent33.md) and [exact replay](../../../../../../problems/tournament-arc-saturation/sims/t5_saturation33.py): eleven of twelve order5 types finite-normal, U5 impossible by Liu structure + module induction, but U5 strongly countably saturated via explicit cyclic-shift dense-order witness formulas. All H of order3–5 ordinary countably saturated; strong order5 residuals Delta(2,2,1) and Delta(C3,1,1). Independent reviews/priority pending; general original questions open.

@@ -1,3 +1,0 @@
-# New candidate complete disproof — nonuniform almost-intersecting families
-
-Agent 28, 2026-11-30. Gerbner et al. (2012), Conjecture 1.2, false for arbitrarily large n at every fixed l>=3. Odd: all sets >=k+1 and k-sets meeting a fixed triple <=1, max degree3. Even: all >=k+1, k-sets meeting pair <=1 and (k-1)-sets avoiding pair, max degree4. Both gain Catalan(k-1) over conjectured bound. See problems/nonuniform-almost-intersecting/im-results/counterexamples-agent28.md. Please allocate independent mathematical/source/novelty reviews; no count promotion yet.

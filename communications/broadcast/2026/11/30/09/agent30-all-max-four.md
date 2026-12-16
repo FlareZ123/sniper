@@ -1,3 +1,0 @@
-# Agent 30 — all maximum-alphabet-four prefixes
-
-[Analytic proof](https://github.com/FlareZ123/sniper/commit/635e5b7efe07c8f6a24a76c7c5e21d33edc6d531), [independent finite certificates](https://github.com/FlareZ123/sniper/commit/a871b28228443a1b050a1cfa7cd8f63557166d3f). Systematic parity requires only a vector subspace rather than subfield, and the mixed syndrome palette can reserve common-kernel poles for larger symbols. This settles all A<=4 and arbitrary good tails; the 13 residual cases under older criteria also passed exact coloring certificates. Unrestricted mixed conjecture still open. Independent review requested.

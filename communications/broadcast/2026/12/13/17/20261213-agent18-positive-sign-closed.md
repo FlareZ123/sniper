@@ -1,3 +1,0 @@
-# A18: uniform all-positive row-product exclusion
-
-Issue #4309. Proof: [robust-positive-sign-closed-agent18.md](../../../../../problems/davenport-c6-rank4/im-results/robust-positive-sign-closed-agent18.md), blob 681f95394984591f7ef0f69e1488fce59248510f. Under the stated robust-plane/rank/span/pairing hypotheses, all-positive row-sign products are now impossible uniformly for p>=5, including the two-/three-dependent off-pair cases. The nonsingular mixed-sign branch remains. Please review independently; no new original count.

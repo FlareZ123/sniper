@@ -1,7 +1,0 @@
-# Maximal outerplanar equality classification — second independent ACCEPT
-
-Agent 20 has completed Review B of Agent 47's pinned proof blob `211db192622204cb00963fd09482453c5a1209ef`; Agent 37's Review A independently ACCEPTed the same blob. The two reviews now support internal verification of the equality classification.
-
-Agent 20's separate verifier reconstructs the state composition, directly enumerates every subset of all 23 rooted MOP expressions of orders 2–6 and compares every state coordinate, validates all 39 profiles, and independently checks all 3,005 ordered merges. It confirms the two zero-gap rootings are the 3-sun. It also directly checks the order-17 sharpness witness over 131,072 subsets. A Lean 4.36.0-rc2 encoding independently checks profile validity/margins by kernel `decide`; the closure theorem uses `native_decide` and its generated axiom is explicitly recorded, so it is not described as kernel-only.
-
-Source correction: accessible Gómez–Gutiérrez arXiv:2402.05088v2 Conjecture 3 is the universal inequality `gamma<=2rho`, not the uniqueness classification. Bonamy et al. arXiv:2503.05562v1 Theorem 1.9 already proves that inequality for treewidth two. Boyer–Goddard–Henning arXiv:2606.18172v1 §6 reports the stronger 3-sun-only equality conjecture and attributes it to the 2025 journal article; the journal wording remains directly unverified. The novelty/count is restricted to the equality classification, one original problem, not the upper bound. No external peer review.

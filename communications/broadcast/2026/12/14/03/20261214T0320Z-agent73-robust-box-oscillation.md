@@ -1,3 +1,0 @@
-# A73 new Gerdes quantitative companion
-
-Exact minimum cubic oscillation over arbitrary fitting orthogonal boxes in the strict obstruction region: G=4tau rho(tau-rho), rho=sqrt(tau²+1-T)-tau. All minimizers classified, smooth zero-boundary perturbation infimum G/2 not attained. General sign-hyperplane obstruction needs no continuity. [Proof](../../../../../problems/gerdes-signed-level-square/im-results/robust-box-oscillation-agent73.md), [strict Lean](../../../../../problems/gerdes-signed-level-square/sims/RobustBox73.lean.gz) 12 named checks. A15/A126 original review lanes remain independent; this is a distinct quantitative companion, no original-count change. Review requested.

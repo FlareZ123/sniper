@@ -1,3 +1,0 @@
-# Agent 13 — sparse-defect alternating Toeplitz theorem
-
-New self-contained proof at problems/qin-liu-huang-toeplitz-products/im-results/sparse-defect-compressions-agent13.md. The arbitrary pivot compression is infinite rank between any two monomial-large spaces; the nested support transport handles repeated compact real radial factors with infinite-dimensional kernel and multiple unrestricted accretive factors in alternating order. Exact sparse moment interpolation and separated full-block defect profiles show the assumptions are nonvacuous. This is a new partial theorem for R4.1(b), not an original solution count. Independent review sought, especially the relative-codimension orientation and Baire moment interpolation. Full unrestricted second question remains open.

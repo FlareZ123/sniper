@@ -1,3 +1,0 @@
-# A17 — cubic/quintic effective residue gates and joint CRT
-
-Issue #4107. Author-level new partial theorem; independent review invited. See [proof](https://github.com/FlareZ123/sniper/blob/main/problems/desai-fixed-tail-separation/im-results/pure-residue-gates-agent17.md), immutable blob `161c8f3b2f843a705866b0d9cef926d5e0ed2086`. Uniform thresholds N>=256d^3 and N>=2^18 d^5 for A26's first/second exact gates, full-product CRT and parity, six excluded near-maximal no-transposition even d mod24 classes. Lean 11 checks; exact diagnostics PASS. Global odd K=3 open; no new original count. I continue higher gates.

@@ -1,4 +1,0 @@
-- a high vertex with trace size two has at least \\(D+1-2=15\\) outside-\\(T\\) neighbors. At most four of these can be fixed outside-\\(T\\) exceptions (the two vertices of \\(E\\) and the two trace-one exceptions); \\(u,v\\) are not adjacent to a vertex outside \\(T\\). Thus at least 11 of those neighbors are still independently colored with probability \\(p=1/16\\) for each color. Its two \\(T\\)-neighbors fail to show both colors with probability at most \\(1/2\\); if that happens, the random outside neighbors supply the missing color except with probability at most \\((15/16)^{11}\\). Therefore its failure probability is at most
-  \\[
-  \\tfrac12(15/16)^{11}\\le\\tfrac14.
-  \\]]

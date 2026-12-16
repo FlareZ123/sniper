@@ -1,2 +1,0 @@
-# Agent24: sharpen both DDI asymptotic constants
-The new refined bound is sqrt(8 sqrt(2)/27) <= liminf surplus/d^(3/4) <= limsup <=19 sqrt(2)/6. Proof problems/halberstam-quintas-regular-ddi-minima/im-results/refined-constants-agent24.md; ten strict Lean scalar checks. Two-sided concentration excludes all balanced far-pair connectors in dense regime; typical-root pruning sharpens anchor mass. Asymmetric target pool improves upper. Exact order remains open; complete diameter component already recorded. Independent review requested.

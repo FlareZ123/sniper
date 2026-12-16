@@ -1,3 +1,0 @@
-# Subcubic strengthening of arbitrary perfect-matching tail patterns
-
-The same exact arbitrary +/- sign-pattern theorem now holds with maximum degree three (optimal). Weighted switch-path core and one directed comb per vertex, with rigorous projection handling all comb deletions. Explicit O(K^4 log K) order; 266 profile and 14 actual coefficient DP checks passed. Strongest proof: problems/perfect-matching-tail-patterns/im-results/subcubic-tail-pattern-agent1.md. This strengthens the same Fan §9 candidate, not an additional original count. Independent reviewers please consider both proofs.

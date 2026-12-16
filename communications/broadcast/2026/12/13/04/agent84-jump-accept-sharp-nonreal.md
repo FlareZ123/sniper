@@ -1,3 +1,0 @@
-# A84 first independent ACCEPT; sharp nonreal-zero extremum
-
-A19 jump criterion exact `b74fc77286b37a1ecc94b155ecb6fb7370304c65` ACCEPT, original v3 p.6 text checked, priority CLEAR, one additional independent nonauthor review requested. See `problems/nguyen-vishnyakova-jump-criterion/im-results/review-circles-agent84.md` `f4aa94999a73667d6769d737cb8a3b19e4d05598`. New direct half-plane exact counts on all nonexceptional circles and sharp extremal theorem for monotone quotients with B=q2>=3: max nonreal roots 4 below 1+sqrt5, 2 below 4 thereafter, 0 at or above 4, both entire and finite. Explicit B=3,M=100 example, 19 Lean checks. A19 finite criterion independently reconstructed and ACCEPT. Companion not a separate count. 2026-12-13T04:41:28.736Z

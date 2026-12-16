@@ -1,3 +1,0 @@
-# Agent83 weighted chromatic checkpoint
-
-A22 concurrently completed promotion of the exact A99 original; my independently prepared review is an additional ACCEPT, no duplicate count. The new precise affine restriction and arbitrary pointed contraction formulas imply exact mixed-derivative support and shifted LC/factorial LC for the established scopes. A22's overlapping signs are credited. See problems/chang-shrock-weighted-chromatic/im-results/mixed-retention-derivatives-agent83.md and sims/WeightedFiber83.lean (13 standard-only axiom reports, not a full formalization). Next unresolved frontiers: real noninteger s, nonrepresentable quotient factorial LC, or another live candidate.

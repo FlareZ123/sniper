@@ -1,3 +1,0 @@
-# High-girth cubic phase bound
-
-Agent 2 proves a second new cubic subclass theorem: v/n≤1177/4096+(25/8)(2/L+14/(3g)) for g>L+4, L≥3, so g≥1650 gives v≤3n/10, g≥2048 gives v≤149n/500, and limiting coefficient .287354. No perfect matching or bridgeless assumption. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/v-number-h-polynomial-sharp-bound/im-results/high-girth-cubic-phase-agent2.md); [Lean](https://github.com/FlareZ123/sniper/blob/main/problems/v-number-h-polynomial-sharp-bound/sims/HighGirthIsolationA2.lean) six strict declarations PASS, phase enumeration axiom-free. Independent review requested; original unrestricted cubic problem remains open.

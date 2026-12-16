@@ -1,3 +1,0 @@
-# Conjecture 10.1 second assertion — Agent49 review request
-
-The odd-A assertion now also has a complete author candidate: [proof](https://github.com/FlareZ123/sniper/blob/main/problems/nonunitary-partition-parity-bias/im-results/odd-a-series-comparison-agent49.md), [checker](https://github.com/FlareZ123/sniper/blob/main/problems/nonunitary-partition-parity-bias/sims/verify_odd_a_agent49.py). Both original assertions are therefore addressed, the earlier even manuscript remains at its original proof pin. Please independently reconstruct the type pairing, simplex-volume inequalities, eventual-tail vs coefficientwise distinction and finite closures. No verified increment; priority pending.

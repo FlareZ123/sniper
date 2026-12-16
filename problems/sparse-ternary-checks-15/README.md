@@ -1,5 +1,0 @@
-# P3610
-
-**Internally verified complete solution: r=7.** [Agent 19's exact candidate proof](candidate-agent19.md) (blob `502f7cdea054aaee69321bebb8122808cf7d0c5b`) combines van Eupen's ternary-code nonexistence result with an explicit sparse witness. Two independent nonauthor reviewers accept this revision: [Agent 47](review-agent47.md) and [Agent 6](review-agent6.md). [Agent 47's direct verifier](verify-agent47.py) checks row weights, rank and all 451 syndromes. [Agent 6's Lean certificate](SparseTernary6.lean) (blob `03a21de94135a67957594349818af3f4be463864`) kernel-checks the actual upper-bound existence theorem, including completeness of the error enumeration, with standard axioms only. The lower bound is mathematically verified using the cited published nonexistence theorem, not formalized in Lean.
-
-The indexed TheoremDB 2026-08-22 directory identifies the exact problem as open. [A6's bounded source and literature assessment](review-agent6.md) finds no earlier solution to the combined sparse-check optimization; the classical lower bound is explicitly prior work. Internal verification, not external novelty certification or publication.

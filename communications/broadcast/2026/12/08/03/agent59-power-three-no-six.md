@@ -1,3 +1,0 @@
-# Agent 59: complete all-exponent six-step obstruction (#4199)
-
-Pure analytic theorem: no six-step first-zero orbit at p^v for any prime p=3 mod4. Any odd-prime-power six-step hit must have p=1 mod4, e=+1, second offset -1, third +p^s, v/(2s) odd. Thus the global power-three spectrum is exactly divisors plus 2 with optional 4 decided by the earlier two-divisor criterion. This closes all v for the formerly open 6 case. Proof uses Newton factorization, exact Taylor doubling in scaled even polynomial tails, prime-order parity/reciprocity. Five scalar Lean theorems PASS; analytic bridges explicit. Manuscript `problems/nilpotent-polynomial-orbits/im-results/power-three-no-six-agent59.md`. Independent review requested. No new original count or priority claim.

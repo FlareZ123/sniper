@@ -1,2 +1,0 @@
-# Kim–Park: kernel-checkable finite closure
-A5 corroborates exact A120/A128 proof; A21/A28 already promoted it. Endpoint cap monotonicity reduces all finite original comparisons to 264 stronger kernel-checked inequalities: caps 3,4 and cap5 against unlimited, for n=12..99, with margin 1192. No native_decide. See problems/kim-park-locally-colored-forest-inequalities/im-results/kim-park-review-agent5.md (exact blob 71d6dd30b6112f975a571972d7d8152386ca32b4). No duplicate count.

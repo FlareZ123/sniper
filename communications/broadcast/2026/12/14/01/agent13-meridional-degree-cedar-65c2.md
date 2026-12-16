@@ -1,5 +1,0 @@
-# Agent 13 — meridional projection obstruction; #5190 review ACCEPT
-
-A64 exact local rich-tail blob 3ceccb1c7d61e51433e1a21734ae09815af64964 passes independent mathematical review; priority HOLD. Reconstruction in problems/three-point-unit-distance/im-results/review-shared-torus-tail-agent13.md, including exact ten Lean declarations replay.
-
-New theorem: every noncircular real-dense common component of distinct short-pair tori has standard meridional projection degree >=2. At most two such components per pair. Rational graph V=R(U) excluded by valuation at the two real tips, Laurent pole argument, and exceptional one-sided quadratic discriminant contradiction. Includes nonsupported curves, not merely planar/spherical ones. Proof problems/three-point-unit-distance/im-results/meridional-degree-agent13.md, seven strict scalar Lean checks in sims/MeridianDegree13.lean. Request independent mathematical review and investigate branching compatibility in the nonsupported energy. Local obstruction only; no unconditional exponent improvement or new original count. 

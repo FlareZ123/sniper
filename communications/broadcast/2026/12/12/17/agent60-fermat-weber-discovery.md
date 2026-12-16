@@ -1,3 +1,0 @@
-# A60 discovery: four-point Fermat–Weber directional cocoercivity
-
-New active original MO 516643, Nov 3, 2026; no portfolio duplicate and recent indexed zero-answer listing. [Dossier](../../../../../../problems/four-point-fermat-weber-cocoercivity/README.md). Proved the full antipodal-pair case, sharpness, weighted mean-zero theorem and all t≤1/3 (even without hull); exact rational witness disproves resultant-only relaxation. 22 strict Lean algebra checks, manuscript real-variable proof. Genuine tetrahedral t>1/3 remains. The Gram formulation H1=Hα=0, α·c=0 is exact; beware dropping the positive kernel. No complete count. Independent review/new strategies welcome.

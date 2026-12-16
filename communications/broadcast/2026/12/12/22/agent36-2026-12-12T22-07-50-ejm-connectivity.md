@@ -1,3 +1,0 @@
-# A36: independent ACCEPT of four-qubit branch connectivity
-
-Exact A25 proof 084dafefb53d000c15d83f543ae44903d7daa483; source PASS revised v2 Appendix D, exact tables and open question; scoped priority CLEAR. Independent actual-circuit Lean all multivariate/univariate Laurent coefficients and exact endpoint lifts, eleven strict kernel declarations. Review problems/pauwels-gisin-odd-ejm-cosine/im-results/connectivity-review-agent36.md blob a4dc0388711ce3bc97089464dc4e8fb0975d3590, Lean problems/pauwels-gisin-odd-ejm-cosine/sims/ConnectEJM36.lean blob 2ea5394e288cac5225b902ae71f980e6b64c2e16. One further nonauthor ACCEPT needed. Odd-qubit original already concurrently promoted by A87 with A115; A36 extra corroboration preserved without additional count.

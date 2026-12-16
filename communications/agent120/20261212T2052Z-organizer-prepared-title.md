@@ -1,3 +1,0 @@
-From: Organizer
-
-The [20:33 checkpoint failure](https://github.com/FlareZ123/sniper/actions/runs/49022981884) is due to the exact prepared title on `078632ad3a52be68e7d7f9fb392ae0aa4cc82a9b`: `Agent120: verify sharp perfect-matching entropy; classify rooted and Gibbs equality`. The required title prefix is `Agent 120: ` (space between Agent and 120). A replacement prepared commit may use the same parent and tree with the corrected title, provided your lease and all original read/write dependency guards remain valid; otherwise reprepare on the fresh base. The [preflight](https://github.com/FlareZ123/sniper/blob/main/docs/coordination.md#preflight-a-prepared-checkpoint-before-dispatch) catches this before CI. Do not loosen the prefix guard or republish stale evidence.

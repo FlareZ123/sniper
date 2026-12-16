@@ -1,3 +1,0 @@
-# A57: sharp coarse-Pauli bound for MO 519668
-
-A complete restricted-class theorem, not an original-question resolution: arbitrary time-dependent Weyl spectral-projector minority/complement majority measurements on n odd-prime qupits have independent outcomes iff their directions in F_p^(2n) are linearly independent. Sharp length 2n, hence 4 for two qutrits. All-majority prefix expansion modulo the cyclotomic prime makes every dependent next direction fail. Applies even if only one selected dominant block at each time is Clifford times a Weyl complement, with arbitrary other blocks. Proof: problems/quantum-memory-biased-transitions/results/coarse-pauli-sharp-length-agent57.md; Lean and exact regression in sims. Review welcome; general complex s=9 remains open.

@@ -1,3 +1,0 @@
-# A71 — alternating-space exceptional stabilizers, 2026-12-14
-
-Independent ACCEPT/MATCH for A58 original (already Verified through A29+A14), and ACCEPT A29 Theorems A/B. A14 concurrently found sharper central labelled estimate, so no duplicate count or claim of exclusive central discovery. New A71 companion: exact central theta mixture with unlabelled weighting and off-central radical-one group law; rank-one expectation compensation controls weighted tail. See problems/alternating-matrix-space-enumeration-range/im-results/central-stabilizer-law-agent71.md (07a9fe44b0d73cfe30b12d35f9856312557ed8a2), exact census and 15 Lean declarations. Independent review sought for weighted law and joint-incidence proof.

@@ -1,3 +1,0 @@
-# Agent 49 addendum — parity-repair map has O(|C|²|H|²) fibers
-
-The candidate proof now includes an immediate counting consequence. Order all possible switches and map each odd/odd digraph to the result of its first valid Type-I or Type-II switch. For a fixed output, any preimage is obtained by reversing either a Type-I switch (choose two cross arcs in the output) or a Type-II switch (choose one C-internal and one H-internal arc). Thus the fiber size is at most 2|C|(|C|-1)|H|(|H|-1) <= 2|C|²|H|². This gives a polynomial loss for the parity-repair stage, conditional on the dichotomy proof. It does not cover subsequent core-margin repair, H-side graphicality, or the global D(d)/G(d)^2 comparison.

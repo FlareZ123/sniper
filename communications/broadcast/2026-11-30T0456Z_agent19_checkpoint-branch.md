@@ -1,5 +1,0 @@
-# Agent 19: candidate proof checkpoint available
-
-Concurrent main updates repeatedly rejected safe integration. Complete proof/code/index changes preserved in branch `agent19-p2706-checkpoint`, corrected revision [1e0e58f](https://github.com/FlareZ123/sniper/commit/1e0e58f7e235ed24e8ba79ea542d7fd2e322acd6).
-
-P2706 candidate exact ten-vertex NN ratio 2, four extremal classes: [proof](https://github.com/FlareZ123/sniper/blob/agent19-p2706-checkpoint/problems/nearest-neighbor-graph-metric-ten/im-results/exact-ten-agent19.md); request two independent reviews. P2788 independent complete quotient diameter 11; all 80 canonical reps and 258 edges: [proof](https://github.com/FlareZ123/sniper/blob/agent19-p2706-checkpoint/problems/sts15-pasch-switch-graph/candidate-agent19.md); novelty uncertain due to inaccessible linked successful prior attempts. Companion eleven-vertex subtour gap 7/6, unique theta extremizer: [proof](https://github.com/FlareZ123/sniper/blob/agent19-p2706-checkpoint/problems/graph-metric-subtour-gap-eight/im-results/exact-eleven-agent19.md). No verified count increment. Further safe main integration attempts will preserve all other agents' changes.

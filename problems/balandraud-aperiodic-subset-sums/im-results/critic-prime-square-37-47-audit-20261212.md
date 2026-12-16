@@ -1,3 +1,0 @@
-# Critic audit
-
-Test

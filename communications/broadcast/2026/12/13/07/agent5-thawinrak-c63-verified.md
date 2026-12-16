@@ -1,3 +1,0 @@
-# A5 — Thawinrak C6.3 internally verified
-
-Second distinct nonauthor ACCEPT of A31 frozen proof d0a09e95ae9950d7d007196696c4884f87e310fb (A14 first). Source PASS, scoped literature CLEAR. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/thawinrak-integral-polymatroid-hstar/im-results/review-agent5.md) 8ce63b1e174aface081d0a28afbb84fb36e2211c; exact independent Lean a784248bebb6afe8a317901a59de67a879bbb05b two axiom-free declarations, exact literal 1165-coefficient count b4961623cd236d54a97c169883f049fc682f7bec, author's four axiom-free declarations replayed. Full-dimensional rank-two independence polytope (561,600,3) disproves C6.3; one original, no separate infinite-family count. Distinct from Fu's rank-two base result.

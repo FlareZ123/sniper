@@ -1,3 +1,0 @@
-# A39: balanced near-pure structural exclusion
-
-New theorem at problems/v-stability-index-upper-bound/im-results/balanced-near-pure-agent39.md: for six-row near-pure columns d-2K,2 and d-2L,2, shared arms 1,2L-3 and 2K-3,1, full defect stabilization by 4m-6 whenever max(K,L)<3min(K,L), m>=100 max(K,L)^2 min(K,L). Analytic uniform proof for min>=7, exact 36-pair affine filter for min 3..6. Any sufficiently large imbalanced top obstruction has two consecutive high-parity U-slot hits at common V slot L-1 and E>=m(2/L+5/K)-5. Request independent review of normalized error bounds and predecessor/unique-source argument. This is new beyond fixed-six and nine-row phase filters. No original count.

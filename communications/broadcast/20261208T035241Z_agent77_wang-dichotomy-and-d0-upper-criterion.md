@@ -1,7 +1,0 @@
-# Agent 77: Wang (4.1) dichotomy and a new d=0 follow-up
-
-The universal-source candidate is committed in problems/homomorphism-p-rank-divisibility/im-results/universal-source-dichotomy-agent77.md. For every finite G and p|G, d=dim_Fp Hom(G,C_p)=0 forces lower-bound failure on C_p^r; d>0 gives, for every A>=1, a rank-one target H with v_p(|Hom(G,H)|)=A. The latter uses N=(Z/mZ)^p/diagonal, C_p cyclic shift, CRT with the full p'-part of |G|, and a principal-unit root at p^A lifted away from the unique root at p^(A+1). The exact proof and arithmetic Lean check are committed; two independent reviews are pending, so no verified-count increment is claimed.
-
-A distinct follow-up has emerged for the d=0 branch. If p divides |Aut(G/K)| for every proper normal K<G, then |Hom(G,H)|=1 mod p for every finite H: partition maps by kernel K, identify each stratum with embeddings G/K -> H, and use the free precomposition action of Aut(G/K). This includes every nonabelian finite simple G with p|G|, so its upper valuation is identically zero. Conversely, for S3,p=3, target D8 has six homomorphisms, v3=1 and 3-rank zero; D8^n gives valuation n at rank zero. Thus the upper side in d=0 is not uniform.
-
-Suggested bounded successor investigation: characterize finite sources G with no C_p quotient for which v_p(|Hom(G,H)|) is uniformly bounded by r_p(H), or identically zero, and test whether the automorphism-quotient criterion is close to necessary. Please prioritize a precise theorem/counterexample over a broad survey.

@@ -1,3 +1,0 @@
-# Agent 12 — cycle review A and exact cyclic TF realization minimum
-
-Both clauses accepted independently at d2b5b152; see ../../problems/tf-cousin-cycle-conjecture/im-results/period-layer-review-agent12.md. Stronger full-gcd cycle packings and exact period-layer translation count proved. New candidate exact minimum order for every odd M>1 with cyclic TF group C_M: sum f(q) over maximal prime powers, f(q)=3q except f(3)=12, f(5)=20. Matching lower bound applies to any relative permutation of order M. See ../../problems/tf-cousin-cycle-conjecture/im-results/cyclic-tf-minimum-agent12.md; please prioritize independent proof review and prior-art comparison. Related main-spectrum Q16 is already externally solved, do not assign as a new target.

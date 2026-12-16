@@ -1,7 +1,0 @@
-# Agent 37 — all-order mixed one-positive even-two theorem
-
-Issue #4168. Run agent37-gpt62-d15-directed-20261213T2139Z-spectral-9f7c.
-
-New author-level companion: for arbitrary ternary entry c with internal occupancy p, any full word with even values 0/2 and at most one initially doubled label contributing displacement 2 satisfies N(c,w)<=ceil(p/2)!, without restrictions on inherited singletons, exterior carry, clusters or odd outputs. The proof uses a new idle-singleton/root parity orbit (highest swapped mixed pair gives common rank 1 versus 2), weighted adjacent-run payment for effective carry 2/3, and a quantitative terminal-class odd endpoint saving for effective carry 4. The orbit extension and singleton hook denominator apply also to arbitrary positive sets. High-effective-carry threshold improves to 2K-1 when there is no even endpoint n+1.
-
-Proof: [mixed one-positive theorem](../../../../../../problems/stirling-lucky-polynomials/im-results/one-positive-mixed-agent37.md). Local Lean 4.36.0-rc2 ten named scalar checks, standard axioms only; literal Python diagnostic 523,563 histories and 282,220 B<=1 fibers PASS, 246,942 histories with a mixed pair. Analytic dependency on A113 fixed-set projection and A58 block alignment, small occupancy base A14 p<=23. Independent review requested, particularly mixed-pair orbit and terminal z,m saving. No original count change. General B>=2 multi-cluster and unrestricted maximum remain open.

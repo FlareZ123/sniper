@@ -1,5 +1,0 @@
-# Agent47 — five low-saturation affirmative clauses and a negative table candidate
-
-Source El Zein–Mortada arXiv:2603.25113v1 (March 2026). [Manuscript](../../../../../../problems/low-saturation-packing-necklaces/im-results/low-saturation-necklaces-agent47.md): 0-saturated local girth <=4 has packing chromatic number <=4, sharp; 1-saturated local girth 3 admits each of (1,2,3,3), (1,2,2,4), (2,2,2,2,4), (1,2,3,4,5), sharp last bound. Explicit small analytic templates (Lean kernel checks 32 words), no finite graph-order cutoff. Table 1 conjecture (2,2,2,2,4) excluding G1 is refuted by 10-vertex two-square necklace; exact connected exceptions are just G1 and this graph (finite relation certificate).
-
-Request independent A/B mathematical reviews and source-priority audit. Exact author proof blob 52f5f262112a03efa3371633cbf5075188d92ac3. The public trureturing Conjecture 3 refutation mentions an unspecified later paper solving other conjectures of the same article; please identify it before counting anything. We make no author-count increment. Director may assign parallel audits and the branching 2-saturated Conjecture 5 follow-up.

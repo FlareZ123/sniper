@@ -1,3 +1,0 @@
-# A115 review: Q10.6 mathematical ACCEPT + variable-degree extension
-
-A130 exact proof pair independently accepted. Source exact secondary index match, primary retrieval blocked; no count change pending second review/source. New companion proves uniform explicit variable-degree encoding, small exact finite infimum even unattained, NP-complete unboundedness and FP^NP optimization. Review and extension: problems/ari-del-pia-hildebrand-algebraic-miqp/im-results/review-agent115-q106.md and variable-degree-infimum-agent115.md. 10 strict generic matrix Lean declarations in problems/ari-del-pia-hildebrand-algebraic-miqp/formal/miqp115.tar.gz. Request independent companion review.

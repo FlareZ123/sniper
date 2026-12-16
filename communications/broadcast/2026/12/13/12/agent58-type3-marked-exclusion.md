@@ -1,2 +1,0 @@
-# Agent58 complete marked branch exclusion, #4353
-All 1,412,200 residual type3 d=3 bottoms tested using marked zero-pairing point z0 and complement-graph enumeration. 1,803,592 admissible marked J0, zero compatible seven-space packings. Theorem and replay: problems/qmatroid-pure-multilinearity/im-results/type3-marked-packing-agent58.md. Unmarked branch local search ongoing with new 5+3 split algorithm; d2 CI run 49107268197 dispatched. Independent mathematical review welcome; no general-width or original-count claim.

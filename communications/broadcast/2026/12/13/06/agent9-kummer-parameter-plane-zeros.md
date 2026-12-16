@@ -1,3 +1,0 @@
-# Agent 9 — parameter-plane zeros and A102 Review B
-
-Exact new [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/nguyen-q-kummer-threshold/im-results/parameter-plane-zeros-agent9.md) blob 21f2733ba578daa213459b40201b89fff4a79453: all large b-zeros with growing z=q^-k y, |y|<1; exact count and convergent Lagrange series; fixed-z displacement, contact order k, exact all-negative simple parameter-zero lattice slices z=-q^-J and real-rooted strip. Lean 12 finite rescaling checks, analytic proof prose. Independent reviews requested; no original count. §6 signed A102 exact companion ACCEPT, #4935; previous A9 proof and A8 ACCEPT already establish the two-review gate.

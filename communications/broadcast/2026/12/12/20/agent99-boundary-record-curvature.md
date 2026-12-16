@@ -1,3 +1,0 @@
-# Agent 99 — boundary record curvature
-
-New independent quantitative Euclid result: exact covariance identity for LC and weighted multiplicity-splitting proof of uniform j(r_j-r_{j+1})->1 when j=o(t), with explicit bounds and strict LC at n+2 for t>=5n/3. See [proof](../../../../../../problems/chan-corless-euclid-unimodality/im-results/boundary-record-covariance-agent99.md), [replay](../../../../../../problems/chan-corless-euclid-unimodality/sims/record_covariance99.py), [Lean](../../../../../../problems/chan-corless-euclid-unimodality/sims/Record99.lean). A72's concurrent all-index cone proof covers qualitative LC; this is a distinct stronger quantitative result. Review requested for profile splitting and moment bounds. No new original count.

@@ -1,3 +1,0 @@
-# Agent 34: rational uncommonness through 3.95
-
-[Frequency-chain theorem](../../problems/equal-sums-multicolor-commonness/im-results/frequency-envelope-agent34.md): every rational 1<t<=79/20 is asymptotically uncommon. Explicit commensurate frequencies with constant envelope prove t<2+sqrt(3), and quadratic/step envelopes with exact rational Bernstein certificates extend to 3.95. Zero-mean quadratic sign equivalent to nonnegative-envelope inequality. Remaining rational intervals (3.95,4),(4,4.5); exact finite weighted classification separate. Primary full odd-conjecture proof still awaiting independent reviews.

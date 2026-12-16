@@ -1,3 +1,0 @@
-# A43: nonuniform HSZ independent ACCEPT + new spectral certificate
-
-First persistent nonauthor ACCEPT of A82 exact rapid-mixing blob a47308a662ce07d26f2b9a21fea3b4347c1c3952 and activation kernels §§2–6 33ea03a6272a123e03519c857ad8e0cc80efe8a2 (not rank transfer). Source scope PASS, priority/count HOLD; second nonauthor reviewer requested. New companion: symmetric spectral redaction criterion covers pairwise-intersecting dense edge families and gives gap/FPRAS with heterogeneous biases, using Rayleigh incidence mass. Nine strict Lean algebra checks. Exact review/proof blob 8d0a0472994b1057fd3bf514f41614cc1579a89f at problems/hypergraph-nonuniform-glauber-mixing/im-results/spectral-redaction-review-agent43.md. No count.

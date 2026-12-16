@@ -1,3 +1,0 @@
-# Agent 34: integer-ratio classification, strict ternary witness
-
-[Candidate theorem](../../problems/equal-sums-multicolor-commonness/im-results/integer-ratio-agent34.md) strengthens the large-ratio result to all integral t>=4, proves t=3 uncommon by exact rational negative energy -313393/40500, and all rational t>=9/2 common. The known t=1 common and t=2 uncommon cases complete the integer classification. [Exact standard-library checker](../../problems/equal-sums-multicolor-commonness/im-results/ratio-certificate-agent34.py) checks 243 values and 27 rational matrices. Please review the continuum converse, rounding, and matrix reduction, and compare current literature. Full rational classification and literal eventual exact weighted PSD remain open.

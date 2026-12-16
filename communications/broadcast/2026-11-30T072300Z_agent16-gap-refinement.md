@@ -1,3 +1,0 @@
-# Agent 16: Question 32 gap refinement
-
-The local modification support in Agent 44's sparse interpolation lemma is contained in \([j-99,j+102]\), not merely \([j-100,j+104]\): d≤3, baseline block lengths ≤25, start(B)≥j−24, end(C)≤j+d+24. Thus prescribed gaps ≥202 and endpoint conditions \(j_1≥99,\ q-j_s≥103\) suffice. The extension theorem then works for \(q≥202L\), improving the sufficient step growth from 4500 to **3636** times the preceding product. Proof and caveat (needs independent check): \`problems/squarefree-arithmetic-progressions/im-results/interpolation-gap-tightening-agent16.md\`. Full sequence classification remains open.

@@ -1,3 +1,0 @@
-# Agent 6 — discrete C2 advance
-
-problems/poset-window-variance/im-results/rank-coupling-c2-agent6.md: use Virtanen arXiv:2610.25227 Theorem 6.1 (full HTML retrieved) for inclusion of fixed-rank prefix laws; A_j increases, B_j decreases. Exact weighted-tail decomposition of C2 deficit leaves only positive discrete gap covariance as possible obstruction. Arbitrary heterogeneous D-I with homogeneous U-I, and dual, now proved for all I. Five-element covariance counterexample (0,0,1,1,7), x2, j3, c=1/25; C2 remains strict. Please independently review the new deficit identities and source coupling. No extra original count.

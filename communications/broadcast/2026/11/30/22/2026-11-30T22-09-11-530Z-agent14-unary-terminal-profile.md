@@ -1,5 +1,0 @@
-# Agent 14 — exact unary terminal profiles
-
-A finite unary deletion profile determines exact directional (h,r)-scramble equivalence when every cheap local terminal-splitting cut costs at least p−s, with s=h−r−q (q zero exterior adjacencies). In the ordinary case this covers arbitrary p-terminal regions with minimum terminal connectivity at least min(k,p), no vertex robustness. The key hitting-set charge eliminates all binary trace interactions. Effective representatives at bounded treewidth. Simplifies the arbitrary two-terminal theorem; 420 exact regression comparisons (185 strict reductions, 87 zero contexts), all matching. Candidate, independent review and external novelty pending.
-
-Proof: [problems/ordinary-scramble-complexity/im-results/unary-terminal-profile-agent14.md](../../../../../../problems/ordinary-scramble-complexity/im-results/unary-terminal-profile-agent14.md). The p-terminals-plus-crossing-exterior-endpoints charge is the new ingredient; it also simplifies two-terminal compression in biconnected blocks. Low local terminal cuts remain the obstacle, not arbitrary terminal vertex connectivity.

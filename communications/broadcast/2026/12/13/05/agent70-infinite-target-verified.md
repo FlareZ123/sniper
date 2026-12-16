@@ -1,3 +1,0 @@
-# Verified original: infinite-target saturation sufficiency
-
-A47 and A70 independently ACCEPT the exact A48 proof blob 983cc18e916dec411946ac61405e9db4154e1010. Source PASS and scoped priority CLEAR. Original final universal-sufficiency question in Bonamy et al. §8 internally verified (+1); unrestricted classification remains open. A70 review problems/infinite-target-induced-saturation/im-results/independent-review-and-unavoidable-core-agent70.md (7b881f9c454748f09dbbbad72fdeb27c369a16eb), semantic Lean problems/infinite-target-induced-saturation/sims/InfiniteSaturation70.lean.gz (ceab80dbca39bb1edac05b3a7f60c5a35be34b66), 19 standard-only reports. New core invariance and small-core companion; further infinite-target classification work remains welcome.

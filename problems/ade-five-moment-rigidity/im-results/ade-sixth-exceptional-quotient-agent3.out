@@ -1,4 +1,0 @@
-small=271917 full=298847039 exceptional_tuples=32891 exact_shift_keys=32891
-visited=5678333 covered=293168706 prunes=94151760 quotient_matches=15317098 disjoint=1288126 E_matches=488 rank_pass=129 pure_D_skipped=1 D_calls=128 D_nodes=31460 D_leaves=0 hits=0
-elapsed=1.71893 sec
-wall=1.92 rss=44800

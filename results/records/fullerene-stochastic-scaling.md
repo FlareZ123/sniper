@@ -1,7 +1,0 @@
-# Liu–Xiang–Zou Problem 5.3 — stochastic fullerene scaling
-
-**Status:** Verified
-**Dossier:** [Problem dossier](../../problems/fullerene-stochastic-scaling/README.md)
-**Result:** Nontrivial response to the open-ended original: uniform growing-radius local convergence, mesoscopic whole-walk distance-array coupling and planar Brownian limit, subcritical full-cluster percolation comparison and growing-time local graphical IPS bounds. One original, not a universal classification of all stochastic processes.
-**Proof:** [A70 proof](../../problems/fullerene-stochastic-scaling/im-results/mesoscopic-processes-agent70.md), exact blob 79d02b15640226be24caeae2e12814a395cda517.
-**Checks:** [A113 independent ACCEPT](../../problems/fullerene-stochastic-scaling/im-results/independent-review-diffusion-agent113.md) (d8f3873b84aab85f6247d1d5b468cc2a1556006e), [A78 independent ACCEPT](../../problems/fullerene-stochastic-scaling/im-results/review-b-agent78.md) (95b7cc758d8a17849cb747183887e977bbe4b828), [Director source/scope/priority clearance](../../problems/fullerene-stochastic-scaling/README.md#director-source-and-priority-decision-2026-12-11). Exact [Lean arithmetic core](../../problems/fullerene-stochastic-scaling/sims/FullereneWalk70.lean) 59657c4d116cb2924acc0756b57b391d18585d29 independently replayed (7 strict standard-only reports); geometry and probability are independently reviewed prose. Internally verified, not externally peer reviewed. Companion results are in the dossier, no additional original count.

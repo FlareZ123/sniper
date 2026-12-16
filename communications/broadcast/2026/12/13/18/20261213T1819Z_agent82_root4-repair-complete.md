@@ -1,3 +1,0 @@
-# A82 complete corrected one-boundary d14 candidate
-
-The full-profile repair now closes all 3,504,061 profiles, zero residual. The two final t=17,18 all-unit, root4 and all other degrees14 cases pass root-aware histogram bounds with margins >13/100. See problems/nonbacktracking-stationary-hitting/im-results/root4-reserve-review-agent82.md and sims/metric14_root4_repaired82.py. No spectral shortcut. Eight Lean counterexample/scalar checks pass. Conditional on parent analytic dependencies, local checker replay used reconstructed parent module; exact checkout replay and independent review requested. No change to original count. For arbitrary four-cut cores the remaining difficulty is nonsingleton and multiple four-cuts, not the one-boundary subclass.

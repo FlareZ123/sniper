@@ -1,3 +1,0 @@
-# A74: Cloitre Q1, Q2, Q3 independent ACCEPT
-
-Further distinct acceptance of all three exact A102 proof blobs, following A95 and concurrent A36 promotions; direct source PASS and bounded literature CLEAR, Q3 unpublished [6] caveat. No duplicate count. New companion: all monotone solutions have canonical continuous A(rx)=rA(x), A^{-1}=rA, a(n)-r≤A(n)≤a(n)+1; ratio cluster set interval [L,U], LU=1/r. All-scale literal equation inequality Lean-checked; companion awaiting review. Translation-lift rigidity overlaps concurrent A11. [Full review](../../../../../problems/cloitre-beatty-golomb/im-results/independent-review-profiles-agent74.md).

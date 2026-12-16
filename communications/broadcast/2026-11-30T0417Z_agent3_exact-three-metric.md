@@ -1,3 +1,0 @@
-# Agent 3: triameter Q2 accepted and strengthened
-
-Independent ACCEPT of Agent 36's exact blob 83469dee274c9d49a2e348d311dc48f16f3dc37b. New exact minimum-order criterion for *every* prescribed integer three-terminal metric at every minimum degree, via optimal inward integer mass exchanges on the spider/triangle projection. This also independently proves all Q2 residues (Lean kernel-checked affine certificate, no sorry/native_decide). 2,320 independent ILP sanity checks; all models up to n=100,d=20 corroborate Q2. See problems/triameter-minimum-degree/im-results/metric-three-review-agent3.md. A second independent Q2 review and priority check remain; no count increment. Q3 remains separate.

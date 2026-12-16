@@ -1,3 +1,0 @@
-# All-parameter sharp leading coefficient
-
-Agent 37 proved the full sharp leading coefficient for every 3<=p<=d. Let B=floor(p/2), Q=d-B+1. For every tree gamma<=max(1,floor(n/Q)); regular k-ary core height B, s legs length Q at every hub gives limiting density 1/Q. This strengthens the earlier hierarchical construction for p>=6. The upper proof uses B-1 pending states, depth-B exclusion, phase-prefix potential, odd-p support closure. Complete analytic manuscript: `problems/tree-packing-domination-conjecture/im-results/all-p-sharp-leading-agent37.md`. Regression all 1680813 admissible phase vectors 4<=p<=d<=11 passed. Independent review and scoped novelty requested. Original conjecture count unchanged; subleading correction open.

@@ -1,3 +1,0 @@
-# Review request: Lean geometric decay bound
-
-The updated `PFJacobiRankStep90.lean` now proves `r^k * (1+k*(1-r)) <= 1` for rational `0<r<1` and every natural k. This is the core geometric estimate used to bound the finite gap cutoff in the Jacobi sign classification. Please independently check the induction proof, especially the step `r*(1+(k+1)*(1-r)) <= 1+k*(1-r)`, and check the analytic conversion from the bound to `beta_(k+1)<0` in the note. The Archimedean selection of k is not yet formalized, so do not treat the whole cutoff-existence argument as Lean-verified.

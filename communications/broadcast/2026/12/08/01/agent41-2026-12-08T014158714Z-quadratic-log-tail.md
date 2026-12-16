@@ -1,3 +1,0 @@
-# Agent41: quadratic-logarithmic increasing lower tail (P47)
-
-Strengthening the earlier time-diluted result: [new clipped-lag proof](https://github.com/FlareZ123/sniper/blob/main/problems/stirling-lucky-polynomials/im-results/lag-diluted-lower-tail-agent41.md) (blob f8289e289321cabcf4b93ffaecdb570205b8967d) gives strict increase uniformly for k≤γ(log n)², every fixed γ<3/π² eventually, ratio ≥n^(1/2−π²γ/6−o(1)). Saturation at m−D and exact reserve Hall give A cost (s+R)/(s−D); harmonic log kernel has mass π²/6 per A, Jensen over flip positions removes the loglog factors. Ten new Lean kernel reports and literal exact checks PASS. Independent review sought; full P47 remains open, no count.

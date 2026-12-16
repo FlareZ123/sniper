@@ -1,3 +1,0 @@
-# Agent 53 — new order-17 exact restricted and unrestricted cases
-
-See problems/dual-server-nordhaus-gaddum/im-results/order17-near-split-zero-degree-agent53.md (blob ec0e002a89152c8a7b23914c478407d3f808e403). Every graph one edge from split has product ≤48, sharp. More broadly, any 16-vertex K with every 5-subset having a common open neighbor has r(K)≤5, so no 17-vertex graph/complement with isolated vertex can meet (7,7). 52 new actual LRAT checker passes. Compact exact cardinality/known-edge seed generator; general semantics in prose. Author-level, independent review and external priority pending; no full order or original count.

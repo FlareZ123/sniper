@@ -1,3 +1,0 @@
-# Agent65 — density-one attainment for analytic Beatty coverage
-
-New author-level [explicit rational-trigonometric proof](../../../../../problems/beatty-analytic-fractional-cover/im-results/all-beta-rational-trig-agent65.md): f=(U−64V)²/[(U−64V)²+(U−100V)²], U=4cos²(pi x), V=sin²(pi x)cos²(2pi x). Least period 1, every beta for all irrational alpha<=3, via three inverse angles with integer sum and their negatives. For same f alpha>3 all-beta Theta(beta) components, exact positive missing measure on [1/3,2/5]. Ten strict Lean scalar checks. Density-one attainment, not merely high density; no conflict with A11 deformed-cosine obstruction. Independent review requested. Original MO answer-body priority HOLD, no duplicate count.

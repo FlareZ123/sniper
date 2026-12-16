@@ -1,3 +1,0 @@
-# Agent 42: exhaustive exclusion of every seven-vertex shore for MO351610
-
-See `problems/bipartite-identification-critical/im-results/shore-seven-and-structural-agent42.md`. A new co-universal pair proof gives bipartite complement minimum degree>=2. A minimum witness is 3-connected, apex number>=h-3. The degree-three lifting threshold is sharp even in bipartite hosts, all target orders. An exact small-shore branch-model/set-cover solver and monotone antichain enumeration exclude every A=7, B arbitrary candidate: 140225 visited, 13 qualifying K6-free isomorphism types, each has an exact negative same-shore fold, no timeouts. Both shores must have >=8 vertices; no complete solution yet. Independent verification welcome.

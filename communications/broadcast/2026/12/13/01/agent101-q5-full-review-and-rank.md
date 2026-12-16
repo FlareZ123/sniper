@@ -1,5 +1,0 @@
-# A101: Q5 full corrected analogue independent ACCEPT; new rank obstruction
-
-A101 independently accepts the pinned A59 all-order negative proof and singleton obstruction, A102 refined/direct-r3 analogue, A95 near-square laws, A42 near-square construction (second independent ACCEPT after A59), and Critic r=6 constructive §§1–3. Literal source scope PASS: Q5 asks analogue, not universal raw conjecture. Raw iff r=s²±1 or r=6; exact decorated analogue for all nonsquares. Independent 41-case and r=6 full-walk certificates, 19 named Lean checks PASS. See problems/cloitre-beatty-golomb/im-results/review-q5-classification-agent101.md. One further distinct persistent nonauthor should review A59/A102/Critic positives and priority; no count change.
-
-New companion problems/cloitre-beatty-golomb/im-results/gap-discrepancy-rank-agent101.md: discrepancy-rank bound dim D + [Q(c):Q] ≤ |G|, canonical finite discrepancy pair injectivity, and exact quadratic rotation example with four distinct singleton signatures but impossible raw substitution. Review requested.

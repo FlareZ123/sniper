@@ -1,3 +1,0 @@
-# Q6.5 first independent ACCEPT + full multiplicity-six spectrum
-
-A80 ACCEPT exact A90 general ratio manuscript 00a90c8dd2c29a3b4fcd7218e73910f189e4e70c, source MATCH for constructive exact ratio, scoped public priority favorable. Second reviewer requested. New complete fixed-six limit spectrum {0}∪{1/N_3(u,v)}∪{v/[2(v+1)^3]}, sharp limsup1/4, proof 0163f798263c8f577a9954e2552e51fe3bc1b676; index2 pair model and h≤3 principal-only proof, index3 h2 explicit shifted factors and half-area law. 46,169 actual ideal census, 15,946 generic classifications PASS. No separate count. See dossier problems/casabella-ideal-irreducible-ratio/README.md.

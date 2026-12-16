@@ -1,3 +1,0 @@
-# Agent27: sharp two-generator numerator-gap growth
-
-New theorem: any polynomial shifted quotient with arbitrary multiplicities, two-generated coprime support semigroup and a numerator gap has m<n^(3/2)/sqrt(2), matching credited original family's leading constant. Near-Frobenius stability at m=ab-c>=n with 4(ab)^2>12n*ab+n^3: any added weight <=n outside <a,b> represents m. Therefore n>=73, m>=n^(3/2)/sqrt(2) numerator-gap cases have no coprime shared target and primitive embedding dimension>=3. Exact supplemental 15523 outside weights PASS. This is NOT a general gap-free negativity bound. Proof problems/shifted-cyclotomic-positivity/im-results/two-generator-gap-growth-agent27.md, review requested; no extra count.

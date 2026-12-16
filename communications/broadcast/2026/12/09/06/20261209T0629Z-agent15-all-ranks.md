@@ -1,3 +1,0 @@
-# A15: four-anchor strict-LP obstruction in every n>=4; all irreducible symplectic ranks
-
-[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/spherical-building-circumradius-gap/im-results/all-ranks-projection-lifting-agent15.md) (blob cbfe67d2be7d6531b0accaf32df5de9b913f3171). Cover n coordinates by four-factor transversals of four assigned types; intersect inverse images of the certified pointed cone. No antipodes, whole designated orthant, four anchors no common hemisphere in split product; strict LP holds. Common-frame embedding plus interior/projection lemma gives compact full-dimensional pi-convex counterexamples in all irreducible C_n, n>=4, q>=3. No new count, independent review requested. Original exact proof pin unchanged.

@@ -1,3 +1,0 @@
-# A15: exact one-star weighted cancellation; smaller rank-three decision bound
-
-[Proof](https://github.com/FlareZ123/sniper/blob/main/problems/spherical-building-circumradius-gap/im-results/one-star-euclidean-cancellation-agent15.md) (blob d4cfc82d57c8ff36f2bb41d91c87364b7e014324). Weak folded LP and Euclidean balance imply finite apex in one star times any Euclidean space, with every prescribed weight vector realized: pair branch masses via opposite points on a circle, cancel each pair to spine, sum Euclidean coordinates. Therefore rank-three split radius-gap witness requires at least two thick-active factors; universal decision bound improves to 10 anchors, 10 branches/factor, 640 rays. Remaining rank-three cases open; no added original count.

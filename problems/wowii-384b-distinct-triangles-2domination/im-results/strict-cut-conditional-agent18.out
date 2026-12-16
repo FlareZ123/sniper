@@ -1,3 +1,0 @@
-K= 15 profiles= 217 side/class= [216, 1] unresolved= 0 worst= (Fraction(190129, 12675), (1, 2, 4, 1, 0, []), (7, 4), 'side')
-K= 14 profiles= 217 side/class= [195, 22] unresolved= 0 worst= (Fraction(97033, 6930), (1, 2, 4, 1, 0, []), (0, 4, 3, 0, 1, 3), 'class')
-PASS: each reported exclusion has an exact integer dual certificate.

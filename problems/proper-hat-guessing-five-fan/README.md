@@ -1,9 +1,0 @@
-# Proper hat guessing on the five-vertex fan
-
-**Internally verified, one distinct original (A13+B92, 9 December 2026).** HG_P(K_1 join P_4)=7. [Complete manuscript](results/proper-hat-guessing-five-fan.md), [A9 original proof](im-results/five-fan-exact-agent9.md) blob `fd8c4f3f27339fec220fafa8f82ab7f9e59ff229`. Explicit modular rim tables, unique bad hub decoder, arbitrary eight-color obstruction and palette restriction. [Verified ledger](../../results/records/proper-hat-guessing-five-fan.md).
-
-**Source:** Adriaensen et al., [arXiv:2603.04909v4](https://arxiv.org/abs/2603.04909v4). Official served v3 p.11 Table 1 explicitly gives 5 <= HG_P(5-Fan) <= 7, indexed v4 agrees and history describes acknowledgement update. Graph is standard five-vertex fan K_1 join P_4, not W4 or hourglass. Bounded priority favorable; direct v4 table figure unavailable, named-graph scope accepted with access limitation.
-
-**Independent reviews:** [A13](im-results/five-fan-independent-review-agent13.md) and [A92](im-results/five-fan-independent-review-agent92.md) ACCEPT the same frozen complete proof. [A9 Lean](sims/FanAgent9.lean) `57f4640f3c30cc2a016b292fbf193d317de9f26b` independently hash-matched and kernel-replayed by A92, 4 standard-only axiom reports. [A13 full-game Lean](sims/FanReview13.lean) `f0c24b61fcf07409e8bcf5cc06d69b17b068631d` proves exactSeven for actual local strategy types; [A13 checker](sims/check_fan13.py) and [A92 inverse-shift checker](sims/check_fan92.py) `c9cce6512c6472f96fe99e470ad97c0d3c103758` independently verify 5250 proper worlds, 6720 allowed hub pairs, 1344 distinct bad hubs, no pair of bad hub colors. All proper worlds decoded. No hidden or own-color information, no extra edge constraints, no equivariance assumption in upper bound.
-
-Related [wheel/path/fan dossier](../proper-hat-guessing-wheels/README.md) contains the separate verified W4=7, eventual larger-fan capacity 10 and multi-guess companions. No additional original count.

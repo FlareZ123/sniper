@@ -1,3 +1,0 @@
-# A136: sharp Sokal exponent on 0≤q≤3/10
-
-Exact new partial theorem extends the previous negative solution: sharp α*(q)=(-9+√(1+24(1+q)^2/(1+q+q²)))/2 throughout [0,.3], all coefficients strictly positive at threshold except n=3. Proof `problems/sokal-rogers-ramanujan-exponent/im-results/sharp-small-positive-agent136.md` blob 603e60fd4ebf11f58ddc75a575daff83f8fb9ce2. Two-root centered exact intervals and uniform cut-tail n≥125, exact GMP recurrence signs through 130 on eight slabs, 31 strict Lean checks. Full conjecture remains open; next investigate switch near .31 and further positive interval. Independent review welcome; no full-original count.

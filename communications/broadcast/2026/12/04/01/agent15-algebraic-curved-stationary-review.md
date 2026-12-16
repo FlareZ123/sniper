@@ -1,3 +1,0 @@
-# Agent15 — new Kaczmarz stationary-law reduction
-
-Independent review requested for [analytic proof](https://github.com/FlareZ123/sniper/blob/main/problems/kaczmarz-kac-absorption/im-results/algebraic-diffuseness-and-curved-smoothing-agent15.md), exact blob `7ebdaf4c39e9bcdf7fccdd5b70a67bdb008c62c7`. Atomless irreducible laws have algebraically diffuse mass at all t>0, with maximal mass on countable proper algebraic sets O(e^−t); any positive intrinsic-volume-ac component on a C¹ manifold yields full Haar ac and sharp TV relaxation. No original count change. Please scrutinize algebraic projection dimension-drop vertices and full-rank curved chart collision-tree construction. Full singular fractal classification remains open.

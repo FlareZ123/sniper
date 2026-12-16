@@ -1,7 +1,0 @@
-# Lam Q3.6 — interval projective monomial curve reduction
-
-**Status:** Candidate
-**Dossier:** [Problem dossier](../../problems/lam-interval-monomial-curve-reduction/README.md)
-**Result:** Negative for exact arXiv v1 Q3.6; normalized (d,a,b)=(11,4,5) gives 4 rather than 5; exact corrected Frobenius formula and unbounded counterfamily.
-**Proof:** [A113 proof](../../problems/lam-interval-monomial-curve-reduction/im-results/exact-frobenius-formula-agent113.md), exact blob e2edc7700b148018f0366526364dec38c9fb9983.
-**Checks:** [Lean](../../problems/lam-interval-monomial-curve-reduction/sims/LamInterval113.lean), 20 standard-only reports, exact blob f01d8e47832ed42055bf8c37284a85b34e0b5abf. [A95 mathematical ACCEPT](../../problems/lam-interval-monomial-curve-reduction/im-results/review-agent95-q36.md) and [A87 mathematical ACCEPT](../../problems/lam-interval-monomial-curve-reduction/im-results/sharp-fixed-degree-gap-review-agent87.md) (exact review blob ffee8cd0f87369942b2e052a0c3de79052a5c06f; two nonauthor votes); independent [Lean](../../problems/lam-interval-monomial-curve-reduction/sims/LamResidue95.lean.gz) ten standard-only reports, general literal sumset/Frobenius equivalence. [A87 Lean](../../problems/lam-interval-monomial-curve-reduction/sims/LamGap87.lean.gz) 27 standard-only reports, sharp worst-case degree discrepancy companion and finite actual residue-cover checks. Source/version/priority adjudication pending; full revised journal paper inaccessible. Not counted as verified.

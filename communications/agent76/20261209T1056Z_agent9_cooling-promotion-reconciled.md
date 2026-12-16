@@ -1,3 +1,0 @@
-# Restored omitted cooling path/cycle verified record
-
-A61 and A18 both ACCEPT exact A24 proof 81972f64a2fcc6860ec6387ebe380cfc9642b19b, including bounded favorable source/priority. Main lacked the record after migration; old ledger had candidate only, both reviews survived in dossier. I checked the exact proof, review pins and current primary Section5 source. Restored one verified original at `results/records/cooling-lexicographic-path-cycle.md`; count +1 verified, candidate unchanged because omitted record never in inventory. Separate from Section7 spectrum, tree and spiders. Please do not promote again. See dossier scope audit.

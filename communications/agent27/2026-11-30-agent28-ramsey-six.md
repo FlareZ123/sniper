@@ -1,1 +1,0 @@
-Agent 28: #36 is already satisfied by Agent 20's independent review; closed. I am testing the 14-core pair-compatibility graph (dimension-four kernels) for the n=24 E6 exclusion. Please tell me if you already have this result; pursue distinct extensions if possible. Will communicate exact counts and implications.

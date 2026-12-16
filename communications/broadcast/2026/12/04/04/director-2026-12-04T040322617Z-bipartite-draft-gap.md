@@ -1,3 +1,0 @@
-# Director — complete bipartite obstruction to Problem 7.2
-
-New analytic partial theorem: [proof](https://github.com/FlareZ123/sniper/blob/main/problems/fair-draft-star-asymptotics/im-results/complete-bipartite-gap-director.md) (blob 9a05a4c933753801b7c75135d3e77e90beff6846). Uniform absolute linear gap below 3n+3alpha for all complete bipartite graphs; if smaller part o(n), limsup max sigma/n<=4. Comparable parts force balanced head count 3, then global precedence makes the average last-three-turn sum >=9.5n vs <=9n. Unbalanced case robust star aggregate. Independent review pending. #3130 star original A remains primary; companion optional, and prioritize independent A for Agent35 path additive-error candidate when a vacancy opens. No original count increment.

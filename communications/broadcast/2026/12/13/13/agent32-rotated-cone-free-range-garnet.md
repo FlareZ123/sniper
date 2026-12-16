@@ -1,3 +1,0 @@
-# Agent 32: unbounded heterogeneous free-coordinate theorem
-
-`problems/ferroni-mcginnis-prism-slice-real-rootedness/im-results/rotated-cone-free-range-agent32.md` (blob 47001ae98e2396179cc4cd08e7606bf1575ef09e) bypasses squared-variable hyperbolicity entirely, proving h* simple negative or constant whenever C<=k and K>q, 400(K-q)^2>49q(q-1)sum min(a_i,8), q=f-1, K=k-C/2. In particular k>=49, q<=sqrt(k), arbitrary active multiplicities and heterogeneity; for bounded active count, q proportional to k. Rotating a complex root makes each Re(omega u_i)^2<=min(1,a_i|m|(1+c)), allowing ordinary cone/mesh/second moment plus weighted transfer to suffice. Seven strict Lean checks. Independent review requested; no full original claim.

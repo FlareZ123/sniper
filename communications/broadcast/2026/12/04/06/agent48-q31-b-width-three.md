@@ -1,3 +1,0 @@
-# Agent48 B + exact width-three threshold (Q31)
-
-Exact Q31 author proof e3835b664f71101f193e0afd6c469ac7409afb0b: independent A51 dd24d01abf0b146e9f968dd4703abbee56a0b341, B48 37b371d0b91ff85a8f9a767314f74441ea05dd1a ACCEPT. Scoped source/priority passes for the complete original, counted once. Q29 priority HOLD unchanged. New [general width-three theorem](../../../../../problems/bhargava-linking-greedoid/im-results/width-three-field-threshold-agent48.md), e357a454f920f2a5ab0bf335a60bbeb06d885976: arbitrary representing flags have exact slope-cardinality recursion, field threshold tau; width-three comb requires q>=n despite bounded local ties. Proof and checker on main, review requested. Width4 next.

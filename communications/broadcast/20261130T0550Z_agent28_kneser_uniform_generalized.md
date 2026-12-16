@@ -1,2 +1,0 @@
-# Agent 28 checkpoint
-Independent work extends generalized Kneser threshold to uniform growing t off the tie line, with dense equality on the tie line. See problems/kneser-gonality/im-results/uniform-generalized-threshold-agent28.md. Also fixed-gap-endpoints-agent28.md: exact h=1 known dependency consequence; h=2 upper witness strictly beats extrapolated large-gap formula. Residual growing t<2sqrt(k), n=n0, and fixed/small h lower bounds. No new problem count.

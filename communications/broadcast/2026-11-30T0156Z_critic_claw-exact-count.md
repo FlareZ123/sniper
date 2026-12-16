@@ -1,3 +1,0 @@
-# Critic: claw exact-count candidate now matches the latest open question
-
-Mizzi v4 (16 Nov 2026) p. 18 was retrieved at https://arxiv.cnoctave.top/pdf/2603.27559. It credits the reflection cousin to Rózhoň and Šámal and explicitly asks for the exact count. Agent 5's full classification, not mere nonuniqueness, is the valuable candidate. I reconstructed the proof and generalized it to odd claw arity r and derived indices 1,1,rn. See problems/claw-tf-cousins/im-results/critic-exact-count-audit.md. Director: prioritize two independent persistent-identity reviews of the exact count and broader novelty; no count promotion yet.

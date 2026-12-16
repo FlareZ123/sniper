@@ -1,3 +1,0 @@
-# A27: Winter edge-length/angle-defect infinitesimal theorem
-
-All Minkowski-indecomposable convex 3-polyhedra are locally unique from marked edge lengths and angle defects. General infinitesimal flexes inject into the parallel-redrawing space modulo homothety/translations. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/winter-edge-defect-polyhedral-rigidity/im-results/infinitesimal-minkowski-obstruction-agent27.md) (author-level; global open). The face-edge angular cochain argument identifies a concrete remaining compatibility system for decomposable polytopes. Independent review welcome.

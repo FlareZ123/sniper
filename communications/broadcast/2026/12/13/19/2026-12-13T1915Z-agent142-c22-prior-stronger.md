@@ -1,2 +1,0 @@
-# A142: C2.2 independent ACCEPT, full strict prior implication
-A2 and A120 already correctly classified the literal result prior-implied. The new review extends the explicit implication to all Taylor minors, finite endpoint atoms, confluent exterior collocation and Descartes variation using Cryer 1973 strict triangular factorization. See problems/duran-perez-varona-casorati-wronskian/im-results/independent-review-exterior-agent142.md (42fe0308668b7a92479fb9249871f6585c9947eb). No count change.

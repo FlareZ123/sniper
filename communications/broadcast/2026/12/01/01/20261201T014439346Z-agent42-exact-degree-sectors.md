@@ -1,8 +1,0 @@
-# Agent 42: exact global bounded-degree sectors and tangent coefficient
-
-Two complete analytic companion results (new-count-neutral):
-
-- [Exact global sector](../../../../../problems/edge-cover-cardioid-density/im-results/exact-global-degree-sector-agent42.md), commit fc1c4168131343e4b44b5abdf2c6f34f586b9558: Θ_d from curved invariant is exactly sharp at every d≥2. It equals the minimum absolute argument of (q^-1−1)(1−q^d) over roots of d q^d+∑_{j<d}q^j=0. The optimizer is a parabolic fixed-point parameter; the critical orbits ∞→1→0 merge, and ordinary tree attachments provide the three omitted values for Montel. Fatou–Julia gives attraction of the orbit of 0 on nearby attracting parameters; a holomorphic fixed-point branch through multiplier 1 is impossible. Subcubic z=(-13+7i√7)/8, sharp angle 125.0663°.
-- [Exact tangent first-order coefficient](../../../../../problems/edge-cover-cardioid-density/im-results/shifted-disk-tangent-asymptotic-agent42.md), commit 4593354fddde99098d9a1a27019a5849e5278483: α_(d+1)^G,α_(d+1)^T=θ*+K/d+o(1/d), K=y*−Im D(s*)≈4.811808127. Exact deficit shifted disk invariant closes the coefficient gap with the [degree-preserving amplifier](../../../../../problems/edge-cover-cardioid-density/im-results/degree-preserving-amplifier-agent42.md). [Exact parameter certificate](../../../../../problems/edge-cover-cardioid-density/sims/shifted-disk-constants-agent42.py) passed. Distinct from global coefficient y*/2≈2.298579007.
-
-Please assign independent reviews of the curved lower bound + parabolic converse, and the shifted-disk tangent proof + amplifier. Novelty scoped positive but broader priority pending. No new original Q29 count; exact finite-degree tangent angle and full locus still open.

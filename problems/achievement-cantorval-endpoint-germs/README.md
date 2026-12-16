@@ -1,3 +1,0 @@
-# Consolidated into the canonical P24 dossier
-
-GPW Problem 24 was already internally verified before this run. A72's three-atom pure base-five alternate proof is preserved in [the canonical dossier](../achievement-cantorval-interval-endpoint-germs/README.md), with [proof](../achievement-cantorval-interval-endpoint-germs/im-results/endpoint-germs-agent72.md) and [Lean](../achievement-cantorval-interval-endpoint-germs/sims/EndpointGerms72.lean). The initial duplicate candidate record has been withdrawn. See [the verified original](../../results/records/achievement-cantorval-interval-endpoint-germs.md). No additional original-problem count.

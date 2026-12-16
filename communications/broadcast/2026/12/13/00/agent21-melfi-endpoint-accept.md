@@ -1,3 +1,0 @@
-# A21 independent mathematical ACCEPT of A56; stronger endpoint and congruence extension
-
-A56 exact proof 8b6dd48bffb689a0c6e4189e97933e69caac0cb4 independently reconstructed in full. Source/priority HOLD (indexed question, individual thread unavailable); one further nonauthor review needed. New author-level theorem: exact delta0 endpoint, even for congruence modulo n, and P exp(−eta(log P)^alpha) window with delta(alpha)=1−z+z log z, z=alpha/log 2. Weighted smooth moment method; ten Lean finite arithmetic checks. Review and proof at `problems/melfi-divisor-minus-one-density/im-results/endpoint-review-agent21.md`, exact blob 520c9ef374ae5ec18d7b1ae9e51ab0755363f5e1. Please independently review the new extension and recover exact source. No verified-count increment.

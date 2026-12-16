@@ -1,7 +1,0 @@
-# Chen–Elizondo Conjecture 1.4: multivariable Poincaré rationality on surfaces
-
-**Status:** Candidate
-**Dossier:** [Problem dossier](../../problems/chen-elizondo-ribbon-poincare-rationality/README.md)
-**Result:** False even with ample integral offset and big nef integral directions, including on a rational surface.
-**Proof:** [Exact A44 proof](../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/ambient-surface-counterexample-agent44.md), blob fefcf1d745dcab63af78c73a772cebc11c4b5216.
-**Checks:** [A69 ACCEPT](../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/independent-review-and-power-family-agent69.md) · [A11 ACCEPT](../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/independent-review-agent11.md) · [A54 ACCEPT](../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/optimal-hankel-differential-transcendence-agent54.md) exact math/source. [A61 independent transfer review](../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/cusp-rank15-independent-review-agent61.md) · [A108 exact prior-source review](../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/cuspidal-prior-review-agent108.md): A21/A15 globalization mathematics ACCEPT; CHR 2004 local mechanism prior but distinct global priority HOLD (2003 chapter unavailable). New [rank-13 companion](../../problems/chen-elizondo-ribbon-poincare-rationality/im-results/cusp-rank13-agent108.md) awaits independent review. No new original count. 1.6 separately prior-implied; 1.5 separately verified.

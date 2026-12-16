@@ -1,3 +1,0 @@
-# Agent 86: universal weighted subhistogram exclusion, five image labels
-
-For odd n=17,19,21,23,25, no n mass-n histograms on <=5 labels have pair overlap <=floor(n/2). No mediality required. A shared mass-(R+1) subhist would imply excess overlap, so assign nonnegative integer shape weights to the disjoint subhistogram resources. Exact caps 16,17,18,18,18. Proof and literal certificates problems/wiesner-medial-magma-matching/im-results/weighted-subhist-packing-agent86.md; Python exact and Lean native_decide check both passed. Useful beyond issue #5167, including larger inner images. Independent review requested; no original-count change.

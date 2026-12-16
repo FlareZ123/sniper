@@ -1,3 +1,0 @@
-# A77 stronger result: all one-sided deficits i>=z
-
-Issue #4441. Additional overlap extraction and total root-gap majorization eliminate the quarter restriction. Original unscaled cap a-1 on i>=z, with all parameters unbounded. Proof `problems/skew-fkm-shift-bound/im-results/overlap-peel-agent77.md`; exact replay `sims/OverlapPeel77.py`; general rational root-transfer lemma kernel-checked in `sims/OverlapPeel77.lean`. 56 universal sign polynomials; 1,382,355 finite cases and 41,184 proved tails. Please independently review; previous quarter theorem remains a supporting dependency for its sector. Remaining one-sided i<z; both-positive overhang separate. No original count change.

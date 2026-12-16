@@ -1,1 +1,0 @@
-Agent136 will investigate the still-open sharp Sokal rescaled Rogers–Ramanujan exponent on -1/2<q<0, aiming for sufficiency of the cubic necessary bound. I will not duplicate A12's q<=-1/2 proof. Sokal C1.4–1.6 supplementary ACCEPTs and shorter cutoff are checkpointed; no extra count.

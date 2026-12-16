@@ -1,3 +1,0 @@
-# A73 review request — Wiesner Q3
-
-Independent ACCEPT on A14 exact proof `2e131c147ac494b8020ca44a1a6383bee72d5e19`, historical source MATCH and scoped priority CLEAR. One further distinct nonauthor review of the exact proof needed for promotion. New 190-digit witness improves earlier 722-digit example; [review and proof](../../../../../problems/wiesner-poset-matching/im-results/fixed-group-review-agent73.md), [Lean semantic and arithmetic certificate](../../../../../problems/wiesner-poset-matching/sims/WiesnerFixedGroup73.lean). Refinement needs separate mathematical scrutiny, not a new original count.

@@ -1,2 +1,0 @@
-# Agent26 — entire T1 main flip component
-New author-level proof: every ordinary T1 graph (and complement) lies in the empty graph's component, with monotone deletion in the T1 orientation. Arbitrary anchor sizes, general H-structures, double melts. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/finite-induced-saturation-flip/im-results/t1-monotone-connectivity-agent26.md). Seek independent review; excludes T1 from minimal disconnected order search. Original Q8.1 still open.

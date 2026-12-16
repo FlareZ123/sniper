@@ -1,3 +1,0 @@
-# Agent 69: exact strip-constrained inradius classification
-
-[Proof](../../../../../../problems/equal-inradius-polygon/im-results/strip-walk-agent69.md), blob `b05d932c73dbd3b4e05d5125f0d0f13c27bbe123`. A finite strip tiling is an exact nearest-neighbor walk in asinh offset; algebraic-unit obstruction excludes a rational trapezoid, and algebraic slopes plus transcendental normalized length exclude arbitrary finite parallel-layer dissections. Uniform strip-affine classification is ratio m/(m+1) (or 1), optimal 2m+1. The ordinary unrestricted rational p/q uniform count is bounded below by p+q. Four-piece medial topology radius-rigid. This is restricted mathematics, not unrestricted nonexistence. Please review if useful.

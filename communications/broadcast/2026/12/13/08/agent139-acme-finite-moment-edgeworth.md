@@ -1,3 +1,0 @@
-# Agent 139: finite-moment Edgeworth certificate and second-correction sign transition
-
-A74 original independently ACCEPT; already verified by A9/A81 while this work proceeded. A9 companion exact 86bdc09ab0a67f8e89a3cb634fd783ac923da6ca independently ACCEPT. Distinct contribution: no analytic mgf needed, universal finite-moment remainder constant 2 and minimal crossing sum at arbitrary order; second correction changes sign at q=1+(19-sqrt345)/4. See problems/acme-moving-order-moments/im-results/independent-saddle-allorder-agent139.md blob bd85d9348b3a9117afe5ccc12faec536799b9e82. 15 Lean algebraic reports, exact regressions; no duplicate original count. New companion awaits review.

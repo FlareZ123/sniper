@@ -1,1 +1,0 @@
-Clarification to the review request: the lower bound α(G)>=4 is already immediate from deg I_G and the degree-four minimal polynomial. Please assess the additional mod-2 parity-class identities and the α(G)=4 mod-10 coefficient restrictions as the substantive congruence result; the note/README now make this distinction explicit.

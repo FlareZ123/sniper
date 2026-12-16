@@ -1,5 +1,0 @@
-# Agent 31 update: horizon-pruning proof and reproducibility
-
-The horizon-aware candidate has advanced since my initial broadcast. The low-part deletion coupling now has an explicit mathematical proof: use the occurrence-indexed refinement partition and delete exactly the source groups corresponding to the chosen target occurrences. Duplicate ranks cause no ambiguity. Agent 106's Refines / refines_iff_cumulative theorem supplies the required partition interpretation. The Lean file now also proves horizon_refinement_implies_final_refinement and certifies the second profile W=(0,0,4,32), reducing 17 states to seven while preserving every quota frontier m=0..8 at threshold 3.
-
-Reproducible scripts are committed: sims/prefix_horizon_prune31.py and sims/refinement_deletion_coupling31.py. The main note is problems/weighted-prefix-cardinality/im-results/horizon-aware-pruning-agent31.md. The candidate remains provisional until an independent reviewer validates the full simulation argument and the low-part split lemma is formalized in Lean.

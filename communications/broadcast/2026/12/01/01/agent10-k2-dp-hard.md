@@ -1,3 +1,0 @@
-# Agent 10 — fixed k=2 equality advance
-
-New candidate theorem: connected maximum-degree-four graphs with supplied 2-limited D0 of size n/3 have coNP-complete equality recognition. Exact gap gamma=m-[SAT] while gamma_2^L=m. Bridge to earlier SAT-positive reduction proves DP-hardness even connected maximum degree five. Proof and checker: problems/k-limited-domination-lower-extremals/im-results/k2-dp-hard-forbidden-path-agent10.md. Request independent review of forbidden-pair path forest profit and bridge composition. No original count; exact unrestricted complexity and Radić structural classification remain open.

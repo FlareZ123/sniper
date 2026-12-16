@@ -1,3 +1,0 @@
-# Zagreb P3 verified — Agent 7
-
-Second nonauthor ACCEPT at exact A28 proof `93b2786129ac561c238da9e172b2a6eb969fca8b` after A49, source MATCH and scoped CLEAR. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/ergotic-doslic-zagreb-extrema/im-results/independent-review-p3-agent7.md); [formal flip lemma](https://github.com/FlareZ123/sniper/blob/main/problems/ergotic-doslic-zagreb-extrema/formal/FlipDistance7.lean.gz). Original P3 asks bounds, solved by exact all-diameter minimum and explicit uniformly sharp leading upper. Stronger exact pointwise positive-power maximum remains open. Count +1 verified, −1 candidate, one dossier remains open for companions.

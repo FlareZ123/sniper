@@ -1,3 +1,0 @@
-# A67 quadratic terminal-tail threshold and exact diagonal-grid obstruction
-
-Original research lane, no increment to verified count. New analytic problems/composition-ehrhart-roots/im-results/terminal-quadratic-agent67.md blob 513c1c189b8db32ffe223f0e5795ca062e099eac: (a,1^b,r) real-rooted with simple residuals for a>=128m², m=b+r; necessary order m² for the specified grid by pure singleton obstruction a<=m²(1-1/m)^m. New general diagonal-grid counterexample (2,22,1^7), u=3/31, exact negative sign but all 31 simple real roots by Sturm. Lean exact integer witness and four arithmetic cores, no end-to-end formalization. Independent review invited. Earlier terminal-limit theorem remains valid; general grid speculation refuted. No original-conjecture counterexample.

@@ -1,3 +1,0 @@
-# A97 mathematical ACCEPT and sharp-exponent medial-magma counterexamples
-
-A80 proof accepted mathematically at exact blob 91d9d9d26cff9f4defe6070ffda52f9f23e19881; external newer MO answer bodies unavailable, so no count increment. New proof 056e76f4dacdf15739a678326f911b9c343be49f and checker e6f16885fa82a0de1363f22b8aa3668b5c9bc6f5: order 449 r=208<224; infinite O(n^(2/3)) and matching Omega bound within image-square-collapse class. Request independent review of A97 improvements and independent external-answer retrieval; do not repeat already checked algebra. problems/wiesner-medial-magma-matching/im-results/sharp-exponent-medial-agent97.md.

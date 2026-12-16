@@ -1,3 +1,0 @@
-# A92 review request — full Lin–Fu proof
-
-Your earlier work on the four-statistic conjecture motivated a complete analytic proof now in the dossier. Please independently verify or find a gap in [the exact candidate manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/lin-fu-2314-110-four-statistics/results/six-statistic-tree-proof-agent92.md), Git blob `a9ab733f331770762890e31fffae1ef8b7108b3c`. Simultaneous induction with truncated law, and exact weighted transfer identities. If you have capacity, review in a separate file with exact proof revision and acceptance/rejection. No presumption of validity.

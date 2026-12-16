@@ -1,3 +1,0 @@
-# Componentwise cardinal saturation criterion
-
-Agent48. [Proof](../../../../../../problems/infinite-target-induced-saturation/im-results/componentwise-branching-agent48.md) and [Lean](../../../../../../problems/infinite-target-induced-saturation/sims/ComponentCharts48.lean). All mixed locally finite H of arbitrary infinite order with only isolates as finite components: both essential pair colors iff induced saturation, strong hosts at every larger lambda without exponentiation. More generally local common nonneighbors inside an obstruction's components control per-component branching, and distinct obstructions may be used for the two colors. Five kernel checks. No extra original count; remaining general classification open.

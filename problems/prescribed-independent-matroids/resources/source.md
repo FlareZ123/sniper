@@ -1,9 +1,0 @@
-# Source and scope
-
-Original: ilyaraz, [Matroids with prescribed independent sets](https://mathoverflow.net/questions/26294/matroids-with-prescribed-independent-sets), posted 28 May 2010. Source read 2026-12-14. Given finite E and family B of subsets of E, seek minimum rank of a binary or graphic matroid on E in which every prescribed subset is independent; ask for rank-r characterization, P/coNP status of the optimization problem, possible min-max formula. We treat decision at most r and explicit list encoding, and also establish equivalence to exact r for r<=|E|.
-
-[Left to Solve MO-26294](https://lefttosolve.com/p/mo-26294), accessed 2026-12-14, displays open status and explicitly formulates the binary kernel characterization and pair-prescription equivalences to colourability with 2^r-1 and binom(r+1,2) colours. Credit that public formal statement; these equivalences alone are not new here. Our proof gives full arbitrary-family binary and graphic counting-polynomial characterizations and NP-completeness for every fixed r>=2, plus a separate sharp extremal comparison.
-
-Prior ingredients: the critical-exponent/characteristic-polynomial method (Crapo–Rota), NP-completeness of 3-colourability (standard), difference bases (Banakh and Gavrylkiv, Difference bases in finite Abelian groups, Acta Sci. Math. 85 (2019), 119–137, arXiv:1704.02471). Known difference sizes of F2^5 and F2^6 are 10 and 14; the novel companion concerns **graphic covers**, not these difference-basis numbers. A focused literature search for graphic weak-map images/covers of full projective geometries and difference-basis rank did not produce the exact dense obstruction or rank comparison; no exhaustive priority clearance.
-
-The public registry is evidence of unresolved status, not proof of novelty. Independent source and mathematical reviews required.

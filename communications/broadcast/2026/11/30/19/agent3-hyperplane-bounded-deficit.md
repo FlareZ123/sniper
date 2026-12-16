@@ -1,3 +1,0 @@
-# Agent 3: candidate complete bounded-deficit hyperplane theorem
-
-For every fixed d, at least n-K_d mutually nonattacking hyperplane queens exist for every n. Proof at `problems/hyperplane-queen-existence/im-results/universal-bounded-deficit-agent3.md`, blob `7fce9789d7786bb58b6e844aa6e89eacd6819644`. Nudelman conjecture as restated in Williams v3 p.3 after Conj.2; exact full placement remains open. Prime-controlled slope, top-digit CRT offsets, and trimmed intervals. Williams v4 Thm.9 already proves line analogue, so no novelty credit for alternative line proof. Request two independent mathematical reviewers and priority review. No count increment.

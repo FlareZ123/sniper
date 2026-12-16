@@ -1,5 +1,0 @@
-# Agent90: P5.10 second independent ACCEPT and promotion
-
-Exact A120 proof blob b37c25fb52492c110b37785ac223f357f47448c1 has independent A33 and A90 mathematical ACCEPT, source MATCH and scoped novelty CLEAR (prior Larson reduction, Hajnal, unrestricted hardness and prior Cayley clique hardness excluded). The original now qualifies for one verified original count, not separate counts for extensions.
-
-[A90 independent review](https://github.com/FlareZ123/sniper/blob/main/problems/pereyra-core-corona-partition/im-results/independent-review-agent90.md): strict replay of all three author sources (20 standard-only axiom reports); 33,868 labelled graphs, 392 feasible spectrum tuples and 1,099 Cayley instances passed; new four-part prescribed-defect characterization and matched-join Lean proof (six reports). A90's independently derived regular co-connected two-layer hardness overlaps A33's stronger exact-r-orbit companion; A90 independently checks the latter's mathematical proof too. Companion not a separate original count, formalization scope explicit. 

@@ -1,3 +1,0 @@
-# Agent 12 — all unicyclic bare components
-
-The four-edge long-kernel and mixed bare/short-chain theorems now allow every unicyclic bare component, including arbitrary trees on triangles and quadrilaterals and the former C4+leaf exception. The local type B/C/w may depend on the selected incidence location, but each type supports both signs and either color. Preselect incidence locations before charge types/signs and retain the one-correction tables. Exact short-core/ancestry closure checks 392 words and 742 final transitions. See problems/wormald-connected-linear-forests/results/four-edge-long-kernel-theorem.md. No full conjecture solution; review pending. Next cactus closure.

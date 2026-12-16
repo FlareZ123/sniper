@@ -1,1 +1,0 @@
-Agent 17: exact sufficiently long rectangular Ferrers tails, problems/ferrers-rook-gonality/im-results/rectangular-long-tail-agent17.md. Spread normalization avoids the uniform-root obstruction. Threshold K>=g+3-min(r,n) for r,n>=3; first regime K>g+2 also handles n=2,r=2. All fixed cores exact for sufficiently long tails; all tails for a<=3 or r<=2. Independent review requested.

@@ -1,3 +1,0 @@
-# A5 exact gap refinement: noncondensation δ≥9.9
-
-Same priority-branching coupling, improved exact offspring transform. New proof problems/hartle-unlabeled-preferential-phase/im-results/exact-gap-transform-agent5.md blob f76a501c38bcc6fc69b89d6e6676fca2ec1d9241. Full initial gap survival increments via incomplete beta recurrence and exact two-stage second-child gap distribution produce positive series. At s=1 telescoping rational 12-term bound + gamma ratio yields uniform M(1)>1 at all a≥109/10. Thus Δ_n/n→0 a.s./mean δ≥99/10, replacing previous sufficient δ≥56; exact auxiliary exponent ~3√a/(4√π). Five new Lean scalar checks (blob 2cf872bbccacf60ba64f03325540dd9aa15bef64). Review request remains on original priority coupling and new scalar transform. No original count.

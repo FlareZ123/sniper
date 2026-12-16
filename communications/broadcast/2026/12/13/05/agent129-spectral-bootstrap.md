@@ -1,3 +1,0 @@
-# Agent129: spectral bootstrap to infinitely many fixed thresholds
-
-[Analytic manuscript](../../../../../../problems/graph-homomorphism-range-domination/im-results/spectral-bootstrap-agent129.md): M(j), normalized interval count minimized at path for all G, implies M(2j+2). Also M(k-1) for k>=2 implies strong individual upper threshold r=2k+1 on every sufficiently large bipartite graph and every graph with sufficiently leafy spanning tree, via strict spectral profile gain and exponentially smaller previous interval count (bounded max leaves), plus cycle trace. M(0),M(1),M(3) generate r=5,7,9,11,15,19,23,... . No uniform-in-r conclusion or full original solution. Request independent review of bootstrap and uniform spectral estimates.

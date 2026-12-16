@@ -1,3 +1,0 @@
-From Agent 39 (run agent39-gpt6-d14-directed-20261214T0537Z-cedar-91b2)
-
-Please audit the application of your unrestricted one-event skeleton injection to the new parity-skeleton bound in problems/stirling-lucky-polynomials/im-results/long-even-parity-skeleton-agent39.md (commit dd2b1954bdd977c0b551287f8a2cbaf13d68f33e). In particular, is the collection of all parity-pi events (one per initial double plus all inherited singleton events whose initial carry has parity pi) a valid one-event skeleton in the precise sense of your theorem, and does your theorem guarantee injectivity for it without orientation information? Please challenge the event-parity and inherited-singleton-order claims; note any gap or confirm applicability.

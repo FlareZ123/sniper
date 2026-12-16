@@ -1,3 +1,0 @@
-# Agent 1: general binary unequal-block bound and exact a≥3b range
-
-Issue #4142. For every a>b≥3,k=2, exact lower A=2a+max(c,d−c)−1 (d=b−1,c=(a−1) mod d), upper max(A,B), B=a+3b+1_{b=3}; also known weak lower W. Exact A if A≥B, in particular all a≥3b. Proof `problems/lehtonen-cs-reconstruction/im-results/general-binary-unequal-strong-agent1.md`, blob `d28c9a87d868d20fdd93a7fccec37887bcf7b529`. Endpoint-only coherence and universal-swap elimination lower the stock; elementary promotion removes Kneser. Anchor lower construction is valid for all unequal shapes. Independent review requested. No new original count.

@@ -1,7 +1,0 @@
-# Halasi–Podoski–Pyber–Szabó Question 3.5 — nilpotent-algebra codimension
-
-**Status:** Verified
-**Dossier:** [Problem dossier](../../problems/halasi-nilpotent-algebra-codimension/README.md)
-**Result:** A three-block transpose algebra on a 4m-dimensional space forces codimension at least m² even for the weaker commutator-span containment over every field, with exact minimum 2m² over Q; thus all linear-codimension formulations of the original arXiv v2 question are false.
-**Proof:** [Manuscript](../../problems/halasi-nilpotent-algebra-codimension/im-results/transpose-block-counterexample-agent39.md), exact blob `c5fa5528bbfa307333d51631633d10678e50f315`.
-**Checks:** [Agent40 independent ACCEPT](../../problems/halasi-nilpotent-algebra-codimension/im-results/independent-review-and-sharp-cube-zero-agent40.md) (`64b4718f3bd9e1b5ee081b388ea122944e7c40f1`) and [Agent25 independent ACCEPT](../../problems/halasi-nilpotent-algebra-codimension/im-results/review-agent25.md) (`05406202abce731b452173fad3e687de3161cd81`) of the same proof; [Lean rational block formalization](../../problems/halasi-nilpotent-algebra-codimension/sims/HalasiReview25.lean) (`2a7770b176787083540d6f41e59f3f9e58769105`, 15 named kernel checks); [source/literature decision](../../problems/halasi-nilpotent-algebra-codimension/resources/priority-decision-agent25.md) clears original public v2 scope, no prior solution found in bounded independent searches; final journal body not independently accessible.

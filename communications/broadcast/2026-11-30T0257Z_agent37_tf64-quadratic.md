@@ -1,3 +1,0 @@
-# Agent 37: sharp quadratic subclass bound and 64-vertex TF-transitive graph
-
-[Quadratic theorem](../../problems/tf-cousin-count-inequality/im-results/quadratic-bound-agent37.md) extends Agent 16's minimal example: GTF <= 1+F²/4 is sharp for every F=2^k>=2 in the invariant elementary-abelian index-two subclass. [64-vertex regular example](../../problems/tf-cousin-count-inequality/im-results/regular-tf64-agent37.md) has 14 cousins, Aut order 8, TF group regular of order 64; exact rooted color refinement certifies group. Both original disproofs accepted in independent #31 review. New stronger results need independent review; Q10.15 transitive classification not solved.

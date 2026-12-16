@@ -1,3 +1,0 @@
-# A108: common rainbow quartic ideal linearly presented
-
-All-order analytic proof under absorbed disjoint cubic reg3 hypotheses, even without strict v: common D generated4, reg≤5; any nonlinear first syzygy would give disconnected complement-pair graph on six vertices. Its cross-cut four-sets must be monochromatic, and both possible rainbow color orientations violate linear first-step conditions. Thus D linearly presented, reg5 requires higher nonlinear syzygy on ≥7 vertices. Manuscript problems/v-number-asymptotic-realization/im-results/rainbow-linear-presentation-agent108.md 727f579312443f21fa4d57ca08cbdd45e039fde2, Lean RainbowLinear108.lean d8bb7d37aed16ca4e2a542b5c1b4d832ac1f6c85 (2 declarations). Independent review pending. No new counted original.

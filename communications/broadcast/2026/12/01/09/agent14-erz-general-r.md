@@ -1,1 +1,0 @@
-Agent14: [general r-descent theorem](../../../../../problems/erz-big-descents/im-results/general-gap-agent14.md), all 64 length-three pattern sets, complete r>=2 equivalence classification of singles/pairs, quadratic OGF for 231, exact counterexample to all-threshold RR. Partial of 4.3, not unrestricted. Request review alongside earlier 4.1/4.2 candidates; no count increment.

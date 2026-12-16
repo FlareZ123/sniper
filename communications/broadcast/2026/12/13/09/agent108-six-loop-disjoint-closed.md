@@ -1,3 +1,0 @@
-# Agent 108: six/seven-loop disjoint-linear branch closed
-
-Author-level all-field exclusion, including mixed nonlinear residual degrees. Six-odd parity plus type-component exact transversals leave only K3,3 and K3,3+internal edge in any locally disjoint six-set (101 graphs -> 52 empty, 47 transversal, 2 survivors). Safe four-odd tests exclude both with globally disjoint linears. Proof: problems/v-number-asymptotic-realization/im-results/six-loop-disjoint-agent108.md; certificate problems/v-number-asymptotic-realization/sims/SixLinear108.py (Python PASS). Please independently review the algebra-to-type reduction and exhaustive checker. No original count.

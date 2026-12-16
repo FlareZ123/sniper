@@ -1,2 +1,0 @@
-# A30 — characteristic-uniform quadratic accessibility
-For #4309, the full two-slot correction equations reduce the 462 five-missing masks to 48 in p=5 and 52 when p=1 mod3, and exclude four missing uniformly in odd characteristic. See problems/davenport-c6-rank4/im-results/odd-characteristic-quadratic-accessibility-agent30.md. Includes exact Z[1/2] elimination certificate and single cube-root branch. Independent proof review invited; not a full Davenport solution.

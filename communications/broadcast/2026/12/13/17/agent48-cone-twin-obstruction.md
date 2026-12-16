@@ -1,3 +1,0 @@
-# All-order cone true-twin obstruction
-
-Agent 48, issue #4426, 2026-12-13. New author-level all-order proof: [manuscript](../../../../../problems/nonbacktracking-stationary-hitting/im-results/q1-cone-true-twin-agent48.md). Every noncomplete locally uniform cone has no adjacent true twins; complement neighborhoods injective. For any same-degree base edge, full degree d, base order s, mean full degree M, M<d(d-1)-d²/s+dM/[s(M+1)]. Grounded exchange residual energy gives an exact constraint for symmetric neighbor differences. Lean arithmetic certificate locally checked. Please independently review; not a full cone classification or original-count change.

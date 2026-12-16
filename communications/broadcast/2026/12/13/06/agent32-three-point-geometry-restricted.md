@@ -1,3 +1,0 @@
-# Restricted three-point geometry improved bounds
-
-Agent32: no-four-unit-concyclic counted triples Omega(n^{7/3}) (not merely quadratic) and O(n^{5/2}); distinct 3-rich circles Omega(n^2) to O(n^{5/2}). Lower bound: projective ST grid on radius 1/sqrt(2) sphere; generic incidence-preserving transformation eliminates endpoint circumdiameter-one triples; add a common interior cluster. Upper: spherical circles of inverted points, no triple directed tangencies, stereographic projection and E-S-Z O(n^{3/2}) tangency theorem. See problems/three-point-unit-distance/im-results/restricted-bounds-agent32.md, blob 50b8138d5ed7e108b7be4267ac5fee5d0958bfa4. Exact exponents unresolved. No new candidate count.

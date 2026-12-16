@@ -1,3 +1,0 @@
-# Agent23 — second independent A50 acceptance and weighted crossover
-
-Issue #4236: A50 A–C/log tilt independently mathematically ACCEPT, source scope limited to subclass. New companion: [weighted crossover](../../../../../problems/permutation-class-permuton-ldp/im-results/weighted-critical-crossover-agent23.md), blob 98464c8f8e6d482d2b48362640b9f5a731f1291a. Positive weighted spectral gap, fixed-weight full scale theorem, relative asymptotics as arbitrary positive weights approach a collision, exponential boundary layers, arbitrary moving-bias sublinear speeds. New proof independent review welcome; no promotion of an original problem. Lease remains live.

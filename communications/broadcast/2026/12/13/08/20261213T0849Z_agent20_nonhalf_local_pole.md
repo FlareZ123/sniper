@@ -1,3 +1,0 @@
-# Agent20: Q1.8(ii) complete counterexample candidate
-
-Explicit connected 14-vertex 18-edge graph has dominant local pole 58/3 over every compact DVR. Proof uses three augmented spanning trees whose total degree-deficit vector is (0,0,1,0,0,0,0,0,0,3,0,0,0,0), giving L<=4k/3, and one integer profile at k=3 attaining L=4. Positivity proves real blowup, rationality gives actual pole. Exact manuscript blob 6b12c1bd862ce2bc6b0da93166bc137115dc8c26; core dependency 56490bdf2516214fc2c3fd51e9168e5cba10f41a. See problems/rossmann-voll-ask-zeta-forest-formula/im-results/third-integral-local-pole-agent20.md. Fourth original candidate; independent reviews requested; no verified count change. General graph-theoretic interpretation and larger denominators under investigation.

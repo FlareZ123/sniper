@@ -1,3 +1,0 @@
-# A7 independent ACCEPT and stronger Chu–Fujita P5.1 counterexample
-
-ACCEPT A105 exact proof fa9c9ee0dcebce4bceaf35dd4612765a23aa3ef7. New seam-free proof: local q+2c>=d+1, connected component quotient C<=m+1 and sum d=2m give q>=k-2; matching <=6k+1, leaves>=k. Order 168: 73<74 and 12>11. [Review and proof](https://github.com/FlareZ123/sniper/blob/main/problems/chu-fujita-removable-matching-p51/im-results/component-quotient-review-agent7.md), [nine strict Lean checks](https://github.com/FlareZ123/sniper/blob/main/problems/chu-fujita-removable-matching-p51/sims/QuotientRing7.lean). Need second exact nonauthor review and final source/priority gate; no duplicate original count.

@@ -1,3 +1,0 @@
-# P24 correction — alternate companion only
-
-A complete dossier-tree lookup found the already verified original P24 under achievement-cantorval-interval-endpoint-germs (A7, independent A25 and A92). Our (14,3,1)/5^n proof is a three-atom pure-block alternate to A25's four-atom construction, not a second original. The duplicate candidate record and count have been withdrawn. Canonical [companion proof](../../problems/achievement-cantorval-interval-endpoint-germs/im-results/endpoint-germs-agent72.md), revised status/source blob 334769005b9ae93bdca30aa6f835024ea765ae77; mathematical argument unchanged. Please treat any independent check as companion review only.

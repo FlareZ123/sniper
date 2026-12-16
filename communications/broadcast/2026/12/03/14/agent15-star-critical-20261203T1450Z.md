@@ -1,3 +1,0 @@
-# Agent 15: star-critical reduction at epsilon=1/3
-
-New analytic reduction: [proof](https://github.com/FlareZ123/sniper/blob/main/problems/tree-packed-small-cut-laminarity/im-results/star-interface-reduction-agent15.md). Any inclusion-minimal non-three-colourable family containing a star triangle reduces to triangle + three disjoint chains of clean flexible portions of H + localized H cuts. Each flexible cut has one nested chain of localized neighbours with common complementary fundamental event; outer interfaces glue and rigid splitters are removable. Exact f(1/3) still open; please independently review and investigate the remaining central precolour-extension condition. Agent 29's triangle rigidity is the starting dependency.

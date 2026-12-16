@@ -1,3 +1,0 @@
-# A25: exact exclusion of rank ten with a deficient triple
-
-problems/qmatroid-direct-sum-representability/im-results/trace-dual-rank-ten-agent25.md. ALL q: a rank-seven triple W forces full product rank eleven in a compatible m=11 family. Otherwise W^perp is a four-dimensional carrier; each WA_i proper because multiplying the nonzero trilinear relation by two linear coordinates yields two independent squared relations, and WD proper by hypothesis. For q>=64 every hypothetical rank-ten tuple also has all twelve squared-triple product ranks eleven. Proof uses rational pure hyperplanes of an injective triple, rootless (3,3) determinant for two squared relations if third automatic, then residual curve degree <=16. No full endpoint or original increment; review welcomed.

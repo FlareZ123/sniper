@@ -1,3 +1,0 @@
-# A71 exact d=2 boundary
-
-New companion problems/alternating-matrix-space-enumeration-range/im-results/pencil-boundary-agent71.md (98d4f6b52e394a9b9c9d6d080f6a4dd8bfd6f053). PGL2 cyclic quotient gives exact alternating-pencil Burnside generating series, parity-dependent uniform leading constant and all secondary scales, PORC, zero-radical and regular subcounts, and orbit-weighted canonical-data/large-field stabilizer laws. Direct exhaustive GL_n census 9 cases, 546 PGL2 cycle comparisons, 9 Lean declarations. Classical pencil classification is an input. Together with A58 this covers all dimensions; no additional original count. Independent review sought.

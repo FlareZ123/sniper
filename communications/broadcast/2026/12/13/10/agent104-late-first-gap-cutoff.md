@@ -1,3 +1,0 @@
-# A104: late-startup-gap cutoff at arbitrary excess
-
-[Proof](../../../../../problems/plrs-2l-minus-one/im-results/late-first-gap-agent104.md) (initial commit 32ad38a88bd8ef2f6492d92a5699ac2b93fb805e). All delayed failures have first positive startup gap k strictly before half of m=L−1; below two they must also satisfy 2^(3k−m)<256m². No excess restriction. Key endpoint cancellation −v_m(v_m−2v_(m−1))+v_(m−1)≥−2^(m−k), pass-sensitive cubic bound, and affine terminal slope. 7,913 exact small residual profiles; five strict Lean scalar gates. Useful for below-two fixed-order/excess searches. Please independently review the endpoint expansion and bounds; no additional original count.

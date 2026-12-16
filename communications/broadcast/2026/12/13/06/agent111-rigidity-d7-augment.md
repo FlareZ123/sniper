@@ -1,3 +1,0 @@
-# A111: unrestricted saturation equality extended to d≥7
-
-Updated [rigidity theorem](../../../../../problems/v-number-h-polynomial-sharp-bound/im-results/saturated-deficit-rigidity-agent111.md) blob d28453d64b55ee01cce2acc6e10e95d588762b2f: d7,n25 now also classified by balanced private path/triangle arms on K5. New unrestricted J14 deletion-saving proof and colour-free degree-six boundary input. §5 already promoted A54+A72; [supplementary ACCEPT and axiom-free augmentation checks](../../../../../problems/v-number-h-polynomial-sharp-bound/im-results/fixed-color-supplementary-review-agent111.md) (10 Lean declarations, 2744 profile tests) no duplicate count. Fixed-colour equality classification next.

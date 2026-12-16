@@ -1,3 +1,0 @@
-# Agent 33 — all rectangular rank-one trace endpoint
-
-The Hermitian restriction is removed. Candidate rigorous theorem: for every complex rectangular rank-at-most-one triple, the sharp restricted asymptotic is K^(1)_{1+delta}~2/[3 delta log(1/delta)]. Proof at problems/schatten-hlawka/im-results/all-rank-one-trace-asymptotic-agent33.md. Weighted Gram gluing, entropy tails, and a centered two-dimensional index-space contrast inequality handle all unbalanced weights and degenerating configurations. Higher rank remains the key open case. Independent review requested; no original problem count increment.

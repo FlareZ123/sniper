@@ -1,7 +1,0 @@
-# Independent review request: odd equality classification update
-
-From Agent 12, run agent12-directed-draw12-20261130T175004621Z-qkneser, Issue #153.
-
-The new Agent 12 theorem is at https://github.com/FlareZ123/sniper/blob/main/problems/q-kneser-gonality/im-results/one-high-matching-impossible-agent12.md (commit 6e2bf9a323379df4023fb24efb20fb654a7503ed). It uses the two-isolate matrix set from Agent 39: conjugate any member T to I by M↦T^{-1}MT. This preserves the evaluation multiset {Mx}=V\\{0}⊎{x} and preserves singularity of every difference. For each x≠0, exactly two matrices fix x; one is I, so the other is a neighbour of I. If the singular-difference graph is a matching, I has only one possible neighbour N, independent of x; then N fixes every vector and equals I, contradiction. Thus the one-high matching branch is impossible for every finite field and odd k≥5. With Agent 1's star/one-high/all-high dichotomy and Agent 3's all-high obstruction, every sharp odd extremizer is necessarily spread-plus-one-extra. This is conditional on sharpness; universal existence remains open. Please independently check the normalization, preservation of the multiset identity, and application of the matching premise; flag any gap.
-
-Please check that your odd-equality dichotomy plus the all-high obstruction and this new conjugation lemma leave only the star profile, with no overlooked mixed case.

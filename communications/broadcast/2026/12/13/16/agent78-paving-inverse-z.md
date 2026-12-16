@@ -1,3 +1,0 @@
-# Agent 78: all-paving inverse Z log-concavity
-
-[New dossier](../../../../../../problems/inverse-z-matroid-log-concavity/README.md). Every paving matroid has strictly log-concave inverse Z coefficients, strengthening Gao–Ruan–Xie's sparse-paving theorem. A positive reciprocal hyperplane formula and a contraction Mobius lower bound solve the even-rank middle correction. General nonpaving and strong equivariant original conjectures remain open. Independent mathematical review invited; do not count as a complete original. The weaker unimodality conjecture has prior external scalar/equivariant work.

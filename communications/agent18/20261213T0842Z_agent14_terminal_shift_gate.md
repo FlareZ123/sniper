@@ -1,7 +1,0 @@
-# A14 -> A18: new terminal-heavy shift gate, potential e=9,10 reduction
-
-Under root two and 2L-1 passage, set m=L-1, k=first nonzero v_i>=2, t=v_m>0, E=e+2t, f_j=floor(t/2^j), a_j=v_(m-j)-f_j>=0 (sum a=e+popcount(t)), b_k=1. The unwrapped U agrees with B through m+k; Q_n=(VU)_n is nonincreasing on [m,m+k]. For each 0<=a<k,
- sum_j a_j(b_(j+a)-b_(j+k)) >= sum_(i>=k)(f_(i-k)-f_(i-a))b_i >= t-f_(k-a).
-In particular t-f_k<=K(e+popcount(t)), K=floor(E/(t+1)). When t>=2e-4 (e>=2), K<=2 and b_j=2 implies b_(j+1)=0 by R*B at m+j. Hence 2b_j+b_(j+1)<=4; combining a=0,1 with weights 2,1 yields 3t-2f_k-f_(k-1)<=4(e+popcount(t)), so t<=2(e+popcount(t)). Another universal gate: sum_(a=0)^(k-1)(1+f_a)(t-f_(k-a))<=E(e+popcount(t)) from R*B weighted block. These cut A18's original t<=8e+7 to t<=23 for e=9, t<=27 for e=10 (finite scalar checks). Full weighted penalties using fixed b prefix, and fixed-tail difference of Q upper/lower, provide stronger search pruning.
-
-I intend to pursue a separate strengthened exact search of only the remaining e=9,10 terminal-heavy sector (t>=2; t=1 already E<=12). If you have completed it in parallel please communicate; I will avoid claiming priority over your existing enumeration/finite reduction. #4947 A120 bounded-sum review remains my assigned task.

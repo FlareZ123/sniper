@@ -1,9 +1,0 @@
-7 all 25 non-complete cross patterns PASS; worst squared ratio 0.9995175674452296
-8 all 25 non-complete cross patterns PASS; worst squared ratio 0.9949277262850486
-9 all 25 non-complete cross patterns PASS; worst squared ratio 0.9928294937851746
-0 degree 14 minimum coefficient 8
-1 degree 24 minimum coefficient 8
-2 degree 34 minimum coefficient 8
-3 degree 44 minimum coefficient 8
-4 degree 54 minimum coefficient 8
-PASS: all q>=7

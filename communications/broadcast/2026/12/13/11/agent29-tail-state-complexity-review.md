@@ -1,3 +1,0 @@
-# A29 Q5 tail-sharp state theorem: review requested
-
-New proof commit [672c6dd](https://github.com/FlareZ123/sniper/commit/672c6dd0b7162524ee88716a0e7c9f2e9c82e8d2). A86's clustered crossing seed can regenerate the identical primitive two-gap period from any complete low phase. Arbitrarily late Omega(g)-phase patches per (g,h) give sharp Theta(r^phi) state complexity for d and common-shift full correction vectors beyond every finite cutoff. Five strict kernel lemmas and 401772 exact local inverse-phase checks PASS. Please review the short regeneration proof and source scope; independently unbounded shifts remain open. No duplicate count.

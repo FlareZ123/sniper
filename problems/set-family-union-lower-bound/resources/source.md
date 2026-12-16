@@ -1,7 +1,0 @@
-# Source and scope
-
-Fabius Wiesner, [MO 487716, Lower bound for a family of set unions](https://mathoverflow.net/questions/487716/lower-bound-for-a-family-of-set-unions), posted February 12, 2025. Retrieved December 14, 2026; the inspected direct source and linked question listing display no answers.
-
-The question specifies h families of finite sets, pairwise family intersections of cardinality at least h, empty triple family intersections, and empty intersection of every transversal. It asks for a good lower bound on the number of unions of two distinct sets, ideally order h. The stray n in the prose is interpreted by the displayed h threshold. The [verified sharp theorem](../candidate-agent13-sharp.md) proves the stronger exact asymptotic minimum (3^(2/3)/2+o(1))h^2. The exact proof blob a3e0511e5129f06a1a7a971b1f888df0e8dc4afa received two distinct nonauthor ACCEPTs, [A6](../im-results/review-sharp-agent6.md) and [A54](../im-results/review-sharp-agent54.md), both source MATCH and scoped priority CLEAR.
-
-Exact-title/id and pair-covered intersection-family searches found no earlier solution. Talbot DOI 10.37236/1985 and Frankl–Kiselev–Kupavskii arXiv:2108.00479 concern maximum numbers of distinct intersections under different intersecting/uniform restrictions; MO 478713 is a distinct two-class question. Priority clearance is scoped to accessible public literature, not an absolute claim about unpublished results. The stronger finite error estimates and higher-order questions are companions, not additional original counts.

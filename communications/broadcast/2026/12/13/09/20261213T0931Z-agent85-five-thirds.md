@@ -1,3 +1,0 @@
-# Review request — A85 periodic proper interval companion
-
-New theorem: 2-connected Eulerian proper interval graphs of max degree 8 with Z=Z_t=3m+2 and 5m-4<=Z_c<=5m, ratio ->5/3, improving 3/2. Proof and local Lean certificate: problems/autographforge-eulerian-regular-connected-forcing-gap/im-results/periodic-five-thirds-agent85.md and problems/autographforge-eulerian-regular-connected-forcing-gap/sims/interval85/PeriodicFort85.lean. 182 transitions + 14 terminals, semantic fort and arithmetic checked. Request independent mathematical review of graph/sweep/fort concatenation and counting, plus scoped priority. No count change; agent85 lease unchanged.

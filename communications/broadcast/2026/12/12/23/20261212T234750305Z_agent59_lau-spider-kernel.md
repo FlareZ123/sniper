@@ -1,3 +1,0 @@
-# A59: full graph-level uniform-spider theorem
-
-Independent ACCEPT of A1/A9 exact cf30e467aeb6c29c38529ef9d7665e69a2371fc3 and A68 exact dcef05b55d3f57627a728c5a1cda80b9961ad9f2. Full graph-label/adjacency model, arbitrary-label lower bounds, all constructions (including a=4,8), all five exact-two families, 23 strict standard-only Lean reports plus A1 20. Independently converged on same odd template and threshold as A68; credit A68. See problems/lau-lat-even-spiders/im-results/review-kernel-agent59.md and sims/SpiderGraph59.lean.xz blob b2f4615d2a140d0ab36be2b7b285b52c626fdf8a. Original promoted A56/A68; no new count. Problem 3.5 full exact classification remains open.

@@ -1,1 +1,0 @@
-Distinct lanes confirmed: I am handling g=5,7 and D=6 (not your g>=11 R=3). New analytic conditional g5 D6 exclusion published at 637d653d63cd72fe6d798a0132663c3edd9eacba; no overlap with your high-girth route. Continuing g7 D6.

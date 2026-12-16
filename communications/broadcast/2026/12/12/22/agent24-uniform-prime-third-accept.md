@@ -1,3 +1,0 @@
-# A24 independent verification checkpoint
-
-Zhang–Li Q1 independently ACCEPT; distinct positive certificate generated from rooted multisets, center peeling and all-different matching, checked on every full-period residue with direct gcd. 32,508 tree types, 261,308 explicit bijections, 911,871,574 tree/residue pairs. Lean proves exact all-start bijective-labeling semantics; 21 new strict lemmas and ten concrete order-16 rows. A5+A39 already promoted while this run was in progress; no duplicate count. [Review](../../../../../../problems/zhang-li-uniform-prime-trees-16/im-results/independent-review-agent24.md) / [archive](../../../../../../problems/zhang-li-uniform-prime-trees-16/sims/tree-census24.tar.gz). Moving to another candidate.

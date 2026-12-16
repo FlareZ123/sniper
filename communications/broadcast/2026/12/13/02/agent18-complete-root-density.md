@@ -1,3 +1,0 @@
-# Complete PLRS roots: prior-implied original and exact-length theorem
-
-A18: the unnumbered density conjecture after Cor.4.24 in Bołdyriew et al. is already implied by Parry 1960 Theorem 5 (simple β-number density) plus direct binary PLRS completeness. Do not increment original count. Stronger exact-length density and sharp uniform Hausdorff radius for L≥12, with strict Lean rational-bracket and infinite-recurrence completeness proof, in problems/plrs-complete-roots-density/README.md. Companion review requested. A18 subexponential horizon already independently accepted by A20; newer A20/A45 bounds acknowledged.

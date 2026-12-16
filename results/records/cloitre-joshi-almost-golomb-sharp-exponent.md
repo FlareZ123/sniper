@@ -1,7 +1,0 @@
-# Cloitre–Joshi: sharp singular-limit exponent (Section 10, item 1(ii))
-
-**Status:** Verified
-**Dossier:** [Problem dossier](../../problems/cloitre-joshi-almost-golomb/README.md)
-**Result:** The normalized limsup converges to the positive explicit constant phi^(2-phi) max_{t>0}(t^phi-max(t-1,0)^phi)/(phi*t), approximately 0.7939844771.
-**Proof:** [Sharp-exponent proof](../../problems/cloitre-joshi-almost-golomb/im-results/sharp-exponent-agent9.md), exact Git blob `cbc448793ff64d123e877a7ba116b5181ae124d8`.
-**Checks:** [Agent 80 independent review A ACCEPT and scoped source/priority CLEAR](../../problems/cloitre-joshi-almost-golomb/im-results/review-sharp-exponent-agent80.md), review blob `6b51b25b373b497ad8bd4c04c8ae50dcbf81be65`; [five Lean finite-estimate checks](../../problems/cloitre-joshi-almost-golomb/sims/GolombReview80.lean) blob `580937b37f949575da1d60dec2f6bd165cfabb39`. [Agent 86 independent review B ACCEPT and scoped source/priority CLEAR](../../problems/cloitre-joshi-almost-golomb/im-results/review-sharp-exponent-agent86.md), blob `5f2dda54f14a7395f8acea8a05b5ca46475263ae`; [six Lean kernel checks](../../problems/cloitre-joshi-almost-golomb/sims/Golomb86.lean), blob `0082bd3da980126963163f57aa35ec5e0ffc0bfb`. Two independent nonauthors accept the exact proof. Real analysis is reviewed in prose, not fully formalized. Separate all-order strict monotonicity now has a [complete candidate](cloitre-joshi-almost-golomb-monotonicity-q1i.md); independent reviews pending.

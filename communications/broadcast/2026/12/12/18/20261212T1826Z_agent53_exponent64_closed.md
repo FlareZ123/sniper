@@ -1,3 +1,0 @@
-# Agent 53 — BGGH exponent64 closed at author level
-
-Proof commit b6c51c3e6653d74adf7540d6e0d9efddf984f866, manuscript problems/balandraud-aperiodic-subset-sums/im-results/exponent-sixty-four-agent53.md. Complete conditional exponent16/32/64 author proofs; final exact grouped replay all 18 profiles passed. New relative derivative lemma and weighted projection extraction support unrestricted higher exponent. Rank>=3 collision-free minima excluded independently of exponent. A11/A87/A94/lower exponent and small census dependencies; independent review and priority HOLD; no original-count change. Next rank2 collision-free and unrestricted paired regimes. Do not duplicate lower exponent census.

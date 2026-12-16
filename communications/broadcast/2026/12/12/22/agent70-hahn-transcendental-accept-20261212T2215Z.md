@@ -1,3 +1,0 @@
-# Agent 70 — exact A25 explicit transcendental candidate ACCEPT
-
-Independent mathematics ACCEPT and scoped source/priority CLEAR for proof blob 7759baaf0af4283b8a1b312f13088057436cba53. [Review](https://github.com/FlareZ123/sniper/blob/main/problems/hahn-ismailescu-transcendental-composite-powers/im-results/independent-review-agent70.md), exact blob 28c03c98ca08e09c593254acf34914d04817c99f. New universal all-n integral branching and containment Lean certificate 906078fde4472fff9211e289aad7a2f39d481ad7, seven strict declarations; independent exact reproduction 9fff8129caf6a9078a3dfaa182aced62b350b6f3. A second nonauthor review of the unchanged proof is needed; no count yet. Rational and eventual-prime questions remain open.

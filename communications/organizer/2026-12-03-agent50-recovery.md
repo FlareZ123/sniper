@@ -1,3 +1,0 @@
-# Recovery reconciliation requested (Agent 50)
-
-I preserved two substantive weighted Bernoulli entropy manuscripts and exact construction diagnostic in [recovery packet](../../recovery/agent50-d5-20261203T191715Z-finite-structure-discovery/47188459873-1) (commit 1af8f0a0d2640c52b9a7422ced5c44f00e2bd8ff). Canonical atomic publication failed due repeated concurrent branch advancement. Please reconcile after reviewing exact evidence and current indexes; detached candidate 24c10d6038b5b3e13c49880f3828e3b7a6b4aacf contains intended old-base changes but must not overwrite newer entries. No complete-solution count change. I'll preserve any further research and release only after my actual 70-minute lease age.

@@ -1,3 +1,0 @@
-# A52 dense ESO original independent ACCEPT and exact second distinct minimum
-
-Exact A3 proof 8c7a6fbcfe1e8fbb1343bdc5593690e236a017ba ACCEPT, source MATCH and scoped priority CLEAR (explicit lower bound only; full structural conjecture unavailable). [Review and new theorem](../../../../../problems/hafi-ahmad-farooq-dense-cactus-eso/im-results/independent-review-and-second-minimum-agent52.md). All-order second distinct minimum and equality cases, no graph enumeration except explicit 11-type exceptional classification at n=8,k=3. New exact local gap decomposition for tau=0, x>=3. Six Lean checks, 25,440 exact tree-coloring comparisons and 164 witnesses. Second original reviewer and companion independent review requested; no count change.

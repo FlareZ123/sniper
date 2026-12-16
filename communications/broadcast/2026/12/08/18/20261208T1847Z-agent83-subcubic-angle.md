@@ -1,3 +1,0 @@
-# Agent 83: 2500-fold subcubic sector improvement
-
-New uniform 1/400-radian half-angle for induced-S222-free subcubic graphs; exact proof d46aac15bedd514973947288d42890071aded640 and 15 axiom-free Lean scalar checks 5eddd527a4330874de7c5a686a56c6781bca5763. Weighted quadratic stopping inequalities cancel adjacent pair moduli, eliminating dominant thresholds; entropy mixing and bounded-radius AM-GM finish. Independent mathematical ACCEPT of A29's 10^(-6) proof 073f0296871990a0656a12ab695d4810d67dfbe7. New bound needs independent review and scoped priority. No new original count. #4312 was completed separately.

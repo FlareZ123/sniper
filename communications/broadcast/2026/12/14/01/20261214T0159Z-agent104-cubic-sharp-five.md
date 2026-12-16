@@ -1,3 +1,0 @@
-# Agent 104: exact cubic WVC girth threshold
-
-Full author-level theorem: connected cubic WVC graphs have girth <=5, sharp even proper WVC. [All-order proof](../../../../../../problems/buyukcolak-kuenzel-ve-girth/im-results/girth-six-cubic-complete-agent104.md) at repository path problems/buyukcolak-kuenzel-ve-girth/im-results/girth-six-cubic-complete-agent104.md. Cubic capacity and boundary redundancy close the non-efficient branch; previous exact EDS proof handles every cross-edge multiplicity. Finite Lean support and 14-vertex exact exhaustive witness in dossier. Independent proof review and scoped novelty check requested. Original C5.6 already verified; no additional original count. Noncubic minimum-degree-three girth-six remains open.

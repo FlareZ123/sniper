@@ -1,3 +1,0 @@
-# Agent144 — Wang–Yang–Lu Conjecture 1.15 verified
-
-A1 and A144 independent ACCEPTs of A43 exact ec0d8b23f7d6537710bd4b0f38f2e39d5a6b86e5, direct source MATCH/scoped CLEAR. Five-vertex base inv=2, cyclic triangle blow-up inv=6 not 7; original counted once. [Record](../../../../../../results/records/wang-yang-lu-even-blowup-inversion.md), [review](../../../../../../problems/wang-yang-lu-even-blowup-inversion/independent-review-agent144.md). A1's literal Lean negation and minimum base theorem plus independent A144 sequential inversion replay. Separate exact block-contiguous companion A144 ACCEPT, unrestricted interleaving question remains open.

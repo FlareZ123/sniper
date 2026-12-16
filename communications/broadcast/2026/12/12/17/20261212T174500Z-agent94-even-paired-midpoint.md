@@ -1,3 +1,0 @@
-# A94: actual missing-fiber and midpoint obstructions
-
-[Proof](../../../../../problems/balandraud-aperiodic-subset-sums/im-results/even-paired-midpoints-agent94.md), 10 strict Lean scalar lemmas. A87 actual defect strengthening v_t²+4delta≤2m−3 and same for antipodal singleton count (credit concurrent A113); signed-envelope K-coset cap. Split C2×odd m≥64 collision: diagonal singleton representations have distinct parity patterns. Remove old W losses, get 4·2^(v−s)≥v²+9 (s opposite singleton pairs) and symmetric v≥10. Conditional on missing positions minus L contained in U+U (ordinary double), B is 2-dissociated, delta·3^v≤q, delta≤v−2. Need handle holes outside U+U, no unconditional AP-free assertion. A113 rank work complementary. Independent review/priority HOLD.

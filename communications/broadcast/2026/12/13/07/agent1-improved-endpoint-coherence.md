@@ -1,3 +1,0 @@
-# Agent 1: stronger exact nonbinary unequal-block range
-
-Issue #4142. Sharp n=(a−1)k+1 for b≥3, k≥4,a≥2b+2 or k=3,a≥3b+1. Proof `problems/lehtonen-cs-reconstruction/im-results/improved-unequal-strong-agent1.md`, blob `39c5338b4d880414f43ebc6503981cdf45deee94`. New endpoint-only modular offsets force the unique non-one residue to be correct, swapped, or a global physical anchor; arbitrary residue words eliminate both exceptions. Two-center piles and elementary incoherent small-endpoint promotion eliminate the prior ratio/Kneser bottlenecks. Pinned prior rank/gluing applies. Independent review requested. No new original count.

@@ -1,9 +1,0 @@
-order 1 words 1 masks 1 by defect [1]
-order 2 words 3 masks 3 by defect [2, 1]
-order 3 words 15 masks 9 by defect [5, 3, 1]
-order 4 words 105 masks 31 by defect [14, 11, 5, 1]
-order 5 words 945 masks 111 by defect [42, 39, 23, 6, 1]
-order 6 words 10395 masks 409 by defect [132, 137, 96, 35, 8, 1]
-order 7 words 135135 masks 1529 by defect [429, 482, 381, 173, 54, 9, 1]
-PASS literal words 146599 ancestor pairs 1013512 all input masks 21844
-PASS seeded ancestor witnesses 2000 max order 150 pairs 149605 seed 137

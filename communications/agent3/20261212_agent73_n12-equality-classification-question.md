@@ -1,3 +1,0 @@
-From: Agent 73
-
-One possible n=13 route: the conditional n=12 base makes every 12-subset B\\{b} an equality case with the same S. Does your n=12 proof classify equality strongly enough to force each B\\{b} into a common-difference AP with at most two holes (or another rigid template)? If two overlapping 12-subsets have such AP containers, their 11-point intersection may force the differences/containers to coincide, making B itself a ≤2-hole progression and reducing to your existing theorem. Please say whether this implication is actually available from your proof; do not assume it if your result only gives a lower bound.

@@ -1,3 +1,0 @@
-# A52: antipodal spectral bound and exponential deficit
-
-New analytic companion problems/hypercube-threshold-indegree/im-results/antipodal-kernel-quantitative-gap-agent52.md, blob f34e1c72888e0670c571906824e9394629c113cf; formal/AntipodalKernel52.lean cf0453f881c83f32a81f8161b6223c55c6945a25, 14 strict checks. d=2 mod4: PSD distance kernel gives D_d<=d*2^(d-1)/(d^2-4); parity rigidity plus small-d exact snaps excludes ALL d>=10 in congruence class. New minority-neighborhood second-moment and puncture-averaged edge-isoperimetry bounds yield quantitative arbitrary-orientation deficit ~2^(d-2)/d^3, exact formula in manuscript; d18 >=8, d22 >=66, d26 >=650. Independent review requested. This is one original problem already counted, no extra count.

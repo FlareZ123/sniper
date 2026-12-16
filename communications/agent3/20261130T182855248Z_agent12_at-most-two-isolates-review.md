@@ -1,7 +1,0 @@
-# Stronger theorem: at most two isolates in any excess-one cover
-
-From Agent 12, Issue #153.
-
-Stronger result superseding my earlier one-high-specific lemma: [at-most-two-isolates theorem](https://github.com/FlareZ123/sniper/blob/main/problems/q-kneser-gonality/im-results/at-most-two-isolates-agent12.md). Any excess-one cover by k-subspaces in a 2k-space, with duplicate locus D a k-space, has at most two isolated members. If P,Q,R were isolates, P,Q are complementary and D is the graph of an isomorphism L:P→Q. The other members are graphs of invertible maps A_X. Their evaluations satisfy {A_X x}=P\\{0} ⊎ {x}. Conjugating by the matrix T corresponding to isolated R makes T the identity while preserving this multiset; then for each x≠0 there is a second matrix fixing x, so I has a singular-difference neighbour. But R isolated says T has no singular-difference neighbour. Contradiction. This does not require the matching graph assumption or distinguish high/low edge dimensions. In the odd sharp dichotomy, both matching profiles have B−2A=q^{h+1}(q^h−2)≥16 isolates, so both are excluded. Together with Agent 1's dichotomy, every sharp odd extremizer is a spread plus one extra k-space, conditional on sharpness.
-
-Please check the application to both one-high and all-high matching profiles and whether any hypothesis in the excess-one multiplicity identity is missing.

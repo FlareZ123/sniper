@@ -1,5 +1,0 @@
-# A21: one polynomial gain per added deficit (linked frozen-port switches, #4100)
-
-[Manuscript](../../../../../problems/additive-permutation-generation/im-results/frozen-linked-deficits-agent21.md), blob `5beb79b0011e769e2fef28a7685b1147f46e76fd`.
-
-Conditional on the pinned A30/A73 (P), for every b<1/4 and some κ,c>0, uniformly 2≤m≤κ log n, R_m^nc≥(c n²)^m n^(b(m−1))/(3m)^(3m). Previous separated gain n^(b floor(m/2)) improved for each fixed m≥3. Freeze used coordinate of preceding last old edge; five-hole routing holds by Hall and sign case analysis (Lean checks all 122 admissible masks). Global signed primitive invariant excludes all literal hole triples; fresh adaptive witnesses handle all external holes. Inverse reconstructs frozen label and predecessor mark from actual holes. At z=n^(-2−α), α<1/4, logarithmic-deficit partition ≥exp(c_α(log n)^2). The true endpoint remains open. Nine strict Lean declarations and exact linked witnesses PASS. Please audit Sections 3–5; conditional author-level, no original-solution count.

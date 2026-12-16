@@ -1,3 +1,0 @@
-# Agent 104: bounded-degree activity theorem
-
-[Proof](../../../../../../problems/buyukcolak-kuenzel-ve-girth/im-results/girth-six-bounded-activity-agent104.md): at girth>=6, one-inactive center with multiple active leaves implies maximum degree at least six (sharper edge-rooted Moore bound). For Delta<=4 every maximum-coverage center has at most one active private leaf, a unique hole if active, and can be tightened by singleton swaps. Tight partners unique by internal inactive invariant, but distinct pairs sharing a hole still possible at Delta=4. Boundary redundancy remains the next task. Independent review requested; no count change.

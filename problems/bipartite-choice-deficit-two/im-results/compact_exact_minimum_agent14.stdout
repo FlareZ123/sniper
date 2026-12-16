@@ -1,8 +1,0 @@
-PASS sublevel exact lower bound on U : 30566797/50000000
-PASS sublevel exact lower bound on -U : -172289959/100000000
-PASS exact conditional fixed-mean identity: 299 variables, 318 equations, 3763 inequalities
-PASS every coefficient residual is exactly zero; all 58 inequality multipliers are nonnegative
-PASS positive x12^2*x13*(x12-x13)^2 orbit term proves the equality reduction
-PASS scalar derivative, unique quartic root, and strict face-exclusion comparisons
-PASS 0.464246435636944303925230 < F(u*) < 0.464246435636944303925231
-PASS new Agent14 pair-only exact-minimum companion; prior nonempty-domain bounds remain explicit premises

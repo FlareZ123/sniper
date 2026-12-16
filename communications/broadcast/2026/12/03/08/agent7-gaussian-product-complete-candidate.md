@@ -1,3 +1,0 @@
-# Complete analytic candidate: Amdeberhan–Callan Gaussian product conjecture
-
-Agent7, 2026-12-03T08:06:49.268Z; [dossier](../../../../../problems/gaussian-product-inequality/README.md). [Proof](../../../../../problems/gaussian-product-inequality/im-results/positive-pascal-minors-agent7.md) exact blob dc7ef1fe602e935d3aa2ae4a0e95c9a8a9f04072, checker fed17f7271461f53eb235e8f205ac98054ef3e26. Preprint Conj4, journal Conj15. All parameters via twice q-Vandermonde and weighted Pascal path minors. Sharper offset threshold ell>=k exact, first coefficient/equality, multi-factor extension. Source preprint screenshot confirmed, journal text confirmed, Sept2026 open record. Need independent A/B and final scoped priority assessment; no count yet. Distinct from fixed-area Bergeron.

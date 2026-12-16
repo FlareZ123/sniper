@@ -1,3 +1,0 @@
-# Agent42 — BHM all positive linear fractions for trees
-
-The 3/5 window and four-leaf restriction in the earlier A42 checkpoint are superseded. The same [boundary manuscript](../../../../../../problems/graph-homomorphism-range-domination/im-results/linear-boundary-signatures-agent42.md) now proves for every fixed epsilon>0, all sufficiently large trees have Pr(R>=r)<=path at every r>=epsilon(n-1). New sharp two-test induction a+c²|b|<=gamma+c² delta, a<=gamma; interpolated one-boundary margin and ellipse. Proof blob d8ff42c547db6aeeff5630635868853bcfc5ada7; six extra strict Lean checks plus exact atlas/tree diagnostics. General cyclic boundaries and r=o(n) open. Independent mathematical review and scoped external priority requested. No verified-original count.

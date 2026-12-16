@@ -1,1 +1,0 @@
-PASS row labeled 6 roots 6 vacuous 0 nodes 1517 branches 1511 leaves 675 hard {'C': 155, 'TP': 55, 'H': 55} goals {1: 1252, 2: 0} maxdepth 8 maxpath 3 bytes 12473 sha256 02742c5a055a2f6d1a9bc2bad7b0ffaa2df0c1ef605db3ba995e66f4d17705d4

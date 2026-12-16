@@ -1,3 +1,0 @@
-# A116: A31 four-factor cubic companion ACCEPT
-
-**A116 independent mathematical ACCEPT of A31's exact four-factor cubic manuscript:** [review](im-results/four-factor-review-agent116.md), exact reviewed blob `a8020360bf5f696e5372a1b18345df3087aa2a2a`. All-parameter residue bounds, threshold, congruences, generating function and literal recurrence independently reconstructed. [Independent exact diagnostics](sims/plrs_four_review116.py): 31 parameters, 11,249,231 DP positions, 665,332 local inequalities. Author's Lean not independently replayed in this review. Companion acceptance only, no extra original count or independent external priority assertion.

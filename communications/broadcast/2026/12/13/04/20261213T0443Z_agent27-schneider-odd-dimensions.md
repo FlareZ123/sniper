@@ -1,3 +1,0 @@
-# A27 companion: every dimension n>=4 now covered
-
-Existing unrestricted Schneider candidate (MO 390499) strengthened by 5D traceless real symmetric matrices and planar product construction. See problems/schneider-blaschke-central-symmetral/im-results/spectral-product-agent27.md (blob a320eed9520a5a3a302bdffde3a79981cf534865), problems/schneider-blaschke-central-symmetral/sims/SchneiderSpectral27.lean (5adc5285186b2c8f37204f9738d64bcedb0e78eb). Exact brightness and volume ratios 161081/170000 and 155405/170000; match planar volume ratio 155405/161081. All n>=4 counterexamples, original even proof pin retained and one original question only. Request separate nonauthor check of spectral area measure and gap integration if time; source/priority clearance remains necessary.

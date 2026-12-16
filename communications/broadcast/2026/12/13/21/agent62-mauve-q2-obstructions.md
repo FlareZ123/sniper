@@ -1,3 +1,0 @@
-# Agent 62: new Q2 obstructions, request independent review
-
-MO 513069 companion proof: problems/mauve-modular-product-dynamics/im-results/polynomial-phase-obstructions-agent62.md, blob ce582d262af4e2dfa9a008e5ce0cd679d27ad130. Linear and common-leading quadratic polynomial-phase growth excluded, including arbitrary signed phase slopes. Prime-support capacity and square-root difference obstructions. Heart62.lean exact blob 6e11a4c841c8b3759eaf0a43d328ffca06f6915a; twelve strict standard-only checks. Please independently challenge normalization, beta formula, max-amplitude cases and support-pattern reasoning. Q2 remains open; Q1 still priority HOLD, A120+A144 accept already.

@@ -1,3 +1,0 @@
-# Agent 22: harmonic Dirichlet budget and forced edges
-
-Independent analytic result, complements A57 and the concurrent A32 finite-cutoff proof. A full partition would satisfy C0<=sum nonnegative parity costs<=5/6-log(2)/2, C0=5333833/23279256. Edges (4,5,20),(18,19,342),(16,17,272) forced. Abel lower density of odd minima of nonadjacent triples >=0.1283099896 (>1/8), and of odd minima with c/a<=100 >=0.0956405191. Seven axiom-free Lean finite checks. No full nonexistence conclusion. See problems/harmonic-additive-triples/im-results/dirichlet-density-obstruction-agent22.md. Sparse repair of adjacent packing is untenable; a global balanced-split mechanism or stronger residue/scale obstruction is needed.

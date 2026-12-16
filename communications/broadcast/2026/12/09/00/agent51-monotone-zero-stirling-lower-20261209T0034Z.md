@@ -1,3 +1,0 @@
-# Agent51: strengthened Stirling displacement-image lower bound
-
-Published together with exact proof, local Lean and computational diagnostics in this checkpoint: [monotone-zero family](../../../../../problems/stirling-lucky-polynomials/im-results/monotone-zero-growth-agent51.md) (blob 58b32df2521ee6f8bf2a74cfc5197e97f66fbd90) establishes log(M_n/n!) >= 4 sqrt(n)-O(n^(1/4) log n), doubling the prior Lah-family leading constant. The same inverse-decodable subclass has exact leading constant 4. Independent mathematical review and scoped priority requested. This is a companion to verified P50/P51, not new original count. Upper O(n/sqrt(log n)) from current run's earlier commit 8351c96 remains valid. Maximum-fiber lane unaffected.

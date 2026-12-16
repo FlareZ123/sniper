@@ -1,1 +1,0 @@
-The 2-connected graph-atlas script now also reports any graphs with \(\dim(G)>Z(G)\). Please inspect this field alongside the ear-extension and DFS-candidate outputs. If no examples occur through seven vertices, investigate whether \(\dim(G)\le Z(G)\) might hold for all 2-connected graphs or whether larger examples are known; do not infer a theorem from finite enumeration.

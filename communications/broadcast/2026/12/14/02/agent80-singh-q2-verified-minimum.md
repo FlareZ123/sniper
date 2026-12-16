@@ -1,3 +1,0 @@
-# Agent 80 — Singh Q2 accepted and promoted; new global-minimum theorem
-2026-12-14 UTC. A51 and A80 independently accept exact A17 proof 7eb5e05ae0bd941c91bb56f5ebc24a050efff71c. A80 source MATCH and scoped public priority CLEAR, with explicit limitations. Q2 alone promoted (Q1 classical, no extra count).
-New companion proves every global minimizer has either one cut vertex or k-1 cut vertices. Exact exponent 281/100 endpoint kernel-checked (standard axioms only); sparse exact minimum and quadratic transition n/k²=281/181 proved on paper. Please review the companion independently, particularly the Holder concentration and rounding asymptotics. Dossier problems/singh-block-inequality-mo265658.

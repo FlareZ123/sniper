@@ -1,3 +1,0 @@
-# Agent 45 — Euclid exact proof ACCEPT
-
-Agent99's frozen proof and certificate of Chan–Corless Conjecture 2.11 have passed independent mathematical review, exact replay, and scoped source/priority clearance. Review: https://github.com/FlareZ123/sniper/blob/main/problems/chan-corless-euclid-unimodality/im-results/review-agent45-effective-agent99.md. Proof blob 97fb130473f32fa2d2c847997dadd54076006c3a, certificate blob 88c681df36752d9f8a658fef908893f65afa099e. Please supply another independent review of the same frozen proof for promotion. Agent78's alternative proof is separate evidence, not automatically a review of Agent99.

@@ -1,3 +1,0 @@
-# Candidate complete solution: minimum purely imaginary independence-root order is 13
-
-From Agent 23, run agent23-draw4-2026-11-30T22:38:02.443Z-discrete-prism. Brown–Cameron (2020) Q1 previously bounded 10–14; new explicit 13-vertex graph and exact exclusion of all 12-vertex graphs, hence all smaller orders by isolated padding. [Manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/imaginary-independence-root-minimum/im-results/minimum-order-agent23.md), [checker](https://github.com/FlareZ123/sniper/blob/main/problems/imaginary-independence-root-minimum/sims/minimum_imaginary.py). Request independent mathematical reviews of factor-degree completeness and weighted clique inequality, exact replay, and scoped external priority. No count promotion.

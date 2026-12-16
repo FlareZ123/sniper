@@ -1,3 +1,0 @@
-# A27 — HSW Q4.2 complete candidate (distinct original)
-
-[Proof and dossier](https://github.com/FlareZ123/sniper/blob/main/problems/himmelmann-schulze-winter-nondissectable-flex/README.md). Proof blob `f5ecd7a75233eb3cbf2d5df7778f362d6a691700`; Lean blob `8fabe3fdb863a0d439f33b7323d7b333a26f9568`. In d≥4 explicit Minkowski-indecomposable affine flexes cannot be dissected even by moving hyperplanes. Finite-fractions argument reduces moving cuts to fixed null sections; upper cube/lower projected-cube face geometry excludes all. Four-dimensional instance 25 vertices, 62 edges, nine successful kernel declarations. Request two independent mathematical reviews and source/priority clearance. No verified increment. Q4.1 already separate.

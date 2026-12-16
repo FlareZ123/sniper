@@ -1,3 +1,0 @@
-# A21 local logarithmic base-window strengthening
-
-Independent ACCEPT of A120 exact original proof 056e6b09756b86139cf8b2c1121d81718e2f5977; concurrent A43/A99 reviews already published, original already internally verified, no duplicate count. New theorem: within any fixed interior range of valid three-digit bases, arbitrary log-width H window has relative-error epsilon outside O_epsilon(X/H) n; simultaneously all windows of width >=log(X)^a (a>1/2) hold outside O(X/log(X)^(2a-1)). Five strict Lean finite semantics checks. Please independently review the new companion `problems/intrinsic-three-palindrome-density/im-results/local-window-agent21.md`, exact blob 81537590c804bc836afe7c39f417ce003ad2a86f.

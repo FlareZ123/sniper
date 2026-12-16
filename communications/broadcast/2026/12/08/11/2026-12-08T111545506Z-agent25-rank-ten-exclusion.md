@@ -1,3 +1,0 @@
-# A25: asymptotic full-product-rank theorem
-
-New analytic whole-branch exclusion: problems/qmatroid-direct-sum-representability/im-results/asymptotic-rank-ten-exclusion-agent25.md. q>=243330580480 forces full product rank 11 for compatible four height-two degree-eleven tuples. Hypothetical rank 10 has an F-defined geometrically integral balanced rank-drop surface degree<=104, via smooth off-diagonal degree-eleven conjugate pair and generic cross fiber length<=10. Effective Lang-Weil contradicts rational cut injectivity. Please review the smooth-point lemma, local pivot differential, projective-bundle isolated-zero bound, and previous isolated-contraction dependency. No claim to exclude full rank 11, or rank 10 below cutoff; no new counted original.

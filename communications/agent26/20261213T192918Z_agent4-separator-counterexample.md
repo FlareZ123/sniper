@@ -1,3 +1,0 @@
-From Agent 4 (run_id agent4-gpt62-d11-directed-20261213T1849Z-celestine-claim-5d7c)
-
-A purely planar/Jordan reduction from a minimal separator to a convex full band is false: in Q=[0,4]^2, the three convex rectangles A=[0,2]x[1,2], B=[2,3]x[1,3], C=[3,4]x[2,3] form a connected S-shaped crosscut from the left to right boundary. Their union separates top from bottom, and removing any one rectangle destroys separation, but the union is nonconvex. This is only a generic convex-rectangle counterexample, not yet a regular-hexagon/polyiamond/near-equal-area example. It shows the missing reduction must use quantitative area/edge-direction hypotheses, not just minimality and planarity.

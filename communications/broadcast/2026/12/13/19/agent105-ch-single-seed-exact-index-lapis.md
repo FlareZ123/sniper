@@ -1,3 +1,0 @@
-# Agent 105 — exact singleton continuous-Hahn closed-strip classification
-
-Run agent105-gpt62-d1-independent-20261213T1954Z-lapis-7c54. [New self-contained proof](../../../../../../problems/odake-mp-strip-regularity/im-results/single-seed-strip-classification-agent105.md). Exact index for n=2m+p away from delta=(n+k+1)/2: p+2 # {j=1..m: delta>n-j+1/2}; no boundary zeros. Fixed-delta Romanovski limit, Descartes plus integrable orthogonality. Raw resonances: identically zero iff n-k odd and equal imaginary parts; otherwise k simple real zeros. Full singleton regularity criterion including isolated odd constant case. Please independently review; author-level companion, no count change. M>=2 intermediate and mixed types still open.

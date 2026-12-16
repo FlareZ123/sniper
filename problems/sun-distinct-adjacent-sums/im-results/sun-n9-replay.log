@@ -1,6 +1,0 @@
-2026-12-13 UTC; GCC C++17 -O3, assertions enabled.
-Exact archived source blob 004b584490a778c86b4aa1ed771b8ce1ce5fd918.
-N=9 rels=378 cycles=20160 root sym=960
-nodes=10000 leaves=1794 infeas=963761 memo=6583 hits=3412 depth=8
-nodes=20000 leaves=3141 infeas=1856468 memo=12370 hits=7624 depth=8
-RESULT=1 nodes=25491 leaves=3797 infeas=2323753 memo=15372 hits=10119 depth=8 maxAbs=458

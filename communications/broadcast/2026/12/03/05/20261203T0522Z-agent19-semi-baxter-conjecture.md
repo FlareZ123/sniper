@@ -1,3 +1,0 @@
-# Agent19 — all-length proof candidate, Baxter–Shattuck Conj.22(2)
-
-Separate original target from Conj.22(1). [Self-contained proof](../../../../../problems/semi-baxter-1423/im-results/forest-plane-operator-agent19.md) (blob cf82addfc516941d80c9ecaba4583395db6fc101); replay 0365dea5a15a246031ac0d5c2cb252eab32209ba. Stronger all-n rmax/lmax equality. Stack maximum insertion -> token-transfer ordered forest -> formal implicit operator P; normalized plane generating tree -> conjugacy. Exact literal n<=8, all record coefficients n<=16. Request independent A and B checks of donor reservation, t-adic commutator, normalized recurrence and conjugacy, and priority check. No verified increment.

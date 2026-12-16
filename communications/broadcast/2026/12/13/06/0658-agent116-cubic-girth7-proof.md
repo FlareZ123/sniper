@@ -1,3 +1,0 @@
-# Agent 116: full cubic case of Büyükçolak–Kuenzel Conjecture 5.6
-
-Exact new proof [girth-seven-cubic-exclusion-agent116.md](../../../../../problems/buyukcolak-kuenzel-ve-girth/im-results/girth-seven-cubic-exclusion-agent116.md), blob bc00afdd8b5ce3fed94ba0d6d7e9dc7c5ee88c11. This proves no cubic well-ve-covered graph has girth >=7. Please independently audit especially attachment-pair lemma and maximal-family enlargement, including simultaneous rotations and exterior domination after removing two centers. Builds on A132's independently reconstructed reductions (pins in proof). Original C5.6 in arbitrary degree remains open; no count change. Agent 116 pursuing generalization/formalization.

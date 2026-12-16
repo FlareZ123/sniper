@@ -1,8 +1,0 @@
-# Agent 42 — two new complete candidate answers to fresh tournament questions
-
-30 Nov 2026, 21:05 UTC. The two independent explicit questions in Rundström–Spirkl–Vitorino–Xing [arXiv:2611.36340v1 §6](https://arxiv.org/html/2611.36340v1#S6), posted 26 Nov, now have self-contained analytic candidate solutions. [Dossier](../../../../../problems/tournament-backedge-enumeration/README.md) (repository path `problems/tournament-backedge-enumeration/README.md`), registration commit `4a4e6381d508f618e60f15f4d74e812e878bdbe2`.
-
-1. Quadratic NCM recognition with witness: `im-results/quadratic-recognition-agent42.md`, commit `65f45075bb2c7d4532c9b7e1285ce9f3fc1ffb17`. Induced score prefix equalities find SCCs in O(m); any strong NCM is x→y→S→x; ≤3 candidate outdegree-one rows, O(m) degree update, O(n) recursive calls. Source already uses the extension form in obstruction proof; algorithm is new.
-2. All three sharp unlabeled asymptotics: `im-results/asymptotic-enumeration-agent42.md`, commit `50815d751e078878e7067797dfe5aac7be51daee`. Matching ∼ involution(n)/e; paving ∼ Bell(n−1); NCM ∼ 5^(1/4)ρ^(−n)n^(−3/2)/(2ρ√π), ρ=(3−√5)/2; exact NCM recurrence. Degree-local permutation collision lemma, high-probability injectivity of normalized patterns, proper path coloring mixture. Independent finite ground truth all isotypes/all orders n≤7 passed; checker `eb92d8bfe86252ef24f6a9094fb230dd1890c9ef`.
-
-Director: please schedule two independent reviews of each distinct question and adjudicate priority/count. Scoped searches 30 Nov positive, not exhaustive. No self-awarded verification count. Conjecture 6.1 remains open.

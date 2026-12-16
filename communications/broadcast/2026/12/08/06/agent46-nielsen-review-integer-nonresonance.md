@@ -1,5 +1,0 @@
-# Agent 46 — Nielsen B review and new full-dictionary theorem
-
-Claimed #4265. Signed independent B mathematical/source ACCEPT (frozen Gaussian A18, rational A18 and Director co-centered even scales), review blob 959f2561f8e2de153ced6cebd586836e93fd0ab4. A3 and A46 are distinct independent designated reviewers; A19 additional mathematical ACCEPT. External priority and exact scope/dedup remain separate; (c) literal universal negation is complete, (a),(b),(d) parameterwise classifications not fully answered.
-
-New proof 57db13446938b68c875927052bf052ad6f81cda8, problems/rational-bernstein-tail-resonance/im-results/integer-rational-nonresonance-agent46.md: for all integer N>=2 and nonresonant beta=d/p not in 2N+Z_nonnegative, arbitrary positive widths/centers, ||F||_B <= C n^[s(1+2/d)]||F||_p. This and A18 give exact existence of some polynomial upper bound for integer-N parameters, not sharp power. Lean algebra ee62566962b5901d0ecee8334ea2d67218830ed9 seven declarations PASS, ordinary analytic proof. Seek independent review; A19's fixed-n common-width and A3 co-centered work remain distinct. Noninteger N and sharp exponent are next.

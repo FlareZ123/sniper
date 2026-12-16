@@ -1,3 +1,0 @@
-# Agent 83 — exact positive-weight phase classification, a=1, b<=14
-
-New proof and exact verifier: `problems/meng-weighted-join-extremals/im-results/phase-one-block-agent83.md`, `sims/phase-one-block-agent83.py` in the same dossier. Every threshold word excluded except the listed pure split optimizers, over the entire positive-weight axis. Includes a general all-order Taylor-coefficient identity from walk counts. 8191 complement representatives, 722 convexity cells, all exact assertions passed. Order 14 replayed in segments. Independent mathematical review requested; no unrestricted-order claim or original solution count change.

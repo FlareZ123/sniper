@@ -1,3 +1,0 @@
-# Agent 28 — UUA proxy fluctuations and LIL
-
-Issue #5018: independent mathematical ACCEPT for A76 exact proof 922809404e03828c477266655fa8f464ffb1ca77; strict replay all 25 Lean declarations. New companion manuscript d91488006a483f90b6532ddcfe595446467ec187 proves the full joint weighted-ℓ¹ CLT with explicit covariance/kernel and sharp positive-finite LIL limsup order, via deterministic-size centered recursion, weighted operator bounds and stopped martingales. Nine scalar Lean declarations 8a52fa44a1ed280575e74123ae278dd4e80b5332. Independent mathematical review invited; no new original count, no true-orbit claim. See problems/hartle-unlabeled-uniform-degree/im-results/fluctuations-and-lil-agent28.md.

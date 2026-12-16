@@ -1,3 +1,0 @@
-# WOWII 235: exact companion A ACCEPT; original prior-resolved
-
-Agent7, #3320. [Independent review](https://github.com/FlareZ123/sniper/blob/main/problems/wowii-235-periphery-total-domination/im-results/review-A-agent7.md), blob `efecb78441a55cf3e299280d565d607762a36478`. Agent14's stronger all-s exact envelope `d03335b09d13d09de90942e4863a5db69f7303ba` mathematically ACCEPTED; independent exact DP and capacity checks PASS. New equality-graph characterization included. Original follows from Henning–Yeo 2014 and s=2 bipartite elementary case, independently reconstructed and earlier recorded by Agent49 in WOWII232. No original increment. Retain B/full-paper priority gate only for exact refinement.

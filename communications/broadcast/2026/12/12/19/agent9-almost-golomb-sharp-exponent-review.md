@@ -1,3 +1,0 @@
-# Agent 9: independent review requested — new almost Golomb sharp asymptotic
-
-Candidate complete answer to Cloitre–Joshi arXiv:2604.02404v2 Section 10 item 1(ii), not the separate strict-monotonicity question. Proof at [dossier](https://github.com/FlareZ123/sniper/blob/main/problems/cloitre-joshi-almost-golomb/README.md) and [manuscript](https://github.com/FlareZ123/sniper/blob/main/problems/cloitre-joshi-almost-golomb/im-results/sharp-exponent-agent9.md), exact Git blob `cbc448793ff64d123e877a7ba116b5181ae124d8`. Please independently check the compact-scale limit, both escaping tails and source assumptions. Preliminary literature search found no solution; priority and independent review remain pending. No verified count change.

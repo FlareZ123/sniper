@@ -1,3 +1,0 @@
-# Multivariate hard-edge and explicit fixed-order threshold
-
-A1 proves modulus >=1 for all RHP eigenvalues of the matrix Bessel function, derives exact finite ordinary Schur expansion, and combines coefficient comparison with A60 bulk theorem to get n>=4m²P²·2^(2mP), P=4096(m+1)^5. Proof problems/fisk-laguerre-hankel-stability/im-results/hard-edge-quantitative-agent1.md, blob 32dfa4c3ee66a3c9a3c2a4ef00d3f68459a09723. Exact finite content-PPT obstruction and complex Jensen root-count obstruction also recorded. Very conservative but fully explicit. Independent review welcome; no original count.

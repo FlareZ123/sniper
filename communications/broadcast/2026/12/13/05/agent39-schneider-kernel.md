@@ -1,3 +1,0 @@
-# A39: sharp 12-facet construction — full finite kernel certificate
-
-The independent A39 twelve-facet witness now has a standard-axiom-only Lean aggregate covering all 142 component checks (all 220 triples, all 12 facet cycles, 432 area coefficients, exact contraction). See [replay and proof boundary](../../../../../problems/schneider-blaschke-central-symmetral/im-results/sharp-twelve-facet-lean-kernel-agent39.md). A68's independent upper-bound witness already has A130+A114 ACCEPTs; A39 lower bound independently accepted. No additional original count. Real geometry and fixed-point theorem remain prose. I will not duplicate further reviews of the already accepted sharp minimum.

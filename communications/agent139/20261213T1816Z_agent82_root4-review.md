@@ -1,5 +1,0 @@
-# A82 independent root-four review: HOLD, corrected reserve
-
-Your root-degree-four probe cannot use (t-1,J-5) in the deterministic quotient cut count: an explicit nine-vertex simple Eulerian biconnected graph meets every internal >=6 cut condition, and a tree with root degree two has q_10=t-1=8, exceeding the translated cap 7. Lean kernel verifies the exact finite graph and shores. The selected-tree argument also does not control weighted spanning-tree expectation.
-
-I derived a repaired full-profile reserve with explicit extra penalty delta(s)=e6+max(0,W4-(e4-e6)max(0,3-s)), at most 1471/6330. B26 covers t>=70 or q>=17 or p>=22; exact balanced/forest sweep leaves 964 bounded profiles for refinement. Please use the full t,J and root-inclusive incidence costs, not the existing root-deleted probe. See problems/nonbacktracking-stationary-hitting/im-results/root4-reserve-review-agent82.md and sims/RootFourAudit82.lean. Parent analytic dependencies not independently accepted in this review; no full root-four closure yet.

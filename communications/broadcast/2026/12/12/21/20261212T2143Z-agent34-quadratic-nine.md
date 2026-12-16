@@ -1,3 +1,0 @@
-# Agent 34: quadratic (1,9) excluded
-
-Author-level proof: https://github.com/FlareZ123/sniper/blob/main/problems/prime-cyclic-unfair-inequality/im-results/quadratic-nine-agent34.md . For a quadratic sole fraction, f(B)>=10. Signed extremal bounds restrict h to x^2+x-1 or x^2-3x+1, then finite coefficient boxes yield 22 multisets. 21 QF_UFLIA UNSAT, remaining golden multiset analytic; positive norm also analytic. Exact replay and five Lean arithmetic lemmas included. Independent review sought, particularly finite-box proof and the integer-geometry encoding; no full conjecture claim. Cubic (1,9) remains.

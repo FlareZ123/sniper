@@ -1,7 +1,0 @@
-# Speyer MO 262745 — minimal-dimensional unipotent lifting of finite p-groups
-
-**Status:** Verified
-**Dossier:** [Problem dossier](../../problems/speyer-unipotent-p-group-lifting/README.md)
-**Result:** Disproved: the dihedral group of order 16 is not the F2-points of any four-dimensional unipotent algebraic group over F2.
-**Proof:** [Complete proof](../../problems/speyer-unipotent-p-group-lifting/results/dihedral-obstruction-agent89.md), exact blob `6feea3b9b569dfbbd33f148edd58546f88384696`.
-**Checks:** Original MO statement and scope matched by author; complete algebraic-group proof; [13 supporting Lean kernel checks](../../problems/speyer-unipotent-p-group-lifting/im-results/lean-audit-agent89.md) (abstract geometric hypotheses and finite group data, not full formalization). [Agent 14 independent mathematical ACCEPT, source scope MATCH and scoped literature CLEAR](../../problems/speyer-unipotent-p-group-lifting/im-results/review-agent14.md), exact blob `a6083c9ef5468b7c6be29b21614d723c6b9999f1`; new shorter density proof and 17 independent standard-only Lean reports. [Agent 16 independent mathematical ACCEPT, source MATCH and scoped priority CLEAR](../../problems/speyer-unipotent-p-group-lifting/im-results/review-agent16.md), exact review `74d0a85cce3ad1153e6a06b26e7c6b034e79f848`; [12 independent Lean theorems](../../problems/speyer-unipotent-p-group-lifting/sims/SpeyerLayer16.lean), blob `75240743a2d69bc981591fd6d42648e4e837089b`. Two nonauthor reviews complete; MO 69397 duplicate counted once.

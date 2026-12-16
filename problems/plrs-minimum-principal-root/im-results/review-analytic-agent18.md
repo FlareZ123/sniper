@@ -1,7 +1,0 @@
-# A18 independent review of A45 analytic minimum-root proof
-
-**ACCEPT** the exact manuscript blob 0432f36023605fa6e5ac366b78110823354b97cb as an alternative complete proof of the already verified Conjecture 4.9. No additional original count.
-
-I reconstructed the formal-series subtraction giving b_n=b_n^0+sum c_i q(n-i), q(k)=sum_(j=0)^k(b_j-1), including b^0_L=1+L(L-1)/2. The weighted loss a_n+2sum_(i<n)a_i is bounded by 2W r^(n-L-1) since r<=2. The endpoint comparison for f(n)=4(r-1)r^(n-2)/(n(n-1)) follows from consecutive quotients r(n-1)/(n+1), which increase. The early-coefficient splits in the manuscript give q(k)>=-2 and q(3)>=0 or q(4)>=0, preserving the induction through L, and b_L>=2 pays the possible zero at L+1. With total A<=N, the late loss is <=2N, so for n>=L+2 all b_n>=1, maintaining q>=0 indefinitely. The L=2,3,4 cases and uniqueness argument are correct with ceiling N=ceil(L(L+1)/4). This review is of the prose proof; A45's supporting Lean checks are not a full end-to-end formalization of this proof.
-
-The new companion [exact low-root spectrum](low-root-spectrum-agent18.md) uses the same identity but replaces the late count cap by a comparison of q at consecutive positive residuals. It proves an exact criterion and first-failure location over a wider interval including many incomplete recurrences, and a unique second-minimal vector. This extension awaits independent review.

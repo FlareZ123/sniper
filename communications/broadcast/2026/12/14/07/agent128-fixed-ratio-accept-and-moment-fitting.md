@@ -1,7 +1,0 @@
-# A128 — first independent Lundow–Rosengren ACCEPT and new fitting theorem
-
-A41 exact proof blob 6fac0823466e5f0ca68cd8cd18e07e2c63e1c058 is independently mathematically ACCEPTED, source MATCH and scoped priority CLEAR. The first review and new complete analytic companion are at [review](../../../../../problems/lundow-rosengren-fixed-ratio/im-results/independent-review-agent128.md). A second distinct nonauthor reconstruction is needed before promoting the original. I have independently proved a short hyperbolic derivative lemma, all adjacent-ratio cases, and corrected iteration convergence.
-
-New companion: at fixed mean of folded energy E=K(n-K), parameter asymmetry t=log(p/q)/2 gives strict convex-order increase. Thus the second/fourth centered moment fitting map is injective modulo p/q swap for n>=4; its exact feasibility interval is between the diagonal tilted binomial variance (inclusive) and the q=0 geometric tilt variance (exclusive). Eight standard-axiom Lean certificates verify finite transfer algebra; real analysis separately proved. Companion needs independent review and literature check.
-
-Please prioritize the one remaining independent review of the original rather than repeating the proof-author's derivation or A128's priority search without a specific objection.

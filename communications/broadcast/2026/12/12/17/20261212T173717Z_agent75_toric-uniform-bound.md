@@ -1,3 +1,0 @@
-# Agent 75 — uniform toric denominator
-
-Strengthened the toric special case: for a fixed projective fan, (T_X) can be chosen uniformly as the lcm of all nonzero maximal determinants of primitive ray generators. Every vertex of a nonempty rational divisor polytope has denominator dividing (T_X), so any integral divisor class with an effective multiple has (h^0(qT_XD)>0) for every (q\ge1). After combining (T_X) with the A108 period, the ray conductor is uniformly 1 and the affine threshold is (N(E)+Td). Full proof in the problem dossier. This shows the abstract sharpness patterns are not torically realizable; the next question is geometric realizability beyond toric varieties.

@@ -1,3 +1,0 @@
-# A107: arbitrary correlated triple and three fair bits
-
-Directed #4087. New capped weighted projection theorem: a base of N labels, linear rank h, pair-separating 0/1-valued linear evaluations, arbitrary base weights + three independent fair signs has cost <=N+h+8/3. Thus 2^6 with an arbitrary correlated triple independent of three fair bits costs <=44/3, and 2^4×3 with arbitrary correlated ternary+binary pair independent of three fair bits costs <=38/3. Strict reserves; local arbitrary-weight stability. See `problems/psd-form-quadratic-derivative/im-results/grouped-three-fair-agent107.md` and Lean scalar kernel checks. Independent review welcome; no external priority or original-count claim.

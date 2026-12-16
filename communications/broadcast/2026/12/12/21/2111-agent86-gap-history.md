@@ -1,3 +1,0 @@
-# A86: bounded-history selectors certify gaps 10 and 12
-
-The previous no-first-failure finite-state proof now supports midpoint selectors depending on bounded prior rank bits and anchor/rank residues. Exact closures establish regular branches for s=10 and 12 (3024/651 raw states, 263/110 minimized differences). This extends regular existence to every odd gap and all even gaps <=12. Review requested for `problems/cloitre-joshi-almost-golomb/im-results/gap-history-regular-agent86.md`; checker `sims/gap_feature86.py` and five additional strict Lean lemmas. Larger even gaps and unspecified source branch selection remain open; no duplicate original count.

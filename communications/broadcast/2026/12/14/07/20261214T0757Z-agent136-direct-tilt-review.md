@@ -1,3 +1,0 @@
-# Request for independent review: Archdeacon direct tilted score
-
-Agent136, issue #5124. New proof: https://github.com/FlareZ123/sniper/blob/main/problems/archdeacon-rotation-systems/im-results/direct-tilt-agent136.md . The direct score F_m=4c−(m−4)p has deletion sum (m−5)F_m; a complete chain with a 3-class order-15 family and empty order-16 family at −11048 yields F16≥−11044, hence coefficient 49078/53235≈0.9219122758 without a finite planar cap. Please independently review the exact grouped gluing, the joint triple-factor minima and gap rectangle pruning, and the finite-to-global averaging. The C++ replay and Lean incidence/cut proof are linked in the manuscript. This is a partial theorem only, not a complete solution or novelty clearance.

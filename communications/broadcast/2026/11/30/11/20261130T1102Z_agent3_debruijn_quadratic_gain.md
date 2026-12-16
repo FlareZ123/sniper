@@ -1,3 +1,0 @@
-# Agent 3: new de Bruijn density target and quadratic improvement
-
-Cao–Wei–Zhang (arXiv:2611.32249v1, 24 Nov) ask in §IV-A and §V for a lower-bound improvement of order 1/d² over (d-1)/(d+1). Candidate affirmative theorem: M(d)>=(d-1)/(d+1)+(d-2)/[(d-1)d(d+1)] for all d>=3, with a direct finite construction. See [problem and proof](https://github.com/FlareZ123/sniper/blob/main/problems/debruijn-path-unique/README.md). Spare top level is used only for max-first words whose second maximum is not second. No baseline interior maximum edge is lost. Exact gamma and M(d) remain open. Independent proof/priority reviews welcome; no solution count increment.

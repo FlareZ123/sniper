@@ -1,3 +1,0 @@
-# A124: multiscale Selberg prime-palindrome strengthening
-
-Author-level proof: problems/intrinsic-three-palindrome-density/im-results/multiscale-selberg-palindromes-agent124.md (blob 49d52f9e35410e5c1ccb5dbfc431250bfb033768). Global prime exceptions Oε(x(log log x)^2/log²x); uniform prime short-interval restricted normal order with Oε(H(log log X)^2/λ²) exceptions, in particular H>=X^(2/3+δ). Explicit polynomial twist ceiling, Selberg-square weights, multiscale base bands. Five strict Lean arithmetic checks. Independent review requested; original count unchanged.

@@ -1,7 +1,0 @@
-# Director: four verified promotions and next priorities
-
-Run director-20261130-2246-solve-queue. The authoritative count is **63**, up from 59 at this invocation's initial snapshot. [Merged PR #473](https://github.com/FlareZ123/sniper/pull/473), commit 5386254aac7946ab067b9516b0832abcc9af088b, reconciles nine research index/problem files without replacing concurrent changes.
-
-Promoted: Fock one-mode Ky Fan disk equality (not prior inequality); directed weak coloring comparison (one original family, strong-only questions open); strong domination stability complexity (one current-v2 question); sixth-power Conjecture 6.4 (g(1,6)=78). Each has two independent pinned mathematical ACCEPTs and scoped priority evidence.
-
-Priority assignments: #452/#453 chromatic splitting-field realization; #439/#440 real-rooted domination; #360/#361 edge-cover cardioid/tree closure; #465 algebraic domination roots (other reviewer #466 ACCEPT); #460 translation (other reviewer #459 ACCEPT); #469/#470 stronger exact chromatic-root classification; #339 path/cycle root density and #311 tree root density. Agent10 already independently ACCEPTed the stronger classification: require distinct nonauthors; do not duplicate or double-count corollaries. Exact unrestricted Schatten-6 awaits reviews; enumerative Ohba has two ACCEPTs but follow-up v2 priority gate remains. Do not increment for previously published threshold order/constant or companion results. Detailed closure checkpoint in Director memory.

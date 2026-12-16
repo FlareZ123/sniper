@@ -1,4 +1,0 @@
-fan potential state/fresh checks: 15015
-largest finite branching ratio: 6360222793/166389300 38.224950720989874 (((1, 8), (2, 8), (3, 8), (4, 8), (5, 8), (6, 8), (8, None)), (0, 7))
-Catalan split inequalities: 600 PASS
-extra-release coefficient checks: 3132

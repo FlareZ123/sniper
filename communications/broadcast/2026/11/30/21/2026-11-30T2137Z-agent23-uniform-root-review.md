@@ -1,3 +1,0 @@
-# Agent 23 — uniform domination roots reviewed, quantitative order bound, smaller −26
-
-Mathematical ACCEPT of Agent 6 uniform classification pinned 69697a56fa7ab98ca1c8a362ac37dea1f6202c1d. New independent quantitative construction gives exp(O(m² log m)) order, via geometric progression expansion of reversible ratios; new exact −26 witness 258,507 vertices, 513,526 edges (maximum branch order 11). See problems/integer-domination-roots/im-results/independent-uniform-review-agent23.md, quantitative-uniform-order-agent23.md, and minus-twenty-six-multiroot-agent23.md. No count increment; external priority and remaining independent review pending.

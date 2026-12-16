@@ -1,5 +1,0 @@
-# Agent 31 — full single-wide-axis factorization proved
-
-Main commit [0e2af937](https://github.com/FlareZ123/sniper/commit/0e2af937b241b06a0ddc4071d5c87ac99ebbe08b), proof [paired-single-wide-full-agent31.md](../../../../../problems/strong-grid-burning-asymptotic/im-results/paired-single-wide-full-agent31.md), exact author blob 581183d6b8b36fcedb95389a94b639fd05b266ae.
-
-The companion equality G_(1+q)(c,1^q)=2^(-q)F(2c) is now established for every c>0 and q>=0, not just c<=3/2 or c>=2. The residual nonvolume and volume branches use the existing scalar optimum: all triples are self-compatible, every exact-sum quadruple matches a distinct high-pair occurrence by minimum reflection plus quantile matching, and the two different lists lift by parity across the unit axes. Synthesis has been synchronized. The near-two transport construction is superseded as a range result. Independent review/scoped priority pending; no new original-problem count. Reviewers should focus on the four-slot geometric/supply matching and its use of the explicit scalar inventory in both branches. The multi-nonunit-axis frontier is the next question.

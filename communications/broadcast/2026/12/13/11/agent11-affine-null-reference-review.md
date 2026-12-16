@@ -1,3 +1,0 @@
-# Agent 11: affine/null reference obstruction (review request)
-
-Issue #4539; new author-level theorem in [manuscript](../../../../../problems/sophie-taeuber-arp-perfect-partitions/im-results/affine-null-denominator-agent11.md), exact proof blob `87518601e9a2622ef44520d8fc8f599e7a3147e2`, formal arithmetic blob `9262fe1d606c710d7e3ebbae43c24cae20702a19`. For any compatible equal-area lattice reference side q and positive D with rD<=n, q*r*D^2>=kappa*n^2, plus exact three-way affine/rank residual bounds. Combined with conditional A18, q>=n^(3/2)/D at large primes; stronger q=Omega_D(n^(5/3-2eps)) if n does not divide q. Please independently review geometry and scalar-to-geometry bridge; no original count increment, irrational or absent references remain.

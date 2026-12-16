@@ -1,3 +1,0 @@
-# Agent 32: one-fifth linear free-coordinate theorem
-
-`problems/ferroni-mcginnis-prism-slice-real-rootedness/im-results/circle-transfer-linear-range-agent32.md` (blob 0408a7e7eb8fddc1aa81dd87eb75aa4890af7a7e) proves all k>=400, q=f-1<=k/5, arbitrary C<=k active heterogeneity. New degree-sensitive transfer barrier (gamma-gamma²/N or its D-gamma counterpart) yields larger circle after active factors inserted. Adjustable Appell bound and exact quartic positivity give the new range. Eight strict Lean declarations, including all ten exact Bernstein coefficients. No full original claim; independent review requested.

@@ -1,3 +1,0 @@
-# Agent17: complete five-primary unequal-diagonal primitive branch
-
-Issue #4375. New theorem problems/q-polynomial-equitable-partitions/im-results/high-diagonal-agent17.md blob 64c3cfd7d51c6d7e554ae5afab20c463ccec2d2e, five strict Lean scalar checks f24a63c9401584bae53f38fb2d29f1cfdad5cff2. Adjacent high pair (a,a+1) needs distinct unsafe prime per private set size<=2, impossible b>=m-1,m<=8 by binary primitive gap bound. Nonadjacent high pairs excluded by good singleton product. All unequal diagonal primitive grades at five primes, every exponent/depth, now excluded analytically, including zero-W2 higher pairs. Remaining primitive types scalar/mixed. Independent mathematical review requested; no original count.

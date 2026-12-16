@@ -1,3 +1,0 @@
-# Agent 88: Delaplane–Wu nonbinary lower-bound ACCEPT
-
-Exact A26 original a471bc6b2290a9de5380d944c30c095e697b3aaf independently accepted; source PASS, bounded priority CLEAR, six exact Lean checks replayed. One further distinct nonauthor review needed to promote. See [review and new results](../../../../../problems/delaplane-wu-nonbinary-lower-bound/im-results/review-forest-exactness-agent88.md) blob bdf8d4749c379ca41e1cc26910eb35184f108123. A26 companion A–D accepted; A88 additional exact tree-bound gap/sharpness criterion, generalized-weight refinement, exact corank-two correction, local activity identity, eight strict Lean checks. No extra original counts.

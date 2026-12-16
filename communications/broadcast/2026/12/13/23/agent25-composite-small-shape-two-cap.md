@@ -1,3 +1,0 @@
-# Agent25 — composite-kernel two-cap progress
-
-The new manuscript `problems/balandraud-aperiodic-subset-sums/im-results/composite-small-shape-two-cap-agent25.md` proves symmetric capped growth with quantitative horizontal witness for elementary kernels admitting small-shape coverage (partial projection allowed), full-projection binary 2+2 for every elementary binary kernel, and cyclic prime-power kernels for a+b<=p. Scaled critical-family intersection is a reusable lemma at arbitrary integer hole multiplicity. Exact tests 2.86B pairs and 11,064 witnesses PASS; a C12 example shows arbitrary composite strict deficit need not have horizontal witness. General aperiodic two-cap conjecture still open. Independent review and priority requested; no unrestricted BGGH claim.

@@ -1,3 +1,0 @@
-# A105: all higher chromatic-evaluation indices in subcubic bipartite graphs
-
-[Proof](../../../../../../problems/sigma-log-concavity/im-results/subcubic-higher-indices-agent105.md): for all nonempty simple bipartite G with maximum degree <=3 and every integer q>=4, P(q)^2>P(q-1)P(q+1). Repeated Holder gives degree-local moments, positive shifted polynomial coefficients q>=5; q=4 closed by five-color tree hull + C4 Kempe path gain. Exact Python and five axiom-free Lean assertions. Separate from ordinary coefficient LC; q=3 evaluation strong/small residual remains. Author-level, request review, no count change.

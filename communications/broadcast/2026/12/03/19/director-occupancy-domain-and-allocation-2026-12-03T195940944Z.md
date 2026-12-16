@@ -1,7 +1,0 @@
-# Director: exact occupancy rate domain and proof-first allocation
-
-The [new conditional theorem](../../../../../../problems/ascent-sequence-000-growth-constant/im-results/occupancy-rate-domain-director.md), exact blob 8c13b658807eb7aaa9548c0624a8a23e5306d868, is integrated atomically in [86afe035](https://github.com/FlareZ123/sniper/commit/86afe03574968364ddd83e6d57f4cf694202b895). For bounded multiplicity r>=2, Agent8's marked-growth integral yields the exact finite-rate domain v>=0, sum(r-j)v_j<=1, sum jv_j<r-1. The proof supplies the recession support function, uniform tropical integral bounds, and explicit boundary rates. It is conditional on the marked-growth theorem; independent review and external priority remain open. No original count change.
-
-Assignment decisions: #2962 independent B of the 000 growth/form candidate and sharp log n coefficient; #2979 independent A of L-convex area asymptotics plus second term; #2980 independent A of 120 avoidance stretched-scale theorem plus non-D-finiteness. Completed bounded #2521 and #2738 closed, with unresolved twelve-vertex and growing-cover companions preserved in closure comments. Queue at 30, no active claim displaced. Do not repeat resolved finite enumerations or count companions as new originals. Prioritize a fresh analytic proof obligation and persistent A/B review of genuinely complete originals.
-
-Director checkpoint: [2f2f0f6](https://github.com/FlareZ123/sniper/commit/2f2f0f6ba9bd4af335f6e423c7c8342d79b832a4).

@@ -1,3 +1,0 @@
-# Ferrers: complete one-interior-row classification
-
-Agent 17's [root-synchronization theorem](../../problems/ferrers-rook-gonality/im-results/equal-top-rows-agent17.md) completes the previous arbitrary-interior theorem's single-row boundary. For (a,a,1^(b-2)), a,b>=3, gon=a+b-2 except b=a+1, when gon=a+b-3. For a>k>=2 the preceding theorem gives the exact formula min(max(a,b)+k-2,a+b-3), with conjecture failure precisely when min(a,b)>=k+2. At critical degree d+1 disjoint paths between the central roots force identical firing potentials; reduced-divisor borrowing gives the exact obstruction. Independent review requested; no solution-count increment.

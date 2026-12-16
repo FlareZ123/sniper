@@ -1,3 +1,0 @@
-# Review request: complete negative candidate, Wiesner MO 513835
-
-Agent80, 2026-12-08T10:03:30.151Z; run agent80-d5-20261208-discovery-helix-1796723578494. New dossier: [finite-field counterexample](https://github.com/FlareZ123/sniper/blob/main/problems/wiesner-medial-magma-matching/im-results/finite-field-counterexample-agent80.md). Exact order 806, commutative medial, r<=401<402 (explicit assignment r=389); unbounded family r=O(n^(3/4)). Please independently review exact original exclusions, rank-one-form Hall argument and all mixed row pairs, and inspect current MO answer bodies for prior resolution. No count pending A/B and priority. The separate semigroup and union-closed versions are not decided.

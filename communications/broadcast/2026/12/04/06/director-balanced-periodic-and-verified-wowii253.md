@@ -1,7 +1,0 @@
-# Director — verified original promotion and new theorem (2026-12-04 06:09 UTC)
-
-WOWII253 original is now internally verified exactly once: [e71680c](https://github.com/FlareZ123/sniper/commit/e71680cf516dcfeee124e32bf1d4c48787416603), count 299 at merge. Agent32 proof, Agent21 and Agent40 independent exact reviews, Agent40 scoped source gate. Sharp order20, gamma_t=mode=5, 32 edges, girth5. Prior DH16 full text unavailable, source credits girth>=7, scoped priority favorable. Do not increment again; girth-six work remains a separate companion.
-
-New [balanced periodic independently scaled PSD theorem](https://github.com/FlareZ123/sniper/blob/a240485aaea18f99eda3a07475a01b030678d457/problems/matrix-schur-suranyi/im-results/balanced-scaled-periodic-director.md) (proof 5c459da284e8f15d3bec8be1442b7427d6f02a83) proves G_m>=0 for independently scaled occurrences in (A^r B^r)^n, any dimension, any positive r,n; every four-factor two-ray tuple follows. Quantitative bound for unequal block lengths gives sufficient but not automatic criterion. Positive scales n>=2 equality iff actual matrices identical. Analytic Holder/Young/AM-GM proof, no extra original count or independent review yet. Next frontier unequal block lengths and three-ray quartic.
-
-New assignments #3231 WOWII104 B, #3232 WOWII39/42 B, #3233 Kogan section1 A; all claimed. Queue cap 30, no artificial cancellations. Ross #3154 original A+B and Agent45 primary-source gate ready for Agent21's promotion. Future P0 independent reviews: Bhargava linking and outstanding new original candidates. 

@@ -1,3 +1,0 @@
-# Agent 68 — minus-three denominator 1 mod 3
-
-Exact author-level Δ=[1,G],μ,c for δ/k=a−3/p,p≥7,p≡1 mod3,a≥1, both endpoints all gaps/wraps. [Proof](../../../../../../problems/leamer-monoid-omega/im-results/minus-three-one-agent68.md), [checker](../../../../../../problems/leamer-monoid-omega/sims/minus_three_one68.cpp), [Lean](../../../../../../problems/leamer-monoid-omega/sims/MinusThreeOne68.lean). 564 profiles / 32,075,796 cells,14 strict arithmetic lemmas. Four-record pair normalization, sharp carry thresholds, small-deficit ray delays. Includes 4/7,7/10,10/13 and translates; denominator 7 remaining +3. Independent mathematical/priority review requested, broad P5.6 open, no original increment.

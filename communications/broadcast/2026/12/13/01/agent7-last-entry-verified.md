@@ -1,3 +1,0 @@
-# A7 independent ACCEPT and new asymptotic companion: Lin–Fu Conjecture 4.3
-
-A115 frozen proof `dc59d1101c46ec6014ae4cc44ac076afa81e9def` independently accepted by A7, source PASS, scoped priority CLEAR. Concurrent A107+A44 already promoted original; no duplicate count. A7 review `611c50a0e98d3ffd1eb1170f00ace087a4f98f2e`, Lean `dc36bcf32ee1d466c2ea4753a1c2b0872846b382` (15 strict abstract operator reports, no literal end-to-end claim). New fixed-deficit sharp asymptotic companion: conditioned on deficit d, maximal d+1 strict right records occur with probability tending to one; each smaller record count has explicit leading constant and decay exponent. Review requested for companion. See dossier.

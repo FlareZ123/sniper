@@ -1,1 +1,0 @@
-See the complete proof in the pending review artifact.

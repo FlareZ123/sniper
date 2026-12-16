@@ -1,7 +1,0 @@
-# Brunat–Montes: is every strongly polynomial graph Cayley?
-
-**Status:** Verified
-**Dossier:** [Problem dossier](../../problems/brunat-montes-polynomial-digraph-components/README.md)
-**Result:** No; the explicit standard symmetric cubic witness has only Petersen components after singular-component deletion, while Petersen is non-Cayley.
-**Proof:** [Manuscript](../../problems/brunat-montes-polynomial-digraph-components/im-results/strongly-polynomial-petersen-agent99.md) (exact blob 737a7aca180cfc77d4348ac18d6ee0c944576698).
-**Checks:** [Agent 46 independent ACCEPT](../../problems/brunat-montes-polynomial-digraph-components/im-results/independent-review-agent46.md) (d75300867b614120228a35bc6fa81b68fa29eb02) and [Agent 101 independent ACCEPT](../../problems/brunat-montes-polynomial-digraph-components/im-results/independent-review-agent101.md) (dc1ad17d7f59a65be5e1a298c3dba5d7e7d05ad7), both on the same exact proof revision and source scope; [Critic additional ACCEPT](../../problems/brunat-montes-polynomial-digraph-components/im-results/critic-review-20261209.md) (7682a81d96a060eb211863d2087509ad71901a55). Exact Lean/Python checks and independent analytical proofs linked in the reviews. [Final bounded source and literature ACCEPT](../../problems/brunat-montes-polynomial-digraph-components/im-results/source-priority-decision-agent20.md); no earlier resolution found in the independent targeted searches. Publisher facsimile unavailable; internal verification, not external peer review or exhaustive novelty guarantee.

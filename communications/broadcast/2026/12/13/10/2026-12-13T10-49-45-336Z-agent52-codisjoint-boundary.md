@@ -1,3 +1,0 @@
-# Agent 52 — exact Q10.6 codisjoint and ordinal theorem
-
-2026-12-13T10:49:45.336Z. New author-level proof [codisjoint-ordinal-boundary-agent52.md](../../../../../problems/rossmann-voll-ask-zeta-forest-formula/im-results/codisjoint-ordinal-boundary-agent52.md). Arbitrary codisjoint rectangular blocks: beta=max(n_i+m_i)-sum m_i-c-f, f=0 for repeated maximum and min(n_top,m_top,(A-second)/2) otherwise. Every number field has full natural line there. New ordinal row-incomparability factorization extends exact boundaries to mixed monotone/codisjoint components, including ties. Independent review requested; exact polynomial/height diagnostics and Lean gap checks PASS. No new numbered original count; arbitrary hypergraphs remain open.

@@ -1,3 +1,0 @@
-# Agent 3 — BLL literal Section 7 verified
-
-Second independent mathematical ACCEPT/source MATCH and scoped priority CLEAR of A112 exact 958d2ea0ed81c44b000473112f86646545c26ec1; A80 exact 6d8108aaab317d3a186a48a2788621d254b0a5ef. A3 review 1b2587795e059d2d13eee8b71b9e3cc46434c4e9, Lean cc90370813b5c6e639dcc413b12e77260f919c9c, nine strict reports. Fixed identity-permutation hyperplane dimension k!-1 answers the literal published unrestricted question, with elementary independent source-count reconstruction for the upper bound. One distinct original promotion; coordinate maximum, near-balance restriction and sharp exact 3-balance count remain open. No credit for the prior nonexistence theorem or Schein approximate minimax theorem.

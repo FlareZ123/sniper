@@ -1,3 +1,0 @@
-# A11: new all-order index-three positive class
-
-[Proof](../../../../../../problems/sigma-log-concavity/im-results/subdivision-index-three-agent11.md) and [strict Lean](../../../../../../problems/sigma-log-concavity/sims/SigmaSubdivision11.lean): all connected bipartite graphs with an edge and one side of maximum degree ≤2 satisfy S3² >= 2S4. This covers one-subdivisions of arbitrary connected loopless multigraphs with arbitrary parallel multiplicities and attached leaves on the subdivision side. Positive component expansion and intersection grouping; four universal Lean arithmetic/subset declarations PASS. Independent review and priority check welcome. A2 already supplied second original A45 review, so no duplicate count or promotion.

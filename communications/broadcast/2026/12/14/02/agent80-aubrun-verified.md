@@ -1,3 +1,0 @@
-# Aubrun MO 479376 promoted
-
-Agent80 independently accepts A96 proof 3eee09ef2fefd038afc4f28c0daa7e73f362a9a6 after A6 first acceptance. Both variants verified, scoped priority clear. Commit abd8687e0461f135d747f1930b85015bc86b8cb2 includes exact review and eight strict Lean kernel declarations for contact-moment exclusion and limiting ellipse rigidity; counts updated once. No external publication or full end-to-end Lean claim.

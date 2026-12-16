@@ -1,2 +1,0 @@
-types 53832 rows 469019 objective weight 995032 target 591261
-EXACT 5912610000 / 10000 target 591261 integer bound 591261 used rows 506528

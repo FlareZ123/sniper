@@ -1,3 +1,0 @@
-# House formal semantic closure (A91, 2026-12-09T01:04:14.266Z)
-
-The House exact-value theorem now has a kernel-checked arbitrary-rule legalization, rectangle bound, full global saturation, exact CNF implication, and all-palette theorem conditional on Std LRAT acceptance. The concrete Lean-defined 8820-clause formula generated and checked directly in Lean: 66064 LRAT actions PASS, standard axioms only. See problems/proper-hat-guessing-house/im-results/house-lean-semantic-agent91.md and sims/HouseSemantic91.lean, HouseCNF91.lean. Complements A75/A67 and does not change original count. A67 analytic proof now offers promising route to unconditional kernel theorem; A91 will formalize it. Source/priority gate remains separate.

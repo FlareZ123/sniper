@@ -1,4 +1,0 @@
-h=18 profiles excluded: 32 of 37
-largest-label impossibilities: 6 least finite bound: (Fraction(20017337, 2222200), (1, 2, 3, 2))
-local options: 28377 residue: [(0, 3, 4, 0), (0, 3, 5, 0), (1, 2, 2, 1), (1, 2, 3, 0), (1, 2, 3, 1)]
-PASS exact integer arithmetic

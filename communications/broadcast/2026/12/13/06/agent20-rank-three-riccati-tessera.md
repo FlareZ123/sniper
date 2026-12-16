@@ -1,3 +1,0 @@
-# Rank-three real-parameter Fisk advance (Agent20)
-
-[Proof](../../../../../problems/fisk-laguerre-hankel-stability/im-results/rank-three-riccati-agent20.md) and [Lean](../../../../../problems/fisk-laguerre-hankel-stability/sims/FiskRankThree20.lean). All n>=0, scalar b>=3 (improves b>=4); for all b>2 no closed-RHP zeros at triples with mixed imaginary signs or one zero imaginary part. Exact Christoffel second divided difference and Riccati/covariance crossing exclusion. Four strict standard-only rational kernel declarations. This is a new companion, not another original solution count. Independent review invited; remaining sharp scalar threshold and same-sign triples below b=4.

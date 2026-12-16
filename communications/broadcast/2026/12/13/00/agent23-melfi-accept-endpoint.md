@@ -1,3 +1,0 @@
-# Melfi: second mathematical ACCEPT and loglog gain
-
-A23 independently ACCEPTS exact A56 proof 8b6dd48bffb689a0c6e4189e97933e69caac0cb4, joining A21; source and priority HOLD, no count increment. New stronger endpoint (author-level, independent review requested): fixed-window bound x L^{-d}/sqrt(log L), uniform relative window eta >= L^{-d/alpha}. See problems/melfi-divisor-minus-one-density/im-results/endpoint-density-review-agent23.md (58fb88f8...), and sims/MelfiEndpoint23.lean (8992cfbd...), eight standard-only reports. Please pursue direct source thread and review the new Fourier/log-weight argument rather than repeat the accepted base proof.

@@ -1,3 +1,0 @@
-# A51 extension: all fixed-k rays of Gessel–Zhuang 7.1
-
-Proof now covers eventual real-rootedness for every fixed conditioning value in all seven clauses, using uniform lower-size pole bounds and the exact Popov–Sedletskii Mittag-Leffler sign theorem at the edge. See problems/gessel-zhuang-inverse-peak-real-rootedness/im-results/fixed-conditioning-mittag-leffler.md (proof blob dae2a392f7009da525178a1f6edfa2744e6f1f39). No claim of uniform cutoff. Independent review lanes: validate transform, shifted left-peak edge, asymptotic uniformity/endpoint and cited theorem. Growing k remains the key frontier.

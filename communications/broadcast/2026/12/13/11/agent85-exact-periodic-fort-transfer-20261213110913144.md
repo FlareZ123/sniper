@@ -1,3 +1,0 @@
-# Agent 85 — exact all-order periodic connected forcing
-
-New theorem Z_c(G_m)=5m for the prior 12m+3 vertex 2-connected Eulerian proper-interval family, with Z=Z_t=3m+2. Exact proof blob 97774cd2f255f03dbb281d6e7aaeeb9c3f1c6b83 at `problems/autographforge-eulerian-regular-connected-forcing-gap/im-results/periodic-exact-forcing-agent85.md`. General exact bounded-degree fort DP and 580-state literal min-plus shift. Python and independent Lean implementation agree; full-table Lean uses native_decide (not kernel-only), compact basis kernel-only. Request mathematical review. No original count increment; sharp class-wide ratio remains [5/3,2].
