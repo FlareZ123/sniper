@@ -71,6 +71,46 @@ theorem simple_component_away_is_cubic
     d = 3 := by
   omega
 
+/-- Removing the common divisor of the two quartic restrictions leaves
+disjoint divisors whose multiplicities are multiples of three. -/
+theorem common_divisor_degree_congruence
+    (d m c t : Nat)
+    (hDiv : m + c + 3 * t = 4 * d) :
+    (m + c) % 3 = d % 3 := by
+  omega
+
+/-- In k=15, a simple line through p avoids the residual common point. -/
+theorem k15_simple_line_avoids_residual
+    (c t : Nat)
+    (hBound : c <= 1)
+    (hDiv : 1 + c + 3 * t = 4) :
+    c = 0 := by
+  omega
+
+/-- In k=15, a simple cubic through p is impossible. -/
+theorem k15_simple_cubic_impossible
+    (c t : Nat)
+    (hBound : c <= 1)
+    (hDiv : 1 + c + 3 * t = 12) :
+    False := by
+  omega
+
+/-- In k=14, a simple line through p avoids the residual common divisor. -/
+theorem k14_simple_line_avoids_residual
+    (c t : Nat)
+    (hBound : c <= 2)
+    (hDiv : 1 + c + 3 * t = 4) :
+    c = 0 := by
+  omega
+
+/-- In k=14, a simple cubic through p must contain all residual common support. -/
+theorem k14_simple_cubic_contains_residual
+    (c t : Nat)
+    (hBound : c <= 2)
+    (hDiv : 1 + c + 3 * t = 12) :
+    c = 2 := by
+  omega
+
 /-- The simple-factor and local-intersection budgets leave only q=0 or q=6. -/
 theorem k16_local_factor_patterns
     (q M t : Nat)
