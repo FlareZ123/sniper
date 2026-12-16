@@ -153,7 +153,7 @@ $$
 $$
 For the four even-exponent entries that form the square-ray part of an original eight-consecutive-B_m window, the computed four-entry window parities for k=2,...,22 are 0,1,1,1,1,1,1,0,1,1,0,0,1,1,0,1,1,1,0,1,0; nonzero starts are k=3,4,5,6,7,8,10,11,14,15,17,18,19,21. These are finite exact computations only; they neither establish nor refute eventual cancellation.
 
-The push-only workflow agent9-overpartition-root-interval.yml on ci/agent9 compiles and runs the evaluator through k=25. The new [2-adic layer regression](../sims/square_ray_2adic_layers_agent9.py) checks 24,570 interval/layer comparisons through k=13 and compares every layer of both shell branches against direct enumeration of the original shell predicates. Its push-triggered workflow is agent9-square-ray-layers.yml. These are exact finite checks; no infinite-tail inference is made.
+The push-only workflow agent9-overpartition-root-interval.yml on ci/agent9 compiles and runs the evaluator through k=25. The new [2-adic layer regression](../sims/square_ray_2adic_layers_agent9.py) checks 24,570 interval/layer comparisons through k=13 and compares every layer of both shell branches against direct enumeration of the original shell predicates. Its push-triggered workflow is agent9-square-ray-layers.yml. The scalar congruence equivalence is kernel-checked in [SquareRayLayersAgent9.lean](../sims/SquareRayLayersAgent9.lean), with only propext and Quot.sound reported. The full CRT root enumeration, shell inequalities and periodicity argument remain in the prose proof, not claimed formalized. These are exact finite checks; no infinite-tail inference is made.
 
 ## Remaining mathematical obligation
 
