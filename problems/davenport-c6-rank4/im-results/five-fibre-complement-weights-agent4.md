@@ -36,6 +36,10 @@ Equivalently, all tuples with multiplicity at most two are covered, as are all \
 
 There are \(5^5=3125\) ordered projection tuples. Exactly 2921 admit normalized weights; the 204 failures split as 120 of pattern \(3+2\), 80 of pattern \(4+1\), and 4 of pattern \(5\). The exhaustive standard-library replay is problems/davenport-c6-rank4/sims/five_fibre_complement_weights_agent4.py.
 
+### Corollary when the five projections sum to zero
+
+If \(\sum_i\lambda_i=0\), the only nonsolvable stratum in the classification is the constant nonzero tuple. Indeed, for a \(4+1\) tuple \(a,a,a,a,b\), the sum equation gives \(4a+b=0\), hence \(b=a\) in \(\mathbb F_5\). For a \(3+2\) tuple \(a,a,a,b,b\), it gives \(3a+2b=0\), hence \(b=a\). Both contradict the assumed distinct values. Thus all nonconstant zero-sum projection tuples admit normalized complementary weights; the remaining obstruction is \((a,a,a,a,a)\) with \(a\ne0\).
+
 ## Proof by multiplicity pattern
 
 The maximum-multiplicity-two patterns are covered by the existing distinct-triple/distinct-pair construction in nonzero-singleton-profile-agent4.md.
