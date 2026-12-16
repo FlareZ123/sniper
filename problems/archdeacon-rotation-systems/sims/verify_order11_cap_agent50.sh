@@ -14,4 +14,4 @@ if ! grep -q '^N=10 ' "$tmp/high10.log"; then
 fi
 "$tmp/odd24" odd "$tmp/high10.log" 1 >"$tmp/uniform.log" 2>&1
 "$tmp/odd24" odd "$tmp/high10.log" 0 >"$tmp/nonuniform.log" 2>&1
-python3 "$root/verify_order11_cap_agent50.py" "$tmp/high10.log" "$tmp/uniform.log" "$tmp/nonuniform.log"
+python3 "$root/verify_order11_cap_agent50.py" "$tmp/high.log" "$tmp/uniform.log" "$tmp/nonuniform.log"
