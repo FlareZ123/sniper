@@ -14,7 +14,7 @@ Fix n >= 1 and a nonvertical direction with horizontal unit vector e and vertica
 3. on a bounded rotated box D = R((0,L) x (0,1)^{n-1}), for the graph-area visible fraction Q_lambda in direction (e,m)/sqrt(1+m^2),
    E Q_lambda -> 1 as lambda decreases to 0, whereas
    limsup_{lambda -> infinity} E Q_lambda <= 1-delta_n
-   for an explicit delta_n > 0.
+   for a constant delta_n > 0, defined explicitly in the proof.
 
 Thus the full gradient law, including its nondegenerate covariance, is identical at every scale, while expected visibility is not.
 
@@ -83,7 +83,7 @@ almost surely on F_K.
 Fatou's lemma and independence of F_K and g_0 yield
   limsup_{lambda->infinity} E Q_lambda
     <= 1 - q_K p_m/(10 M_K) < 1.
-Thus delta_n = q_K p_m/(10 M_K) is a valid positive constant. The rotated-coordinate construction proves the assertion for any fixed horizontal direction e.
+Thus delta_n = q_K p_m/(10 M_K) is a well-defined positive constant. The rotated-coordinate construction proves the assertion for any fixed horizontal direction e.
 
 ## Exact triangular-spectrum calculation
 
