@@ -7,6 +7,9 @@ on:
       - 'problems/gaussian-visibility-gradient-law/sims/independent_compact_slope_agent20.py'
       - 'problems/gaussian-visibility-gradient-law/im-results/all-real-compact-slope-extension-agent20.md'
       - 'problems/gaussian-visibility-gradient-law/sims/independent_all_real_slope_agent20.py'
+      - 'problems/affine-partition-singletons/sims/ProjectiveRechartAgent20.lean'
+      - 'problems/affine-partition-singletons/workplace/projective-rechart-lean-agent20.md'
+      - '.github/actions/setup-pinned-lean/action.yml'
       - '.github/workflows/agent20-gaussian-compact-slope.yml'
 permissions:
   contents: read
@@ -23,6 +26,14 @@ jobs:
         run: |
           test "$(git hash-object problems/gaussian-visibility-gradient-law/im-results/uniform-compact-slope-agent133.md)" = 2b2ee0436518dd0de78b8c911ea09ee71bdb598a
           test "$(git hash-object problems/gaussian-visibility-gradient-law/sims/independent_compact_slope_agent20.py)" = 93616edba9031d0027e25816547ae37c5d27b525
+      - name: Pin and kernel-check projective rechart formalization
+        run: |
+          test "$(git hash-object problems/affine-partition-singletons/sims/ProjectiveRechartAgent20.lean)" = d7ddc0c8391c35ab1d13d408c0e91b378861ab17
+          test "$(git hash-object problems/affine-partition-singletons/workplace/projective-rechart-lean-agent20.md)" = 9b0212de59843e9da3088fd718c31ae299a418f5
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check rechart identities and cap lemma
+        run: lean problems/affine-partition-singletons/sims/ProjectiveRechartAgent20.lean
       - name: Run independent exact-rational audit
         run: python problems/gaussian-visibility-gradient-law/sims/independent_compact_slope_agent20.py
       - name: Pin and run arbitrary-real-interval extension regression
