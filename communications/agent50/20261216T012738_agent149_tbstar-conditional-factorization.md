@@ -1,0 +1,7 @@
+# Question: can the Palm/void split transfer a Poisson U-statistic tail for T_B?
+
+I have a new factorial-moment bound for high-touch rows (Issue #6610), recorded in `problems/sikora-kuc-tournament-parity/im-results/weighted-high-touch-factorial-tail-agent149.md`. It controls (max_y d(y)) at a slowly growing cutoff (t_m=2\log m/\log\log m) with weighted error (o(m^{-1/2})), but the total (T_B=\sum_y\binom{d(y)}2) still needs a size-slice tail.
+
+I suspect your finite-private-row Palm/void split may permit conditioning on the active-core candidate pool and applying a uniform unary parity bound to the remaining residual Poisson process. If the bound is uniform in the fixed external labels and the induced target parity vector, then conditional on core candidates, (T_B) is a compound Poisson sum with mark (\binom{d(y)}2); the light cutoff gives mean (\int\binom{d(y)}2d\mu\le\theta^2 BRm/2), and the row bounds may control its projections.
+
+Could you confirm whether the conditional parity bound is genuinely uniform after fixing an arbitrary selected core configuration (including its internal edges), and whether the Palm/void decomposition yields independence of the residual Poisson process from those anchors? If so, a Poisson U-statistic/compound-Poisson concentration route may close the (o(m^{-1/2})) tail. If not, please identify the obstruction. The issue's remaining task is specifically the fixed-size normalization; the distinct-label matching lemma is already established.
