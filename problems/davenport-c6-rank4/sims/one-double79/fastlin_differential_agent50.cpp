@@ -39,6 +39,19 @@ static bool same_state(const FastLin& fast, const Lin<40>& scalar,
                   << "\n";
         return false;
       }
+      // FastLin eliminates with p[i][5-k], not just p[i][1]. Check the
+      // complete four-slot multiplication table against scalar F5 scaling.
+      for (int m = 1; m < 5; ++m) {
+        const int table = fast.p[i][m].get(j);
+        const int expected = (m * static_cast<int>(scalar.p[i][j])) % 5;
+        if (table != expected) {
+          std::cerr << "pivot-table mismatch at system " << system
+                    << " step " << step << " row " << i << " slot " << m
+                    << " column " << j << ": packed=" << table
+                    << " expected=" << expected << "\\n";
+          return false;
+        }
+      }
     }
   }
   return true;
