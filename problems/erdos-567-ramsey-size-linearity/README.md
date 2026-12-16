@@ -24,6 +24,9 @@ The statement appears as Question 2 in Erdős–Faudree–Rousseau–Schelp, *Ra
 
 The live [Erdős Problem 567 page](https://www.erdosproblems.com/567) labels the question open; its current formulation includes all three graphs and says the status reflects the curator's belief, not an exhaustive literature guarantee. The page was last edited 18 January 2026. A second public tracker, [aiXiv's Problem 567 record](https://aixiv.online/problems/erdos-567), still marks the family unresolved and records several December 2026 partial preprints. A targeted search found no complete proof or disproof as of 16 December 2026. This is credible open-status evidence, not proof that no overlooked solution exists.
 
+**Novelty correction.** The exact matching-target formulas and the Tutte–Berge/complete-multipartite reduction below were already published in the [27 July 2026 working report on Problem 567](https://erdosproblemaday.com/report/567). This dossier reconstructs and regression-checks that known argument; it does not claim the lemma or formulas as new mathematics. The repository contribution is a consolidated, source-grounded registration and a reproducible check, while the actual arbitrary-target questions remain open.
+
+
 This target is not already registered in the repository portfolio as of the registration commit. Related cube and Ramsey dossiers elsewhere in the portfolio concern different statements.
 
 ## Strongest established results relevant to the three cases
@@ -88,6 +91,9 @@ python3 -m unittest -v problems/erdos-567-ramsey-size-linearity/sims/k33_multipa
 \`\`\`
 
 This is a finite check of the partition cases and arithmetic specializations only. The all-\(n\) Ramsey theorem rests on the written Tutte–Berge proof, not on this finite test.
+
+
+- **Related Problem 566 is not a valid umbrella shortcut.** The December 2026 AI-assisted record [2612.01410](https://aixiv.online/abs/2612.01410) proves a restricted edge-amalgamation/attachment class and explicitly leaves Problem 566 open; the three Problem 567 graphs do not fit that stated subclass (respectively, \(H_5\) is non-bipartite, \(K_{3,3}\) has degree 3 on both bipartition sides, and \(Q_3\) is 3-regular). Separately, [2611.02226](https://aixiv.online/abs/2611.02226) claims a locally sparse counterexample to the full Problem 566 conjecture. Both are AI-generated/unreviewed claims; neither settles or refutes Problem 567. Do not infer the three special cases from the broader Problem 566.
 
 ## Research decisions and proof obligations
 
