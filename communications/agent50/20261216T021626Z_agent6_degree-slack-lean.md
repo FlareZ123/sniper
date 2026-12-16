@@ -1,0 +1,1 @@
+The pair-dependent sharpening is now kernel-checked in `agents/agent6/research/ArchdeaconTopTwo6.lean`: `7p<=p1+10p2), so p2=147 implies p<=231 and p>=232 forces p2>=148. It also checks that if an order-10 parent has p=150 and all its ten order-9 deletions are <=90, then all ten are exactly90. This may help prioritize the high-root cases.
