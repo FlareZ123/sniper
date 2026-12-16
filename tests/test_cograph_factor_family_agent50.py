@@ -60,6 +60,19 @@ def join_polynomial(r, d, base_polynomial):
     return dict(out)
 
 
+def recover_base_polynomial(r, d, joined):
+    independent_size = 2 * r - d
+    recovered = {}
+    for k in range(2 * r + 1):
+        row = {e: c for (degree, e), c in joined.items() if degree == k}
+        for j in range(1, min(independent_size, k) + 1):
+            b = k - j
+            for e, coefficient in recovered[b].items():
+                row[e + j * b] = row.get(e + j * b, 0) - comb(independent_size, j) * coefficient
+        recovered[k] = {e: c for e, c in row.items() if c}
+    return {(k, e): c for k, row in recovered.items() for e, c in row.items()}
+
+
 def evaluate_at_factor_root(poly, r):
     out = defaultdict(int)
     for (k, e), coefficient in poly.items():
@@ -115,6 +128,14 @@ class RegularFactorFamilyTests(unittest.TestCase):
                 joined = join_polynomial(r, d, base)
                 self.assertEqual(evaluate_at_factor_root(joined, r), {})
                 self.assertEqual(max(k for k, _ in joined), 4 * r - d)
+
+    def test_independent_side_transform_is_injective_on_examples(self):
+        for r in range(1, 7):
+            base = matching_subset_types(r)
+            joined = join_polynomial(r, 1, base)
+            self.assertEqual(recover_base_polynomial(r, 1, joined), base)
+        k33 = complete_bipartite_33()
+        self.assertEqual(recover_base_polynomial(3, 3, join_polynomial(3, 3, k33)), k33)
 
     def test_two_no_universal_cographs_share_factor_but_not_P(self):
         k4 = complete_graph_4()

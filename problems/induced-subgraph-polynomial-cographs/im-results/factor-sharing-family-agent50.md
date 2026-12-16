@@ -15,3 +15,9 @@ The matching example is d=1. Further cograph bases include K_(3,3) (r=3,d=3) and
 For every m>=1, the two nonisomorphic connected cographs
 H_m=(12m-3)K1 join 3mK4 and J_m=(12m-3)K1 join 2mK_(3,3)
 are both 3-regular-base instances with r=6m, d=3, so both share 1+u v^(6m). Their complements are K_(12m-3) plus 12m isolates and K_(12m-3) plus 4m triangles, respectively. Their independence-polynomial x^3 coefficients differ by 12m, so their full P polynomials are not equal. This proves pairwise coprimality of connected no-universal cograph factors also fails; it is not a reconstruction counterexample.
+
+## The join construction does not lift P-collisions
+
+For A=aK1, the exact transform is
+P_(A join M)(u,v)=sum_b q_b(v)u^b(1+u v^b)^a,
+where P_M=sum_b q_b(v)u^b. Its u^k coefficient is q_k plus a known combination of q_0,...,q_(k-1), so the transform is triangular and injective. Therefore this factor-sharing construction cannot turn distinct P_M polynomials into an equal-P pair; any collision in this family would already be a collision among the base cographs. This is a reason to treat the factor theorem as a structural obstruction, not a direct collision search.

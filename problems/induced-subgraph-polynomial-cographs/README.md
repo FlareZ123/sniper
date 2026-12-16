@@ -203,6 +203,25 @@ Their x^3 coefficients differ by exactly 12m (the second is larger). Since the i
 
 This produces infinitely many pairs of nonisomorphic connected cographs without universal vertices whose polynomials share an irreducible factor, while explicitly showing why these pairs do not solve the original reconstruction problem.
 
+
+### The independent-side join transform is injective
+
+The factor construction is useful for factorization obstructions, but it does not manufacture reconstruction collisions from distinct bases. Let A=aK_1 and let
+\[
+Q(u,v)=P_M(u,v)=\sum_{b\ge0}q_b(v)u^b,\qquad
+R(u,v)=P_{A\vee M}(u,v)=\sum_{k\ge0}r_k(v)u^k.
+\]
+Choosing b vertices in M and j vertices in A adds jb cross-edges, so
+\[
+R(u,v)=\sum_{b\ge0}q_b(v)u^b(1+uv^b)^a,
+\]
+and hence
+\[
+r_k(v)=q_k(v)+\sum_{j=1}^{\min(a,k)}
+\binom aj v^{j(k-j)}q_{k-j}(v).
+\]
+This is triangular with diagonal coefficient 1. Therefore q_0,q_1,... are recovered recursively from r_0,r_1,..., and the map \(P_M\mapsto P_{aK_1\vee M}\) is injective. In particular, a P-collision between two graphs produced by the same independent-side join would already imply a P-collision between their bases. The odd-regular factor families cannot by themselves lift a new collision from distinct bases.
+
 ### Consequence for reconstruction strategies
 
 Connected-cograph polynomials can have repeated irreducible factors even when the connected graphs have no universal vertices. A factorization-based proof must account for these repeated factors; pairwise coprimality or irreducibility of connected factors is unavailable. The regular-graph reciprocity identifies exactly the cancellation mechanism used here, but it does not rule out other ways to obtain the same factor. No equality \(P_G=P_H\) is produced, and the original reconstruction question remains open.
