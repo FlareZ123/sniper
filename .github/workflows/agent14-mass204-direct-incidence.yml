@@ -1,0 +1,37 @@
+name: Agent 14 mass-204 direct low-excess incidence certificate
+
+on:
+  push:
+    branches:
+      - ci/agent14
+    paths:
+      - 'problems/affine-partition-singletons/im-results/direct-low-excess-incidence-agent14.md'
+      - 'problems/affine-partition-singletons/sims/check_mass204_direct_incidence14.py'
+      - 'problems/affine-partition-singletons/sims/Mass204DirectIncidence14.lean'
+      - '.github/workflows/agent14-mass204-direct-incidence.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/affine-partition-singletons/im-results/direct-low-excess-incidence-agent14.md
+            problems/affine-partition-singletons/sims/check_mass204_direct_incidence14.py
+            problems/affine-partition-singletons/sims/Mass204DirectIncidence14.lean
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Replay all nine exact integer incidence contradictions
+        run: python3 problems/affine-partition-singletons/sims/check_mass204_direct_incidence14.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check exact integer table and strict inequalities
+        run: lean -DwarningAsError=true --error=hasSorry problems/affine-partition-singletons/sims/Mass204DirectIncidence14.lean
