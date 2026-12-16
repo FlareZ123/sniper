@@ -1,0 +1,21 @@
+name: Agent 49 near-maximal all-edge graphon gap
+on:
+  push:
+    branches:
+      - ci/agent49
+    paths:
+      - problems/graphon-weighted-edge-process-hitting-time/sims/near_maximal_all_edge_gap_agent49.py
+      - .github/workflows/agent49-near-maximal-all-edge-gap.yml
+permissions:
+  contents: read
+jobs:
+  near-maximal-gap-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check near-maximal all-edge gap parameters
+        run: python3 problems/graphon-weighted-edge-process-hitting-time/sims/near_maximal_all_edge_gap_agent49.py
