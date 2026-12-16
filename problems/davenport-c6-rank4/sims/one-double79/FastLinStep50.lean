@@ -143,6 +143,13 @@ theorem packed_update_sound {input : List Row} {x y : Packed}
        (∀ q ∈ input ++ [pivotUpdate r p a], sat n q v)) :=
   ⟨represents_pivot_update hx hy a, pivot_update_sat hp⟩
 
+/-- Scalar pivot update preserves derivability and zeros the selected coefficient. -/
+theorem pivotUpdate_cancel {input : List Row} {r p : Row} {i : Nat}
+    (hr : Derived input r) (hp : Derived input p) (hpi : p.lhs i = 1) :
+    Derived input (pivotUpdate r p (r.lhs i)) ∧
+      (pivotUpdate r p (r.lhs i)).lhs i = 0 := by
+  simpa [pivotUpdate] using LinearSound79.pivot_cancel hr hp hpi
+
 /-- A single FastLin pivot update is exactly a scalar F5 row cancellation
     at the selected bit-plane lane. -/
 theorem lane_pivot_cancel (x y : Packed) (i : Fin 64) (a : F)
@@ -181,6 +188,31 @@ theorem lane_pivot_cancel_from_table (x y : Packed) (i : Fin 64) (a : F)
     TwoBasis79.bits 0
   rw [negTableIndex_eq_neg a ha]
   exact lane_pivot_cancel x y i a hx hy
+
+/-- A complete local packed pivot step: representation is preserved, the
+    affine solution set is unchanged, and the selected packed/scalar pivot
+    coefficient becomes zero. -/
+theorem packed_pivot_step_sound {input : List Row} {x y : Packed}
+    {r p : Row} {i : Nat} (hi : i < 40)
+    (hx : Represents x r) (hy : Represents y p)
+    (hr : Derived input r) (hp : Derived input p)
+    (hpi : p.lhs i = 1) {n : Nat} {v : Vec} :
+    Represents (padd x (pscale y (-(r.lhs i))))
+        (pivotUpdate r p (r.lhs i)) ∧
+      ((∀ q ∈ input ++ [r], sat n q v) ↔
+       (∀ q ∈ input ++ [pivotUpdate r p (r.lhs i)], sat n q v)) ∧
+      (pivotUpdate r p (r.lhs i)).lhs i = 0 ∧
+      lane (padd x (pscale y (-(r.lhs i)))) ⟨i, hi⟩ =
+        TwoBasis79.bits 0 := by
+  have hscalar := pivotUpdate_cancel hr hp hpi
+  have hxi : lane x ⟨i, hi⟩ = TwoBasis79.bits (r.lhs i) := by
+    simpa [rowCoeff, hi] using hx ⟨i, hi⟩
+  have hyi : lane y ⟨i, hi⟩ = TwoBasis79.bits 1 := by
+    have h := hy ⟨i, hi⟩
+    simpa [rowCoeff, hi, hpi] using h
+  have hpacked := lane_pivot_cancel x y ⟨i, hi⟩ (r.lhs i) hxi hyi
+  exact ⟨represents_pivot_update hx hy (r.lhs i),
+    pivot_update_sat hp, hscalar.2, hpacked⟩
 
 /-- The same update preserves the valid-lane invariant across all 64 slots. -/
 theorem valid_pivot_cancel (x y : Packed) (i : Fin 64) (a : F)
