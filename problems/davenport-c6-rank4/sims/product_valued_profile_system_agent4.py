@@ -33,7 +33,7 @@ CASES = [
             12: (0, 1, 3, 4, 5), 13: (0, 2, 3, 4, 5),
             15: (0, 1, 2, 3, 5),
         },
-        "vector": lambda x, y: (-y, x, x, -2*x, x, 2*x-y),
+        "vector": lambda x, y: (-y*y, x*y, x*y, -2*x*x, x*y, 2*x*x-y*y),
         "rank": 5,
     },
 ]
