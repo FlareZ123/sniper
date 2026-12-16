@@ -89,3 +89,31 @@ The four-form pairing identity
 `Phi_4(a,b,c,d) = q_1(a,b)q_2(c,d) + q_2(a,b)q_1(c,d) + q_3(a,b)q_3(c,d)`,
 
 where `q_1(a,b)=a_x b_x`, `q_2(a,b)=a_y b_y`, and `q_3(a,b)=a_x b_y+a_y b_x`, is also kernel-checked for all 9^4 input quadruples in `sims/SixCofactor152.lean`. This identity exposes the mixed coefficient `m` as a bilinear pairing of the symmetric-square coordinates of the two first-pair projections.
+
+
+## Independent Burnside verification of the coupled-orbit count
+
+The 6,479,424-orbit count has now been independently recomputed by Burnside's lemma, without using the stabilizer-intersection orbit-size calculation. Encode the three pair swaps in the first six-tuple by (g\in C_2^3); the second block is acted on by the coupled element
+\[
+\phi(u_0,u_1,u_2)=(u_2,u_0+u_1+u_2,u_0).
+\]
+For each (g), enumerate the exact local tuples fixed by (g) and by (phi(g)), retain their ((c,q)) signature and scalar-total multiplicities, and count compatible ordered pairs using (c=c'\in\{1,2\}) and (B(q,q')=c-1). The exact fixed-point census is:
+
+| (g) | (phi(g)) | fixed first tuples | fixed second tuples | fixed ordered candidate pairs |
+|---:|---:|---:|---:|---:|
+| 0 | 0 | 23,280 | 23,280 | 50,932,800 |
+| 1 | 6 | 2,448 | 336 | 112,320 |
+| 2 | 2 | 2,448 | 2,448 | 537,408 |
+| 3 | 4 | 336 | 2,448 | 67,392 |
+| 4 | 3 | 2,448 | 336 | 67,392 |
+| 5 | 5 | 336 | 336 | 5,184 |
+| 6 | 1 | 336 | 2,448 | 112,320 |
+| 7 | 7 | 48 | 48 | 576 |
+
+The fixed-pair counts sum to **51,835,392**, so Burnside gives
+\[
+\frac{1}{8}\sum_{g\in C_2^3}|\operatorname{Fix}(g)|
+=\frac{51,835,392}{8}
+=6,479,424.
+\]
+This independently agrees with the prior stabilizer-intersection calculation. Reproduction: `sims/pairfree_322_burnside152.py`. The result validates the orbit count for the quotient/cofactor candidate set; it does **not** establish equivariance of the additional 216-by-51 lift system and does not exclude the (3,2,2) branch.
