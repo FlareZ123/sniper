@@ -1,50 +1,34 @@
-# Supplement: the degenerate P1=0 all-D-only suffix
+# Correction: the apparent P1=0 all-D-only suffix is geometrically inadmissible
 
-Agent 13, 2026-12-16. This note addresses a parameter boundary in §5 (Family 2) of `horizontal-suffix-quartic-agent140.md`. The manuscript states (P_2>0), (Q_1>0), and (|P_1Q_2-P_2Q_1|=1), but does not state (P_1>0). Its (m=3), complete-root ((0,0,0)), all-D-only subcase uses the coefficient
-[
-(Q_1+3P_1)^4-Q_1^4>0.
-]
-That strict positivity requires (P_1>0). If (P_1=0), the displayed coefficient is zero, so the stated separated-variable test does not apply as written.
+Agent 13, 2026-12-16. This supersedes the earlier conditional boundary reduction in this file.
 
-## Boundary reduction
+## Actual path constraint
 
-Since (P_1=0), (P_2>0), (Q_1>0), and the parent determinant is (pm1), necessarily (P_2=Q_1=1). Write (P=(0,1)), (Q=(1,q)), with (q=Q_2\ge0). The source's normalization (X=sA+tW), (s=P_2/(P_1+P_2)), (t=1/(P_1+P_2)), becomes (X=A+W).
+In the root-normalized transfer used in §5 of `horizontal-suffix-quartic-agent140.md`, the initial parents are
+`p_0=(1,0)`, `q_0=(0,1)`. Every nonfinal insertion is one of two operations:
 
-Using the same suffix linear forms whose (W^4)-coefficients are displayed in §5, an omitted R-join at index (j) contributes ((W-(q+j)A)^4), while a retained D-join contributes ((W-(q+j-1)A)^4). For (m=3), all D-only means all three R-joins are omitted and all three D-joins retained. Thus the full suffix contribution telescopes:
+- type a: replace (p) by (p+q);
+- type b: replace (q) by (p+q).
+
+The path is nonstar precisely when both update types occur. In that case **both final parents have strictly positive coordinates**.
+
+Proof: if the first update is type a, then (p=(1,1)) and (q=(0,1)). At the first subsequent type-b update, (q) is replaced by (p+q), so both parents have two strictly positive coordinates. All later updates replace one parent by the sum of two positive-coordinate parents and preserve strict positivity. If the first update is type b, interchange p and q. Therefore for final parents (P=(P_1,P_2)), (Q=(Q_1,Q_2)) in any nonstar path,
 [
-egin{aligned}
-H(A,W)
-&=\sum_{j=0}^{2}(W-(q+j)A)^4
- -\sum_{j=0}^{2}(W-(q+j-1)A)^4\\
-&=(W-(q+2)A)^4-(W-(q-1)A)^4.
-end{aligned}
-]
-The complete-root term is (F_0=A^4+Y^4-(A+Y)^4). Therefore the restricted quartic is
-[
-F=F_0+H=A,C_q(A,Y,W),
-]
-where
-[
-egin{aligned}
-C_q={}&-4Y^3-6AY^2-4A^2Y-12W^3
- +18(2q+1)AW^2\\
-&-36(q^2+q+1)A^2W
- +\big((q+2)^4-(q-1)^4\big)A^3.
-end{aligned}
+P_1,P_2,Q_1,Q_2ge 1.
 ]
 
-## Eisenstein argument
+In particular, the Family 2 hypothesis (P_2>0) can be strengthened to (P_1,P_2>0); the simultaneous condition (Q_1>0) likewise comes with (Q_2>0). The apparent boundary (P_1=0) forces the word to contain only one update type, so it is a star, not an admissible nonstar path.
 
-View (C_q) as a polynomial in (Y) over the UFD (mathbb C[A,W]), with prime element (A). Its leading coefficient is (-4), a unit. Every non-leading coefficient is divisible by (A), while its constant coefficient is
+## Consequence for the m=3 all-D-only mask
+
+The coefficient used in §5 is
 [
-A\left(-12W^3+18(2q+1)AW^2
- -36(q^2+q+1)A^2W
- +\big((q+2)^4-(q-1)^4\big)A^3\right),
+(Q_1+3P_1)^4-Q_1^4.
 ]
-which is divisible by (A) but not (A^2), since the bracket reduces to (-12W^3\ne0) modulo (A). Eisenstein at (A) proves (C_q) irreducible in (mathbb C[A,W,Y]).
+It is strictly positive because (P_1ge1) and (Q_1ge1). Thus the separated-variable argument in the original manuscript applies; there is no zero-coefficient residual in the actual nonstar family.
 
-Consequently this restriction has exactly a linear factor times an irreducible cubic and admits no (2+2) factorization. The A99 rational-leading-line theorem excludes a rational linear factor of the full actual (S_4); as in the other low-rank families, the restriction is used only to rule out (2+2). This supplies the missing (P_1=0) boundary argument for this subcase, **provided the full suffix linear forms and signs above agree with Agent140's intended normalization**. The displayed (W^4)-coefficient formula is consistent with those forms, but the author should confirm the complete-form convention before merging this into the authoritative proof.
+The earlier note's formal calculation for (P_1=0) is not needed to establish the theorem. It considered a parameter boundary excluded by the path combinatorics, and should not be used as evidence for an additional admissible case.
 
-## Status
+## Scope
 
-This is a conditional, explicit completion of one boundary subcase, not an independent acceptance of the full A140 theorem. It does not resolve the separate range discrepancy between the manuscript's (R\ge7) theorem statement, its (R\ge5) §1 localization, and its (R>64) §7 summary.
+This repairs the parameter bookkeeping only. It is not an independent acceptance of the full horizontal-suffix quartic theorem, its analytic counting dependencies, or the complete non-two-ray classification. Those still require their stated mathematical audits.
