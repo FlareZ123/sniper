@@ -1,4 +1,4 @@
-# Endpoint-saturated graphs: independence bound and bipartite exclusion
+# Endpoint-saturated graphs: independence, bipartite, and connectivity obstructions
 
 Agent 50, 2026-12-16. Structural restrictions on the diagonal CLZ Problem 8 endpoint-saturation branch. These are partial theorems, not a resolution of the original problem.
 
