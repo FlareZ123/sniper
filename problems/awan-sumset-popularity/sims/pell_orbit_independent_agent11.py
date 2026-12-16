@@ -165,6 +165,7 @@ def check_inert_prime_pinning(limit=80):
     for (h, d), pairs in by_level.items():
         n = 384*d + 7
         inert_product = 1
+        prime_powers = []
         for p, exponent in factor(n).items():
             if p % 8 not in (3, 5):
                 continue
@@ -177,6 +178,7 @@ def check_inert_prime_pinning(limit=80):
                 assert exponent % 2 == 0
                 q = p ** (exponent//2)
             inert_product *= q
+            prime_powers.append((p, q))
             candidates = [i for i in range(h + 1) if (2*i + 5) % q == 0]
             r = (q - 5) // 2
             expected = 0 if h < r else 1 + (h - r) // q
@@ -193,13 +195,26 @@ def check_inert_prime_pinning(limit=80):
         assert n % (inert_product*inert_product) == 0
         assert all(r % 8 not in (3, 5) for r in factor(n // (inert_product*inert_product)))
         for a, b in pairs:
-            assert ((2*a + 5)*(2*b + 5)) % inert_product == 0
+            u, v = 2*a + 5, 2*b + 5
+            assert (u*v) % inert_product == 0
+            found_partition = False
+            for mask in range(1 << len(prime_powers)):
+                left = 1
+                for i, (p, q) in enumerate(prime_powers):
+                    if p == 5 or (mask >> i) & 1:
+                        left *= q
+                right = inert_product // left
+                if u % left == 0 and v % right == 0 and (v*v - 5) % left == 0 and (u*u - 5) % right == 0:
+                    found_partition = True
+                    break
+            assert found_partition
         far_pairs = [(a, b) for a, b in pairs if a >= (h + 99)//100 and a + b > h]
         assert len(far_pairs) <= far_pair_capacity(inert_product, h)
     assert factor(384*40 + 7).get(11) == 2
     assert (1, 3) in by_level[(5, 40)] and len(by_level[(5, 40)]) == 1
     assert factor(384*1855 + 7).get(29) == 2
     assert (3, 12) in by_level[(12, 1855)] and len(by_level[(12, 1855)]) == 1
+    assert far_pair_capacity_sqrt([(11, 11), (29, 29)], 12) == 1
     return checked
 
 
@@ -233,6 +248,27 @@ def far_pair_capacity(q, h):
         if lo <= hi:
             total += (hi - lo)//2 + 1
     return total
+
+
+def far_pair_capacity_sqrt(prime_powers, h):
+    lower_a = (h + 99)//100
+    upper = 2*h + 5
+    q_total = 1
+    for p, q in prime_powers:
+        q_total *= q
+    count = 0
+    for u in range(2*lower_a + 5, upper + 1, 2):
+        for v in range(max(u, 2*h + 12 - u), upper + 1, 2):
+            for mask in range(1 << len(prime_powers)):
+                left = 1
+                for i, (p, q) in enumerate(prime_powers):
+                    if p == 5 or (mask >> i) & 1:
+                        left *= q
+                right = q_total // left
+                if u % left == 0 and v % right == 0 and (v*v - 5) % left == 0 and (u*u - 5) % right == 0:
+                    count += 1
+                    break
+    return count
 
 
 def main():
