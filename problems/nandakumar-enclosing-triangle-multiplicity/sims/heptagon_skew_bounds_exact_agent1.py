@@ -79,7 +79,29 @@ def upper_secant_adaptive_witness():
     print("PASS adaptive-grid lower-Q upper-secant exact witness")
 
 
+
+def lower_secant_adaptive_witness():
+    H, J, a = F(1, 5), F(9, 50), F(13, 25)
+    Q, B, C, product_margin, chord_margin = common(H, J, a)
+    x, r = F(6, 25), F(33, 100)
+    assert Q == F(9, 250) < F(27, 512)
+    assert q(x) == F(864, 24025) < Q
+    assert r**3 < Q < r
+    assert f(x) - a == F(11, 775)
+    lower = (r - Q) * (f(x) - a)
+    assert lower == F(1617, 387500)
+    assert lower - B == F(731, 193750) > 0
+    # The upper-secant grid does not reject this datum.
+    xu = F(1, 4)
+    upper = (4 * xu / (1 + xu)**2 - Q) * (f(xu) - a)
+    assert upper == F(453, 25000) and B < upper
+    assert product_margin == F(4277609, 15625000)
+    assert chord_margin == F(2653401537, 15625000000)
+    assert smaller_height_below(H, J, a, F(231, 1000)) == F(519669, 3788402500)
+    print("PASS adaptive-grid lower-Q lower-secant exact witness")
+
 if __name__ == "__main__":
     lower_secant_witness()
     upper_secant_fixed_witness()
     upper_secant_adaptive_witness()
+    lower_secant_adaptive_witness()
