@@ -99,3 +99,28 @@ theorem additional_moves_after_prefix
 #print axioms SeedCube.path_length_le_two_matching_add_one
 #print axioms SeedCube.path_after_prefix_bound
 #print axioms SeedCube.additional_moves_after_prefix
+
+
+/-- The internal vertices of a simple path with fixed endpoints form a path
+    in the graph with both endpoints deleted. Alternating internal edges
+    give a matching, hence k <= 2 * nu(B \\ {a,b}) + 1. -/
+theorem internal_path_matching_bound
+    (k ν : Nat) (v : Nat → V) (adj : V → V → Prop) (a b : V)
+    (hadj : ∀ i, i + 1 < k → adj (v (i + 1)) (v (i + 2)))
+    (hinj : ∀ i j, i < k → j < k → i ≠ j → v (i + 1) ≠ v (j + 1))
+    (havoid : ∀ i, i < k → v (i + 1) ≠ a ∧ v (i + 1) ≠ b)
+    (hν : MatchingBound (Avoiding adj (fun x => x ≠ a ∧ x ≠ b)) ν) :
+    k ≤ 2 * ν + 1 := by
+  let avoid : V → Prop := fun x => x ≠ a ∧ x ≠ b
+  let adj' : V → V → Prop := Avoiding adj avoid
+  let w : Nat → V := fun i => v (i + 1)
+  have htail : ∀ i, i + 1 < k → adj' (w i) (w (i + 1)) := by
+    intro i hi
+    exact ⟨hadj i hi, havoid i (by omega), havoid (i + 1) (by omega)⟩
+  have hinjTail : ∀ i j, i < k → j < k → i ≠ j → w i ≠ w j := by
+    intro i j hi hj hij
+    change v (i + 1) ≠ v (j + 1)
+    exact hinj i j hi hj hij
+  exact path_length_le_two_matching_add_one k ν w adj' htail hinjTail hν
+
+#print axioms SeedCube.internal_path_matching_bound
