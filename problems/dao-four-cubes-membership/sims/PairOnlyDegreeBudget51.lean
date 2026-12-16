@@ -38,4 +38,16 @@ theorem smallest_partition_degree_16 (s t smin : Nat)
     (hs : 43 <= s) (ht : t <= 30) (hdecomp : s = t + smin) :
     13 <= smin := by omega
 
+theorem each_partition_repeat_12 (sigma d h2 : Nat)
+    (hsigma : sigma <= 21) (hdegree : 25 + h2 = sigma + 2 * d) :
+    2 <= d := by omega
+
+theorem each_partition_repeat_13 (sigma d h2 : Nat)
+    (hsigma : sigma <= 19) (hdegree : 25 + h2 = sigma + 2 * d) :
+    3 <= d := by omega
+
+theorem each_partition_repeat_16 (sigma d h2 : Nat)
+    (hsigma : sigma <= 17) (hdegree : 25 + h2 = sigma + 2 * d) :
+    4 <= d := by omega
+
 end PairOnlyDegreeBudget51
