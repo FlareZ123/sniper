@@ -162,7 +162,7 @@ int main(int argc,char**argv){
   while(is>>id){int j=idx++;if(j<lo||j>=hi)continue;int q=id;Vec costs;for(int z=Z-1;z>=0;z--){costs[z]=q%6;q/=6;}assert(accumulate(costs.begin(),costs.end(),q)==5);Matcher m(a,w,q,costs,limit);bool ok=m.run();
    const char*status=ok?"PASS":m.aborted?"UNKNOWN":"EXCLUDE";ex+=!ok&&!m.aborted;pass+=ok;unk+=m.aborted;
    cout<<j<<' '<<i<<' '<<dd<<' '<<w<<' '<<id<<' '<<status<<' '<<m.c.size()<<' '<<m.nodes<<' '<<m.matchfail<<' '<<m.pairfail<<' '<<m.slotfail<<' '<<m.packfail<<' '<<m.paircache.size()<<' '<<m.base.a.rows.size();
-   if(ok)for(int k:m.selected){const auto&x=m.c[k];cout<<' '<<x.m<<':'<<x.role<<':'<<x.f<<':'<<x.delta;}
+   if(ok)for(int k:m.selected){const auto&x=m.c[k];cout<<' '<<x.m<<':'<<x.d<<':'<<x.role<<':'<<x.f<<':'<<x.delta;}
    cout<<'\n'<<flush;
   }
  }
