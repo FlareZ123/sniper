@@ -1,0 +1,18 @@
+name: Agent 13 independent Awan two-minimum audit
+
+on:
+  push:
+    branches:
+      - ci/agent13
+
+jobs:
+  exact-two-minimum-witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run independent exact witness and boundary checks
+        run: python problems/awan-sumset-popularity/sims/independent_two_minima_agent13.py
