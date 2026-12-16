@@ -91,6 +91,13 @@ def main():
 
     # In the compressed graph the gadget is a triangle: one length-5
     # long-green edge U-V and two length-1 black edges U-W and W-V.
+    compressed = graph.copy()
+    compressed.remove_nodes_from(path)
+    compressed.add_edge(u, v)
+    triangle_counts = nx.triangles(compressed)
+    assert sum(triangle_counts.values()) == 3
+    assert {vertex for vertex, count in triangle_counts.items() if count} == {u, v, w}
+
     gamma = exact_domination_number(graph)
     weight = sum(5 if degree == 2 else 4 for _, degree in graph.degree())
     assert gamma == 9 and weight == 124
