@@ -106,7 +106,7 @@ The dual curve of a smooth plane quartic has degree \(4(4-1)=12\). The pencil of
  \text{ some repeated component of }P_{ij}\text{ passes through }p.}
 \]
 
-This is a local reduction, not a full exclusion. It uses the A16 line/cubic classification, the A51 contact gap, the exact three-partition budget, the divisor congruence on a simple line, and the Plücker degree of the dual quartic. The argument does not yet classify the repeated component or handle \(k=12,13,14\).
+This is a local reduction, not a full exclusion. It uses the A16 line/cubic classification, the A51 contact gap, the exact three-partition budget, the divisor congruence on a simple line, and the Plücker degree of the dual quartic. The argument does not yet classify the repeated component or handle \(k=12,13\).
 
 
 ### The \(k=14,a=4\) no-repeated-through-\(p\) exception
