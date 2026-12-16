@@ -60,7 +60,7 @@ p_j(0.9\sqrt n-1)\ge 3.5L_j
 \]
 for all sufficiently large \(j\). Since \(L_j/\log n_j\to\infty\), Chernoff and a union bound over the \(O(\sqrt n)\) vertices show that every vertex of \(A_j\) has degree at least \(L_j\) by time \(t_j\), with probability \(1-o(1)\).
 
-Every earlier block has size at least \(n^{5/6}/2\). Its internal expected degree at time \(t_j\) is at least \(2L_jn^{1/3}\), which is much larger than \(L_j\). The core's expected internal degree is larger still. The same Chernoff bound, union-bounded over all \(n\) vertices, shows that every vertex outside \(A_j\), including the core, also has degree at least \(L_j\) by \(t_j\), with probability \(1-o(1)\). Consequently, simultaneously for all \(1\le K\le L_j\),
+Every earlier block has size at least \(n^{5/6}/2\). Its internal expected degree at time \(t_j\) is at least \(L_jn^{1/3}, which is much larger than \(L_j\). The core's expected internal degree is larger still. The same Chernoff bound, union-bounded over all \(n\) vertices, shows that every vertex outside \(A_j\), including the core, also has degree at least \(L_j\) by \(t_j\), with probability \(1-o(1)\). Consequently, simultaneously for all \(1\le K\le L_j\),
 \[
 g_{n_j,K}\le t_j.
 \]
