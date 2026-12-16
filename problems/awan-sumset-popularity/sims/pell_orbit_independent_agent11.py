@@ -5,6 +5,7 @@ This is a finite regression, not a proof of the all-exponent inequalities.
 """
 from collections import defaultdict
 from fractions import Fraction
+from math import gcd
 
 
 def B(n):
@@ -193,6 +194,8 @@ def check_inert_prime_pinning(limit=80):
         assert all(r % 8 not in (3, 5) for r in factor(n // (inert_product*inert_product)))
         for a, b in pairs:
             assert ((2*a + 5)*(2*b + 5)) % inert_product == 0
+        far_pairs = [(a, b) for a, b in pairs if a >= (h + 99)//100 and a + b > h]
+        assert len(far_pairs) <= far_pair_capacity(inert_product, h)
     assert factor(384*40 + 7).get(11) == 2
     assert (1, 3) in by_level[(5, 40)] and len(by_level[(5, 40)]) == 1
     assert factor(384*1855 + 7).get(29) == 2
@@ -210,6 +213,26 @@ def check_inert_valuation_lifting():
                 for y in range(-100, 101):
                     if (x*x - 8*y*y) % modulus == 0:
                         assert x % forced == 0 and y % forced == 0
+
+
+def far_pair_capacity(q, h):
+    # Count odd U,V corresponding to a>=ceil(h/100), a+b>h,
+    # 0<=a<=b<=h, and q | U*V, where U=2a+5, V=2b+5.
+    lower_a = (h + 99)//100
+    upper = 2*h + 5
+    total = 0
+    for u in range(2*lower_a + 5, upper + 1, 2):
+        lower_v = max(u, 2*h + 12 - u)
+        m = q // gcd(q, u)
+        lo = (lower_v + m - 1)//m
+        hi = upper//m
+        if lo % 2 == 0:
+            lo += 1
+        if hi % 2 == 0:
+            hi -= 1
+        if lo <= hi:
+            total += (hi - lo)//2 + 1
+    return total
 
 
 def main():
