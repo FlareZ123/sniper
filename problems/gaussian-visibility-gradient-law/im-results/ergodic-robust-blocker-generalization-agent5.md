@@ -73,3 +73,49 @@ The compactly supported convolution field already constructed satisfies these sp
 ## Consequence for the existing proof
 
 Finite-range dependence is a sufficient route to ergodicity, not an essential hypothesis. The proof should be stated at the stationary-ergodic level when the goal is the broadest reusable theorem. The compactly supported convolution example can retain finite-range dependence as a particularly convenient explicit construction and for its exact rational covariance calculations.
+
+## Explicit non-finite-range example: squared-exponential covariance
+
+In one dimension take the centered stationary Gaussian field with covariance
+\[
+C(t)=\mathbb E[G(t)G(0)]=e^{-t^2/2}.
+\]
+Its spectral density is a positive Gaussian on all of \(\mathbb R\), so the field is mixing and has a smooth modification. Moreover,
+\(\operatorname{Var}(G'(0))=-C''(0)=1\), hence
+\[
+H_\lambda(x)=\lambda^{-1}G(\lambda x)
+\]
+has (H_\lambda'(0)\sim N(0,1)) for every \(\lambda>0\). This gives a particularly simple non-finite-range family with exactly the same one-point gradient law at every frequency.
+
+For (v=m=1), put
+\[
+a=\frac1{\sqrt{2(1-e^{-1/2})}},\qquad
+b=\frac2{\sqrt{2(1-e^{-2})}},\qquad
+\varphi(t)=\frac{e^{-t^2/2}}{\sqrt{2\pi}}.
+\]
+The marginal variances and the union bound give
+\[
+p=\Pr(G(1)-G(0)>1,\ G(2)-G(0)<2)
+\ge\overline\Phi(a)-\overline\Phi(b).
+\]
+We have (1<a<6/5) and (b>3/2): (e<3) gives (e^{1/2}<2) and (e^2<9), while (e^{1/2}>1+1/2+1/8=13/8>72/47). Thus
+\[
+\overline\Phi(a)-\overline\Phi(b)
+>
+\frac{a}{a^2+1}\varphi(a)-\frac{\varphi(b)}b
+>
+L_0:=\frac{30}{61}\varphi(6/5)-\frac23\varphi(3/2).
+\]
+The last constant is strictly positive, since
+\[
+\frac{(30/61)\varphi(6/5)}{(2/3)\varphi(3/2)}
+=\frac{45}{61}e^{81/200}
+>\frac{45}{61}\left(1+\frac{81}{200}\right)>1.
+\]
+Numerically (L_0\approx0.00915627473907). The single-event ergodic area argument and (\mathbb E\sqrt{1+G'(0)^2}\le\sqrt2) therefore give
+\[
+\limsup_{\lambda\to\infty}\mathbb E Q_\lambda(1,1)
+\le1-\frac{L_0}{\sqrt2}
+\approx0.993525536042<1.
+\]
+At low frequency the same derivative-sign argument gives (\mathbb E Q_\lambda(1,1)\to1). This is an explicit counterexample with an everywhere-positive spectral density and no finite-range dependence; the finite-range construction remains useful for its sharper rational quantitative bound.
