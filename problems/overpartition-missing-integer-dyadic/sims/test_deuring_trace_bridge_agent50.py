@@ -65,3 +65,19 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def direct_sign_sectors(t):
+    # Cumulative Deuring class-number sums by exact local split set.
+    assert t > 0 and t % 2 == 1
+    q = 1 << t
+    sectors = {mask: 0 for mask in range(8)}
+    for u in range(1, isqrt(4 * q - 1) + 1, 2):
+        delta = u * u - 4 * q
+        h = reduced_class_number(delta)
+        mask = 0
+        for i, p in enumerate(LEVEL_PRIMES):
+            if legendre(delta, p) == 1:
+                mask |= 1 << i
+        sectors[mask] += h
+    return sectors
