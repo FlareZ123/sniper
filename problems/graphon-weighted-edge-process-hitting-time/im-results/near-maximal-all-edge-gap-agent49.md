@@ -4,14 +4,16 @@
 
 ## Theorem
 
-There exist a symmetric, measurable, strictly positive graphon \(W\) and sample sizes \(n_j\to\infty\) such that, for every \(\varepsilon>0\),
+For every integer sequence \(L_j\) satisfying
 \[
-\Pr\!\left(\forall\,1\le K\le K_j:\ 
-f_{n_j,K}-g_{n_j,K}\ge(\alpha^2-\varepsilon)\binom{n_j}{2}\right)\longrightarrow1,
-\qquad
-K_j:=\left\lfloor\frac{\sqrt{n_j}}{j+2}\right\rfloor,
+\log n_j=o(L_j),\qquad L_j=o(\sqrt{n_j}),
 \]
-where \(\alpha>0.99999899\) is the measure of the core block, so \(\alpha^2>0.999997\). Since \(\log\log n_j=\Theta(j)\), the range is \(K_j=\Theta(\sqrt{n_j}/\log\log n_j)\). Thus a \(>99.9997\%\) fraction of all possible edge steps separates the hitting times, up to an arbitrarily small asymptotic error.
+there exist a symmetric, measurable, strictly positive graphon \(W\) (the same \(W\) works for every such sequence) and, for every \(\varepsilon>0\),
+\[
+\Pr\!\left(\forall\,1\le K\le L_j:\ 
+f_{n_j,K}-g_{n_j,K}\ge(\alpha^2-\varepsilon)\binom{n_j}{2}\right)\longrightarrow1,
+\]
+where \(\alpha>0.99999899\) is the measure of the core block, so \(\alpha^2>0.999997\). For example, \(L_j=\lfloor\sqrt{n_j}/(j+2)\rfloor=\Theta(\sqrt{n_j}/\log\log n_j)\). Thus a \(>99.9997\%\) fraction of all possible edge steps separates the hitting times, up to an arbitrarily small asymptotic error, for every \(K\) in any superlogarithmic, sub-\(\sqrt n\) range.
  
 ## Graphon
 
@@ -46,16 +48,15 @@ The core population has mean \(\alpha n\). Chernoff bounds and a union bound ove
 
 ## Minimum degree is reached very early
 
-For \(j\ge3\), put
+For the chosen sequence \(L_j\), put
 \[
-p_j=\frac4{j+2},\qquad t_j=-\log(1-p_j),\qquad
-K_j=\left\lfloor\frac{\sqrt{n_j}}{j+2}\right\rfloor.
+p_j=\frac{4L_j}{\sqrt{n_j}},\qquad t_j=-\log(1-p_j).
 \]
-Every within-block edge has rate one, so by time \(t_j\) it is present independently with probability \(p_j\).
+Since \(L_j=o(\sqrt{n_j})\), \(p_j\to0\) and is a valid probability for all sufficiently large \(j\). Every within-block edge has rate one, so by time \(t_j\) it is present independently with probability \(p_j\).
 
 On the population event, a vertex of \(A_j\) has internal degree distributed as \(\mathrm{Bin}(N_j-1,p_j)\), with mean at least
 \[
-p_j(0.9\sqrt n-1)\ge 3.5\,\frac{\sqrt n}{j+2}\ge 3K_j
+p_j(0.9\sqrt n-1)\ge 3.5L_j
 \]
 for all sufficiently large \(j\). Chernoff and a union bound over the \(O(\sqrt n)\) vertices show that every vertex of \(A_j\) has degree at least \(K_j\) by time \(t_j\), with probability \(1-o(1)\), since \(\sqrt n/(j+2)\gg\log n\).
 
@@ -89,7 +90,7 @@ There are at most \(n^2/2\) within-block clocks, all of rate one. Hence
 \]
 For large \(j\), \(t_j<4\log n<n^2\). With probability \(1-o(1)\), every one of the \(Y_j\) core edges therefore arrives after \(t_j\) and before \(T_j\).
 
-Before \(T_j\), the sampled part of \(A_j\) is a nonempty proper subset with no crossing edge, while the core is nonempty. The graph is disconnected, so it cannot be \(K\)-vertex-connected for any \(K\ge1\). Thus every \(f_{n_j,K}\) occurs no earlier than \(T_j\). On the other hand, all minimum-degree-\(K_j\) thresholds have already been reached by \(t_j\), so \(g_{n_j,K}\le t_j\) for every \(K\le K_j\). All \(Y_j\) edges lie strictly between these two hitting steps. Therefore, simultaneously for every \(1\le K\le K_j\),
+Before \(T_j\), the sampled part of \(A_j\) is a nonempty proper subset with no crossing edge, while the core is nonempty. The graph is disconnected, so it cannot be \(K\)-vertex-connected for any \(K\ge1\). Thus every \(f_{n_j,K}\) occurs no earlier than \(T_j\). On the other hand, all minimum-degree-\(K_j\) thresholds have already been reached by \(t_j\), so \(g_{n_j,K}\le t_j\) for every \(K\le K_j\). All \(Y_j\) edges lie strictly between these two hitting steps. Therefore, simultaneously for every \(1\le K\le L_j\),
 \[
 f_{n_j,K}-g_{n_j,K}\ge Y_j,
 \qquad
