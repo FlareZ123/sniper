@@ -1,0 +1,35 @@
+name: Agent 50 golden-ratio remaining profile certificates
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden-arbitrary-marks-agent116.py'
+      - 'problems/imaginary-independence-root-minimum/sims/golden-highcore-agent116.py'
+      - 'tests/test_golden_r12_remaining_agent50.py'
+      - '.github/workflows/agent50-golden-r12-remaining.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-profile-certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install exact LP certificate discovery dependencies
+        run: python3 -m pip install numpy scipy
+      - name: Generate and independently integer-check profile certificates
+        run: python3 tests/test_golden_r12_remaining_agent50.py
+      - name: Preserve generated exact certificates and unresolved profile statuses
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-r12-agent50-certificates
+          path: golden-r12-agent50-certificates.json
+          if-no-files-found: warn
