@@ -11,10 +11,13 @@ on:
 permissions:
   contents: read
 
+env:
+  LEAN_VERSION: 4.36.0-rc2
+
 jobs:
   exact-bijection-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out revision under test
         uses: actions/checkout@v4
@@ -27,3 +30,13 @@ jobs:
       - name: Exercise all atlas classes and seeded random graphs
         working-directory: problems/sibling-tuft-unlabeled-bijection/sims
         run: python -m unittest -v test_sibling_tuft_agent1
+      - name: Install checksum-pinned Lean toolchain
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check graph and finite-cancellation obligations
+        working-directory: problems/sibling-tuft-unlabeled-bijection/sims
+        run: |
+          set -euo pipefail
+          for module in SiblingTuft121.lean SiblingCap121.lean TwinGraph121.lean PatchSemantics1.lean; do
+            echo "Strict Lean check: $module"
+            lean --trust=0 --error=hasSorry -DwarningAsError=true "$module"
+          done
