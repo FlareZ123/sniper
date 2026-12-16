@@ -16,6 +16,8 @@ import subprocess
 import time
 from pathlib import Path
 
+import four_nine_fixed_cardinality61 as agent61
+
 
 def interp_num(values, j0, a, q):
     j, r = divmod(a, q)
@@ -416,7 +418,54 @@ def add_crt_residue_conflicts(cnf, rows):
 
 
 
-def encode(n, rows, forced, cnf_path):
+def agent61_h94_forbidden_rows(n):
+    """Reproduce Agent61's exact 2303 high-row exclusions for H=94."""
+    w = agent61.prices(agent61.knots["MAX_KNOTS"], 10)
+    by_d = {}
+    for d in range(201, 630):
+        by_d[d] = []
+        for a in range(1, d + 1):
+            xs = range(a, n + 1, d)
+            k = len(xs)
+            if 4 <= k <= 9 and ((d <= 222) == (k == 9)):
+                by_d[d].append((a, k, sum(w[x - 1] for x in xs)))
+    assert sum(map(len, by_d.values())) == 139348
+    best = {d: max(v for a, k, v in rs) for d, rs in by_d.items()}
+    low = sum(sorted((best[d] for d in range(201, 223)), reverse=True)[:4])
+    target = n - 4 * 9 - 94 * 4
+    dp = {0: 0}
+    for d in range(223, 501):
+        opts = {0: 0} if d > 374 else {}
+        for a, k, v in by_d[d]:
+            opts[k] = max(v, opts.get(k, v))
+        nxt = {}
+        for total, price in dp.items():
+            for k, v in opts.items():
+                if total + k <= target:
+                    nxt[total + k] = max(price + v, nxt.get(total + k, price + v))
+        dp = nxt
+    mid = dp[target]
+    ordered = sorted(range(501, 630), key=lambda d: (-best[d], d))
+    top = set(ordered[:94])
+    cut = best[ordered[93]]
+    high = sum(best[d] for d in top)
+    gap = low + mid + high - sum(w)
+    assert (low, mid, high, gap, cut, best[ordered[94]]) == (
+        562, 36274, -184982, 9464, -9698, -10030)
+    assert top == set(range(501, 595))
+    excluded = set()
+    for d in range(501, 630):
+        for a, k, v in by_d[d]:
+            if k != 4:
+                continue
+            penalty = (best[d] if d in top else cut) - v
+            if penalty > gap:
+                excluded.add((a, d))
+    assert len(excluded) == 2303
+    return excluded
+
+
+def encode(n, rows, forced, cnf_path, h94_forbidden_rows):
     body = Path(str(cnf_path) + ".body")
     cnf = CNF(body)
     cnf.variables = len(rows)  # row variables occupy the initial contiguous IDs
@@ -522,6 +571,12 @@ def encode(n, rows, forced, cnf_path):
         # H=94: the top tail 618..629 is forbidden.
         if d in use_mod:
             cnf.add(-h94, -use_mod[d])
+    # Agent61's exact fixed-cardinality price certificate excludes 2303
+    # individual high four-hit rows when H=94.
+    for rid, (a, d, k, points, slack) in enumerate(rows, 1):
+        if (a, d) in h94_forbidden_rows:
+            cnf.add(-h94, -rid)
+
     # H=94 permits at most one omission in 400..500; H=93 requires all.
     missing_middle = [d for d in range(400, 501) if d not in use_mod]
     if len(missing_middle) > 1:
@@ -548,6 +603,7 @@ def encode(n, rows, forced, cnf_path):
         "forced_moduli": [forced[0], forced[-1], len(forced)],
         "high_four_moduli": len(high_four),
         "agent61_h_specific_restrictions": True,
+        "agent61_h94_forbidden_high_rows": len(h94_forbidden_rows),
         "compatible_extreme_modulus_pairs": len(compatible_pairs),
         **crt_stats,
     }
@@ -619,7 +675,8 @@ def main():
     cnf_path = Path(str(out) + ".cnf")
     sol_path = Path(str(out) + ".sol")
     report_path = Path(str(out) + ".json")
-    model = encode(n, rows, forced, cnf_path)
+    h94_forbidden_rows = agent61_h94_forbidden_rows(n)
+    model = encode(n, rows, forced, cnf_path, h94_forbidden_rows)
     print(json.dumps({"pre_solve": True, "candidate_rows_after_combined_cut": len(rows),
                       "signed_price_cut": price_receipt,
                       "lower_bound_components": {"nine": lower9, "forced": lower_forced,
@@ -666,6 +723,7 @@ def main():
         "agent61_h_specific_restrictions": {"H93_middle": [223, 500], "H94_middle": [223, 399],
             "H94_middle_max_omissions": 1, "H94_high_required": [501, 550],
             "H94_high_forbidden": [618, 629]},
+        "agent61_h94_forbidden_high_rows": len(h94_forbidden_rows),
         "model": model,
         "solver": subprocess.run([cadical, "--version"], capture_output=True, text=True).stdout.strip(),
         "seed": args.seed, "seconds_limit": args.seconds,
