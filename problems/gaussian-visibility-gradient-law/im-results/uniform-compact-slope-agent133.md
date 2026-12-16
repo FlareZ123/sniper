@@ -116,20 +116,31 @@ the rational-parameter Birkhoff intersection and the common (1/2)-Lipschitz boun
 D_\perp=\int_{(0,1)^{n-1}}
 \mathbb E_{Z\sim N(0,1)}\sqrt{1+Z^2+c(x')},dx'
 ]
-is the samplewise limiting denominator integral, finite and at least one. The common invisible fibres yield
-[
-\liminf_{\lambda\to\infty}\inf_{m\in[m_0,m_1]}
-(1-Q_\lambda^{(n)}(m))\ge p_*/D_\perp\ge q_*/D_\perp
-\quad\text{a.s.}
-]
-For each \(T=\lambda L\), the common (slope-independent) lower bound is
+is the samplewise limiting denominator integral, finite and at least one. The common invisible fibres yield the same slope-independent finite-\(T\) loss bound. For each \(T=\lambda L\), put
 \[
 R_T=\frac{\operatorname{Leb}\{t\in[0,T-2]:E(t)\}/T}
 {\int_{(0,1)^{n-1}}A_T(c(x'))\,dx'}.
 \]
-For every \(m\in[m_0,m_1]\), \(1-Q_\lambda^{(n)}(m)\ge R_T\). Since \(0\le R_T\le1\) and \(R_T\to p_*/D_\perp\) almost surely, Fatou gives \(\liminf_{\lambda\to\infty}\mathbb E R_T\ge\mathbb E[p_*/D_\perp]\). This yields a uniform expectation bound before taking the supremum over \(m\), without needing to establish measurability of a random supremum. Jensen for \(x\mapsto1/x\) then gives:
-[
-More directly, the common pathwise inequality gives the same estimate uniformly before taking the supremum; no uncountable intersection of slope-dependent Birkhoff events is used.
+Then \(0\le R_T\le1\), \(R_T\to p_*/D_\perp\) almost surely, and for every \(m\in[m_0,m_1]\),
+\[
+1-Q_\lambda^{(n)}(m)\ge R_T.
+\]
+Consequently \(\sup_{m\in[m_0,m_1]}\mathbb E Q_\lambda^{(n)}(m)\le1-\mathbb E R_T\). Fatou gives
+\[
+\limsup_{\lambda\to\infty}\sup_{m\in[m_0,m_1]}
+\mathbb E Q_\lambda^{(n)}(m)
+\le1-\mathbb E[p_*/D_\perp].
+\]
+Since \(p_*\ge q_*\), Jensen for \(x\mapsto1/x\) and \(\mathbb E D_\perp\le\sqrt{n+1}\) give
+\[
+\boxed{\displaystyle
+\limsup_{\lambda\to\infty}\sup_{m\in[m_0,m_1]}
+\mathbb E Q_\lambda^{(n)}(m)
+\le1-\mathbb E[q_*/D_\perp]
+\le1-\frac{q_*}{\mathbb E D_\perp}
+\le1-\frac{q_*}{\sqrt{n+1}}<1.}
+\]
+The expectation bound is uniform before taking the supremum over \(m\); no uncountable intersection of slope-dependent Birkhoff events or measurability of a random supremum is needed.
 
 ## Scope and next refinements
 
