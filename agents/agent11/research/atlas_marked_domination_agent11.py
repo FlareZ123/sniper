@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exhaustive all graph-atlas instances through order seven.
+"""Exhaustive graph-atlas instances through order seven plus all marked C8s.
 
 This is a finite regression, not a proof of Proposition 2.1 for arbitrary graphs.
 """
@@ -55,6 +55,17 @@ def corrections(g, marks):
     return c7, special
 
 
+def exceptional_c8(marks):
+    if len(marks) != 3:
+        return 0
+    ordered = sorted(marks)
+    gaps = [
+        (ordered[(i + 1) % 3] - ordered[i]) % 8
+        for i in range(3)
+    ]
+    return int(sorted(gaps) == [2, 3, 3])
+
+
 def main():
     graph_count = instance_count = 0
     for graph0 in nx.graph_atlas_g():
@@ -79,9 +90,23 @@ def main():
             if lhs > rhs:
                 raise AssertionError((list(graph.edges()), marks, lhs, rhs))
             instance_count += 1
+
+    c8 = nx.cycle_graph(8)
+    c8_instances = 0
+    for bits in range(1 << 8):
+        marks = {i for i in range(8) if (bits >> i) & 1}
+        b8 = exceptional_c8(marks)
+        special = int(bool(marks))
+        lhs = 12 * marked_gamma(c8, marks)
+        rhs = weight(c8, marks) - 2 * special + b8
+        if lhs > rhs:
+            raise AssertionError(("C8", marks, lhs, rhs))
+        c8_instances += 1
+    assert marked_gamma(c8, {0, 2, 5}) == 3
+    assert weight(c8, {0, 2, 5}) == 37
     print(
-        f"PASS: {graph_count} graph-atlas graphs, "
-        f"{instance_count} admissible mark assignments, n<=7"
+        f"PASS: {graph_count} graph-atlas graphs, {instance_count} "
+        f"admissible mark assignments, n<=7; {c8_instances} marked C8 cases"
     )
 
 
