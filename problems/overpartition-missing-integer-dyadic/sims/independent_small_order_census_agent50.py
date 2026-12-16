@@ -51,6 +51,34 @@ def cumulative(t):
             rows += 1
     return tuple(x % 2 for x in sums), rows, sum(sums), tuple(x % 8 for x in sums)
 
+def is_prime(n):
+    if n < 2:
+        return False
+    return all(n % p for p in range(2, isqrt(n) + 1))
+
+def prime_field_counts(t):
+    rhs = 1 << (t + 2)
+    counts = [0] * 8
+    for v in range(1, isqrt(rhs//7) + 1, 2):
+        vv = v*v
+        for u in range(1, isqrt(rhs - 7*vv) + 1, 2):
+            rem = rhs - u*u
+            if rem % vv:
+                continue
+            m = rem // vv
+            if m <= 7 or m % 8 != 7 or not is_prime(m):
+                continue
+            # For prime m>7, h_m divides prime t and cannot be 1 (D=7 is unique).
+            e = tuple(legendre(-m, p) for p in PRIMES)
+            a_D = 0
+            z = v
+            while z % m == 0:
+                z //= m
+                a_D += 1
+            if a_D % 2 == 0:
+                counts[SECTORS.index(e)] += 1
+    return tuple(counts)
+
 def squarefree(n):
     p = 2
     while p*p <= n:
@@ -107,6 +135,11 @@ def main():
         assert got == expected_r[t], (t, got, expected_r[t])
     assert cache[17] == (1,1,1,0,0,1,1,0)
     assert exact(15, cache) == E and exact(17, cache) == E
-    print("PASS: direct norm-row census independently confirms both corrected identities.")
+    fields = prime_field_counts(17)
+    assert fields == (9,5,7,14,16,19,26,26), fields
+    assert tuple(x % 2 for x in fields) == E
+    assert is_prime((1 << 19) - 1)
+    print(f"Prime fundamental fields with even a_D at t=17: {fields}")
+    print("PASS: direct norm-row census independently confirms both corrected identities and all eight new-field sectors.")
 if __name__ == "__main__":
     main()
