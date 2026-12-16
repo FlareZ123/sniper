@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exhaustive small-order regression for the bipartite endpoint obstruction."""
-from itertools import permutations
+from itertools import combinations, permutations
 
 
 def has_hamilton_path_ending(adj, vertices, endpoint):
