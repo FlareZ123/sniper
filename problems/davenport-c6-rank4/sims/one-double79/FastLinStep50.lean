@@ -84,6 +84,64 @@ theorem pivot_update_sat {input : List Row} {r p : Row} {a : F}
       (∀ q ∈ input ++ [pivotUpdate r p a], sat n q x) :=
   row_equivalent_sat (pivot_update_row_equivalent input r p a hp)
 
+/-- Scaling a row by a scalar with a multiplicative left inverse
+    preserves the row space in both directions. -/
+theorem scale_inverse (r : Row) (a b : F) (hba : b * a = 1) :
+    scale b (scale a r) = r := by
+  cases r with
+  | mk rl rr =>
+    rw [Row.mk.injEq]
+    constructor
+    · funext i
+      simp only [scale]
+      rw [← mul_assoc5, hba, one_mul5]
+    · simp only [scale]
+      rw [← mul_assoc5, hba, one_mul5]
+
+theorem scale_row_equivalent (input : List Row) (r : Row) (a b : F)
+    (hba : b * a = 1) :
+    RowEquivalent (input ++ [r]) (input ++ [scale a r]) := by
+  constructor
+  · intro q hq
+    rcases List.mem_append.mp hq with hq | hq
+    · exact Derived.original (by simp [hq])
+    · have hq' : q = scale a r := List.mem_singleton.mp hq
+      subst q
+      have hr : r ∈ input ++ [r] := by simp
+      exact Derived.scalar a (Derived.original hr)
+  · intro q hq
+    rcases List.mem_append.mp hq with hq | hq
+    · exact Derived.original (by simp [hq])
+    · have hq' : q = r := List.mem_singleton.mp hq
+      subst q
+      let output := input ++ [scale a r]
+      have hnew : scale a r ∈ output := by simp [output]
+      have hcomb : Derived output (scale b (scale a r)) :=
+        Derived.scalar b (Derived.original hnew)
+      change Derived output r
+      exact (scale_inverse r a b hba) ▸ hcomb
+
+theorem mul_inv_exact_right : ∀ a : F, a ≠ 0 → a * inv a = 1 := by decide
+
+/-- Normalizing a nonzero pivot by its F5 inverse preserves row space. -/
+theorem pivot_normalize_row_equivalent {input : List Row} {r : Row} {i : Nat}
+    (hk : r.lhs i ≠ 0) :
+    RowEquivalent (input ++ [r])
+      (input ++ [scale (inv (r.lhs i)) r]) :=
+  scale_row_equivalent input r (inv (r.lhs i)) (r.lhs i)
+    (mul_inv_exact_right (r.lhs i) hk)
+
+/-- The existing scalar normalization theorem and the new row-space theorem
+    jointly certify the normalized pivot insertion. -/
+theorem pivot_normalize_sound {input : List Row} {r : Row} {i : Nat}
+    (hr : Derived input r) (hk : r.lhs i ≠ 0) :
+    Derived input (scale (inv (r.lhs i)) r) ∧
+      (scale (inv (r.lhs i)) r).lhs i = 1 ∧
+      RowEquivalent (input ++ [r])
+        (input ++ [scale (inv (r.lhs i)) r]) := by
+  have hn := LinearSound79.pivot_normalize hr hk
+  exact ⟨hn.1, hn.2, pivot_normalize_row_equivalent hk⟩
+
 /-- Decode the 64 packed lanes as the 40 coefficients, affine RHS, and
     23 unused zero lanes of a scalar row. -/
 def rowCoeff (r : Row) (i : Fin 64) : F :=
@@ -241,4 +299,8 @@ theorem valid_pivot_cancel (x y : Packed) (i : Fin 64) (a : F)
 #print axioms pivotUpdate_cancel
 #print axioms packed_pivot_step_sound
 
+#print axioms scale_inverse
+#print axioms scale_row_equivalent
+#print axioms pivot_normalize_row_equivalent
+#print axioms pivot_normalize_sound
 end FastLinStep50
