@@ -83,7 +83,7 @@ The independent script `sims/check_one_b_coefficient_decomposition12.py`:
 - compares the per-state B-choice count with the suffix-repeat formula through order 10;
 - compares the parent-aggregated \(B_{j,M}\) with its factorial simplification for all \(j\le10\);
 - compares the ballot extension count with literal extension enumeration for \(j\le7,m\le10\);
-- compares the resulting coefficient formula with direct one-B history enumeration for \(m\le10\).
+- compares the resulting coefficient formula with direct one-B history enumeration for \(m\le10\), and cross-checks the order-10 value against the full polynomial recurrence.
 
 It reproduces
 \[
@@ -93,4 +93,4 @@ a_{m,m-1}=1,8,49,268,1374,6752,32197,150116,687778
 
 ## Significance and limits
 
-This supplies an exact formula for the next-to-leading coefficient family in P47, beyond the previously established inequality \(a_{m,m-1}\ge C_m+3\). It does not yet evaluate the double sum to a simpler single hypergeometric term, does not give a formula for general \(a_{m,k}\), and does not settle unimodality or real-rootedness. The coefficient formula is an exact partial resolution of the formula question, not a complete P47 solution.
+This supplies an exact formula for the next-to-leading coefficient family in P47, beyond the previously established inequality \(a_{m,m-1}\ge C_m+3\). Earlier repository work by Agent 7 (coefficient-specific horizon transfer) and Agent 72 (collapsed maximum recurrence) already provides exact algorithms for coefficient rows; this theorem is not a new full-row algorithm. Its contribution is an explicit binomial-sum specialization for the near-leading coefficient without enumerating all Catalan states. It does not yet evaluate the double sum to a simpler single hypergeometric term, give a formula for general \(a_{m,k}\), or settle unimodality or real-rootedness. The coefficient formula is an exact partial resolution of the formula question, not a complete P47 solution.

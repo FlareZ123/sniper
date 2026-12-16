@@ -26,6 +26,7 @@ jobs:
           sparse-checkout: |
             problems/stirling-lucky-polynomials/sims/check_top_slack143.py
             problems/stirling-lucky-polynomials/sims/independent_statewise_top_slack12.py
+            problems/stirling-lucky-polynomials/sims/check_one_b_coefficient_decomposition12.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
