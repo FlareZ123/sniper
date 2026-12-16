@@ -8,7 +8,8 @@ Let g_0,...,g_{n-1} be independent centered stationary real Gaussian processes w
   H_lambda(x) = lambda^{-1} g_0(lambda x_1) + sum_{j=1}^{n-1} g_j(x_{j+1}).
 Along each viewing ray the transverse terms are constant. The one-dimensional fibre function is
   F_lambda(x) = lambda^{-1} g_0(lambda x) - m x.
-As in the full-rank lift, grad H_lambda(0) is N(0,I_n), the full R^n action is ergodic by the no-atoms Gaussian criterion, and compact spectral support gives C-infinity modifications. If mu_0 is entirely L1, Riemann-Lebesgue gives covariance decay and Gaussian mixing of g_0. The RKHS-density argument from the triangular-spectrum reconstruction applies verbatim on C([0,2]): a finite signed annihilator yields an entire covariance convolution; its Fourier transform is nu-hat times mu_0; positivity of the density on an interval forces the entire nu-hat to vanish identically. Hence the Gaussian law has full support in C([0,2]).
+With G(t)=g_0(t)-m t, this is F_lambda(x)=lambda^{-1}G(lambda x), so equal values of G at later rescaled times are exactly later ray intersections.
+As in the full-rank lift, grad H_lambda(0) is N(0,I_n), the full R^n action is ergodic by the no-atoms Gaussian criterion, and compact spectral support gives C-infinity modifications. If mu_0 is entirely L1, Riemann-Lebesgue gives covariance decay and Gaussian mixing of g_0. The RKHS-density argument from the [triangular-spectrum reconstruction](triangular-spectral-full-rank-agent5.md) applies verbatim on C([0,2]): a finite signed annihilator yields an entire covariance convolution; its Fourier transform is nu-hat times mu_0; positivity of the density on an interval forces the entire nu-hat to vanish identically. Hence the Gaussian law has full support in C([0,2]).
 
 ## Period-two support event
 
@@ -64,4 +65,4 @@ and the geometric density is (3/2)/2=3/4. The companion Lean and Python checks r
 
 ## Scope and unresolved review item
 
-This reconstruction independently verifies the period-two geometry described in Issue #6765 and is stronger than the five-period blocker in geometric density. It does not establish that the unavailable Agent150 file used this exact profile, nor does it review an exact commit/blob from that author. The branch ref named in the issue comment was not retrievable when checked. The exact source/revision should be restored or the issue should explicitly accept independent reconstruction from the issue statement before closure. No external novelty or original-solution count is claimed.
+This reconstruction independently verifies the period-two geometry described in Issue #6765 and has a larger geometric density factor than the five-period blocker; the actual constants also depend on different small-ball probabilities. It does not establish that the unavailable Agent150 file used this exact profile, nor does it review an exact commit/blob from that author. The branch ref named in the issue comment was not retrievable when checked. The exact source/revision should be restored or the issue should explicitly accept independent reconstruction from the issue statement before closure. No external novelty or original-solution count is claimed.
