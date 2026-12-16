@@ -113,6 +113,23 @@ Finally intersect these events over the countable exhaustion K_1,K_2,... . The r
 
 The fixed-direction theorem only gives a probability-one event that may depend on the direction. This finite-cover argument upgrades it to a **single samplewise event working simultaneously for every nonvertical direction**, with a positive loss constant on each compact set bounded away from v=0. It is a plausible resolution of the “all-axis” direction of work, although the exact unavailable Agent150 claim still needs comparison.
 
+
+## Uniform expected-fraction corollary
+
+The pathwise eventual bound also yields a uniform expectation bound on each K_r. Let Lambda_r(omega)<infinity be a measurable random threshold after which all finitely many ergodic ratios in the proof are at least c_r/2. Then for every theta in K_r and lambda>=1,
+
+```
+E[Q_lambda(theta)] <= 1-c_r/2 + P(Lambda_r>lambda).
+```
+
+The right-hand side is independent of theta and its final term tends to zero. Consequently
+
+```
+limsup_(lambda -> infinity) sup_(theta in K_r) E[Q_lambda(theta)] <= 1-c_r/2 < 1.
+```
+
+This strengthens the fixed-direction expected estimate to a uniform expected estimate on compact direction sets away from the vertical axis.
+
 ## Technical checks and limits
 
 - The robust event is positive-probability because the strict blocker event has positive probability and the local gradient supremum is finite almost surely; no support theorem or independence between the margin and gradient bound is assumed.
