@@ -43,7 +43,9 @@ almost surely. This explains the geometric factor 3/4. The probability p_m^(2) i
 
 ## Random graph-area comparison
 
-Let F_K={max_{1<=j<n} sup_{0<=x<=1}|g_j'(x)|<=K}, choosing K so q_K=P(F_K)>0; for n=1 take q_K=1. F_K is independent of g_0. On F_K the graph Jacobian obeys
+Let F_K={max_{1<=j<n} sup_{0<=x<=1}|g_j'(x)|<=K}, choosing K so q_K=P(F_K)>0; for n=1 take q_K=1. F_K is independent of g_0. The graph Jacobian is
+  J_lambda(x,x')=sqrt(1+g_0'(lambda x)^2+sum_{j=1}^{n-1}g_j'(x_{j+1})^2).
+On F_K the graph Jacobian obeys
   J_lambda(x,x') <= w_K(lambda x),
   w_K(t)=sqrt(1+g_0'(t)^2+(n-1)K^2),
   M_K=E w_K(0)<infinity.
