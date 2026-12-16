@@ -1,0 +1,31 @@
+name: Agent 7 Kostochka one-cycle terminal regression
+
+on:
+  push:
+    branches:
+      - ci/agent7-kostochka
+    paths:
+      - problems/kostochka-cubic-bipartite-domination/**
+      - .github/workflows/agent7-kostochka-terminal.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-terminal-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout tested revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Replay exact Heawood-derived one-cycle witness and all ten states
+        run: python -B problems/kostochka-cubic-bipartite-domination/sims/verify_terminal_kernel_agent7.py
