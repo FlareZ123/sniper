@@ -1503,3 +1503,11 @@ A final issue #5356 handoff comment has been posted with the corrected CI run UR
 - This closes the finite-field index identity at the Lean level. It does NOT prove the concrete C++ array initialization p[i][m]=scale5(t,m), the R5 bit-plane encoding/shifts, or the full FastLin insertion-loop invariant.
 - Latest branch commit 7728f73fd6a6f89290e22f699ef9304625740b70; Actions run 49687549172 is queued. The local Lean smoke test of the index and lane theorem passed with Lean 4.36.0-rc2; full import-graph CI remains pending.
 - Updated the problem README and im-results/fastlin-pivot-agent50.md to distinguish the new table-index theorem from the remaining C++ representation/loop obligations. Original Davenport result count unchanged.
+
+
+## 2026-12-16 checkpoint update — derived pivot rows
+
+- Generalized pivot_update_row_equivalent from a literal membership premise p ∈ input to hp : Derived input p. Added derived_weaken to lift any row combination into augmented equation lists. This is the correct invariant for Gaussian elimination: a stored pivot row is a linear combination of the original equations, not necessarily itself one of them.
+- The theorem now proves that replacing r by r + (-a)*p preserves RowEquivalent in both directions and, through row_equivalent_sat, preserves the exact affine solution set for every derived pivot row.
+- The local Lean smoke test of the generalized row-space proof passed in a minimal model; full source imports remain subject to Actions. Latest code commit 5cd3c26fa6fb08ccdf5d13d9a641671e0054ac5f; run 49687549172 (head 7728f73) predates this generalization and remains queued.
+- Remaining implementation obligations: concrete p[i][m] table initialization, R5 packing/shifts, full insertion loop/rank semantics, exhaustive 966-row census and terminal chain.
