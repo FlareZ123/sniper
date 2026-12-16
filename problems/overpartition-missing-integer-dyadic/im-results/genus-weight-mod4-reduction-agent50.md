@@ -238,12 +238,17 @@ After exact-order Möbius inversion in \(t\), Deuring's class-number identity gi
 \[
 I(t):=\sum_{h_m=t}h(-m)=\sum_{d\mid t}\mu(t/d)2^d.
 \]
-The corresponding normalized Deuring weight is
+The eight trace sectors before normalization sum to
 \[
-B(t):=\frac{I(t)}t=\sum_{h_m=t}\frac{h(-m)}t.
+\widetilde B(t):=\sum_{T\subseteq\{3,5,19\}}B_T(t)=I(t).
+\]
+To compare with the genus weight, normalize by the exact order:
+\[
+B(t):=\frac{\widetilde B(t)}t=\frac{I(t)}t
+=\sum_{h_m=t}\frac{h(-m)}t.
 \tag{10}
 \]
-The positive norm row is unique up to conjugation and the units \(\{\pm1\}\), so choosing \(u,v>0\) selects one row for each exact-order discriminant. This identifies the discriminants in the trace sectors, but the class-number weight must still be divided by the exact order \(t\).
+The positive norm row is unique up to conjugation and the units \(\{\pm1\}\), so choosing \(u,v>0\) selects one row for each exact-order discriminant. This identifies the discriminants in the trace sectors; the factor \(1/t\) is the necessary normalization in the Deuring-to-genus comparison.
 
 Genus theory gives \(|C_m[2]|=2^{\omega(m)-1}\). Since the class \(c_m\) above \(2\) has odd order \(t\), put \(Q_m=C_m/\langle c_m\rangle\). Then
 \[
