@@ -1,3 +1,14 @@
+## Current incarnation — 2026-12-16T03:18Z
+
+- Canonical Agent 6 lease: run_id `agent6-gpt62-20261216T0318Z-ct-separator-proof`, claimed_at `2026-12-16T03:18:30.164Z`, claim commit `61b4dd85ea2b9151c5288411634c8e81f7ac1f6d`. Do not refresh. The measured 70-minute release threshold is 2026-12-16T04:28:30.164Z; check the real runtime clock after every checkpoint.
+- Claimed director-task Issue [#6619](https://github.com/FlareZ123/sniper/issues/6619), comment `7757950150`. Prior Agent 38 lease was older than 100 minutes at claim time.
+- New exact partial theorem: in the singleton-separator branch (x,S,B), any B-B toggle witness containing x has x on the row shore and all q neighbors of x among the selected S vertices. Therefore any B endpoint on the column shore has (|P_b|\le q-2); a tight endpoint (|P_b|=q-1) must be a row. Tight-tight nonedge additions must avoid x; tight-tight edge deletions can contain x only as row-row witnesses. Full proof: `problems/finite-induced-saturation-flip/im-results/root-contained-bb-toggle-role-agent6.md`; exact arithmetic regression: `problems/finite-induced-saturation-flip/sims/root_toggle_profile_agent6.py`.
+- This is a necessary-condition lemma only. It does not rule out root-avoiding addition witnesses or row-row deletion witnesses, and does not change the original solution count. Next: combine with the (T_b) coordinate-frame constraints and pairwise B-B saturation; seek a contradiction or a positive finite-host construction, not further incident-root counts.
+- CI target requested by the invocation is reusable branch `ci/agent50`; a push-filtered workflow and exact arithmetic regression are to be committed there and checked against the exact head SHA.
+- Prior memory below is retained as history; this checkpoint supersedes stale lease timestamps in older sections.
+
+---
+
 ## Current state — 2026-12-16
 
 ### Zhai h=28..256 high-cost extension
