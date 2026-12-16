@@ -22,7 +22,7 @@ The four `b2small142.py` lanes cover:
 3. d=2, m=2k, q>=k, y<=1, with r=k/q<=1. This includes q=k,y<=1.
 4. d=2, m=2k, q=k, y>=1, with r=1.
 
-The remaining d=2,y>=1,q>=k+1 case is handled by the separate displacement-two family. Its hypotheses hold: q=k+L with 1<=L<=k-2, k<=h<=m-1, and k>=4. The q=k,y>=1 lane is exactly lane 4.
+The remaining d=2,y>=1,q>=k+1 case is handled by the separate displacement-two family. Its hypotheses hold: q=k+L with 1<=L<=k-2, k<=h<=m-1, and k>=4. In the h<=256 high-cost window, y<=7/5 gives h<=7k/5<=2k-2=m-2 (k>=4), so the component-zero lower bound D>=1+h is available without a near-supercritical endpoint argument. The q=k,y>=1 lane is exactly lane 4.
 
 I checked the lower-bound substitutions in each lane. Lane 1 uses positive coefficients and valid lower bounds for s=(1-r)h and u=h(1-y). Lane 2 uses x=ry, s=-x, and the nonnegative remainder ru-x; the constraints h<=m-1 and m=2q+1 imply it. Lane 3 uses positive coefficients and s,u lower bounds; lane 4's `(1-1/y)/(6tau)+4/3-y-(y^2-1)/2` is bounded below by y_l in the first term and y_u in the decreasing remainder. The error function is the same mean-error bound with d=1 or 2 in the q-correction.
 
