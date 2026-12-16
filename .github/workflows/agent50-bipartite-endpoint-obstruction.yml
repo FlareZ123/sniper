@@ -5,7 +5,8 @@ on:
     branches:
       - ci/agent50
     paths:
-      - 'problems/degree-monotone-saturation-uniform-linear/**'
+      - 'problems/degree-monotone-saturation-uniform-linear/sims/bipartite_endpoint_obstruction_agent50.py'
+      - '.github/actions/setup-pinned-lean/**'
       - 'tests/test_bipartite_endpoint_obstruction_agent50.py'
       - '.github/workflows/agent50-bipartite-endpoint-obstruction.yml'
 
