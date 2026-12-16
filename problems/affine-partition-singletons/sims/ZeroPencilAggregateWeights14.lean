@@ -28,6 +28,10 @@ theorem p2_local_extrema :
     p2 [4, 4, 4] = 0 ∧
     p2 [2, 2, 2, 2, 2, 2] = 6 := by decide
 
+theorem r12_qmax_witness : 5^2 + 5^2 + 2^2 = 54 := by decide
+theorem r11_qmax_witness : 6^2 + 5^2 + 1^2 = 62 := by decide
+theorem zero_pencil_e6_lower : 72 - 62 = 10 := by decide
+
 def doubleNormalBound (e : Nat) : Nat :=
   min ((295 - 18 * e) / (12 - e)) (53 - 4 * e)
 
@@ -41,8 +45,15 @@ theorem t_three_p2_upper : min (63 / 2) ((108 - 63) / 4) = 11 := by decide
 theorem t_four_p2_upper : min (80 / 2) ((108 - 80) / 4) = 7 := by decide
 theorem t_five_p2_upper : min (97 / 2) ((108 - 97) / 4) = 2 := by decide
 
+theorem e6_forces_e_le_five_at_e6 : 18 * (1186 - 187 * 6) < 10 * (295 - 18 * 6) := by decide
+theorem e6_forces_e_le_five_at_e7 : 18 * (1186 - 187 * 7) < 10 * (295 - 18 * 7) := by decide
+theorem e6_forces_e_le_five_at_e8 : 18 * (1186 - 187 * 8) < 10 * (295 - 18 * 8) := by decide
+theorem e_bound_integer_cutoff : 1593 * 5 <= 9199 ∧ 9199 < 1593 * 6 := by decide
+
 #print axioms r11_line_multiplicities
 #print axioms r11_aggregate_weights
 #print axioms double_normal_bound_table
+#print axioms zero_pencil_e6_lower
+#print axioms e_bound_integer_cutoff
 
 end ZeroPencilAggregateWeights14
