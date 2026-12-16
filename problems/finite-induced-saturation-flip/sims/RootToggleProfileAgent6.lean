@@ -29,4 +29,17 @@ theorem row_profile_lower_bound
     p_u >= q - 2 * k := by
   omega
 
+def planeDot (a b x y : Int) : Int := (a * x + b * y) % 2
+
+/-- Every nonzero difference vector in a binary plane changes exactly
+two of the three nonzero linear forms. -/
+theorem nonzero_plane_changes_two_masks
+    (x y : Int)
+    (hx0 : 0 <= x) (hx1 : x <= 1)
+    (hy0 : 0 <= y) (hy1 : y <= 1)
+    (hnz : x + y > 0) :
+    planeDot 1 0 x y + planeDot 0 1 x y + planeDot 1 1 x y = 2 := by
+  unfold planeDot
+  omega
+
 end RootToggleProfileAgent6

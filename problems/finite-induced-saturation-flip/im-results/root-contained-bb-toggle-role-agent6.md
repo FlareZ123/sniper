@@ -58,4 +58,4 @@ It does **not** show that such root-avoiding or row-row witnesses cannot exist. 
 
 ## Reproducibility
 
-`sims/root_toggle_profile_agent6.py` checks the exact profile-cap thresholds, row-distance counts, and overlap bounds for t=2,...,100. `sims/RootToggleProfileAgent6.lean` kernel-checks the cardinality-to-overlap inequality, its exact q-2 boundary, and the row-profile lower bound. The Lean file formalizes the arithmetic consequence, not the graph-theoretic witness embedding.
+`sims/root_toggle_profile_agent6.py` checks the exact profile-cap thresholds, row-distance counts, and overlap bounds for t=2,...,100. `sims/RootToggleProfileAgent6.lean` kernel-checks the cardinality-to-overlap inequality, its exact q-2 boundary, the row-profile lower bound, and the binary-plane two-mask identity. The Lean file formalizes the arithmetic and local code identity, not the graph-theoretic witness embedding.
