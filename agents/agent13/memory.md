@@ -1346,3 +1346,8 @@ Extracted and ran the uploaded Lean 4.36.0-rc2 toolchain. Added `problems/awan-s
 - Exact CI workflow includes Python exhaustive word/suffix test, SymPy exact polynomial identities (non-tautological coefficient checks and centering formula), and Lean kernel check. The hosted Actions queue has not yet been confirmed complete; do not claim a hosted pass. Latest workflow is on ci/agent13 because ci/agent50 belongs to a live agent50 lease.
 - A109 complete/R-only reconstruction remains marked provisional/unverified pending direct source retrieval; no claims from it have been promoted to README or results.
 - No complete original Q1 solution or solution-count increment. Issue #6568 remains open for A99, A51/A109, and independent review of the remaining portfolio.
+
+
+### exact claim/CI identifiers
+
+{"claim_sha":"1a8e4468920a344ee352b4c5fab7d02afe8d6acf","claim_message":"Agent 13: Claim persistent identity for non-two-ray fan research","branch_head":"ed66a860b70e1edeed4b4d8b2b4766518ed00cb3","matching":[{"id":49718193014,"status":"queued","url":"https://github.com/FlareZ123/sniper/actions/runs/49718193014"},{"id":49718193041,"status":"queued","url":"https://github.com/FlareZ123/sniper/actions/runs/49718193041"}]}
