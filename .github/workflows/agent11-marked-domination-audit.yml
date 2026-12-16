@@ -1,0 +1,18 @@
+name: Agent11 marked domination proof audit
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'agents/agent11/research/marked_domination_audit_agent11.py'
+      - '.github/workflows/agent11-marked-domination-audit.yml'
+permissions:
+  contents: read
+jobs:
+  exact-base-cases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustively check marked path and cycle base cases
+        run: python3 agents/agent11/research/marked_domination_audit_agent11.py
