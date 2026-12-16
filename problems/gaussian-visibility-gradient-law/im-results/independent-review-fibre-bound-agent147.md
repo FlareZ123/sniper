@@ -25,6 +25,35 @@ F(1)-F(0)>1/2,\qquad F(2)-F(0)<-3/2.
 \]
 Consequently \(p>0\). This verifies the actual two-step event, not merely a one-point slope event.
 
+A fully explicit, though deliberately conservative, lower bound for \(p\) can also be extracted. Put \(b=3\sin1\), \(c=(3/2)\sin2\). The covariance matrix has diagonal entries 3, first off-diagonal entries \(b\), and corner entries \(c\), so
+\[
+\det\Sigma=27-6b^2+2b^2c-3c^2.
+\]
+Alternating Taylor bounds give \(0.8414<\sin1<0.8416\) and \(0.9092<\sin2<0.9094\), hence \(2.5242<b<2.5248\) and \(1.3638<c<1.3641\). On this rectangle,
+\(\partial_b\det\Sigma=4b(c-3)<0\) and
+\(\partial_c\det\Sigma=2b^2-6c>0\). Therefore the minimum occurs at \((b,c)=(2.5248,1.3638)\), where the exact rational value is
+\[
+\frac{8747787861}{15625000000}>\frac{11}{20}.
+\]
+The three eigenvalues are positive and sum to 9. The product of the two largest is at most \(81/4\), so
+\[
+\lambda_{\min}(\Sigma)\ge\frac{4\det\Sigma}{81}>\frac{11}{405}.
+\]
+Also \(\det\Sigma\le27\) by AM-GM. On the radius-\(1/4\) cube about \((0,2,0)\), \(\|x\|^2<83/16\); hence the Gaussian density throughout the cube is at least
+\[
+\frac{1}{(2\pi)^{3/2}\sqrt{27}}
+\exp\!\left(-\frac{83}{16}\frac{405}{22}\right)
+=
+\frac{e^{-33615/352}}{(2\pi)^{3/2}\sqrt{27}}.
+\]
+The cube has volume \(1/8\). Thus
+\[
+p\ge p_0:=\frac{e^{-33615/352}}{8(2\pi)^{3/2}\sqrt{27}}>0.
+\]
+Combining this with the exact denominator moment below gives the explicit uniform-in-dimension estimate
+\(\limsup_{\lambda\to\infty}\mathbb E Q_\lambda^{(n)}
+\le1-p_0/m_n\).
+
 The spectral density of \(g_0\) is \((3/2)\mathbf1_{[-1,1]}\), so its covariance \(3\sin(t)/t\) tends to zero. The stationary Gaussian translation flow is mixing. The process \(\mathbf1_{E(t)}\) is a measurable factor of this flow, hence stationary and ergodic. Continuous-time Birkhoff gives
 \[
 \frac1T\operatorname{Leb}\{t\in[0,T-2]:E(t)\}\longrightarrow p
@@ -175,6 +204,6 @@ Since \(g_0'(0)\sim N(0,1)\), it differs from \(1\) almost surely. Eventually \(
 ## Reproducibility
 
 - Added sims/test_fibre_area_review_agent147.py.
-- Four deterministic regressions pass: exact blocker-cube margins; 10,000 seeded square-root Lipschitz checks; numerical check of the stated 3-by-3 covariance determinant (the analytic spectral-integral argument is the proof); and Simpson evaluation of m_n for 1<=n<=12, confirming the strict Jensen sharpening.
+- Four deterministic regressions pass: exact blocker-cube margins; 10,000 seeded square-root Lipschitz checks; rational Taylor enclosures and an exact rational determinant lower bound for the explicit blocker constant; and Simpson evaluation of m_n for 1<=n<=12, confirming the strict Jensen sharpening.
 - These tests are arithmetic/numerical sanity checks, not formal verification of Gaussian mixing, Birkhoff, the area formula, Fubini, or Fatou.
 - I did not claim a Lean proof of the measure-theoretic argument; the available standalone Lean compiler lacks the required measure-theory library environment.
