@@ -12,7 +12,6 @@ import unittest
 
 class FibreAreaReviewTests(unittest.TestCase):
     def test_blocking_cube_has_uniform_strict_margins(self):
-        # g(0), g(1), g(2) lie in the open radius-1/4 cube about (0,2,0).
         eps = Fraction(1, 4)
         first_margin = Fraction(2) - 2 * eps - 1
         second_upper = Fraction(0) + 2 * eps - 2
@@ -22,7 +21,6 @@ class FibreAreaReviewTests(unittest.TestCase):
         self.assertLess(second_upper, 0)
 
     def test_square_root_parameter_lipschitz(self):
-        # For a>=1, x,y>=0, |sqrt(a+x)-sqrt(a+y)| <= |x-y|/2.
         rng = random.Random(1476773)
         for _ in range(10000):
             a = 1.0 + 100.0 * rng.random()
@@ -32,13 +30,28 @@ class FibreAreaReviewTests(unittest.TestCase):
             rhs = 0.5 * abs(x - y)
             self.assertLessEqual(lhs, rhs + 2e-14)
 
-    def test_covariance_gram_is_numerically_positive(self):
-        # Strict positivity is proved analytically by the spectral integral.
-        b = 3.0 * math.sin(1.0)
-        c = 1.5 * math.sin(2.0)
-        det = 27.0 - 6.0 * b * b + 2.0 * b * b * c - 3.0 * c * c
-        self.assertGreater(det, 0.5)
-        self.assertLess(det, 0.7)
+    def test_covariance_determinant_and_explicit_blocker_constant(self):
+        # Alternating Taylor bounds imply 2.5242<b<2.5248 and
+        # 1.3638<c<1.3641 for b=3 sin(1), c=3 sin(2)/2.
+        sin1_lo = Fraction(1) - Fraction(1, 6) + Fraction(1, 120) - Fraction(1, 5040)
+        sin1_hi = sin1_lo + Fraction(1, 362880)
+        sin2_lo = (Fraction(2) - Fraction(8, 6) + Fraction(32, 120)
+                   - Fraction(128, 5040) + Fraction(512, 362880)
+                   - Fraction(2048, 39916800))
+        sin2_hi = sin2_lo + Fraction(8192, 6227020800)
+        self.assertGreater(sin1_lo, Fraction(8414, 10000))
+        self.assertLess(sin1_hi, Fraction(8416, 10000))
+        self.assertGreater(sin2_lo, Fraction(9092, 10000))
+        self.assertLess(sin2_hi, Fraction(9094, 10000))
+        b_lo, b_hi = 3 * Fraction(8414, 10000), 3 * Fraction(8416, 10000)
+        c_lo, c_hi = Fraction(3, 2) * Fraction(9092, 10000), Fraction(3, 2) * Fraction(9094, 10000)
+        det_min = 27 - 6 * b_hi * b_hi + 2 * b_hi * b_hi * c_lo - 3 * c_lo * c_lo
+        dc_min = 2 * b_lo * b_lo - 6 * c_hi
+        self.assertGreater(det_min, Fraction(11, 20))
+        self.assertGreater(dc_min, 0)
+        self.assertLess(4 * b_lo * (c_hi - 3), 0)
+        exponent = Fraction(83, 16) * Fraction(405, 22)
+        self.assertEqual(exponent, Fraction(33615, 352))
 
     @staticmethod
     def chi_moment(n, steps=200000, upper=200.0):
