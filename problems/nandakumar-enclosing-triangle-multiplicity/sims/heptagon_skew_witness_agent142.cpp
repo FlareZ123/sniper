@@ -1,32 +1,62 @@
-// Exact regression for the independent root-free skew-secant filter in #6243.
+// Exact regressions for both root-free skew-secant bounds in #6243.
 #define HEPTAGON_CENTRAL135_NO_MAIN
 #include "heptagon_central135.cpp"
 #undef HEPTAGON_CENTRAL135_NO_MAIN
 
 int main() {
-  const I H = I::rat(12, 41);
-  const I J = I::rat(72, 365);
-  const I a = I::rat(23, 40);
-  const I B = I::rat(2039184, 223951225);
-  const I C = I::rat(2719383937LL, 14332878400LL);
+  {
+    const I H = I::rat(12, 41);
+    const I J = I::rat(72, 365);
+    const I a = I::rat(23, 40);
+    const I B = I::rat(2039184, 223951225);
+    const I C = I::rat(2719383937LL, 14332878400LL);
 
-  try {
-    minheight135(H, J, a);
-  } catch (Reject e) {
-    std::cerr << "unexpected earlier rejection: " << e.reason << "\n";
-    return 1;
-  }
-
-  try {
-    singleton135(H, J, a, C, B);
-  } catch (Reject e) {
-    if (std::string(e.reason) == "root-free skew secant") {
-      std::cout << "PASS: earlier filters pass; root-free skew secant rejects without m0/lambda bisection\n";
-      return 0;
+    try {
+      minheight135(H, J, a);
+    } catch (Reject e) {
+      std::cerr << "unexpected earlier rejection in lower-secant witness: " << e.reason << "\n";
+      return 1;
     }
-    std::cerr << "unexpected rejection stage: " << e.reason << "\n";
-    return 2;
+    try {
+      singleton135(H, J, a, C, B);
+    } catch (Reject e) {
+      if (std::string(e.reason) == "root-free skew secant") {
+        std::cout << "PASS: lower skew-secant witness rejected without m0/lambda bisection\n";
+      } else {
+        std::cerr << "unexpected lower-secant rejection stage: " << e.reason << "\n";
+        return 2;
+      }
+    }
   }
-  std::cerr << "FAIL: exact rational witness passed the root-free skew secant\n";
-  return 3;
+
+  {
+    // Synthetic stationary data: Q=57/1000, B=529/10000,
+    // a=151/250, C=(1-a)^2+B=52429/250000.
+    // It passes the product, chord and smaller-height caps, but violates
+    // the necessary upper skew secant by a large exact rational margin.
+    const I H = I::rat(19, 50);
+    const I J = I::rat(3, 20);
+    const I a = I::rat(151, 250);
+    const I B = I::rat(529, 10000);
+    const I C = I::rat(52429, 250000);
+
+    try {
+      minheight135(H, J, a);
+    } catch (Reject e) {
+      std::cerr << "unexpected earlier rejection in upper-secant witness: " << e.reason << "\n";
+      return 3;
+    }
+    try {
+      singleton135(H, J, a, C, B);
+    } catch (Reject e) {
+      if (std::string(e.reason) == "root-free upper skew secant") {
+        std::cout << "PASS: upper skew-secant witness passes prior caps and is rejected root-free\n";
+        return 0;
+      }
+      std::cerr << "unexpected upper-secant rejection stage: " << e.reason << "\n";
+      return 4;
+    }
+    std::cerr << "FAIL: exact rational upper-secant witness passed the filter\n";
+    return 5;
+  }
 }
