@@ -46,6 +46,14 @@ def global_stabilizer():
         v = ((b+t2) % 2, (a+t2) % 2, (a+b+t2) % 2)
         phi_u = (u[2], u[0]^u[1]^u[2], u[0])
         assert v == phi_u
+        order = [4, 5, 2, 3, 6, 7]
+        for block, flips in ((1, u), (2, v)):
+            actual = [local_image(g[block], k) for k in order]
+            expected = order.copy()
+            for j, (i, k) in enumerate(SWAPS):
+                if flips[j]:
+                    expected[i], expected[k] = expected[k], expected[i]
+            assert actual == expected
     return pure_stabilizer
 
 
@@ -75,6 +83,9 @@ def phi(g):
 
 def pullback_mask(mask):
     return sum(1 << g for g in range(8) if (mask >> phi(g)) & 1)
+
+
+assert {phi(g) for g in range(8)} == set(range(8))
 
 
 def main():
