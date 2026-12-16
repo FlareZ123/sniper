@@ -18,8 +18,8 @@ for every lambda > 0. On the bounded rotated box
 the graph-area visible fraction Q_lambda in direction (e,m)/sqrt(1+m^2) satisfies
   E Q_lambda -> 1 as lambda decreases to 0,
 whereas
-  limsup_{lambda -> infinity} E Q_lambda <= 1-delta_n
-for a constant delta_n > 0, defined in the proof.
+  limsup_{lambda -> infinity} E Q_lambda <= 1-delta_{n,m}
+for a constant delta_{n,m} > 0, defined in the proof.
 
 Thus the full gradient law, including its nondegenerate covariance, is identical at every scale, while expected visibility is not. The proof applies to every process family satisfying these hypotheses; the following triangular choice is a concrete explicit instance.
 
@@ -114,7 +114,7 @@ almost surely on F_K.
 Fatou's lemma and independence of F_K and g_0 yield
   limsup_{lambda->infinity} E Q_lambda
     <= 1 - q_K p_m/(10 M_K) < 1.
-Thus delta_n = q_K p_m/(10 M_K) is a well-defined positive constant. The rotated-coordinate construction proves the assertion for any fixed horizontal direction e.
+Thus delta_{n,m} = q_K p_m/(10 M_K) is a well-defined positive constant. The rotated-coordinate construction proves the assertion for any fixed horizontal direction e.
 
 Since E Q_lambda tends to one at low frequency and has high-frequency limsup strictly below one, there exist finite lambda_s and lambda_f with
   E Q_{lambda_s} > E Q_{lambda_f}.
