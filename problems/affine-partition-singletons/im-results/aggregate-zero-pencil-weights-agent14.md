@@ -92,11 +92,12 @@ Combining with the unconditional lower bound above yields
 `9199 >= 1593e+153S`.
 Since S>=0, this forces e<=5. Since S is even, e=5 further gives S<=8. This conclusion does not use a count of double-bearing normals.
 
-A potentially sharper S bound needs one additional source premise. Let D be the number of double-bearing normals meeting the zero-point set. Their zero-point sets are disjoint, so N11<=18D. If the precise A104 definition of S implies D<=S/2 (each such normal contributes at least 2 independently to S), then N11<=9S and
-`E6>=N0-4S=295-18e-4S`.
-Combining with the same upper bound gives
+There is a sharper S bound using the A104 weight-six-normal estimate. Let Z6 be the zero points whose aggregate partition has a part 6. Such a point is r=11 and has E6(P)>=10; every other zero point has all parts <=5 and hence E6(P)>=18. Each point in Z6 lies on a weight-six normal. If H6 is the number of weight-six normals meeting the zero set, then |Z6|<=18H6. A104 establishes H6<=S/2: every weight-six normal meeting a zero direction must carry a double plane, contributing at least 2 to S. Therefore |Z6|<=9S, and
+`sum_{P in Z}E6(P)>=18(N0-|Z6|)+10|Z6|>=18N0-72S`,
+so `E6>=N0-4S=295-18e-4S`.
+Combining with the same upper bound gives the unconditional refined inequality
 `13S<=891-169e`.
-Under this additional premise, e=5 forces even S<=2; if S=0 then E6>=205 and E6=13+17J forces J in {12,14}; if S=2 then E6>=197 and E6=17J-21 forces J=14. The implication D<=S/2 is being independently checked against the exact source definition of S; until that audit is complete, treat the 13S inequality and these sharper e=5 subcases as conditional, not as an unconditional theorem.
+In particular e<=5 and, since S is even, e=5 forces S<=2. If e=5,S=0 then H6=0, E6>=205 and E6=13+17J forces J in {12,14}. If e=5,S=2 then H6<=1, E6>=197 and E6=17J-21 forces J=14. This argument counts only weight-six normals; it does not assume that all double-bearing normals are bounded by S/2.
 
 
 ## 6. Reproducibility and status
