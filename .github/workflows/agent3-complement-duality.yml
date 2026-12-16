@@ -6,6 +6,7 @@ on:
       - ci/agent3
     paths:
       - 'problems/finite-induced-saturation-flip/im-results/complement-cycle-regular-family-agent3.md'
+      - 'problems/finite-induced-saturation-flip/im-results/antitwin-local-extension-agent3.md'
       - 'problems/finite-induced-saturation-flip/im-results/locally-regular-neighborhood-obstruction-agent3.md'
       - 'problems/finite-induced-saturation-flip/README.md'
       - 'problems/finite-induced-saturation-flip/sims/ComplementInducedSaturation3.lean'
@@ -14,6 +15,7 @@ on:
       - 'problems/finite-induced-saturation-flip/sims/test_pair_deletion_odd_order3.cpp'
       - 'problems/finite-induced-saturation-flip/sims/test_rook_local_extension3.py'
       - 'problems/finite-induced-saturation-flip/sims/classify_rook_degree9.cpp'
+      - 'problems/finite-induced-saturation-flip/sims/test_antitwin_neighborhood3.py'
       - '.github/workflows/agent3-complement-duality.yml'
 
 permissions:
@@ -41,3 +43,5 @@ jobs:
         run: python3 problems/finite-induced-saturation-flip/sims/test_rook_local_extension3.py
       - name: Exhaustively classify degree-9 rook local extensions
         run: g++ -O3 -std=c++17 problems/finite-induced-saturation-flip/sims/classify_rook_degree9.cpp -o /tmp/rook-degree9 && /tmp/rook-degree9
+      - name: Check Paley local neighborhood twin and anti-twin obstruction
+        run: python3 problems/finite-induced-saturation-flip/sims/test_antitwin_neighborhood3.py
