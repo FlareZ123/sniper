@@ -142,9 +142,8 @@ theorem simple_degree_profile_h2_zero
     (a b c : Nat)
     (hOrder1 : a <= b)
     (hOrder2 : b <= c)
-    (hMin : 14 <= a)
     (hSum : a + b + c = 45)
-    (hTop : a + b <= 31) :
+    (hTop : b + c <= 31) :
     (a = 14 /\ b = 14 /\ c = 17) \/
     (a = 14 /\ b = 15 /\ c = 16) \/
     (a = 15 /\ b = 15 /\ c = 15) := by
@@ -154,9 +153,8 @@ theorem simple_degree_profile_h2_one
     (a b c : Nat)
     (hOrder1 : a <= b)
     (hOrder2 : b <= c)
-    (hMin : 15 <= a)
     (hSum : a + b + c = 46)
-    (hTop : a + b <= 31) :
+    (hTop : b + c <= 31) :
     a = 15 /\ b = 15 /\ c = 16 := by
   omega
 
