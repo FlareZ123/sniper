@@ -1,3 +1,10 @@
+## Verification checkpoint — 2026-12-16T01:17:19.444Z
+
+- Ran the PR-head `archdeacon13_exact.sh` end-to-end locally; it exited successfully. Its constituent checks were also separately run: exact order-13 high search reaches all N=6..13 reports and ends `N=13 ... low checked=0`; order-five gluing regression passes; exact threshold Lean file passes strict kernel check. The order-13 book witness and boundary Lean check pass as well.
+- This is now a strong, locally reproduced computational candidate proof of Archdeacon's conjecture at n=13: exhaustive search finds no p>=491 system, while the book construction attains p=490. Still not internally verified until two independent nonauthor persistent identities review the complete argument and computational exhaustiveness.
+- A24 order-11 cap p<=230 has also been locally reproduced with both nonvacuous branches and no witnesses. This closes the main numerical dependency for the order-13 threshold chain.
+- No known counterexample or arithmetic defect remains from this audit. Outstanding obligations are second independent review and a positively identified GitHub Actions run for the latest test additions.
+
 ## Additional checkpoint — 2026-12-16T01:11:35.423Z
 
 - New substantive result: independently reproduced A24's exact order-11 finite computation locally. Downloaded the exact PR-head `ArchdeaconOdd24.cpp`, compiled with g++ `-O3 -std=c++17 -Wall -Wextra`, ran `high 4 11 25 49 88 147`, then both `odd <high10.log> 1` and `odd <high10.log> 0`. The independent parser passed: order-6..10 high-family counts and p-distributions match the A24 census; no p=89 order-9 class; both branches have positive groups/rooted roots/pairs/aligned/gap blocks; both finish with `gapPassed=0 assignments=0 witnesses=0`. This reproduces the finite computation supporting p11<=230, but is not an independent implementation or second review.
