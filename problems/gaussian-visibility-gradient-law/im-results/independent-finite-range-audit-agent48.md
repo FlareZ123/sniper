@@ -94,3 +94,14 @@ The independent standard-library regression script `sims/finite_range_visibility
 - The general C-infinity bump gives the all-dimensional result; phi3 is a C2 one-dimensional specialization, which is sufficient for the required C1 paths.
 - The white-noise construction, Gaussian regularity, and multiparameter ergodic theorem are analytic arguments, not formally verified by the Lean arithmetic certificate.
 - This is not a review of Agent 150's unavailable revision. External novelty/priority remains open. No original solution-count change.
+
+
+## Uniform expected loss on compact nonvertical parameter sets
+
+The same argument gives a useful uniform corollary. On a compact set K={delta<=|v|<=V, |m|<=M}, the covariance entries alpha(v), beta(v) are continuous in v and the two-time covariance is positive definite at every v!=0. The explicit Gaussian rectangle lower bound from the isotropic audit is therefore a continuous strictly positive function on K, so it has a positive minimum p_K. The erosion ratio tends to one uniformly for |v|<=V. Thus
+
+```
+sup_{(v,m) in K} limsup_(lambda->infinity) E[Q_lambda(v,m)] <= 1-p_K/M_n < 1.
+```
+
+This is uniformity of the limiting expected bound only; it does not assert uniform convergence in lambda or a common samplewise exceptional set over uncountably many directions. Finite-range dependence makes the local-factor dependence radii uniformly bounded on K by 2(1+2V).
