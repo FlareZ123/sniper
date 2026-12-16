@@ -65,6 +65,16 @@ Constant-true pair memberships are simplified explicitly. This clause family is 
 
 The implementation is in sims/matching_support_agent2_dual.py; the independent matrix regression is sims/verify_dual_code_no_weight_two_agent2.py; it also checks that the canonical quotient section preserves rank and the exact pair-sum graph. The push-filtered workflow is .github/workflows/agent2-dual-code-pair-sum.yml on ci/agent50, with the A58 shape generator pinned to 745033e68cc50def49b246640aa5d2eb5f195b07 and both order-specific shape hashes checked before the solver run.
 
+## Full eight-column SAT strengthening (Agent 2, 2026-12-16)
+
+The same quotient argument gives a stronger row-space statement. Let R be the (n-m) x 8 matrix whose row at a pair class {i,j} is M_i+M_j and whose row at a singleton u is M_u. Its row space is the image of col(M) under collapse, so
+
+    rank(R) = 8-m.
+
+Equivalently, the 255 nonzero coefficient vectors a in F_2^8 produce collapsed codewords R a, and none has Hamming weight two. The earlier SAT patch exposed only the four Z coordinates; the full-code wrapper now reconstructs the canonical quotient representatives of all four U columns and adds the no-weight-two condition for every mixed Z/U linear combination. It encodes the exact cardinality condition with unary at-least-one, at-least-two and at-least-three counters, forbidding precisely weight two rather than imposing a one-sided bound.
+
+The new independent regression checks the exact row rank and all 255 linear forms on 512 synthetic matching instances (orders 16 and 17, m=5,...,8), including canonical quotient representatives. A separate exhaustive truth-table check validates the cardinality recurrence on every Boolean input through length 10. The workflow on `ci/agent50` compiles the injected C++ and runs a bounded 16-shape-per-order smoke census; this is a syntax/propagation check, not an exhaustive 2,841/4,368-shape search. Latest run [49706567108](https://github.com/FlareZ123/sniper/actions/runs/49706567108) matches source head `a4b45e9961cba85fffbb75109bc0018407f1ea5a` and is queued at this checkpoint. No SAT exclusion, tournament witness, solution-count change or [16,18] interval change is claimed.
+
 ## Reproducibility and scope
 
 - Local deterministic regression passed 512 constructed full-rank matrices with exactly 5, 6, 7, or 8 matching edges (64 per order/edge count), checking all 255 nonzero M-combinations and canonical-section invariance.
