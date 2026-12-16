@@ -153,3 +153,31 @@ All other order-two and order-four subgroups have zero points with that exact st
 \phi(u_0,u_1,u_2)=(u_2,u_0+u_1+u_2,u_0),
 \]
 and Lean checks that (phi) is bijective and involutive. The file passed local Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry -DwarningAsError=true`. This kernel-checks the group action used by the quotient-orbit computation; it still does not establish equivariance of the additional 216-by-51 lift system.
+
+
+## Additional simultaneous (GL_2(3)) symmetry: 135,158 orbits
+
+The local cofactor candidate set has a second exact symmetry: apply any (A\in GL_2(3)) simultaneously to all six vectors in each block. Invertibility preserves nonzero vectors, zero sum, and rank two. Exhaustive checks over all 48 matrices and all local tuples verify that the quartic (Phi_4), the cofactor solution set, and its scalar total are preserved. The symmetric-square signature transforms equivariantly, and its bilinear pairing (B) is invariant; the script checks this on every vector quadruple. This value action commutes with the position-pair swaps. Therefore the candidate-pair set carries an action of
+\[
+G=C_2^3\times GL_2(3),\qquad |G|=384.
+\]
+
+Burnside is evaluated over the eight pair-swap elements and the eight conjugacy classes of (GL_2(3)), whose sizes are (1,1,6,6,6,8,8,12). Only three classes contribute fixed candidate pairs:
+
+| (GL_2(3)) class | class size | nonzero fixed-pair counts by swap element (g=0,\ldots,7) | sum per matrix |
+|---|---:|---|---:|
+| identity (I) | 1 | 50,932,800; 112,320; 537,408; 67,392; 67,392; 5,184; 112,320; 576 | 51,835,392 |
+| scalar (-I) | 1 | only (g=7: 9,216) | 9,216 |
+| non-scalar involutions (eigenvalues (1,-1)) | 12 | (g=5:256, g=7:4,416) | 4,672 |
+
+The other 34 matrices have zero fixed candidate pairs for every (g). Hence the product-group fixed-point sum is
+\[
+51,835,392+9,216+12(256+4,416)=51,900,672,
+\]
+and
+\[
+|X/G|=51,900,672/384=\mathbf{135,158}.
+\]
+Equivalently, on the 6,479,424 (C_2^3)-orbits, the (GL_2(3))-fixed orbit counts are 6,479,424 for (I), 1,152 for (-I), 584 for each of the 12 non-scalar involutions, and zero for the other 34 matrices; their Burnside average is ((6,479,424+1,152+12\cdot584)/48=135,158). This is a further factor-47.94 reduction from the pair-swap orbit set and a factor-376.84 reduction from the 50,932,800 raw ordered candidate pairs.
+
+Reproduction: `sims/pairfree_322_burnside152.py`. As before, this is a quotient-stage candidate symmetry result. It does **not** yet prove that the full 216-by-51 lift system is equivariant under (C_2^3\times GL_2(3)); that is the next critical proof obligation.

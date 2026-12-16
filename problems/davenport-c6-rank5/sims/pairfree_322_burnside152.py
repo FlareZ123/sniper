@@ -7,7 +7,7 @@ from exact local tuple/signature/scalar histograms, then Burnside's lemma
 gives the orbit count without using the stabilizer-intersection formula.
 """
 from collections import Counter
-from itertools import combinations_with_replacement, permutations
+from itertools import combinations_with_replacement, permutations, product
 
 from six_cofactor152 import Q, rank_two, cofactor_matrix, solve_mod3
 from quotient_322_signature152 import phi4, pair_q, pair_pairing
@@ -186,6 +186,131 @@ def main():
         8: 6265728, 4: 190080, 2: 23040, 1: 576
     })
     assert sum(exact_stabilizer_orbits.values()) == orbit_count
+
+    # GL_2(3) acts simultaneously on all six F_3^2 vectors in both
+    # blocks. It commutes with the pair swaps, so the product group has
+    # order 8*48=384. Check the full finite invariance before using Burnside.
+    def mat_vec(A, v):
+        a, b, c, d = A
+        x, y = v
+        return ((a*x + b*y) % 3, (c*x + d*y) % 3)
+
+    def mat_mul(A, B):
+        a, b, c, d = A
+        e, f, g, h = B
+        return ((a*e + b*g) % 3, (a*f + b*h) % 3,
+                (c*e + d*g) % 3, (c*f + d*h) % 3)
+
+    def mat_inv(A):
+        a, b, c, d = A
+        det = (a*d - b*c) % 3
+        invdet = 1 if det == 1 else 2
+        return (d*invdet % 3, (-b*invdet) % 3,
+                (-c*invdet) % 3, a*invdet % 3)
+
+    def act_tuple_gl(z, g, A):
+        return tuple(mat_vec(A, v) for v in act_tuple(z, g))
+
+    gl2 = [
+        (a, b, c, d)
+        for a, b, c, d in product(range(3), repeat=4)
+        if (a*d - b*c) % 3 != 0
+    ]
+    assert len(gl2) == 48
+
+    for A in gl2:
+        for z in product(Q, repeat=4):
+            assert phi4(tuple(mat_vec(A, v) for v in z)) == phi4(z)
+        for z, scalar in tuples.items():
+            w = tuple(mat_vec(A, v) for v in z)
+            assert tuples[w] == scalar
+        for a, b, c, d in product(Q, repeat=4):
+            assert pair_pairing(
+                pair_q(mat_vec(A, a), mat_vec(A, b)),
+                pair_q(mat_vec(A, c), mat_vec(A, d))
+            ) == pair_pairing(pair_q(a, b), pair_q(c, d))
+
+    # GL_2(3) conjugacy classes; fixed-pair counts are constant on each
+    # class because conjugation is implemented by the same value action
+    # on both blocks and commutes with all position swaps.
+    remaining = set(gl2)
+    conjugacy_classes = []
+    while remaining:
+        A = min(remaining)
+        conjugates = {
+            mat_mul(mat_mul(B, A), mat_inv(B)) for B in gl2
+        }
+        assert conjugates <= remaining
+        conjugacy_classes.append((A, conjugates))
+        remaining -= conjugates
+    assert sorted(len(C) for _, C in conjugacy_classes) == [1, 1, 6, 6, 6, 8, 8, 12]
+
+    def fixed_pair_count_gl(g, A):
+        left = Counter()
+        right = Counter()
+        for z, scalar in tuples.items():
+            if act_tuple_gl(z, g, A) == z:
+                left[(signature(z), scalar)] += 1
+            if act_tuple_gl(z, coupled_second(g), A) == z:
+                right[(signature(z), scalar)] += 1
+        count = 0
+        for (key, _scalar), n_left in left.items():
+            c, q = key
+            if c not in (1, 2):
+                continue
+            for (key2, _scalar2), n_right in right.items():
+                c2, q2 = key2
+                if c2 == c and pair_pairing(q, q2) == (c - 1) % 3:
+                    count += n_left * n_right
+        return count
+
+    identity_matrix = (1, 0, 0, 1)
+    negative_identity = (2, 0, 0, 2)
+    identity_fixed = [50932800, 112320, 537408, 67392, 67392, 5184, 112320, 576]
+    involution_fixed = [0, 0, 0, 0, 0, 256, 0, 4416]
+    negative_identity_fixed = [0, 0, 0, 0, 0, 0, 0, 9216]
+    product_fixed_sum = 0
+    gl2_fixed_orbits = {}
+    class_rows = []
+    for A, conjugates in conjugacy_classes:
+        counts = [fixed_pair_count_gl(g, A) for g in range(8)]
+        if A == identity_matrix:
+            assert len(conjugates) == 1 and counts == identity_fixed
+        elif A == negative_identity:
+            assert len(conjugates) == 1 and counts == negative_identity_fixed
+        elif len(conjugates) == 12:
+            assert mat_mul(A, A) == identity_matrix and A not in (identity_matrix, negative_identity)
+            assert counts == involution_fixed
+        else:
+            assert counts == [0] * 8
+        class_sum = sum(counts)
+        product_fixed_sum += len(conjugates) * class_sum
+        gl2_fixed_orbits[A] = class_sum // 8
+        class_rows.append((len(conjugates), A, counts))
+
+    assert product_fixed_sum == 51900672
+    assert product_fixed_sum % 384 == 0
+    product_orbits = product_fixed_sum // 384
+    assert product_orbits == 135158
+
+    # Equivalently GL_2(3) acts on the 6,479,424 C2^3-orbits.
+    gl2_burnside_sum = sum(
+        len(C) * gl2_fixed_orbits[A] for A, C in conjugacy_classes
+    )
+    assert gl2_burnside_sum == 6487584
+    assert gl2_burnside_sum // 48 == product_orbits
+    assert gl2_fixed_orbits[identity_matrix] == 6479424
+    assert gl2_fixed_orbits[negative_identity] == 1152
+    for A, C in conjugacy_classes:
+        if len(C) == 12:
+            assert gl2_fixed_orbits[A] == 584
+        elif A not in (identity_matrix, negative_identity):
+            assert gl2_fixed_orbits[A] == 0
+
+    print("GL2(3) conjugacy-class fixed-pair counts:", class_rows)
+    print("product-group fixed-pair sum:", product_fixed_sum)
+    print("exact C2^3 x GL2(3) orbit count:", product_orbits)
+    print("GL2(3) Burnside sum on C2^3-orbits:", gl2_burnside_sum)
 
     print("fixed local tuple counts:", dict(sorted(fixed_tuple_counts.items())))
     print("fixed ordered candidate-pair counts:", dict(sorted(fixed_pairs.items())))
