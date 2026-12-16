@@ -170,16 +170,17 @@ def check_inert_prime_pinning(limit=80):
                 assert not pairs
                 checked += 1
                 continue
-            candidates = [i for i in range(h + 1) if (2*i + 5) % p == 0]
-            r = (p - 5) // 2
-            expected = 0 if h < r else 1 + (h - r) // p
+            q = p ** ((exponent + 3)//4)
+            candidates = [i for i in range(h + 1) if (2*i + 5) % q == 0]
+            r = (q - 5) // 2
+            expected = 0 if h < r else 1 + (h - r) // q
             assert len(candidates) == expected
             for a, b in pairs:
                 assert a in candidates or b in candidates
             assert len(pairs) <= len(candidates)
-            if 3*p > 2*h + 5:
+            if 3*q > 2*h + 5:
                 assert len(candidates) <= 1
-            if p > 2*h + 5:
+            if q > 2*h + 5:
                 assert not pairs
             checked += 1
     assert factor(384*40 + 7).get(11) == 2
