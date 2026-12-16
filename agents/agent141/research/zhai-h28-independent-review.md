@@ -55,6 +55,12 @@ The exact endpoint regression is in `agents/agent141/research/replay_zhai_h28.py
 - An independent local exact-`Fraction` diagnostic checked 125,455 combinations: integer and tenths-grid h values across [28,256], five y values spanning [3/5,7/5], and eleven phase values spanning [0,1]. It confirmed the strict prefix bound, both E bounds, and the four-term free-interval bound. This is diagnostic only; the preceding inequalities prove the continuum.
 - Hosted exact scalar/small-lane replay is pending on run 49709482794, exact head `4e693df422604e593c7b87615a3bee83b44eeb12`.
 
+## Lower-bound exploration (h=16)
+
+The chain-span geometry can be relaxed further than the convenient `j*delta<3/2` sufficient condition: the actual longer-chain span is `floor((j-1)/2)*delta`. For h>=16 this is at most 7/10 for weighted prefixes and less than 119/160 for the diameter prefix; the latter also has lower bound 21/80. The exact odd-free interval therefore has length at least 41/160, which exceeds both 1/4 and 2delta. These closed endpoint constants are kernel-checked in `ZhaiH16Bounds141.lean`.
+
+However, the existing scalar interval routines do not close at Hmin=16: `b2scalar142.run(16,256,3/5,7/5)` reaches its configured depth cap (depth 76), and `b2small142.run(16,256)` reaches the depth cap in lane 2 (depth 71). This is an unresolved certificate, not a counterexample. The failed probe is reproducible in `replay_zhai_h16_scalar.py`; the h16 avenue is not being promoted into the h28 acceptance workflow. The existing separate h<=16 theorem means this does not create an uncovered range.
+
 ## Current verdict
 
 The h>=28 geometric extension is proved by the inequalities above, conditional only on the already-reviewed h>=30 scalar and mean-envelope arguments. The h=28 exact scalar cover remains pending the head-matched hosted replay. No new complete solution of the original Zhai problem is claimed.
