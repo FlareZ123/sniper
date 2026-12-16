@@ -47,6 +47,10 @@ If no vertex outside \(M\) is anticomplete to \(M\), then a copy \(H'\) cannot m
 
 This is a useful reduction, not yet a nonexistence proof: it remains to exclude prime co-gem-free graphs satisfying the full toggle conditions. In particular, do not assume that all prime \((P_4+P_1)\)-free graphs have bounded order without proving or sourcing that claim.
 
+## General isolate-extension lemma
+
+The module argument above generalizes. Let \(F\) be a connected prime graph with at least four vertices and no finite \(F\)-induced-saturated graph, and put \(H=F\dot\cup K_1\). Then the only proper nontrivial module of \(H\) is \(F\): a module contained properly in \(F\) would be a nontrivial module of \(F\), while a module containing the isolated vertex and a nonempty proper subset of \(F\) would force that subset to have no edges to its complement, contradicting connectedness of \(F\). Consequently the same proof shows that any minimum-order finite \(H\)-induced-saturated host must be prime. This is a reusable reduction for any such base graph \(F\); it does not by itself prove that \(H\) has no finite host.
+
 ## Local witness taxonomy
 
 The all-pairs saturation condition can be rewritten as a finite list of local patterns. This is an exact consequence of the fact that the toggled pair must belong to the newly created copy.
