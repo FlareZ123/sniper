@@ -6,9 +6,9 @@ Put M=T^2=2^(2k), T=2^k, and let a be an odd divisor parameter. Agent123's singl
 
 The key change of variables is to use an even integer x:
 - in S1 and the branch a<=2v of S2, set x=v+a;
-- in the branch a>2v of S2, set x=a-v.
+- in the branch a>2v of S2, initially set z=a-v.
 
-In either case, x is even and the divisibility condition becomes
+Both coordinates are even and satisfy the same divisibility congruence, so the root-class count below applies to either coordinate. For the valuation refinement, the third interval is converted back to the common coordinate x=v+a=2a-z. The divisibility condition becomes
 $$
 x^2\equiv T^2\pmod a.
 $$
