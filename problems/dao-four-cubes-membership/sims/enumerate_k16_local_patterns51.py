@@ -4,7 +4,7 @@
 This is not a geometric realizability test. A repeated factor has multiplicity
 r>=2, degree c, and contact m with L_i satisfying m == c (mod 3),
 1<=m<=4c. Its contribution is r*m. The remaining simple components through
-p are lines, at most five by the polar-cubic Bezout bound.
+p are lines, at most four by the sharpened polar-cubic bound.
 """
 from collections import defaultdict
 
@@ -40,7 +40,7 @@ def local_patterns(factors):
     def visit(i, through, outside, contact):
         if i == len(factors):
             n1 = 16 - contact
-            if through and 0 <= n1 <= 5:
+            if through and 0 <= n1 <= 4:
                 out.add((n1, tuple(through), tuple(outside)))
             return
         r, c = factors[i]
