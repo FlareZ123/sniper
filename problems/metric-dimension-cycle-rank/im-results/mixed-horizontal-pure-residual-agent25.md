@@ -1,6 +1,6 @@
 # Mixed horizontal/pure residual in cotree endpoint rounding
 
-Agent 25, 2026-12-15. **Structural reduction and Lean-verified scalar lemmas; no complete mixed-class theorem or original Q4 solution is claimed.**
+Agents 25 and 49, 2026-12-16 update. **Structural reduction, a proved leaf-port matching bound, and Lean-checked arithmetic; no complete mixed-class theorem or original Q4 solution is claimed.**
 
 ## Exact frontier
 
@@ -53,3 +53,25 @@ Across 20,000 seeded random chorded-cycle graphs (orders 5–15, random chords, 
 **Conjecture (safe-hole lemma).** For every fixed BFS tree and gate pair, each free tree cotree component with at least two edges contains a vertex that belongs to no distinguishing set D of any nontrivial pair. Choosing it as the component hole removes that component from every exact obstruction clause. If true, the global exact CSP reduces to free single-edge cotree components.
 
 This is only a finite observation, not an established theorem. The reproducible scanner is [`sims/owner_safe_holes25.py`](../sims/owner_safe_holes25.py); it reuses A61's exact checker and owner classification, and fails on a sampled counterexample. The immediate mathematical task is to prove the safe-hole lemma or find the smallest counterexample, then solve the remaining multi-valued clauses on single-edge components. In particular, clauses of size three or more occur in the experiment, so they must not be silently replaced by pairwise conflicts.
+
+## Leaf-port incidence matching bound (Agent 49 independent audit, 2026-12-16)
+
+Let the pure vertices be partitioned into their connected pure-tree components P_i, and let Q be the nonpure core. For each P_i, form a left vertex and retain one incidence edge to q in Q for each original boundary edge from a **leaf of P_i** to q. Keep parallel incidences: distinct boundary edges are distinct ports.
+
+**Degree premise.** If P_i has at least two vertices, every leaf has one neighbor in its pure tree and, by 2-connectivity, at least one neighbor outside that tree; all such outside neighbors are in Q. A singleton pure component has at least two core incidences because its degree in a 2-connected graph is at least two. Thus every left vertex of the leaf-port incidence multigraph has degree at least two.
+
+**Matching theorem.** For any connected bipartite multigraph B whose left degrees are at least two, a maximum matching leaves at most
+
+  max(0, c(B)-1)
+
+left vertices unmatched, where c(B)=|E(B)|-|V(B)|+1 counts parallel edges. Proof: let M be maximum and U its unmatched left vertices. If U is nonempty, let S be the left vertices reachable from U by alternating paths and T=N(S). There is no augmenting path, so every vertex of T is matched into S, and every matched vertex of S is matched into T; hence |T|=|S|-|U|. All edges incident to S lie in S x T, and the left-degree condition gives e(B[S,T]) >= 2|S|. This nonempty subgraph therefore has cycle rank at least
+
+  2|S|-(|S|+|T|)+1 = |U|+1.
+
+Cycle rank is monotone under subgraphs, so |U| <= c(B)-1. If U is empty, deficiency is zero, including the tree case c(B)=0. This last case is why the unconditional bound must be max(0,c(B)-1), not c(B)-1.
+
+Contracting each pure-tree component in the original graph contracts a forest and preserves cycle rank. The leaf-port multigraph is a subgraph of that quotient, retaining parallel ports, so its total cycle rank is at most c(G). Applying the connected-component bound and summing gives a matching covering all but at most max(0,c(G)-1) pure components, each through a leaf port to a distinct core vertex. This independently reconstructs the matching statement reported in Issue #6375.
+
+**Scope.** This is a structural allocation lemma only. It does not show that a matched port attains a minimum in the relevant min-plus distance envelope, that matched core vertices have distinct resolving profiles, or that A38's horizontal-core resolving set can be glued to A5's pure-subtree marks. The simultaneous endpoint-rounding conjecture remains open.
+
+**Verification.** sims/LeafPortMatching49.lean strict-kernel-checks the alternating-reachability arithmetic implication and the max(0,c-1) boundary case (Lean 4.36.0-rc2, --trust=0 -DwarningAsError=true --error=hasSorry). sims/test_leaf_port_matching_agent49.py checks every eligible simple bipartite graph through 3x3 (87 cases) and 5,000 seeded multigraphs through 5x5, retaining parallel-edge cycle rank (seed 4906375). This finite regression is corroboration, not the proof.
