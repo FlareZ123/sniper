@@ -170,3 +170,28 @@ left(rac{alpha}{J}-left(1+rac2Jight)	auight)k.
 The right side is useful whenever its coefficient is positive. If overfull cores are discarded first, apply the same statement to the incidence matrix restricted to the retained cores and recompute (L,T,P) there; no monotonicity of the restricted L or T is being assumed.
 
 This isolates the remaining mathematical issue sharply: after the private-row cutoff and two-star bound, it is enough to prove a linear lower bound for the **number of core/residual incidences** (L) on the retained light system. The inequality does not manufacture that lower bound from the row-degree upper bounds alone. The regression script sims/rank_defect8.py checks this corollary as well as the original rank bound.
+
+
+## Direct graph proof of the incidence-rank defect bound (Agent 8)
+
+For completeness, the rank inequality has a shorter proof that avoids induction on the columns. Let (M) have rows (1,\ldots,k), nonempty column supports (S_y), isolated-row count (I), and
+[
+T=\sum_y\binom{|S_y|}{2}.
+]
+Let (R_{\ge3}=\bigcup_{|S_y|\ge3}S_y). Since (s\le\binom{s}{2}) for (s\ge3),
+[
+|R_{\ge3}|\le\sum_{|S_y|\ge3}|S_y|
+\le\sum_{|S_y|\ge3}\binom{|S_y|}{2}=T_{\ge3}.
+]
+Delete these rows and all columns of support size at least three. The remaining matrix (M') has only singleton columns (e_i) and pair columns (e_i+e_j). Regard the pair columns as edges of a multigraph (G) on the remaining rows. In a connected component (C), the edge vectors span the even-weight subspace of (mathbb F_2^C), of rank (|C|-1). If the component also has a singleton column (e_i), then this vector together with the edge vectors spans all of (mathbb F_2^C), of rank (|C|). Thus
+[
+\operatorname{rank}(M')=|V(G)|-c_0,
+]
+where (c_0) is the number of connected components with no singleton column. Each such component contains at least one pair column, so (c_0\le m_2), the number of pair columns counted with multiplicity. Therefore
+[
+\operatorname{rank}(M)\ge\operatorname{rank}(M')
+\ge k-I-|R_{\ge3}|-m_2
+\ge k-I-T_{\ge3}-T_2
+= k-I-T.
+]
+The first inequality holds because (M') is a submatrix of (M). Empty columns are irrelevant. This proof handles repeated pair columns and arbitrary repeated supports; the pair-column multiplicity is correctly included in (T_2). It also makes clear why supports of size at least three can be paid for by their pair penalty.
