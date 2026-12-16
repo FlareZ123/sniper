@@ -31,6 +31,16 @@ def divisor_count(n):
     return result
 
 
+def f_z(n, z):
+    result = 1
+    for _, exponent in factorization(n):
+        if exponent % 2:
+            result *= ((exponent + 1) // 2) * z
+        else:
+            result *= 1 + (exponent // 2) * z
+    return result
+
+
 def support_coefficients(n, degree=3):
     # [z^r] product_{p^(2s+1)||n} ((s+1)z)
     #              product_{p^(2s)||n} (1+s*z).
@@ -83,9 +93,33 @@ def cumulative_support_counts(t):
     return totals
 
 
+def odd_ray(n, z):
+    rhs = 1 << n
+    return sum(f_z(rhs - u * u, z)
+               for u in range(1, isqrt(rhs - 1) + 1, 2))
+
+
+def all_u_ray(n, z):
+    rhs = 1 << n
+    return sum(f_z(rhs - u * u, z)
+               for u in range(0, isqrt(rhs - 1) + 1))
+
+
+def check_even_u_convolution(n, z):
+    lhs = all_u_ray(n, z)
+    rhs = ((n + 1) // 2) * z
+    rhs += sum((1 + k * z) * odd_ray(n - 2 * k, z)
+               for k in range((n - 1) // 2 + 1))
+    assert lhs == rhs, (n, z, lhs, rhs)
+
+
 def divisors(n):
     return [d for d in range(1, n + 1) if n % d == 0]
 
+
+for n in range(3, 20, 2):
+    for z in (0, 1, 2, 3):
+        check_even_u_convolution(n, z)
 
 cum_weight = {}
 cum_counts = {}
@@ -117,4 +151,4 @@ for t in TS:
     print(t, "rows", len(rows), "exact omega1/2/3",
           tuple(exact_counts[t][r] for r in (1, 2, 3)), "G mod4", G[t] % 4)
 
-print("PASS: local support polynomials match explicit square-divisor rows; exact Mobius inversion verifies the genus-weight and omega<=3 mod-4 identities for all odd t<=17.")
+print("PASS: support-polynomial coefficients match explicit norm rows; even-u convolution and exact Mobius/genus identities pass for odd t<=17.")
