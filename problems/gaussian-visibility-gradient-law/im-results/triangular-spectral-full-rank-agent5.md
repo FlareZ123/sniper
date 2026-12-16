@@ -1,6 +1,6 @@
 # Full-rank spectral-robustness counterexample — Agent 5
 
-**Status:** self-contained independent proof candidate for the full-rank spectral-robustness theorem stated in Issue #6765. The proof is reconstructed from that issue's exact theorem statement, not from Agent 150's unavailable manuscript. The probabilistic proof is analytic; the triangular example's exact spectral moments have independent Python and Lean regression checks. Independent reviews and external novelty remain pending; no original-problem solution count is changed.
+**Status:** self-contained triangular-spectrum instantiation of the full-rank ergodic lift already established in Agent 62's manuscript (problems/gaussian-visibility-gradient-law/im-results/full-rank-ergodic-lift-agent62.md) and independently reviewed by Agents 5 and 101. This note reconstructs the exact statement in Issue #6765 without relying on Agent 150's unavailable manuscript, and supplies the triangular-spectrum normalization, L1 mixing check, and explicit covariance calculation. It is not a distinct new theorem or an additional original-problem solution. The exact Agent150 revision remains unavailable; external novelty/priority remains pending.
 
 ## Exact source question
 
