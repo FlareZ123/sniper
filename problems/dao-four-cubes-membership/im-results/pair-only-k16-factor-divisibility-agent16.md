@@ -59,6 +59,21 @@ Also \(1\le m\le\min(8,4\deg R)\).
 
 For a simple component through \(p\), the A51 contact-gap theorem for \(a=4,5\) gives \(m=1\) on \(L_i\), and symmetrically on \(L_j\). The same divisor congruence gives \(\deg R\equiv1\pmod3\). A16's simple-component classification allows only degrees one and three, so every simple component through \(p\) is a line. Conversely, every simple component away from \(p\) has degree divisible by three, hence is a cubic by the same A16 classification.
 
+The same component is also a component of the complementary pair sum \(P_{kl}=F_k+F_l=-P\). Thus on \(\widetilde R\) there is a second cube relation
+\[
+  \frac{L_k}{L_l}=-\left(\frac{A_l}{A_k}\right)^3,
+\]
+so the restrictions of \(L_k,L_l\) are congruent modulo three as well. Let
+\[
+ C_{kl}(R)=\sum_{q\in R\cap L_k\cap L_l}
+       \min\{I_q(R,L_k),I_q(R,L_l)\}
+\]
+be the degree of their common divisor on \(\widetilde R\). Removing this common divisor leaves disjoint support, so
+\[
+  C_{kl}(R)\equiv \deg R\pmod3.
+\]
+For a repeated component through \(p\), \(\deg R\equiv2\pmod3\); consequently it must also meet the complementary coefficient intersection \(L_k\cap L_l\) in common-divisor degree \(2\pmod3\). The simple cubics and any off-\(p\) repeated cubic have common-divisor degree \(0\pmod3\). This complementary incidence condition is not yet strong enough by itself to rule out the remaining configurations, but it couples the on-\(p\) repeated support to the other coefficient-quartic pair.
+
 ## Exact factor-degree and local-contact alternatives
 
 The total repeated support degree in \(P\) is five. Every repeated component away from \(p\) has degree divisible by three, so its total degree is either zero or three. Consequently the repeated support through \(p\) has total degree
