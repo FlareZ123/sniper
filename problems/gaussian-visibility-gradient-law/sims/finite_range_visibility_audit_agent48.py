@@ -50,6 +50,15 @@ def main():
  q_mills=1-p_mills/sqrt(2)
  assert .9585<q_mills<.9587
 
+ # A stronger rational threshold m=7/10 improves the marginal-tail bound.
+ m=F(7,10)
+ a07=float(m)/sqrt(float(sigma11))
+ b07=float(2*m)/sqrt(float(sigma22))
+ p_mills_07=normal_density(a07)*a07/(a07*a07+1)-normal_density(b07)/b07
+ assert .085<p_mills_07<.087
+ q_mills_07=1-p_mills_07/sqrt(2)
+ assert .938<q_mills_07<.940
+
  trace=sigma11+sigma22
  disc=sqrt(float((sigma11-sigma22)**2+4*sigma12**2))
  lmin=(float(trace)-disc)/2
