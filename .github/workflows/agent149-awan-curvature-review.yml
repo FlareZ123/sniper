@@ -1,0 +1,43 @@
+name: Agent 149 independent Awan curvature review
+
+on:
+  push:
+    branches:
+      - ci/agent149
+    paths:
+      - .github/workflows/agent149-awan-curvature-review.yml
+      - problems/awan-sumset-popularity/sims/agent149_curvature_bound_check.py
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check out the exact theorem revision
+        uses: actions/checkout@v4
+        with:
+          ref: 58934e3e3703734c28fe1ca0c2902a4e15c72d5f
+          path: source
+          persist-credentials: false
+      - name: Verify pinned source blobs
+        run: |
+          test "$(git -C source rev-parse HEAD)" = "58934e3e3703734c28fe1ca0c2902a4e15c72d5f"
+          test "$(git -C source rev-parse HEAD:problems/awan-sumset-popularity/sims/quartic_curvature109.py)" = "81c29c524c9e6a56d04d8a5f884857514c6a1cb4"
+          test "$(git -C source rev-parse HEAD:problems/awan-sumset-popularity/sims/QuarticCurvature109.lean)" = "e75dce53bf04f91045a17f256f4f8794a84bcab8"
+          test "$(git -C source rev-parse HEAD:problems/awan-sumset-popularity/im-results/quartic-curvature-agent109.md)" = "4acbd26fefcc4f473f63d7e887b532bb980f0e13"
+      - name: Replay author's exact-Fraction and finite regressions
+        run: python3 source/problems/awan-sumset-popularity/sims/quartic_curvature109.py
+      - name: Replay independent exact-rational curvature checks
+        run: python3 problems/awan-sumset-popularity/sims/agent149_curvature_bound_check.py
+      - name: Strict Lean kernel and axiom audit
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true source/problems/awan-sumset-popularity/sims/QuarticCurvature109.lean
