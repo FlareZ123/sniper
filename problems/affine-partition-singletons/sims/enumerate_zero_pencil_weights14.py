@@ -81,10 +81,12 @@ def main() -> None:
     assert 18 * (1186 - 187 * 6) < 10 * (295 - 18 * 6)
     assert 18 * (1186 - 187 * 7) < 10 * (295 - 18 * 7)
     assert 18 * (1186 - 187 * 8) < 10 * (295 - 18 * 8)
-    assert 9199 >= 1593 * 5 and 9199 < 1593 * 6
+    assert 9199 >= 1593 * 5 + 153 * 8
+    assert 9199 < 1593 * 5 + 153 * 10  # S even, so unconditional e=5 gives S<=8.
+    # Conditional refinement, only if the A104 source definition proves D<=S/2:
     assert 891 - 169 * 6 < 0
     assert 13 * 2 <= 891 - 169 * 5
-    assert 13 * 4 > 891 - 169 * 5  # S even, so e=5 gives S<=2.
+    assert 13 * 4 > 891 - 169 * 5  # Under D<=S/2, e=5 gives S<=2.
 
     # Probabilistic construction: a prescribed pencil partition can be
     # extended to a global support with no six collinear support points.
@@ -96,7 +98,8 @@ def main() -> None:
     print("PASS: zero-pencil p2 range 0..6; t=1..5 upper bounds", p2_upper)
     print("PASS: double-bearing normal bounds for e=0..8:", double_normal_bounds)
     print(f"PASS: Qmax(r12)={qmax_r12}, Qmax(r11)={qmax_r11}; E6 moment forces e<=5")
-    print("PASS: refined global inequality 13*S <= 891-169*e; e=5 gives S<=2")
+    print("PASS: unconditional E6 bound gives e<=5 and even S<=8 when e=5")
+    print("PASS: conditional refinement 13*S <= 891-169*e if D<=S/2")
     print("PASS: probabilistic extension bounds prove all local partitions globally realizable in the reduced incidence system")
 
 
