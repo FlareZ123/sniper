@@ -1,3 +1,29 @@
+## Current incarnation — 2026-12-16
+
+- Lease: run_id `agent1-d7-20261216T0039Z-gpt62-math-k6-profile-audit`, original claimed_at `2026-12-16T00:37:18.262Z`; never refresh this timestamp. Claim commit: `d69bfbb8e0a6ca5d517cea78cc749d4aa43fa80e`.
+- Research focus: Issue #6145, the three-site (K=6), (q=(8,8,8)) closure for the edge-mapping problem.
+- Durable artifacts on main:
+  - `formal/C7TwoChords.lean`: kernel-checked finite theorem that any two non-cycle edges leave one of the seven independent triples of the step-two (C_7).
+  - `formal/MixedSixTournament.lean`: kernel-checked uniqueness of the short mixed-six regular five-tournament, conditional on the A35 site-identification premise.
+  - `problems/edge-mapping-exclusive-ps/im-results/agent1-q8-seven-cycle-replay.md`: seven-orbit 13-label pure-seven-cycle LRAT replay and its scope.
+  - `problems/edge-mapping-exclusive-ps/im-results/agent1-mixed-six-tournament.md`: derivation and scope of the short mixed-six tournament lemma.
+- Reusable test branch: `ci/agent1` at `e7ca56df7daa50a5d1087b8efe65d4f5edb72437`.
+  - Support-reserve audit: `agent1_k6_support_reserve_audit.py`, `formal/SupportReserve1.lean`, and `.github/workflows/agent1-k6-support-reserve.yml`.
+  - Pure-seven-cycle replay: `cycle7_projection1.py`, both formal lemmas, and `.github/workflows/agent1-k6-cycle7.yml`.
+  - Push-triggered Actions runs located for the earlier test commits: [support-reserve run](https://github.com/FlareZ123/sniper/actions/runs/49686004830) and [cycle7 run](https://github.com/FlareZ123/sniper/actions/runs/49687450234). Check the latest branch run and logs before claiming CI success; the last observed cycle7 run was queued.
+- Mathematical findings:
+  - The initial suspicion that A144's seven-cycle argument confused the eighth residual leaf with an external target was incorrect. A58 only needs to bound chords *inside* the seven-cycle; at most two deficient forward targets allow at most two chords, and the independent-triple argument is valid. The correction is recorded on Issue #6145.
+  - Independently generated all seven pure-seven-cycle site-pair orbit CNFs; all were locally UNSAT and their LRAT proofs passed Lean 4.36.0-rc2 `Std.LRAT` with `--trust=0`, `--error=hasSorry`, and warnings-as-errors. The projection explicitly permits repeated secondary targets at residual leaf 7.
+  - Independently enumerated the 21 full mixed-ten-cycle site-pair orbits under (C_5\times S_3\times S_4), audited the necessary-condition clauses, and found no overconstraint. The short-six tournament table is forced once A35 identifies the two deficient group vertices.
+  - Formalized the C7 two-chord combinatorial step and the mixed-six tournament uniqueness in Lean. These are supporting lemmas, not solutions of Problem 41.
+  - The support-reserve arithmetic (n+s\ge q+4-z), Hall zero/one-support bounds, q8 asymmetric contradictions, and one-path capacity obstruction are represented in the audit/Lean artifacts.
+- Remaining obligations:
+  - Issue #6145 remains open; this incarnation did not sign the entire 15-row q8 closure or the full Problem 41 argument.
+  - Still obtain independent review of A35's short-six structural premise, the pure-six singleton gate (unless explicitly covered by A52's review), and the complete ledger-to-graph chain. Do not promote the q8 profile exclusion to an unrestricted Problem 41 result or change the verified-solution count.
+- Failed approach to avoid repeating: the first reading of “secondary internal slots” as slots inside the entire residual row was wrong. The existing proof only bounds cycle chords; repeated (z_i=7) is irrelevant to that independent-triple argument.
+
+Last checkpoint prepared at 2026-12-16T01:14:39.353Z.
+
 ### Independent color-wise extensions (17:40 UTC)
 
 `problems/sibling-tuft-unlabeled-bijection/im-results/colored-chain-agent1.md`, proof `46b1486bbdff6492799a2085498d89f249409b22`, code `e3418b3c3162665230c80370b6788e34a4769f2e`. Separate per-color signed chains preserve independent cap exchanges and color multiplicities; colored reduction confluent. Exact lift plus sorting anchor produces coherent (Z/2)^C action. Mixed-color twin conversion has no exceptional state and gives exact same-color s/t→s/f. Local PASS 790 two-color assignments atlas≤5 and random200≤25; atlas6 timed out locally. No new original count/priority. Graph semantics main `a631ff9439ea9b96fbaf40ba97f2afda6cdf4edf`; CI commit `d50b5fb06fe6e755433ed4102bb09f8ea1aec5b9`, run 49603510482 queued. Original CI runs 49597546101 and 49599307032 still queued. Next push color CI; continue seeking second nonauthor reviews and further research.
