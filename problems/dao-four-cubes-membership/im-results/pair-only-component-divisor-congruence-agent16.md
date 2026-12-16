@@ -66,3 +66,10 @@ The complementary pair gives a parallel condition. Since every component \(R\) o
 \]
 where the total common divisor is supported on \(L_k\cap L_l\). This is independent of the special contact point \(p\) and couples every factor of the distinguished pair sum to the complementary quartic intersection scheme.
 
+
+For the k=15 nodal-cubic possibility, let \(q_1,q_2\in\widetilde R\) be the two branches over \(q\). If their contact orders with \(L_i,L_j\) are \((a_\nu,b_\nu)\), then
+\[
+  \min(a_\nu,b_\nu)=1,\qquad a_\nu\equiv b_\nu\equiv1\pmod3.
+\]
+The congruence follows from the cube relation, and the minimum is one because \(I_q(L_i,L_j)=1\). The two node branches have distinct tangent directions, while \(L_i,L_j\) have distinct tangent lines at \(q\). Hence no branch is tangent to both quartics, and at most one branch can be tangent to \(L_i\) and at most one to \(L_j\). Since the cubic also meets each quartic simply at \(p\), any contact order exceeding one is at most \(10\) (the other branch contributes at least one and the total intersection degree is \(12\)); the possibilities are \(4,7,10\). This sharply constrains, but does not eliminate, the nodal-cubic case.
+
