@@ -15,7 +15,7 @@ def dot (a b : Point) : Int := a.x * b.x + a.y * b.y + a.z * b.z
 def onSegment (p a b : Point) : Bool :=
   let d := sub b a
   let w := sub p a
-  cross w d == zero && 0 <= dot w d && dot w d <= dot d d
+  decide (cross w d = zero) && decide (0 <= dot w d) && decide (dot w d <= dot d d)
 
 def consecutivePairs : List Point → List (Point × Point)
   | a :: b :: xs => (a, b) :: consecutivePairs (b :: xs)
