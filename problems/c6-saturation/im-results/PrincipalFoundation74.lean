@@ -154,8 +154,8 @@ theorem raw_scalar_bad_budgets (B V Q K eps N : Nat)
     (hbad : B + V + Q + K + 1 <= eps + N)
     (heps : eps <= 2) (hN : N <= 1) (hV : 1 <= V) :
     (V = 1 /\ N = 0 /\ eps = 2 /\ B = 0 /\ Q = 0 /\ K = 0) \/
-    (V = 1 /\ N = 1 /\ eps = 1 /\ B + Q + K <= 1) \/
-    (V = 1 /\ N = 1 /\ eps = 2 /\ B + Q + K <= 2) \/
+    (V = 1 /\ N = 1 /\ eps = 1 /\ B = 0 /\ Q = 0 /\ K = 0) \/
+    (V = 1 /\ N = 1 /\ eps = 2 /\ B + Q + K <= 1) \/
     (V = 2 /\ N = 1 /\ eps = 2 /\ B = 0 /\ Q = 0 /\ K = 0) := by
   omega
 
