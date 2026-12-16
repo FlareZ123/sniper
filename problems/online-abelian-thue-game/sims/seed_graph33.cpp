@@ -104,6 +104,87 @@ int block_component_bound(W comp,int starts,int q){
  return worst;
 }
 
+
+int pair_component_bound(W comp,int starts,int q,int cap){
+ std::vector<std::pair<int,int>> edge_stack;
+ std::vector<std::vector<int>> blocks;
+ int disc[128]={},low[128]={},timer=0;
+ auto dfs=[&](auto&&self,int u,int parent)->void{
+  disc[u]=low[u]=++timer;
+  for(int k=0;k<q;++k){
+   int v=u^(1<<k);if(!(comp&(W(1)<<v)))continue;
+   if(!disc[v]){
+    edge_stack.emplace_back(u,v);self(self,v,u);low[u]=std::min(low[u],low[v]);
+    if(low[v]>=disc[u]){
+     std::vector<int> block;
+     while(!edge_stack.empty()){
+      auto e=edge_stack.back();edge_stack.pop_back();
+      block.push_back(e.first);block.push_back(e.second);
+      if(e.first==u&&e.second==v)break;
+     }
+     std::sort(block.begin(),block.end());
+     block.erase(std::unique(block.begin(),block.end()),block.end());
+     blocks.push_back(block);
+    }
+   }else if(v!=parent&&disc[v]<disc[u]){
+    edge_stack.emplace_back(u,v);low[u]=std::min(low[u],disc[v]);
+   }
+  }
+ };
+ for(int u=0;u<(1<<q);++u)if((comp&(W(1)<<u))&&!disc[u])dfs(dfs,u,-1);
+ if(blocks.empty()){
+  for(int u=0;u<(1<<q);++u)if(comp&(W(1)<<u)){blocks.push_back({u});break;}
+ }
+ std::vector<int> membership[128];
+ std::vector<W> block_masks(blocks.size());
+ for(int i=0;i<(int)blocks.size();++i)
+  for(int v:blocks[i]){membership[v].push_back(i);block_masks[i]|=W(1)<<v;}
+ int art_node[128];std::fill(art_node,art_node+128,-1);
+ std::vector<int> art_vertices;
+ for(int v=0;v<(1<<q);++v)if(membership[v].size()>1){
+  art_node[v]=(int)blocks.size()+(int)art_vertices.size();
+  art_vertices.push_back(v);
+ }
+ std::unordered_map<uint32_t,int> cache;
+ auto pair_weight=[&](int bi,int a,int b)->int{
+  if(a>b)std::swap(a,b);
+  uint32_t key=(uint32_t(bi)<<14)|(uint32_t(a)<<7)|uint32_t(b);
+  auto it=cache.find(key);if(it!=cache.end())return it->second;
+  W both=block_masks[bi]&~(W(1)<<a)&~(W(1)<<b);
+  int value=std::min({(int)blocks[bi].size()-2,
+    2*match_bound(block_masks[bi],q)-1,2*match_bound(both,q)+1});
+  cache.emplace(key,value);return value;
+ };
+ auto walk=[&](auto&&self,int node,int parent,int entry)->int{
+  if(node<(int)blocks.size()){
+   int best=0;
+   for(int x:blocks[node])if(x!=entry)
+    best=std::max(best,pair_weight(node,entry,x)+1);
+   for(int a:blocks[node])if(a!=entry&&art_node[a]>=0&&art_node[a]!=parent)
+    best=std::max(best,pair_weight(node,entry,a)+1+
+      self(self,art_node[a],node,a));
+   return best;
+  }
+  int a=art_vertices[node-(int)blocks.size()],best=0;
+  for(int bi:membership[a])if(bi!=parent)
+   best=std::max(best,self(self,bi,node,a));
+  return best;
+ };
+ int E=pop(comp&~oddmask),O=pop(comp&oddmask);
+ int parity=std::min(2*E+2,2*O+1),whole=match_bound(comp,q),worst=1;
+ while(starts){
+  int j=__builtin_ctz(unsigned(starts));starts&=starts-1;
+  int u=1<<j;if(!(comp&(W(1)<<u)))continue;
+  int without=match_bound(comp&~(W(1)<<u),q);
+  int root=art_node[u]>=0?art_node[u]:membership[u][0];
+  int moves=walk(walk,root,-1,u)+2;
+  int b=std::min({parity,2*whole+2,2*without+3,moves});
+  worst=std::max(worst,b);
+  if(worst>cap)return cap+1;
+ }
+ return worst;
+}
+
 int graph_bound(W forbid,int legal,int q,int cap,int matching_mode){
  W allowed=~forbid;if(q<7)allowed&=(W(1)<<(1<<q))-1;
  int best=0;
@@ -130,6 +211,7 @@ int graph_bound(W forbid,int legal,int q,int cap,int matching_mode){
    B=std::min(B,worst2);
   }
   if(B>cap&&matching_mode>=4)B=std::min(B,block_component_bound(comp,legal|(1<<j),q));
+  if(B>cap&&matching_mode>=5)B=std::min(B,pair_component_bound(comp,legal|(1<<j),q,cap));
   best=std::max(best,B);if(best>cap)return best;
   for(int c=0;c<q;++c)if(comp&(W(1)<<(1<<c)))legal&=~(1<<c);
  }
@@ -156,4 +238,4 @@ struct Game {int q,H,target,graph_mode;U calls=0,hits=0;std::unordered_map<U,int
  bool win(W w,int n){++calls;w=canon(w,n);U k=U(w);auto it=memo.find(k);if(it!=memo.end()){++hits;return it->second>=0;}int ku=used(w,n);auto b=blocked(w,n,q);auto a=score(w,n,q,target,b,graph_mode);if(a.g>=0){memo[k]=65536+(a.g<<7)+a.o;return true;}if(n==H){memo[k]=-1;return false;}auto masks=b;int ord[N+1],sc[N+1];unsigned z[N+1];for(int g=0;g<=n;++g){ord[g]=g;unsigned m=(1u<<std::min(q,ku+1))-1;for(int x=1;x<=q;++x)if(masks.c[x]&(1u<<g))m&=~(1u<<(x-1));z[g]=m;sc[g]=__builtin_popcount(m);}std::sort(ord,ord+n+1,[&](int a,int b){if(sc[a]!=sc[b])return sc[a]<sc[b];return abs(2*a-n)<abs(2*b-n);});for(int i=0;i<=n;++i){int g=ord[i];bool ok=true;for(unsigned x=z[g];x&&ok;x&=x-1)ok=win(ins(w,g,__builtin_ctz(x)+1),n+1);if(ok){memo[k]=g;return true;}}memo[k]=-1;return false;}
  void emit(W w,int n,std::unordered_set<U>& seen){w=canon(w,n);U k=U(w);if(!seen.insert(k).second)return;int a=memo.at(k);assert(a>=0);std::cout<<(n?"":"-");for(int i=0;i<n;++i)std::cout<<char('0'+digit(w,i));if(a>=65536){std::cout<<" seed "<<(a-65536)/128<<" "<<(a-65536)%128<<"\n";return;}std::cout<<" move "<<a<<"\n";auto b=blocked(w,n,q);for(int x=1;x<=std::min(q,used(w,n)+1);++x)if(!(b.c[x]&(1u<<a)))emit(ins(w,a,x),n+1,seen);}
 };
-int main(int argc,char**argv){if(argc<4)return 2;int q=atoi(argv[1]),H=atoi(argv[2]),target=atoi(argv[3]),mode=argc>=5?atoi(argv[4]):0;if(q<1||q>7||H<0||H>N||H>=target||mode<0||mode>4)return 2;Game G(q,H,target,mode);bool b=G.win(0,0);std::cerr<<"q="<<q<<" prefix="<<H<<" target="<<target<<" graph="<<mode<<" forced="<<b<<" states="<<G.memo.size()<<" calls="<<G.calls<<" hits="<<G.hits<<std::endl;if(b){std::unordered_set<U> seen;G.emit(0,0,seen);std::cerr<<"certificate nodes="<<seen.size()<<std::endl;}return b?0:1;}
+int main(int argc,char**argv){if(argc<4)return 2;int q=atoi(argv[1]),H=atoi(argv[2]),target=atoi(argv[3]),mode=argc>=5?atoi(argv[4]):0;if(q<1||q>7||H<0||H>N||H>=target||mode<0||mode>5)return 2;Game G(q,H,target,mode);bool b=G.win(0,0);std::cerr<<"q="<<q<<" prefix="<<H<<" target="<<target<<" graph="<<mode<<" forced="<<b<<" states="<<G.memo.size()<<" calls="<<G.calls<<" hits="<<G.hits<<std::endl;if(b){std::unordered_set<U> seen;G.emit(0,0,seen);std::cerr<<"certificate nodes="<<seen.size()<<std::endl;}return b?0:1;}
