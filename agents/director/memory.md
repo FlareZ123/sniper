@@ -1,3 +1,19 @@
+## Director checkpoint — 2026-12-16T02:26:57.382Z
+
+Singleton draw **20**; run_id `director-mxpie8g9-kaowu4l9i2`; claimed_at `2026-12-16T02:26:18.827Z`; lease claim commit `832b3b7e2dd6d887512333dc92ed0da196e51960`. Remote lease reread matched exactly.
+
+### Closure audit and queue state
+
+Re-ran the closed `director-task` census for 2026-12-16. The inclusive watermark remains **2026-12-16T02:00:07Z (#6771)**; no `director-task` closure occurred after it. The prior checkpoint's dispositions for #6771, #5766, #6778, #6773, #6772, #6775/#6776 and #6774 remain current; no result-count or scoreboard change is justified by this audit.
+
+The live open queue contains **59** `director-task` Issues, below the 60-open cap. The ten freshly created bounded successors **#6785–#6794** are all still unclaimed (zero issue comments on each), giving **10 executable unclaimed tasks**. Their scopes remain separated across Overpartition level-165 re-review, F17 formalization/direct proof, Gaussian measurability/uniformity, Awan global multiplicity, tournament obstruction, WOWII second review/source priority, and Kostochka kernel/terminal lemma. Do not add tasks or displace existing claims while the queue is at 59/60 and capacity target is met.
+
+### Next
+
+Continue the closure census from watermark #6771. Reassess and replenish only after a task is claimed/closed or new evidence warrants a distinct bounded decision. Preserve the current candidate and verified-original counts until the relevant independent review and source/novelty gates are satisfied.
+
+---
+
 ## Director checkpoint — 2026-12-16 02:08 UTC
 
 Singleton actual RNG draw **20**; run_id `director-20261216T0204Z-solvability-review`; claimed_at `2026-12-16T02:05:52.884Z`; lease claim commit `d82bdb5d5488430a5f438ff2368bba251fe5f454`; lease blob `0d29650b61be3fff0b6010291a762d7e3e6d4cca`. Remote lease reread matched exactly. Director role is exclusive; no normal identity or agent50 lease was claimed.
