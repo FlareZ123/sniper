@@ -13,7 +13,7 @@ The proof again uses Proposition 2.1 of Cheng, Shen, and Zhang, *A one-third bou
 
 ## Proof
 
-Let the two cycles be
+Two distinct 4-cycles in a cubic bipartite graph cannot share two edges without forcing a third 4-cycle: sharing a path of length two gives the alternate 4-cycle through the two unused incident edges, while sharing opposite edges forces the same remaining edges by bipartiteness. Thus the two cycles share precisely one edge. Let the two cycles be
 [
 Q_1=v_0v_1v_2v_3v_0,
 \qquad
