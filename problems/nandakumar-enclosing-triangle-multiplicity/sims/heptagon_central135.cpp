@@ -89,6 +89,18 @@ void singleton135(I H,I J,I a,I C,I B){
  // then (lambda-P)(a0-a) >= (3/8-P)(-Pi)/M.
  I xrf=I::rat(29,100), qlo=I::rat(27,512), qhi=I::rat(3,8);
  I qcap=4*cube(xrf)/sq(1+xrf);
+ I pi=4*sq(P)+(sq(a)+18*a-27)*P+4*cube(a);
+ // Root-free derivative upper secant. Pi(a0,P)=0 and Pi is increasing.
+ // By the mean-value theorem, a0-a <= -Pi(a,P)/Pi_a(a,P), since
+ // Pi_a(x,P)=(2x+18)P+12x^2 increases for x>=a. The coefficient
+ // Q/m0^2-Q is <=4*xrf/(1+xrf)^2-Q when Q<q(xrf).
+ if(P.h<qcap.l && pi.h<0){
+   I coeff=4*xrf/sq(1+xrf)-P;
+   I derivLower=(2*a+18)*P+12*sq(a);
+   needpos(coeff);needpos(derivLower);
+   I upperPi=coeff*(-pi)/derivLower;
+   if((B-upperPi).l>0)throw Reject{"root-free Pi upper skew secant"};
+ }
  // Root-free upper skew-secant prefilter. For any rational x in (0,1),
  // Q<4*x^3/(1+x)^2 gives m0<x, hence
  // B <= (4*x/(1+x)^2-Q)*(f(x)-a) whenever a<f(x).
@@ -123,7 +135,6 @@ void singleton135(I H,I J,I a,I C,I B){
    I lowerGrid=(bestR-P)*(bestFX-a);
    if((lowerGrid-B).l>0)throw Reject{"root-free lower skew grid"};
  }
- I pi=4*sq(P)+(sq(a)+18*a-27)*P+4*cube(a);
  if(P.l>qlo.h&&P.h<qhi.l&&P.h<qcap.l&&pi.h<0){
    I a0up=f135(xrf);
    I deriv=(2*a0up+18)*P+12*sq(a0up);
