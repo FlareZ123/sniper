@@ -65,7 +65,7 @@ def main(path, shard):
                 masks, tags, roles, restored, deltas = zip(*parsed)
                 tag_union = 0
                 for tag in tags:
-                    assert 0 <= tag < 4
+                    assert tag in (0, 1, 2), "a row may carry at most one of the two group tags"
                     assert not (tag_union & tag), "two rows reuse a double-group tag"
                     tag_union |= tag
                 assert tag_union == 3, "the two distinct double-group tags are not both used"
