@@ -1,0 +1,64 @@
+name: Agent1 IRDCS exact-cover H-specific SAT experiment
+
+on:
+  push:
+    branches:
+      - ci/agent1
+    paths:
+      - problems/irdcs-three-hit/sims/direct_nine_dual144082.json
+      - problems/irdcs-three-hit/sims/four_nine_two_counts51.py
+      - problems/irdcs-three-hit/sims/localized_nine_dual720104.json
+      - problems/irdcs-three-hit/sims/solve_exact_2000_agent1.py
+      - problems/irdcs-three-hit/sims/test_exact_cover_agent1.py
+      - problems/irdcs-three-hit/sims/verify_exact_2000_agent1.py
+      - .github/workflows/agent1-irdcs-h61.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned Lean toolchain and bundled CaDiCaL
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+          echo "$("$HOME/.elan/bin/lean" --print-prefix)/bin" >> "$GITHUB_PATH"
+          cadical --version
+      - name: Exhaustively test cardinality and Agent61 conditional encodings
+        run: python problems/irdcs-three-hit/sims/test_exact_cover_agent1.py
+      - name: Build strengthened exact-cover CNF and search for a literal witness
+        timeout-minutes: 20
+        run: python problems/irdcs-three-hit/sims/solve_exact_2000_agent1.py --seconds 900 --seed 1 --out /tmp/irdcs2000-agent1-h61
+      - name: Independently verify any returned literal partition
+        if: always()
+        shell: bash
+        run: |
+          if [ -f /tmp/irdcs2000-agent1-h61.json ]; then
+            status="$(python -c 'import json; print(json.load(open("/tmp/irdcs2000-agent1-h61.json")).get("status", "missing"))')"
+            if [ "$status" = "literal-witness-verified" ]; then
+              python problems/irdcs-three-hit/sims/verify_exact_2000_agent1.py /tmp/irdcs2000-agent1-h61.json
+            else
+              echo "No literal witness; status=$status. This is not an UNSAT or nonexistence conclusion."
+            fi
+          else
+            echo "No solver report was produced; no mathematical conclusion."
+          fi
+      - name: Preserve exact solver receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent1-irdcs-exact-cover-h61-receipt
+          path: |
+            /tmp/irdcs2000-agent1-h61.json
+            /tmp/irdcs2000-agent1-h61.sol
+            /tmp/irdcs2000-agent1-h61.cnf
+          if-no-files-found: ignore
