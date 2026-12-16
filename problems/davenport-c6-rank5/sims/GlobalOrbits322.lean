@@ -4,7 +4,6 @@ set_option maxRecDepth 1000000
 
 namespace GlobalOrbits322
 
--- A local affine parameter is encoded as a+2b+4c+8t.
 def bit (n k : Nat) : Nat := n / (2^k) % 2
 
 def localImage (h k : Nat) : Nat :=
@@ -62,5 +61,66 @@ theorem orbit_size_four :
 theorem orbit_eq_key_fiber :
     ∀ t ∈ xorTriples, ∀ u ∈ xorTriples,
       (key t = key u ↔ u ∈ orbit t) := by decide
+
+-- The 3+2+2 pure set has local coordinates {0,1,2} in block 0
+-- and {0,1} in each of blocks 1 and 2. Every element of globalGroup
+-- has c=0; the two pure pairs are therefore preserved automatically,
+-- and the extra pure point 2 in block 0 is fixed exactly when t0=a.
+def purePreserving (g : Global) : Bool := localImage g.1 2 == 2
+
+def pureStabilizer : List Global := globalGroup.filter purePreserving
+
+theorem pure_stabilizer_order : pureStabilizer.length = 8 := by decide
+
+theorem pure_stabilizer_t0_eq_a :
+    ∀ g ∈ pureStabilizer, bit g.1 3 = bit g.1 0 := by decide
+
+-- In a two-pure block, order the six nonpure positions as [4,5,2,3,6,7].
+-- Their induced permutation is a product of the three displayed pair swaps.
+def localPairSwapCode (h : Nat) : Nat :=
+  bit (localImage h 4) 0 +
+  2 * bit (localImage h 2) 0 +
+  4 * bit (localImage h 6) 0
+
+def pairSwapImage (u k : Nat) : Nat :=
+  if k = 4 then 4 + bit u 0 else
+  if k = 5 then 5 - bit u 0 else
+  if k = 2 then 2 + bit u 1 else
+  if k = 3 then 3 - bit u 1 else
+  if k = 6 then 6 + bit u 2 else
+  if k = 7 then 7 - bit u 2 else k
+
+def localGlobalParams : List Nat :=
+  (List.range 2).flatMap (fun a =>
+    (List.range 2).flatMap (fun b =>
+      (List.range 2).map (fun t => a + 2*b + 8*t)))
+
+theorem local_pair_swap_formula :
+    ∀ h ∈ localGlobalParams, ∀ k ∈ [4,5,2,3,6,7],
+      localImage h k = pairSwapImage (localPairSwapCode h) k := by decide
+
+def coupledPhi (u : Nat) : Nat :=
+  bit u 2 +
+  2 * ((bit u 0 + bit u 1 + bit u 2) % 2) +
+  4 * bit u 0
+
+def firstBlockSwapCodes : List Nat :=
+  (pureStabilizer.map (fun g => localPairSwapCode g.2.1)).eraseDups
+
+def secondBlockSwapCodes : List Nat :=
+  (pureStabilizer.map (fun g => localPairSwapCode g.2.2)).eraseDups
+
+theorem first_block_swap_codes : firstBlockSwapCodes.length = 8 := by decide
+theorem second_block_swap_codes : secondBlockSwapCodes.length = 8 := by decide
+
+theorem coupled_pair_swap_formula :
+    ∀ g ∈ pureStabilizer,
+      localPairSwapCode g.2.2 = coupledPhi (localPairSwapCode g.2.1) := by decide
+
+theorem coupled_phi_bijective :
+    ((List.range 8).map coupledPhi).eraseDups.length = 8 := by decide
+
+theorem coupled_phi_involution :
+    ∀ u ∈ List.range 8, coupledPhi (coupledPhi u) = u := by decide
 
 end GlobalOrbits322

@@ -105,10 +105,94 @@ def main():
     orbit_count = burnside_sum // 8
     assert orbit_count == 6479424
 
+    # Möbius inversion on the full subgroup lattice refines the orbit-size
+    # histogram into exact stabilizer-subgroup types.
+    subgroups = []
+    for mask in range(1 << 8):
+        subgroup = frozenset(g for g in range(8) if (mask >> g) & 1)
+        if 0 in subgroup and all((g ^ h) in subgroup for g in subgroup for h in subgroup):
+            subgroups.append(subgroup)
+    assert len(subgroups) == 16
+
+    def fixed_histogram(subgroup, second=False):
+        acting_elements = {coupled_second(g) for g in subgroup} if second else subgroup
+        hist = Counter()
+        for z, scalar in tuples.items():
+            if all(act_tuple(z, h) == z for h in acting_elements):
+                hist[(signature(z), scalar)] += 1
+        return hist
+
+    def fixed_pairs_for_subgroup(subgroup):
+        left = fixed_histogram(subgroup, False)
+        right = fixed_histogram(subgroup, True)
+        count = 0
+        for (key, _scalar), n_left in left.items():
+            c, q = key
+            if c not in (1, 2):
+                continue
+            for (key2, _scalar2), n_right in right.items():
+                c2, q2 = key2
+                if c2 == c and pair_pairing(q, q2) == (c - 1) % 3:
+                    count += n_left * n_right
+        return count
+
+    fixed_by_subgroup = {
+        subgroup: fixed_pairs_for_subgroup(subgroup) for subgroup in subgroups
+    }
+    for g in range(8):
+        assert fixed_by_subgroup[frozenset((0, g))] == fixed_pairs[g]
+
+    # F(H) = sum_{K >= H} E(K), where E(K) counts points with exact
+    # stabilizer K. Descending inclusion-order inversion gives E(H).
+    exact_stabilizer_points = {}
+    for subgroup in sorted(subgroups, key=len, reverse=True):
+        exact_stabilizer_points[subgroup] = fixed_by_subgroup[subgroup] - sum(
+            exact_stabilizer_points[larger]
+            for larger in exact_stabilizer_points if subgroup < larger
+        )
+    assert all(n >= 0 for n in exact_stabilizer_points.values())
+    assert sum(exact_stabilizer_points.values()) == 50932800
+
+    exact_stabilizer_orbits = {
+        tuple(sorted(subgroup)): exact_stabilizer_points[subgroup] * len(subgroup) // 8
+        for subgroup in subgroups if exact_stabilizer_points[subgroup]
+    }
+    assert all(
+        exact_stabilizer_points[subgroup] * len(subgroup) % 8 == 0
+        for subgroup in subgroups
+    )
+    expected_stabilizer_orbits = {
+        (0,): 6265728,
+        (0, 1): 22176,
+        (0, 2): 123264,
+        (0, 3): 10944,
+        (0, 4): 10944,
+        (0, 5): 576,
+        (0, 6): 22176,
+        (0, 1, 2, 3): 10944,
+        (0, 1, 4, 5): 576,
+        (0, 2, 4, 6): 10944,
+        (0, 3, 5, 6): 576,
+        (0, 1, 2, 3, 4, 5, 6, 7): 576,
+    }
+    assert exact_stabilizer_orbits == expected_stabilizer_orbits
+
+    orbit_size_histogram = Counter()
+    for subgroup in subgroups:
+        orbit_size_histogram[8 // len(subgroup)] += exact_stabilizer_orbits.get(
+            tuple(sorted(subgroup)), 0
+        )
+    assert orbit_size_histogram == Counter({
+        8: 6265728, 4: 190080, 2: 23040, 1: 576
+    })
+    assert sum(exact_stabilizer_orbits.values()) == orbit_count
+
     print("fixed local tuple counts:", dict(sorted(fixed_tuple_counts.items())))
     print("fixed ordered candidate-pair counts:", dict(sorted(fixed_pairs.items())))
     print("Burnside fixed-point sum:", burnside_sum)
     print("exact C2^3 orbit count:", orbit_count)
+    print("exact stabilizer-subgroup orbit counts:", dict(sorted(exact_stabilizer_orbits.items())))
+    print("orbit-size histogram:", dict(sorted(orbit_size_histogram.items())))
     print("PASS")
 
 
