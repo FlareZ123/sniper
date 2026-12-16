@@ -19,6 +19,10 @@ Here marked vertices have degree at most two and weight four; an unmarked vertex
 - Reconstructed the terminal cubic reduction. A Lean 4.36.0-rc2 file proves the degree-weight identity and the integer rounding step (MarkedDominationTerminalAgent11.lean).
 - Exact local enumeration passed 4,030 marked paths/cycles through order ten. Graph-atlas enumeration passed 4,298 admissible marked subcubic graph instances through order seven. These are finite checks, not a proof of the proposition.
 
+## Port-count reductions
+
+Before Step 2 raises the C7 port count to five, Step 1 and the green matching rule exclude four-port cycles: with all arc lengths at most three, a four-port C7 has arc multiset (3,2,1,1) or (2,2,2,1). The latter has adjacent green edges and violates the green matching. In the former, the red and green arcs are adjacent directly or connected by a black edge; Step 1's green/black continuation reduction rules out the green-to-red transition. For three ports, the only partitions of seven into three parts at most three are (3,3,1) and (3,2,2); the former has adjacent red edges and the latter adjacent green edges, both excluded by the corresponding matching conclusions. Together with the already established lower bound of three ports, this yields the five-port bound used later to force c7(H)=0 in the reductions.
+
 ## Resolved long-green-path elimination
 
 After Claims 6–8, suppose \(u a_1a_2a_3a_4v\) is a long-green path. The endpoint restrictions imply that the other edges at \(u,v\) are short black edges. Delete \(R=\{a_1,a_2,a_3,a_4,v\}\), choose \(S=\{a_1,a_4\}\), and mark only \(u\). The deleted weight is \(24\). The two other neighbours of \(v\) are cubic roots, so their weight increases by at most one each; \(u\) remains marked with weight four. Hence \(w(G)-w(H)\ge22\). There are at most two unmarked boundary attachments, so \(c_7(H)=0\). The remainder has minimum degree at least two and exactly one mark, so \(s(H)=1\) and \(b_8(H)=0\). Thus the corrected decrease is at least \(22+2=24=12|S|\), contradicting minimality. This is the reason only short black, short green, and red edges remain in Section 4.
