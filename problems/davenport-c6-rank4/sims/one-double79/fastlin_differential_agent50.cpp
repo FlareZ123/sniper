@@ -1,5 +1,5 @@
-// Differentially check the packed FastLin echelon implementation against
-// the independent scalar Lin<40> implementation on exact F_5 row systems.
+// Differentially check the packed FastLin contraction screen against an
+// independently assembled scalar F5 system and the separate Lin<40> solver.
 #define BASIS_PAIRS_NO_MAIN
 #include "BasisPairs79.cpp"
 #include <cstdint>
@@ -50,34 +50,97 @@ static R5 pack(const std::array<uint8_t, 41>& row) {
   return out;
 }
 
-// Reconstruct the 56 affine equations in scalar arrays, independently of
-// the packed cross/prod tables used by makerow().
+static int ell(int d, int k) { return k != 0 && k != d; }
+static std::pair<int, int> direct_pair(int d, int s) {
+  for (int i = 0; i < 4; ++i)
+    if (ell(d, i) == s) return {i, i ^ d};
+  std::abort();
+}
+static Vec direct_label(int n) {
+  Vec v{};
+  for (int i = 0; i < 4; ++i) { v[i] = n % 5; n /= 5; }
+  return v;
+}
+static Vec direct_unit(int i) {
+  Vec v{};
+  v[i] = 1;
+  return v;
+}
+static void direct_bilinear(std::array<uint8_t, 41>& row, int offset,
+                            const Vec& a, const Vec& b) {
+  int slot = 0;
+  for (int i = 0; i < 4; ++i) {
+    for (int j = i; j < 4; ++j, ++slot) {
+      const int value = (a[i] * b[j] + (i == j ? 0 : a[j] * b[i])) % 5;
+      row[offset + slot] =
+          static_cast<uint8_t>((row[offset + slot] + value) % 5);
+    }
+  }
+}
+
 static std::array<uint8_t, 41> scalar_makerow(
     Equation z, const std::array<int, 4>& B) {
   std::array<uint8_t, 41> row{};
   if (z.kind == 0) {
-    bil(row, 10 * z.k, e(z.i), vec[B[z.j]]);
+    direct_bilinear(row, 10 * z.k, direct_unit(z.i), direct_label(B[z.j]));
     row[40] = 1;
   } else if (z.kind == 1) {
-    auto [i, j] = pairidx(z.d, z.s);
-    bil(row, 10 * z.k, e(i), e(j));
-    bil(row, 10 * (z.k ^ z.d), vec[B[z.i]], vec[B[z.j]]);
+    auto [i, j] = direct_pair(z.d, z.s);
+    direct_bilinear(row, 10 * z.k, direct_unit(i), direct_unit(j));
+    direct_bilinear(row, 10 * (z.k ^ z.d),
+                    direct_label(B[z.i]), direct_label(B[z.j]));
     row[40] = 1;
   } else {
     for (int s = 0; s < 4; ++s)
-      bil(row, 10 * (z.k ^ s), e(s), vec[B[z.j ^ s]]);
+      direct_bilinear(row, 10 * (z.k ^ s),
+                      direct_unit(s), direct_label(B[z.j ^ s]));
     row[40] = 2;
   }
   return row;
 }
 
+static bool same_equation(const Equation& a, const Equation& b) {
+  return a.kind == b.kind && a.i == b.i && a.j == b.j &&
+         a.k == b.k && a.d == b.d && a.s == b.s;
+}
+
+static std::array<std::vector<Equation>, 4> direct_equations() {
+  std::array<std::vector<Equation>, 4> out;
+  for (int i = 0; i < 4; ++i)
+    for (int j = 0; j < 4; ++j)
+      out[j].push_back({0, i, j, i ^ j, 0, 0});
+  for (int d = 1; d < 4; ++d) {
+    for (int s = 0; s < 2; ++s) {
+      for (int k = 0; k < 4; ++k) {
+        const auto [i, j] = direct_pair(d, s);
+        const auto [ii, jj] = direct_pair(d, 1 ^ s ^ ell(d, k));
+        out[std::max(ii, jj)].push_back({1, ii, jj, k, d, s});
+      }
+    }
+  }
+  for (int j = 0; j < 4; ++j)
+    for (int k = 0; k < 4; ++k)
+      out[3].push_back({2, 0, j, k, 0, 0});
+  return out;
+}
+
 int main() {
   prep();
   init_eq();
-  uint64_t systems = 0, rows = 0;
+  const auto expected_equations = direct_equations();
+  for (int group = 0; group < 4; ++group) {
+    if (eqs[group].size() != expected_equations[group].size()) return 1;
+    for (size_t j = 0; j < eqs[group].size(); ++j) {
+      if (!same_equation(eqs[group][j], expected_equations[group][j])) {
+        std::cerr << "equation manifest mismatch in group " << group
+                  << " at position " << j << "\n";
+        return 1;
+      }
+    }
+  }
 
-  // First compare the actual 56 G2/G3/G4 equation constructors and solve
-  // every resulting system with both packed and scalar echelon routines.
+  uint64_t systems = 0, rows = 0;
+  // Compare all 56 G2/G3/G4 equations and solve each generated system.
   for (uint64_t s = 0; s < 2500; ++s) {
     std::array<int, 4> B{};
     for (int& x : B) x = 1 + static_cast<int>(next_u32() % 624);
@@ -106,8 +169,8 @@ int main() {
     ++systems;
   }
 
-  // Then exercise all 40 pivots, 40 dependent rows, and a forced contradiction
-  // in consistent systems with a known solution and shuffled coordinate rows.
+  // Exercise all pivots, dependent rows, and contradictions in consistent
+  // systems with a known solution and shuffled coordinate rows.
   for (uint64_t s = 0; s < 2500; ++s) {
     std::array<uint8_t, 40> solution{};
     for (auto& x : solution) x = static_cast<uint8_t>(next_u32() % 5);
@@ -153,7 +216,7 @@ int main() {
     ++systems;
   }
   std::cout << "PASS: " << systems << " systems, " << rows
-            << " row insertions; all 56 source equations per generated B, "
-               "all 40 pivots, dependent rows, affine RHS, contradictions, "
-               "rank, and conversion agree exactly.\n";
+            << " row insertions; the 56-equation manifest, all packed row "
+               "coefficients, all 40 pivots, dependent rows, affine RHS, "
+               "contradictions, rank, and conversion agree exactly.\n";
 }
