@@ -1,0 +1,15 @@
+name: Agent 5 finite-range Gaussian visibility bound
+on:
+  push:
+    branches:
+      - ci/agent5
+    paths:
+      - sims/verify_finite_range_mills_agent5.py
+      - .github/workflows/agent5-finite-range-mills.yml
+jobs:
+  exact-mills-bound:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact covariance and Mills bound
+        run: python3 sims/verify_finite_range_mills_agent5.py
