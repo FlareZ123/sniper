@@ -49,6 +49,8 @@ The proof uses only the maximum independent-set size of a path and the alternati
 
 ## Theorem 3 — exact disconnected classification
 
+These two connectivity statements are direct consequences of the pair-deletion traceability condition already isolated in Agent 41's work; they provide concise all-order formulations, not a separate complete solution or novelty-count claim.
+
 If an endpoint-saturated graph H is disconnected, then H is exactly K_1 ∪ K_(n−1).
 
 **Proof.** H cannot have three or more components: for any vertices u,v in different components, deleting either one leaves at least two nonempty components, so neither deletion graph has a Hamilton path. Thus H has exactly two components. If both have at least two vertices, the same argument applies to a cross-component nonedge. Hence one component is a singleton {x}. If the other component B has a nonedge uv, then deleting either u or v leaves x isolated and at least one vertex of B, again precluding a Hamilton path. Thus B is complete. Conversely K_1 ∪ K_(n−1) is endpoint-saturated: its only nonedges join the isolated vertex x to a clique vertex u, and H−x is a clique with a Hamilton path ending at u. QED.
