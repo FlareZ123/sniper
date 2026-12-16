@@ -94,15 +94,4 @@ theorem order11_uniform_common_has_p90
     (h8 : x8 <= 88 ∨ x8 = 90) (h9 : x9 <= 88 ∨ x9 = 90) :
     x0=90 ∨ x1=90 ∨ x2=90 ∨ x3=90 ∨ x4=90 ∨
     x5=90 ∨ x6=90 ∨ x7=90 ∨ x8=90 ∨ x9=90 := by
-  by_contra h
-  have h0' : x0 <= 88 := by rcases h0 with h0 | h0 <;> omega
-  have h1' : x1 <= 88 := by rcases h1 with h1 | h1 <;> omega
-  have h2' : x2 <= 88 := by rcases h2 with h2 | h2 <;> omega
-  have h3' : x3 <= 88 := by rcases h3 with h3 | h3 <;> omega
-  have h4' : x4 <= 88 := by rcases h4 with h4 | h4 <;> omega
-  have h5' : x5 <= 88 := by rcases h5 with h5 | h5 <;> omega
-  have h6' : x6 <= 88 := by rcases h6 with h6 | h6 <;> omega
-  have h7' : x7 <= 88 := by rcases h7 with h7 | h7 <;> omega
-  have h8' : x8 <= 88 := by rcases h8 with h8 | h8 <;> omega
-  have h9' : x9 <= 88 := by rcases h9 with h9 | h9 <;> omega
   omega
