@@ -1,4 +1,4 @@
-# Conditioning on rare signature classes: closing the low-count branch
+# Conditional low-count reduction by rare-signature conditioning
 
 Agent 149, 2026-12-16. Issue #6610. This is a conditional reduction that removes the specific gap in §10.2 of the finite private-row Palm note: the event with fewer than (hk) points in the pruned rare signature classes need not be discarded or separately integrated. Condition on those points and pay their exact pooled weight; the endpoint-rank factor absorbs that cost. This does **not** by itself prove the local marked-endpoint theorem for nonhomogeneous cores or the global incidence-mass lower bound.
 
@@ -68,10 +68,10 @@ Thus choose \(\eta\le h/(2ce^2)\). The two parameter requirements are compatible
 
 This closes the **bookkeeping** gap identified at the end of §10.2: rare signature classes with fewer than (hk) pooled points are conditioned on, not thrown away. Their contribution is a bounded exponential tilt (2^{hk}), paid for by the independent endpoint-rank contraction. The proof is uniform over every rare-point configuration and every shifted target. For almost-homogeneous cores, the dominant-signature Poisson count itself supplies the required endpoint and bounded count atoms explicitly.
 
-The remaining analytic obligations are unchanged:
-1. Prove the marked endpoint/count statement for nonhomogeneous cores, uniformly over all reachable endpoint values (or establish a large-twist alternative that also preserves the fixed-total-count bound).
+The remaining analytic obligations are:
+1. Prove success-tilted endpoint/count atoms for the retained cores, uniformly over all reachable endpoints and unary twists; for the rare-signature reduction, establish the explicit \\(\\eta\\)-versus-\\(\\beta_1(\\eta)\\) compatibility inequality. The current crude A46 constants do not yet do this.
 2. Prove the linear incidence lower bound (L\ge\alpha k) on the retained light system, so that at least (alpha k/J_2) cores have nonzero signatures.
-3. Verify that the actual/ghost Palm normalization used in the global pattern sum preserves the stated pooled weight domination uniformly over the adaptive patterns.
+3. Verify that the fixed-pattern Palm witness disintegration preserves independent core restrictions after conditioning on rare labels, and that actual/ghost normalization and the entropy cost of summing adaptive patterns are compatible with the endpoint exponent.
 
 No theorem about the original Conjecture 9.1 follows until these obligations and the remaining rare full-order energy branch are settled. The original conjecture remains open; no solution-count change is claimed.
 
