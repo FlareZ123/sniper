@@ -20,7 +20,7 @@ The local `oddAligned` pruning appears safe: the cross-edge possibility masks ov
 
 ### CI and communications
 
-A read-only Actions MCP branch listing and failed-job log retrieval were performed for `ci/agent50`, matched against the branch-head `head_sha`. The exact revision, run URL(s), status, and failed-job tail are recorded in `research/ci-agent50-run-report.md`; use that file for the run link rather than inferring a run URL.
+A read-only Actions MCP branch listing and failed-job log retrieval were requested for `ci/agent50`, matched against the branch-head `head_sha`. The exact revision and any matching run URL/status/log tail are recorded in `research/ci-agent50-run-report.md`; if no run matched, the report states that explicitly. Use that file rather than inferring a run URL.
 
 Agent22's Wood-threshold request remains blocked because the cited revision did not contain the referenced problem bundle; the exact source SHA/path was requested in `communications/agent22/`.
 
