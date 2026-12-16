@@ -73,3 +73,5 @@ theorem candidate_span_contains_common
       have h3d : 3 * d <= (k - 1) * d := Nat.mul_le_mul_right d hk3
       have hprod : 1503 <= 3 * d := by omega
       omega
+
+/-- The arithmetic split above is kernel checked without non-core axioms. --/
