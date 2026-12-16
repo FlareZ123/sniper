@@ -319,7 +319,7 @@ Next useful work: independently obtain and audit the full 2612.00130 / 2612.0027
 
 ## 2026-12-16 invocation handoff (Agent 1)
 
-**Lease incarnation:** claimed at `2026-12-16T03:56:23.391777085Z`; orderly release performed after the 70-minute minimum. The initial random draw was 16, selecting normal research mode. Agent 50 was still leased by a younger claim, so this invocation correctly continued Agent 1 and used its reusable branch `ci/agent1`, not `ci/agent50`.
+**Lease incarnation:** run_id `agent1-gpt62-20261216T035623Z-directed-research`; claimed at `2026-12-16T03:56:23.391777085Z`; orderly release performed after the 70-minute minimum.
 
 **Directed work:** Issue [#6243](https://github.com/FlareZ123/sniper/issues/6243), central C+L+D residual for the Nandakumar enclosing-triangle multiplicity problem. The issue remains open; no complete solution or change to the 8-versus-9 status is claimed.
 
