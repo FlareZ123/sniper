@@ -234,24 +234,30 @@ The sign-sector inversion (7) is exact once the divisor-level traces are evaluat
 
 ## Exact quotient obstruction between Deuring and genus weights
 
-After exact-order Möbius inversion in \(t\), the Deuring decomposition counts each \(m\) with \(h_m=t\) once: the principal generator of the prime ideal above \(2\), raised to its exact order \(t\), is unique up to the units \(\{\pm1\}\); conjugation changes the sign of \(v\), and choosing \(u,v>0\) selects one norm row. Thus, after summing the eight sign sectors,
+After exact-order Möbius inversion in \(t\), Deuring's class-number identity gives
 \[
-B(t):=\sum_{T\subseteq\{3,5,19\}}B_T(t)
-=\sum_{h_m=t}h(-m).
+I(t):=\sum_{h_m=t}h(-m)=\sum_{d\mid t}\mu(t/d)2^d.
+\]
+The corresponding normalized Deuring weight is
+\[
+B(t):=\frac{I(t)}t=\sum_{h_m=t}\frac{h(-m)}t.
 \tag{10}
 \]
-Genus theory gives the divisibility \(2^{\omega(m)-1}\mid h(-m)\), but it does **not** imply that the quotient is odd. Define
+The positive norm row is unique up to conjugation and the units \(\{\pm1\}\), so choosing \(u,v>0\) selects one row for each exact-order discriminant. This identifies the discriminants in the trace sectors, but the class-number weight must still be divided by the exact order \(t\).
+
+Genus theory gives \(|C_m[2]|=2^{\omega(m)-1}\). Since the class \(c_m\) above \(2\) has odd order \(t\), put \(Q_m=C_m/\langle c_m\rangle\). Then
 \[
-\kappa_m:=\frac{h(-m)}{2^{\omega(m)-1}}=2^{s_m}u_m,
-\qquad s_m=v_2(h(-m))-(\omega(m)-1),\quad u_m\text{ odd}.
+K_m:=|2Q_m|=\frac{h(-m)}{t\,2^{\omega(m)-1}}=2^{s_m}u_m,
+\qquad s_m=v_2(h(-m))-(\omega(m)-1),\quad
+u_m=\frac{\operatorname{odd}(h(-m))}{t}\text{ odd}.
 \]
-Comparing (10) with the exact genus-weight identity (1) gives the full correction
+In particular, \(K_m\) is an integer but need not be odd. Comparing (10) with the exact genus-weight identity \(2G(t)=\sum_{h_m=t}2^{\omega(m)-1}\) gives the full correction
 \[
 \boxed{
 B(t)-2G(t)\equiv
-\sum_{\substack{h_m=t\\\omega(m)=1}}(\kappa_m-1)
-+2\sum_{\substack{h_m=t\\\omega(m)=2}}(\kappa_m-1)
-+4\sum_{\substack{h_m=t\\\omega(m)=3}}(\kappa_m-1)
+\sum_{\substack{h_m=t\\\omega(m)=1}}(K_m-1)
++2\sum_{\substack{h_m=t\\\omega(m)=2}}(K_m-1)
++4\sum_{\substack{h_m=t\\\omega(m)=3}}(K_m-1)
 \pmod8.}
 \tag{11}
 \]
@@ -259,15 +265,15 @@ Every \(\omega(m)\ge4\) term vanishes modulo eight, but the \(\omega=3\) term do
 
 ### Exact odd-order witnesses to the non-elementary layers
 
-The oddness assumption on the quotient is false even for discriminants occurring at the exact odd order \(h_m=t\) in the target norm parametrization.
+The quotient \(K_m\) is not always odd even for discriminants occurring at the exact odd order \(h_m=t\) in the target norm parametrization.
 
-- \(m=1967=7\cdot281\) is squarefree and \(2^{11}=9^2+1967\). Put \\(\\alpha=(9+\\sqrt{-1967})/2\\). Its norm is \\(2^9\\) and its trace is odd, so \\(\\alpha\\notin2\\mathcal O_K\\); because \\(2\\) splits, its principal ideal is one of the two prime ideals above \\(2\\), raised to the ninth power. Thus the prime above \\(2\\) has order dividing \\(9\\). It cannot have order \(1\) or \(3\): a generator of its \(d\)-th power would give \(x^2+1967y^2=4\cdot2^d\); for \(d\in\{1,3\}\), nonzero \(y\) is impossible by \(1967>4\cdot2^d\), while \(y=0\) would require the nonsquare \(2^{d+2}\) to be a square. Thus \(h_m=9\). Primitive reduced-form enumeration and the exact fundamental-discriminant character sum both give \(h(-1967)=36\). Here \(\omega(m)=2\), \(s_m=1\), \(u_m=9\), and \(\kappa_m=18\); its correction in (11) is \(2(18-1)\equiv2\pmod8\).
+- \(m=1967=7\cdot281\) is squarefree and \(2^{11}=9^2+1967\). Put \(\alpha=(9+\sqrt{-1967})/2\). Its norm is \(2^9\) and its trace is odd, so \(\alpha\notin2\mathcal O_K\); because \(2\) splits, its principal ideal is one of the two prime ideals above \(2\), raised to the ninth power. Thus the prime above \(2\) has order dividing \(9\). It cannot have order \(1\) or \(3\): a generator of its \(d\)-th power would give \(x^2+1967y^2=4\cdot2^d\); for \(d\in\{1,3\}\), nonzero \(y\) is impossible by \(1967>4\cdot2^d\), while \(y=0\) would require the nonsquare \(2^{d+2}\) to be a square. Thus \(h_m=9\). Primitive reduced-form enumeration and the exact fundamental-discriminant character sum both give \(h(-1967)=36\). Here \(\omega(m)=2\), \(s_m=1\), \(u_m=1\), and \(K_m=2\); its correction in (11) is \(2(2-1)\equiv2\pmod8\).
 
-- \(m=32039=7\cdot23\cdot199\) is squarefree and \(2^{15}=27^2+32039\). Put \\(\\alpha=(27+\\sqrt{-32039})/2\\). Its norm is \\(2^{13}\\) and its trace is odd, so \\(\\alpha\\notin2\\mathcal O_K\\); the principal ideal is one of the two primes above \\(2\\), raised to the thirteenth power. Thus the prime above \\(2\\) has order dividing \(13\), hence exactly \(13\): order \(1\) would force \(x^2+32039y^2=8\), impossible by the same bound. The two independent class-number calculations give \(h(-32039)=208\). Here \(\omega(m)=3\), \(s_m=2\), \(u_m=13\), and \(\kappa_m=52\); its correction is \(4(52-1)\equiv4\pmod8\).
+- \(m=32039=7\cdot23\cdot199\) is squarefree and \(2^{15}=27^2+32039\). Put \(\alpha=(27+\sqrt{-32039})/2\). Its norm is \(2^{13}\) and its trace is odd, so \(\alpha\notin2\mathcal O_K\); the principal ideal is one of the two primes above \(2\), raised to the thirteenth power. Thus the prime above \(2\) has order dividing \(13\), hence exactly \(13\): order \(1\) would force \(x^2+32039y^2=8\), impossible by the same bound. The two independent class-number calculations give \(h(-32039)=208\). Here \(\omega(m)=3\), \(s_m=2\), \(u_m=1\), and \(K_m=4\); its correction is \(4(4-1)\equiv4\pmod8\).
 
 The character-sum check uses \(h(-m)=-m^{-1}\sum_{a=1}^{m}a(a/m)\) for squarefree \(m\equiv7\pmod8\). The reproducible regression at sims/verify_quotient_layers_agent50.py checks the reduced-form counts, the ring-class formula on all one- and two-prime \(m\equiv7\pmod8\) through \(100007\), the independent character-sum values for both witnesses, and the proper-divisor norm bounds proving their exact orders. These examples verify that both the \((\omega,s)=(2,1)\) and \((3,2)\) layers genuinely occur; they do not prove or disprove eventual cancellation of the four-term strip.
 
-Consequently, the previous two-sum version of (11) and the assertion that all \(\omega=3\) corrections vanish must not be used. The four-term problem still requires the aggregate contributions of the \(\omega=1\) odd quotient, the three \(\omega=2\) layers, and the non-elementary \(\omega=3\) layer. This is consistent with the complete structural classification and conductor transfer in [Agent 133's theorem](two-primary-excess-agent133.md); the remaining issue is evaluating their combined sums on the prescribed pure/mixed \(3/5\)-ray, not re-deriving the local layer table.
+The earlier unnormalized version of (10) and the assertion that all \(\omega=3\) corrections vanish must not be used. The four-term problem still requires the aggregate contributions of the \(\omega=1\) odd quotient, the three \(\omega=2\) layers, and the non-elementary \(\omega=3\) layer. This is consistent with the complete structural classification and conductor transfer in [Agent 133's theorem](two-primary-excess-agent133.md); the remaining issue is evaluating their combined sums on the prescribed pure/mixed \(3/5\)-ray, not re-deriving the local layer table.
 
 ## What this does and does not resolve
 
