@@ -122,14 +122,13 @@ is the samplewise limiting denominator integral, finite and at least one. The co
 (1-Q_\lambda^{(n)}(m))\ge p_*/D_\perp\ge q_*/D_\perp
 \quad\text{a.s.}
 ]
-Taking expectations uses Fatou and Jensen for (x\mapsto1/x):
+For each \(T=\lambda L\), the common (slope-independent) lower bound is
+\[
+R_T=\frac{\operatorname{Leb}\{t\in[0,T-2]:E(t)\}/T}
+{\int_{(0,1)^{n-1}}A_T(c(x'))\,dx'}.
+\]
+For every \(m\in[m_0,m_1]\), \(1-Q_\lambda^{(n)}(m)\ge R_T\). Since \(0\le R_T\le1\) and \(R_T\to p_*/D_\perp\) almost surely, Fatou gives \(\liminf_{\lambda\to\infty}\mathbb E R_T\ge\mathbb E[p_*/D_\perp]\). This yields a uniform expectation bound before taking the supremum over \(m\), without needing to establish measurability of a random supremum. Jensen for \(x\mapsto1/x\) then gives:
 [
-\limsup_{\lambda\to\infty}\sup_{m\in[m_0,m_1]}
-\mathbb E Q_\lambda^{(n)}(m)
-\le1-\mathbb E[q_*/D_\perp]
-\le 1-\frac{q_*}{\mathbb E D_\perp}
-\le1-\frac{q_*}{\sqrt{n+1}}.
-]
 More directly, the common pathwise inequality gives the same estimate uniformly before taking the supremum; no uncountable intersection of slope-dependent Birkhoff events is used.
 
 ## Scope and next refinements
