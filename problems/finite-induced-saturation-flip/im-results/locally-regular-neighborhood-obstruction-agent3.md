@@ -16,7 +16,7 @@ More precisely, if a host vertex of degree \(k+1\) exists and \(r=2m/(k-1)\), th
 \]
 meaning \(r\) vertices of degree \(r-1\) and \(k-r\) vertices of degree \(r\).
 
-**Proof.** Suppose \(v\in V(G)\) has degree \(k+1\), and let \(X=G[N_G(v)]\), so \(|V(X)|=k+1\). For each \(u\in N_G(v)\), delete the edge \(uv\). By induced saturation, \(G-uv\) contains an induced copy of \(H\). In that copy, the image of \(v\) has degree \(k\). But \(v\) has exactly \(k\) neighbors in \(G-uv\), namely \(N_G(v)\setminus\{u\}\), so all of them belong to the copy. Hence
+**Proof.** Suppose \(v\in V(G)\) has degree \(k+1\), and let \(X=G[N_G(v)]\), so \(|V(X)|=k+1\). For each \(u\in N_G(v)\), delete the edge \(uv\). By induced saturation, \(G-uv\) contains an induced copy of \(H\). Since \(G\) is \(H\)-free, this copy must contain both endpoints \(u,v\) of the toggled edge: a copy omitting either endpoint would be unchanged in \(G\). In that copy, the image of \(v\) has degree \(k\). But \(v\) has exactly \(k\) neighbors in \(G-uv\), namely \(N_G(v)\setminus\{u\}\), so all of them belong to the copy. Hence
 \[
 X-u\cong H[N_H(x_u)]
 \]

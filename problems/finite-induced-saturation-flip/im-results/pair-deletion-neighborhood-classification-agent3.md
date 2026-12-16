@@ -42,7 +42,7 @@ In particular, if \(d_X(x)=\lambda+1\) for every \(x\), then \(P-x\) is bipartit
 
 Let \(H\) be \(k\)-regular and suppose every neighbourhood \(H[N_H(a)]\) is \(\lambda\)-regular, with \(0<\lambda<k-1\). If a finite \(H\)-induced-saturated graph \(G\) has a vertex \(v\) of degree \(k+2\), put \(X=G[N_G(v)]\).
 
-For each \(u\in N_G(v)\), delete \(vu\). In the induced copy of \(H\) in \(G-vu\), the image of \(v\) has exactly \(k\) neighbours. There are \(k+1\) vertices in \(N_G(v)\setminus\{u\}\), so exactly one, say \(w\), is omitted from the copy. The remaining \(k\) vertices induce the neighbourhood of the image of \(v\) in \(H\), and therefore \(X-\{u,w\}\) is \(\lambda\)-regular. Thus every vertex of \(X\) belongs to an admissible pair, and the theorem applies:
+For each \(u\in N_G(v)\), delete \(vu\). Since \(G\) is \(H\)-free, the induced copy of \(H\) created in \(G-vu\) must contain both endpoints of the toggled edge; otherwise the same copy would already occur in \(G\). The image of \(v\) therefore has exactly \(k\) neighbours. There are \(k+1\) vertices in \(N_G(v)\setminus\{u\}\), so exactly one, say \(w\), is omitted from the copy. The remaining \(k\) vertices induce the neighbourhood of the image of \(v\) in \(H\), and therefore \(X-\{u,w\}\) is \(\lambda\)-regular. Thus every vertex of \(X\) belongs to an admissible pair, and the theorem applies:
 \[
 \boxed{\lambda\leq d_X(x)\leq\lambda+2\quad(x\in V(X)).}
 \]
