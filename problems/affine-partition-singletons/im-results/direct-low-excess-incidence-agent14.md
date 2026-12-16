@@ -72,3 +72,26 @@ The exact sources are:
 `check_mass204_direct_incidence14.py` recomputes all nine rows using exact Python integers. `Mass204DirectIncidence14.lean` kernel-checks the exact table and all nine strict inequalities with `import Std`; its two declarations have no axiom dependencies. Neither checker formalizes the projective incidence identities or the A104 zero-pencil geometry.
 
 The direct argument subsumes the e=0..8 cases in the earlier A104 aggregate/rechart route, conditional on the same J<=14 local interface. The e=9 branch remains governed by A104's separate exceptional-normal/Cauchy argument. No original-problem solution count or unconditional status is changed. Independent review of this simplification and the inherited A104 dependencies remains necessary.
+
+
+## Adjacent endpoint e=9: explicit exceptional-line union bound
+
+The existing A104 aggregate note also excludes e=9; the following expands its terse U>=171 step. It uses the same zero-pencil profile, not a stronger hypothesis.
+
+If e=9 and w(L)<=8, then e+w(L)<=17, so L meets a zero point and its weight is 0, 1, or 2. A line with w(L)=9 cannot meet a zero point, since a zero pencil has no line of weight 9. Its 18 incident t-values are positive integers summing to e+w=18, so each is exactly 1. Thus all line weights are in {0,1,2,9}.
+
+Let F be the number of weight-9 lines, U the number of points with t=1, and f(P) the number of weight-9 lines through P. Then
+`sum_P f(P)=18F` and `sum_P binom(f(P),2)=binom(F,2)`, because each pair of distinct projective lines intersects once. Cauchy gives
+`(18F)^2 <= U sum_P f(P)^2 = U(F(F-1)+18F) = U F(F+17)`.
+Since U<=T=174, and F>0, this implies `150F<=2958`, hence F<=19.
+
+For E6=`sum_L w(L)(6-w(L))`, the A104 incidence identity is
+`E6=948-187e+17(J-S)=-735+17(J-S)`.
+Here J<=14 and S>=0, so E6<=-497. The only possible line weights give contributions 0,5,8,-27, hence E6>=-27F and F>=19. Therefore F=19 and -513<=E6<=-497. Since J and S are both even, E6 is congruent to -735 modulo 34; the unique value in this interval is E6=-497. It follows that J-S=14, hence J=14 and S=0. The direction collision identity then gives
+`V=sum_P t(P)(t(P)-1)=S+e(e-1)-J=58`.
+
+Finally, the union of the 19 weight-9 projective lines contains at least
+`19*18-binom(19,2)=171`
+distinct points: each line has 18 points and each pair intersects in exactly one point, so the first Bonferroni lower bound applies even when three or more lines concur. Every point in this union has t=1, so U>=171. Since T=174, all points outside the t=1 set carry total t-mass at most 3. Nonnegative integer masses with total at most 3 contribute at most 3*2=6 to V, contradicting V=58. Thus e=9 is impossible as well.
+
+Consequently, **the A104 J<=14 local interface forces e>=10**, contradicting its independent high-excess bound e<=9. Conditional on the inherited A104 geometric and finite classifications, this gives a direct closure of the mass-204 J<=14 plane-blocking line-free candidate without the earlier e=1/e=2 projective rechart or the e=3..5 aggregate histograms. This remains a conditional candidate, not an internally verified original-problem solution.
