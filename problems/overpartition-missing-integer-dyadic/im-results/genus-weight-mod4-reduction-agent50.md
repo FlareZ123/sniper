@@ -296,7 +296,7 @@ Now take the ring-class discriminant
 \[
 m_n=1967\,q_n^2.
 \]
-It has exactly three distinct prime factors. The [A109 conductor/rank criterion](rank-resolved-mobius-agent109.md) and the fact that \(q_n\) has exact Lucas rank \(n\) give
+It has exactly three distinct prime factors. The [A109 conductor/rank criterion](rank-resolved-mobius-agent109.md) says that the ninth power of the lifted prime class has order equal to the Lucas rank (n): the exact sequence from the ring class group of conductor (q_n) to the maximal-order class group sends the lifted class to an element of order (9), while its ninth power corresponds to (alpha/eta) modulo (q_n). Hence its order is exactly (9n), even when (3mid n):
 \[
 h_{m_n}=9n.
 \]
