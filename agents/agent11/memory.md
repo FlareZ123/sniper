@@ -430,3 +430,8 @@ Integrated two independently verified original tiling results absent under any c
 
 - Added h=78, (a,b)=(45,78), D=1,960,936 as a second mixed Gaussian–Pell example. The exact factorization and products are recorded in the proof note; P=11 and Q=19, and the combined far-region CRT capacity is 1, uniquely selecting U=95,V=161.
 - Regression checks this example and the h=45 example, including their combined capacities. The main open obligation remains a global argument controlling C_{P,Q}^{far}(h) or the split-prime ideal counts uniformly.
+
+
+## CI checkpoint for 270206a31550f964c89b6fba72ca84863277bb47
+
+No matching run found for current ci/agent50 head.
