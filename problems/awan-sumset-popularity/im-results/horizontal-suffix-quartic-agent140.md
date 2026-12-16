@@ -100,7 +100,7 @@ On u=0,3v,-3v respectively, C/v^4 is -(2k+1)^4/16, -(k-1)^4-15, -(k+2)^4-15, all
 
 The root restriction is B(X,Y)=X^4+Y^4-(X+Y)^4. In the retained-Q/final (++) case the suffix restriction is
   (P.a+2 Q.a)^4-(P.a+Q.b)^4-(P.a+Q.a+Q.b)^4.
-It depends on a and W=Q.b, whose fourth coefficient is -2. W,Y and a are independent because Q_1>0. The root has degree three in Y, so the separated test applies. For retained-P/final (--), interchange a,b and X,Y; P_2>0 gives the independent variable P.a, and the same proof applies.
+It depends on a and W=Q.b, whose fourth coefficient is -2. Q is retained through the final (++) suffix and is therefore one of the final parents of the full path; the nonstar positivity argument above gives Q_1>0, so W,Y and a are independent. The root has degree three in Y, so the separated test applies. For retained-P/final (--), interchange a,b and X,Y; P is retained through the final suffix and is a final parent, so P_2>0 gives the independent variable P.a, and the same proof applies.
 
 This resolves all low-rank families of the exact 48,000-case residue table. In particular no mod-nine degeneration, bounded-length extrapolation, or point-counting conjecture is used. Combining with the terminal-only theorem and A109's structural localization proves the stated large-R result.
 
