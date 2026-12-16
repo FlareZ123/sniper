@@ -10,6 +10,7 @@ on:
       - 'problems/online-abelian-thue-game/sims/verify_seed_graph33.py'
       - 'problems/online-abelian-thue-game/sims/PathMatchingAgent7.lean'
       - 'problems/online-abelian-thue-game/sims/test_block_cut_bound_agent7.py'
+      - 'problems/online-abelian-thue-game/sims/test_block_component_bound_agent7.cpp'
       - 'scripts/test_agent7_abelian_seed_graph.sh'
 permissions:
   contents: read
