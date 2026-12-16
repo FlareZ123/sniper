@@ -84,3 +84,18 @@ The simple-line incidence cases combine with the dual-quartic estimate \(N_{\rm 
 
 These are upper bounds on distinct irreducible line components, not on their multiplicities.
 
+
+## Consequence for the global simple-degree profiles
+
+Combining the established scalar collapse \(S=\sigma_1+\sigma_2+\sigma_3=45+H_2\), \(H_2\in\{0,1\}\), with the top-two bound \(\sigma_1+\sigma_2\le31\) and \(\sigma_1\le\sigma_2\le\sigma_3\), the only possible sorted profiles are
+\[
+  H_2=0:\ (14,14,17),\ (14,15,16),\ (15,15,15);
+  \qquad
+  H_2=1:\ (15,15,16).
+\]
+Here each \(\sigma_a\) is the total degree of the simple factors in one distinct pair-sum partition.
+
+For k=15, the simple-line bound \(\ell_a\le10\) and \(\sigma_a=\ell_a+3c_a\) imply \(c_a\ge2\) in **every** pair-sum partition: a single cubic plus at most ten lines has degree at most thirteen, whereas every \(\sigma_a\ge14\).
+
+For k=14, \(\ell_a\le15\) implies that every partition with \(\sigma_a\ge16\) contains a simple cubic. Thus a no-simple-cubic configuration is possible only in the exceptional profile \((15,15,15)\) with \(H_2=0\), where all fifteen simple factors in each partition would have to be lines and the line-count bounds would be saturated. Saturation requires \(Q\) to have two distinct support points and five flex tangents through each of \(p,q_1,q_2\). This is a sharply isolated exceptional geometry, not yet excluded.
+
