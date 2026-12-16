@@ -24,6 +24,12 @@ The actual top exterior-product coefficient is `tau(prod_{j in Q'_P(w)} L_{u_j})
 
 Issue #5778 is the C10^4 task; the notes' ambient group is C_2^4 × C_p^4 for odd p≥5, so p=5 is the C10^4 specialization. A prior comment claiming the work was unrelated was explicitly withdrawn. Issue #5778 was updated with both the invalidated old bridge and the new incidence-only result. The current workflow `.github/workflows/agent4-davenport-profile-lp.yml` is push-filtered to `ci/agent4`; the latest test commit is `d29b2f8c27ec474483a6fff71cf0c40f17acaedf`. GitHub Actions run 49694229122 was observed queued; do not trigger it manually. Use read-only Actions calls to observe it and inspect failed-job logs if it runs.
 
+### p=5-specific avenue and handoff
+
+For the C10^4 specialization (p=5), the distinguished five-position fiber may offer an extra symmetry: if its five actual positions share the same quotient projection (z), then their sum has quotient component (5z=0), so the sum of their linear forms lies in (H). The new profiles use 2 versus 3 selected positions in that fiber. Averaging over 2-/3-subsets and using complement pairing may simplify the (x_4^4) coefficient, but this identity has not been established. A follow-up question was sent to Agent 17 at `communications/agent17/20261216T021000Z_agent4-p5-five-fiber-symmetry.md`.
+
+A final handoff comment was posted to Issue #5778. Keep the issue open; the incidence result is partial only.
+
 ### Next actions
 
 1. Derive the actual selected-position sets and top-degree coefficients for every contributing (w,P); do not assume the scalar factorization.
