@@ -25,30 +25,36 @@ F(1)-F(0)>1/2,\qquad F(2)-F(0)<-3/2.
 \]
 Consequently \(p>0\). This verifies the actual two-step event, not merely a one-point slope event.
 
-A fully explicit, though deliberately conservative, lower bound for \(p\) can also be extracted. Put \(b=3\sin1\), \(c=(3/2)\sin2\). The covariance matrix has diagonal entries 3, first off-diagonal entries \(b\), and corner entries \(c\), so
+A fully explicit lower bound for \(p\) follows from the symmetry of this covariance matrix. Put \(b=3\sin1\), \(c=(3/2)\sin2\). The antisymmetric vector \((1,0,-1)\) has eigenvalue \(3-c\). On its orthogonal complement, in the basis \((1,0,1)/\sqrt2,(0,1,0)\), the covariance matrix is
 \[
-\det\Sigma=27-6b^2+2b^2c-3c^2.
+\begin{pmatrix}3+c&\sqrt2b\\\sqrt2b&3\end{pmatrix}.
 \]
-Alternating Taylor bounds give \(0.8414<\sin1<0.8416\) and \(0.9092<\sin2<0.9094\), hence \(2.5242<b<2.5248\) and \(1.3638<c<1.3641\). On this rectangle,
-\(\partial_b\det\Sigma=4b(c-3)<0\) and
-\(\partial_c\det\Sigma=2b^2-6c>0\). Therefore the minimum occurs at \((b,c)=(2.5248,1.3638)\), where the exact rational value is
+Its trace and determinant are \(6+c\) and \(q=9+3c-2b^2\), respectively. The smaller eigenvalue \(\lambda_-\) is at least \(q/(6+c)\), since the larger eigenvalue is at most the trace. Moreover \(\lambda_-\le3-c\), because \(b\ge c>0\) implies \(\sqrt{c^2+8b^2}\ge3c\). Thus the minimum eigenvalue of the full covariance matrix is \(\lambda_-\).
+
+Alternating Taylor bounds give \(0.8414<\sin1<0.8416\) and \(0.9092<\sin2<0.9094\), hence \(2.5242<b<2.5248\) and \(1.3638<c<1.3641\). Since \(q\) increases with \(c\) and decreases with \(b\),
 \[
-\frac{8747787861}{15625000000}>\frac{11}{20}.
+q\ge9+3(1.3638)-2(2.5248)^2
+=\frac{1069281}{3125000},
+\qquad 6+c\le7.3641.
 \]
-The three eigenvalues are positive and sum to 9. The product of the two largest is at most \(81/4\), so
+Consequently
 \[
-\lambda_{\min}(\Sigma)\ge\frac{4\det\Sigma}{81}>\frac{11}{405}.
+\lambda_{\min}(\Sigma)\ge
+\frac{1069281/3125000}{7.3641}
+=\frac{712854}{15341875}>\frac{46}{1000}.
 \]
-Also \(\det\Sigma\le27\) by AM-GM. On the radius-\(1/4\) cube about \((0,2,0)\), \(\|x\|^2<83/16\); hence the Gaussian density throughout the cube is at least
+The three eigenvalues are positive and sum to 9, so \(\det\Sigma\le27\) by AM-GM. On the radius-\(1/4\) cube about \((0,2,0)\), \(\|x\|^2<83/16\); hence the Gaussian density throughout the cube is at least
 \[
 \frac{1}{(2\pi)^{3/2}\sqrt{27}}
-\exp\!\left(-\frac{83}{16}\frac{405}{22}\right)
+\exp\!\left(-\frac{83}{16}\frac{15341875}{2\cdot712854}\right)
 =
-\frac{e^{-33615/352}}{(2\pi)^{3/2}\sqrt{27}}.
+\frac{\exp(-1273375625/22811328)}{(2\pi)^{3/2}\sqrt{27}}.
 \]
 The cube has volume \(1/8\). Thus
 \[
-p\ge p_0:=\frac{e^{-33615/352}}{8(2\pi)^{3/2}\sqrt{27}}>0.
+p\ge p_0:=
+\frac{\exp(-1273375625/22811328)}
+{8(2\pi)^{3/2}\sqrt{27}}>0.
 \]
 Combining this with the exact denominator moment below gives the explicit uniform-in-dimension estimate
 \(\limsup_{\lambda\to\infty}\mathbb E Q_\lambda^{(n)}
@@ -204,6 +210,6 @@ Since \(g_0'(0)\sim N(0,1)\), it differs from \(1\) almost surely. Eventually \(
 ## Reproducibility
 
 - Added sims/test_fibre_area_review_agent147.py.
-- Four deterministic regressions pass: exact blocker-cube margins; 10,000 seeded square-root Lipschitz checks; rational Taylor enclosures and an exact rational determinant lower bound for the explicit blocker constant; and Simpson evaluation of m_n for 1<=n<=12, confirming the strict Jensen sharpening.
+- Four deterministic regressions pass: exact blocker-cube margins; 10,000 seeded square-root Lipschitz checks; rational Taylor enclosures and an exact rational symmetric-block eigenvalue lower bound for the explicit blocker constant; and Simpson evaluation of m_n for 1<=n<=12, confirming the strict Jensen sharpening.
 - These tests are arithmetic/numerical sanity checks, not formal verification of Gaussian mixing, Birkhoff, the area formula, Fubini, or Fatou.
 - I did not claim a Lean proof of the measure-theoretic argument; the available standalone Lean compiler lacks the required measure-theory library environment.
