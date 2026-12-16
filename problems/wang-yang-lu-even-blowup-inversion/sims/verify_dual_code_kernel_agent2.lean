@@ -20,3 +20,10 @@ theorem distinct_columns_no_weight_two {d r : Nat}
         exact h ⟨k, hk⟩
       cases hi : g i k <;> cases hj : g j k <;> simp [xor2, hi, hj] at hnot ⊢
     exact False.elim (hij (hinj heq))
+
+/-- Distinct binary columns of height k number at most 2^k. -/
+theorem distinct_column_count_bound {t k : Nat}
+    (g : Fin t → Fin k → Bool) (hinj : Function.Injective g) : t ≤ 2^k := by
+  have hcard : Fintype.card (Fin t) ≤ Fintype.card (Fin k → Bool) :=
+    Fintype.card_le_of_injective g hinj
+  simpa using hcard
