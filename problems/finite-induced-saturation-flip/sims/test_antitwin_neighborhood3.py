@@ -93,6 +93,35 @@ def check_oa_complement_local(q: int, forms: list[tuple[int, int]]) -> None:
             assert not opposite, (q, r, a, b, "anti-twins")
 
 
+def legendre_symbol_local(a: int, p: int) -> int:
+    a %= p
+    if a == 0:
+        return 0
+    return 1 if pow(a, (p - 1) // 2, p) == 1 else -1
+
+
+def check_paley_local_both_sides(p: int, epsilon: int) -> None:
+    assert p >= 17 and p % 4 == 1 and epsilon in (-1, 1)
+    chi = lambda x: legendre_symbol_local(x, p)
+    vertices = [a for a in range(1, p) if chi(a) == epsilon]
+    adj = {a: {b for b in vertices if a != b and chi(a - b) == epsilon} for a in vertices}
+    for i, a in enumerate(vertices):
+        for b in vertices[i + 1:]:
+            U = sum(chi((z - a) * (z - b)) for z in vertices if z != a and z != b)
+            T = sum(chi(z * (z - a) * (z - b)) for z in range(p))
+            assert 2 * U == -2 + epsilon * T, (p, epsilon, a, b, "character identity")
+            assert T * T <= 4 * p, (p, epsilon, a, b, "Hasse bound")
+            same = opposite = True
+            for z in vertices:
+                if z == a or z == b:
+                    continue
+                az, bz = int(z in adj[a]), int(z in adj[b])
+                same &= az == bz
+                opposite &= az + bz == 1
+            assert not same, (p, epsilon, a, b, "twins")
+            assert not opposite, (p, epsilon, a, b, "anti-twins")
+
+
 def main() -> None:
     primes = [p for p in range(17, 202) if p % 8 == 1 and is_prime(p)]
     for p in primes:
@@ -113,6 +142,10 @@ def main() -> None:
     check_oa_complement_local(13, [(1, 0), (0, 1), (1, 1), (1, 2), (1, 3)])
 
     check_oa_complement_local(17, [(1, 0), (0, 1), (1, 1), (1, 2), (1, 3), (1, 4)])
+
+    for p in (17, 29, 37, 41, 53):
+        for epsilon in (-1, 1):
+            check_paley_local_both_sides(p, epsilon)
 
 
 if __name__ == "__main__":
