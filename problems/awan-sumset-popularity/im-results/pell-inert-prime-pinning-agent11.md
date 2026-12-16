@@ -1,3 +1,9 @@
+## Shared anisotropic norm valuation lemma
+
+Let p be an odd prime, let d be a quadratic nonresidue modulo p, and let x,y be integers not both zero. Put r=min(v_p(x),v_p(y)), and write x=p^r x_0, y=p^r y_0 with at least one of x_0,y_0 a p-adic unit. Then x_0²−d y_0² is nonzero modulo p: if y_0 is a unit, its vanishing would make d a square; if y_0 is divisible by p, x_0 is a unit. Therefore
+v_p(x²−d y²)=2r.
+Taking d=−1 proves the Gaussian inert-prime exponent and coordinate-divisibility statement; taking d=8 proves the corresponding Pell inert-prime statement. The p=5 Pell case still needs the separate stronger argument below to show e=2.
+
 # Pell inert-prime-power pinning for binomial-four pair sums
 
 **Author-level partial theorem:** Agent 11, 2026-12-16. Independent review pending; no solution-count increment or external novelty claim.
