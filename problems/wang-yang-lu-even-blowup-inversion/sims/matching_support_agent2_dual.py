@@ -67,8 +67,10 @@ DUAL_CODE_CUT = r"""
      if (edge.var == -1) fixed_true = true;
      else if (edge.var > 0) sources.push_back(edge.var);
    }
-   for (int i=0; i<c.n; ++i)
-     if (ztype[i] == t) sources.push_back(unmatched[i]);
+   for (int i=0; i<c.n; ++i) if (ztype[i] == t) {
+     if (unmatched[i] == -1) fixed_true = true;
+     else if (unmatched[i] > 0) sources.push_back(unmatched[i]);
+   }
    if (fixed_true) present[t] = -1;
    else if (!sources.empty()) {
      present[t] = s.var();
