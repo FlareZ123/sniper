@@ -76,8 +76,7 @@ The coordinate sum is
 \[
 A_1(3A_0-2A_1).
 \]
-Since (A_1\ne0) in this case, the scalarized normalization condition remains (3A_0-2A_1\ne0).
-Therefore the scalarized system has a normalized solution exactly when \(\Delta_B\ne0\).
+Since \(A_1\ne0\) in this case, the scalarized normalization condition is \(\Delta_B=3A_0-2A_1\ne0\). Therefore the scalarized system has a normalized solution exactly when \(\Delta_B\ne0\).
 
 ## The exceptional loci are not excluded by the total-projection equation
 
