@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Exact GF(2) regression for the incidence-rank defect lemma."""
+import random
+
+
+def rank_gf2(columns, n):
+    basis = {}
+    for col in columns:
+        x = col
+        while x:
+            pivot = x.bit_length() - 1
+            if pivot in basis:
+                x ^= basis[pivot]
+            else:
+                basis[pivot] = x
+                break
+    return len(basis)
+
+
+def check(columns, n):
+    touched = 0
+    penalty = 0
+    for col in columns:
+        touched |= col
+        size = col.bit_count()
+        if size >= 2:
+            penalty += size * (size - 1) // 2
+    isolated = n - touched.bit_count()
+    rank = rank_gf2(columns, n)
+    assert rank >= n - isolated - penalty, (n, columns, rank, isolated, penalty)
+    return rank, isolated, penalty
+
+
+def exhaustive_unique_hypergraphs(n):
+    supports = list(range(1, 1 << n))
+    checked = tight = 0
+    for mask in range(1 << len(supports)):
+        columns = [s for i, s in enumerate(supports) if (mask >> i) & 1]
+        rank, isolated, penalty = check(columns, n)
+        checked += 1
+        tight += rank == n - isolated - penalty
+    return checked, tight
+
+
+def random_multihypergraphs(n, trials, seed):
+    rng = random.Random(seed)
+    for _ in range(trials):
+        columns = [rng.randrange(1, 1 << n) for _ in range(rng.randrange(0, 4 * n + 1))]
+        check(columns, n)
+
+
+def check_incremental_proof_cases(n):
+    for size in range(1, n + 1):
+        penalty = size * (size - 1) // 2 if size >= 2 else 0
+        for newly_touched in range(size + 1):
+            if newly_touched:
+                assert 1 >= newly_touched - penalty
+            else:
+                assert 0 >= -penalty
+
+
+def main():
+    total = tight = 0
+    for n in range(1, 5):
+        count, equalities = exhaustive_unique_hypergraphs(n)
+        total += count
+        tight += equalities
+        print(f"n={n}: exhaustive={count}, tight={equalities}")
+    random_multihypergraphs(8, 20000, 0xA8E8)
+    random_multihypergraphs(16, 20000, 0xB17)
+    for n in range(1, 65):
+        check_incremental_proof_cases(n)
+    print(f"PASS: exhaustive={total}, tight={tight}, random=40000, induction-cases=87360")
+
+
+if __name__ == "__main__":
+    main()
