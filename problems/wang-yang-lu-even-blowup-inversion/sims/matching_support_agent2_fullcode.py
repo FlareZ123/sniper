@@ -77,6 +77,11 @@ FULL_CODE_CUT = r"""
      int term = and_literal(unmatched[i], linear_value(a, i));
      if (term) terms.push_back(term);
    }
+   int true_var = 0;
+   for (int &term : terms) if (term == -1) {
+     if (!true_var) { true_var = s.var(); s.clause({true_var}); }
+     term = true_var;
+   }
    int ge1 = 0, ge2 = 0, ge3 = 0;
    for (int term : terms) {
      int next1 = s.var();
