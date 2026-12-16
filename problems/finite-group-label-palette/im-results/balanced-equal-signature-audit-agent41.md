@@ -33,18 +33,13 @@ Both corrected witnesses have:
 
 ## Additional equal-signature boundary allocation
 
-The arithmetic lemma has now been generalized beyond the 2+2 case. If each of the two components has (m\ge1) incidences to each pole and the component signatures agree, one can always select (2m-1) incidences at each pole while meeting both component parities:
-- for signature 0, use component counts ((m-1,m-1)) and ((m,m));
-- for signature 1, use ((m-1,m)) and ((m,m-1)).
+For two components with (m\ge1) incidences to each pole and equal signatures (q_0=q_1\in\{0,1\}), there is always an allocation with exactly (2m-1) selected incidences at each pole:
+- If (q_0=q_1=0), use component counts ((m-1,m-1)) and ((m,m)).
+- If (q_0=q_1=1), use ((m-1,m)) and ((m,m-1)).
 
-The Lean theorem `equal_component_parities_allow_odd_pole_totals_general` proves this for all (m\ge1); the earlier 2+2 lemma is its concrete instance.
+Every count is between 0 and (m); each component has the required parity, and both pole totals are odd. Lean theorem `equal_component_parities_allow_odd_pole_totals_general` proves this for all (m\ge1). The earlier 2+2 allocation is the case (m=2): pole totals are 3 each.
 
-
-The finite witnesses suggest a second arithmetic allocation worth preserving for the general proof. For either equal component signature (q_0=q_1\in\{0,1\}), one can select exactly three of the four boundary incidences at each pole while keeping each component's selected-incidence parity equal to its required signature:
-- if both signatures are 0, use component counts ((1,1)) and ((2,2));
-- if both signatures are 1, use ((1,2)) and ((2,1)).
-
-This gives odd total selected counts at both poles, unlike the existing ((2,2)) allocation. The new Lean theorem `equal_component_parities_allow_odd_pole_totals` proves this finite arithmetic statement. It is a candidate route for changing both pole low-bit parities together; it does not yet prove that the resulting individual boundary bits satisfy all high-bit comparisons along the six non-star boundary incidences.
+This is an alternative to even pole totals and may change both pole low-bit parities together. It does not yet control the individual high-bit comparisons on the six non-star boundary incidences, so the general gluing step remains open.
 
 ## Formal verification
 
