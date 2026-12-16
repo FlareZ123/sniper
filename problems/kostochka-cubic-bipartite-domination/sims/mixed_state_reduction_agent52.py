@@ -1,4 +1,4 @@
-"Independent exact regression for the mixed-state reduction in issue #6812."""
+"""Independent exact regression for the mixed-state reduction in issue #6812."""
 from itertools import combinations
 
 
@@ -81,19 +81,34 @@ def audit_mixed_state(adj, cycle, i):
 
 
 def main():
-    # A deterministic 16-vertex cubic bipartite graph with exactly one C4.
+    # 16-vertex witness: all four mixed states have six boundary vertices.
     p = (5, 3, 1, 2, 0, 6, 7, 4)
     q = (7, 4, 5, 0, 6, 3, 2, 1)
     adj = make_graph(8, p, q)
     cycles = four_cycles(8, adj)
     assert cycles == [(1, 9, 7, 12)], cycles
     reports = [audit_mixed_state(adj, cycles[0], i) for i in range(4)]
+    assert {r["boundary"] for r in reports} == {6}
     gamma_G, _ = domination_number(set(adj), adj)
-    assert gamma_G <= 16 // 3
-    print("PASS: unique-C4 16-vertex witness; all four mixed states")
-    for report in reports:
-        print(report)
-    print("exact gamma(G):", gamma_G, "target:", 16 // 3)
+    assert gamma_G <= len(adj) // 3
+
+    # 18-vertex witness: all four mixed states have four boundary vertices.
+    p2 = (5, 6, 0, 2, 7, 8, 3, 4, 1)
+    q2 = (1, 2, 8, 7, 0, 6, 4, 5, 3)
+    adj2 = make_graph(9, p2, q2)
+    cycles2 = four_cycles(9, adj2)
+    assert cycles2 == [(4, 13, 7, 16)], cycles2
+    reports2 = [audit_mixed_state(adj2, cycles2[0], i) for i in range(4)]
+    assert {r["boundary"] for r in reports2} == {4}
+    gamma_G2, _ = domination_number(set(adj2), adj2)
+    assert gamma_G2 <= len(adj2) // 3
+
+    print("PASS: unique-C4 witnesses in orders 16 and 18; all eight mixed states")
+    for witness, reports, gamma, order in ((1, reports, gamma_G, 16),
+                                            (2, reports2, gamma_G2, 18)):
+        print("witness", witness, "exact gamma(G):", gamma, "target:", order // 3)
+        for report in reports:
+            print(report)
 
 
 if __name__ == "__main__":
