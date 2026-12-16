@@ -41,7 +41,7 @@ This alternative allocation changes both pole low-bit parities together. -/
 signatures always admit an allocation with odd total selected incidence
 count 2m-1 at each pole. -/
 theorem equal_component_parities_allow_odd_pole_totals_general
-    (m q₀ q₁ : Nat) (hm : 1 ≤ m) (hq₀ : q₀ < 2) (hq₁ : q₁ < 2) (heq : q₀ = q₁) :
+    (m q₀ q₁ : Nat) (hm : 1 ≤ m) (hq₀ : q₀ < 2) (_hq₁ : q₁ < 2) (heq : q₀ = q₁) :
     ∃ x₀ y₀ x₁ y₁ : Nat,
       x₀ ≤ m ∧ y₀ ≤ m ∧ x₁ ≤ m ∧ y₁ ≤ m ∧
       x₀ + x₁ = 2 * m - 1 ∧ y₀ + y₁ = 2 * m - 1 ∧
