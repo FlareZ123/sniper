@@ -49,9 +49,12 @@ theorem e6_forces_e_le_five_at_e6 : 18 * (1186 - 187 * 6) < 10 * (295 - 18 * 6) 
 theorem e6_forces_e_le_five_at_e7 : 18 * (1186 - 187 * 7) < 10 * (295 - 18 * 7) := by decide
 theorem e6_forces_e_le_five_at_e8 : 18 * (1186 - 187 * 8) < 10 * (295 - 18 * 8) := by decide
 theorem e_bound_integer_cutoff : 1593 * 5 <= 9199 ∧ 9199 < 1593 * 6 := by decide
+theorem e5_unconditional_s_cutoff :
+    1593 * 5 + 153 * 8 <= 9199 ∧ 9199 < 1593 * 5 + 153 * 10 := by decide
 
-theorem refined_e6_s_bound_e6 : 891 - 169 * 6 < 0 := by decide
-theorem refined_e6_s_bound_e5 : 13 * 2 <= 891 - 169 * 5 ∧
+-- These scalar checks are conditional on the separate premise D <= S/2.
+theorem conditional_refined_e6_s_bound_e6 : 891 - 169 * 6 < 0 := by decide
+theorem conditional_refined_e6_s_bound_e5 : 13 * 2 <= 891 - 169 * 5 ∧
     13 * 4 > 891 - 169 * 5 := by decide
 
 theorem global_extension_union_bound_r12 : 289 * 12^6 < 720 * 17^6 := by decide
@@ -62,7 +65,8 @@ theorem global_extension_union_bound_r11 : 170 * 10^4 < 24 * 17^4 := by decide
 #print axioms double_normal_bound_table
 #print axioms zero_pencil_e6_lower
 #print axioms e_bound_integer_cutoff
-#print axioms refined_e6_s_bound_e5
+#print axioms e5_unconditional_s_cutoff
+#print axioms conditional_refined_e6_s_bound_e5
 #print axioms global_extension_union_bound_r12
 #print axioms global_extension_union_bound_r11
 
