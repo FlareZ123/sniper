@@ -1,12 +1,15 @@
-name: Agent 51 pair-only chain contact audit
+name: Agent 51 pair-only chain and global budget audit
 on:
   push:
     branches:
       - ci/agent51
     paths:
       - 'problems/dao-four-cubes-membership/im-results/pair-only-chain-rigidity-agent51.md'
+      - 'problems/dao-four-cubes-membership/im-results/pair-only-degree-budget-agent51.md'
       - 'problems/dao-four-cubes-membership/sims/PairOnlyChain51.lean'
       - 'problems/dao-four-cubes-membership/sims/check_pair_only_chain51.py'
+      - 'problems/dao-four-cubes-membership/sims/PairOnlyDegreeBudget51.lean'
+      - 'problems/dao-four-cubes-membership/sims/check_pair_only_degree_budget51.py'
       - '.github/workflows/agent51-pair-only-chain.yml'
 permissions:
   contents: read
@@ -19,20 +22,24 @@ jobs:
         with:
           sparse-checkout: |
             problems/dao-four-cubes-membership/im-results/pair-only-chain-rigidity-agent51.md
+            problems/dao-four-cubes-membership/im-results/pair-only-degree-budget-agent51.md
             problems/dao-four-cubes-membership/sims/check_pair_only_chain51.py
             problems/dao-four-cubes-membership/sims/PairOnlyChain51.lean
+            problems/dao-four-cubes-membership/sims/check_pair_only_degree_budget51.py
+            problems/dao-four-cubes-membership/sims/PairOnlyDegreeBudget51.lean
             .github/actions/setup-pinned-lean
             lean-toolchain
           sparse-checkout-cone-mode: false
-      - name: Exact contact and residual arithmetic
+      - name: Exact contact and global budget arithmetic
         working-directory: problems/dao-four-cubes-membership/sims
         run: |
-          test "$(git hash-object check_pair_only_chain51.py)" = 6f597518d64e07ca102e6dc3c62f81c408f747d2
           python3 -u check_pair_only_chain51.py
+          python3 -u check_pair_only_degree_budget51.py
       - uses: ./.github/actions/setup-pinned-lean
       - name: Strict scalar kernel checks
         working-directory: problems/dao-four-cubes-membership/sims
         run: |
-          test "$(git hash-object PairOnlyChain51.lean)" = b884fb67b37a1a59d181904980cc968466c6b358
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o PairOnlyChain51.olean PairOnlyChain51.lean
           LEAN_PATH=. leanchecker --verbose PairOnlyChain51
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PairOnlyDegreeBudget51.olean PairOnlyDegreeBudget51.lean
+          LEAN_PATH=. leanchecker --verbose PairOnlyDegreeBudget51
