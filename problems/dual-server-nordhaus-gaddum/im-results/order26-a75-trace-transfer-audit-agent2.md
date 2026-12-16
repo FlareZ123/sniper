@@ -64,7 +64,19 @@ The standalone checker `sims/audit_eight_target_agent2.py` reproduces these exac
 
 In A75's endpoint ((0,2,0,4,0,0,6)), the two (b)-private targets have at least two common open neighbors in (U). If a candidate covering at least five of the nine (c)-private targets is itself one of those common neighbors, choose the *other* common neighbor as the blue candidate. If it is not, choose either common neighbor as blue. The high-coverage candidate can then be chosen red, and the at most four remaining red targets are paired. Deleting the blue candidate preserves pair compatibility because each pair of (c)-private targets has at least two common neighbors in (U). This supplies the distinctness implicit in the original endpoint argument; it is not a counterexample to that argument.
 
-## 4. Scoped verdict and remaining obligations
+## 4. A81 nontriangle-special occupancy lemma
+
+The A81 six-server proof has a separate structural restriction that feeds its `four_profiles` and `five_profiles` occupancy constraints. I independently checked the nontriangle-special step, conditional on the earlier singleton-family and special-partner lemmas in A81 §1.
+
+Let (u) be the degree-(d) reference vertex, (T=N(u)), (W=V(G)\setminus(T\cup\{u\})), and (q=12-d). Let (v\in W) be a special singleton partner of (x\in T), so (N(v)\cap T=\{x\}) and (|N(v)\cap W|=q). If (v) is not in a singleton triangle, the established special-partner lemma supplies a nonadjacent W-singleton partner (w\) of (x). The family (F_x) of pairs with unique common neighbor (x) is intersecting and contains ({u,v}) and ({u,w}). Since ({v,w}\notin F_x) in this nontriangle case, the intersecting-family star/triangle lemma forces (F_x) to be a star centered at (u).
+
+Put (B=N(v)\cap W) (the full W-neighborhood of (v), not the smaller set (N(v)\cap N(x)\cap W)). For any (y\notin\{u,v,x\}), if (y) misses (B), the only possible common neighbor of (v,y) is (x), because (v)'s entire neighborhood is ({x\}\cup B). The global pair-common-neighbor hypothesis forces (x\) to be adjacent to (y), so (C(v,y)=\{x\}). Then ({v,y}\in F_x), contradicting that (F_x) is a star centered at (u), since neither endpoint is (u). Hence (B) openly dominates every vertex except possibly (u,v,x); (v) itself sees (B), and (x) is selected below.
+
+Color all of (T) red and (B) blue. Choose a center (z\in T) with no W-singleton partner and move (z) from red to blue. Such a (z) is not (x), because (v,w) are W-singleton partners of (x). Now (u) sees blue through (z) and red through (T\setminus\{z\}\ne\varnothing). Every W vertex has a nonempty T-trace, since it has a common neighbor with (u); after moving (z), no W vertex can have trace exactly ({z\}), by the choice of (z). Thus every W-white vertex remains red-served. All other unselected vertices are blue-served by (B), and (x) is selected red. The coloring uses (d+q=12) vertices, contradicting (r(G)>12).
+
+Therefore, in the presence of a nontriangle special, every center in (T) has at least one W-singleton partner, while (x) has at least two. The total W-singleton count is at least (d+1), and the special count is at least one. This independently validates this particular occupancy restriction; it does not independently verify the other A81 singleton, low-transfer, balanced-split, or certificate lemmas.
+
+## 5. Scoped verdict and remaining obligations
 
 **ACCEPT:** the A144 transfer to arbitrary dominating triples, the consequent strengthened pair-codegree condition, and the exact incidence arithmetic in A75's eight-target lemma. The endpoint-2 candidate distinctness is now explicit.
 
