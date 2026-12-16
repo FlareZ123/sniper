@@ -99,6 +99,55 @@ def block_path_bound(component,start,q):
     return walk(node,-1,0)+(0 if is_art else 1)
 
 
+
+def pair_block_path_bound(component,start,q):
+    """Pair-specific block-cut bound using nu(B minus both segment endpoints)."""
+    edge_stack=[];pieces=[];disc={};low={};clock=0
+    def dfs(u,parent):
+        nonlocal clock
+        clock+=1;disc[u]=low[u]=clock
+        for k in range(q):
+            v=u^(1<<k)
+            if v not in component:continue
+            if v not in disc:
+                edge_stack.append((u,v));dfs(v,u);low[u]=min(low[u],low[v])
+                if low[v]>=disc[u]:
+                    block=set()
+                    while edge_stack:
+                        edge=edge_stack.pop();block.update(edge)
+                        if edge==(u,v):break
+                    pieces.append(block)
+            elif v!=parent and disc[v]<disc[u]:
+                edge_stack.append((u,v));low[u]=min(low[u],disc[v])
+    for u in sorted(component):
+        if u not in disc:dfs(u,None)
+    if not pieces:pieces=[set(component)]
+    memberships={v:[] for v in component}
+    for i,block in enumerate(pieces):
+        for v in block:memberships[v].append(i)
+    articulations={v for v,ids in memberships.items() if len(ids)>1}
+    art_to_blocks={v:memberships[v] for v in articulations}
+    @lru_cache(None)
+    def internal(i,a,b):
+        block=pieces[i]
+        return min(len(block)-2,2*matching(block-{a,b},q)+1)
+    @lru_cache(None)
+    def block_dp(i,entry):
+        block=pieces[i];best=0
+        for x in block:
+            if x!=entry:
+                best=max(best,internal(i,entry,x)+1)
+        for a in block & articulations:
+            if a!=entry:
+                best=max(best,internal(i,entry,a)+1+art_dp(a,i))
+        return best
+    @lru_cache(None)
+    def art_dp(a,parent_block):
+        return max((block_dp(i,a) for i in art_to_blocks[a] if i!=parent_block),default=0)
+    if start in articulations:return 1+art_dp(start,-1)
+    return 1+block_dp(memberships[start][0],start)
+
+
 def bound(w,g,o,q,mode):
     bad=forbidden(w,g,o,q)
     v0=sum(v.bit_count()%2==0 for v in bad);v1=len(bad)-v0
@@ -127,13 +176,15 @@ def bound(w,g,o,q,mode):
             B=min(B,prefix_bound)
         if mode>=4:
             B=min(B,block_path_bound(reached,u,q)+1)
+        if mode>=5:
+            B=min(B,pair_block_path_bound(reached,u,q)+1)
         result=max(result,B)
     return min(parity,result)
 
 
 def verify(path,q,depth,target,mode):
     raw=Path(path).read_bytes();nodes={}
-    assert 1<=q<=7 and 0<=depth<target and mode in (0,1,2,3,4)
+    assert 1<=q<=7 and 0<=depth<target and mode in (0,1,2,3,4,5)
     for ln,line in enumerate(raw.decode().splitlines(),1):
         p=line.split();assert len(p) in (3,4),(ln,line)
         w=() if p[0]=='-' else tuple(map(int,p[0]))
