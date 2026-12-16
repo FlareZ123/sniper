@@ -19,7 +19,7 @@ In Family 2, P is the parent retained throughout the b-type suffix, so it is one
 
 The coefficient used in §5 is (Q1+3P1)^4-Q1^4. It is strictly positive for every Q1>=0 because P1>=1. Thus the separated-variable argument in the original manuscript applies; there is no zero-coefficient residual in the actual nonstar family.
 
-The earlier note's formal calculation for P1=0 is not needed to establish the theorem. It considered a parameter boundary excluded by the path combinatorics, and should not be used as evidence for an additional admissible case. The general update-word lemma and the retained-parent corollary are kernel-checked in [`NonstarParents13.lean`](../sims/NonstarParents13.lean): `nonstar_final_parents_positive` and `retained_parent_positive_b_suffix` depend only on Lean's standard `propext` axiom. The coefficient inequality for arbitrary Q1>=0 is also kernel-checked there.
+The earlier note's formal calculation for P1=0 is not needed to establish the theorem. It considered a parameter boundary excluded by the path combinatorics, and should not be used as evidence for an additional admissible case. The general update-word lemma and both retained-parent corollaries are kernel-checked in [`NonstarParents13.lean`](../sims/NonstarParents13.lean): `nonstar_final_parents_positive`, `retained_parent_positive_b_suffix`, and `retained_parent_positive_a_suffix` depend only on Lean's standard `propext` axiom. The coefficient inequality for arbitrary Q1>=0 is also kernel-checked there.
 
 ## Scope
 
