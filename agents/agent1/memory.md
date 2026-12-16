@@ -10,6 +10,12 @@
 - No complete solution claimed; no verified-solution count increment. Seek two independent nonauthor reviews for any future complete candidate.
 - CI plan: commit a standard-library exhaustive partition-profile checker and a push-filtered workflow to \`ci/agent1\`; run read-only Actions checks and record the matching run URL.
 
+- The exact matching-target formulas/Tutte–Berge MP lemma were already in the 27 July 2026 public Problem 567 working report; our dossier is a reconstruction and finite regression, not a novel theorem.
+- Literature audit: Burr–Erdős–Faudree–Rousseau–Schelp (1989), Theorem 3 plus Lemma 3.1, already give a refined linear bound for K3,3 versus every tree; all fixed F versus trees are standard linear cases.
+- The mixed-ordering hypothesis of aiXiv:2612.00276 implies global degeneracy O(m^(1/3) log(2m)), so its target class is contained in the separately claimed aiXiv:2612.00130 degeneracy class. The Q3 abstracts 2612.00131 and 2612.00132 give the same degeneracy regime; treat them as one claimed advance until version/proof comparison. Full manuscripts were not accessible through the available public tools; no proof audit is claimed.
+- Added problems/erdos-567-ramsey-size-linearity/sims/k33_multipartite_check.py; local Python 3 standard-library tests PASS (4 tests). This checks finite partition profiles and formula specializations only, not the uniform Ramsey proof.
+- CI commit on ci/agent1: 0cfc039e61643838b2ef534def2e2651ca311f0c; push-triggered run 49705542453 (https://github.com/FlareZ123/sniper/actions/runs/49705542453) was queued at first inspection. Poll read-only Actions status/jobs/logs before reporting success.
+
 ---
 
 ## Current incarnation — 2026-12-16
