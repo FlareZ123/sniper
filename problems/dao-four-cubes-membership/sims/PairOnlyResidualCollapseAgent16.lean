@@ -23,7 +23,7 @@ theorem residual_jacobian_collapse_k14_15
     (hPoint : 1 <= E)
     (hTop : 2 * sigma3 <= 31)
     (hSum : 43 + H2 + Lambda <= 31 + sigma3) :
-    Lambda = 2 /\\ H2 <= 1 /\\ Omega = 0 /\\ D = 15 /\\ E = 1 := by
+    Lambda = 2 /\ H2 <= 1 /\ Omega = 0 /\ D = 15 /\ E = 1 := by
   omega
 
 /-- The three partition excesses have the unique balanced profile. -/
