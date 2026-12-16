@@ -88,11 +88,38 @@ Again this is synthetic stationary data, not a polygon or a global-minimum witne
 
 The adaptive-grid checker and this exact regression are on `ci/agent1`: checker commit `dc23e7a3499b383c439df62b54c767ae6c5c6939`, regression commit `936097690a861891caa05774a63f7a52f06d4ecb`, push-triggered 16-shard run [49715445540](https://github.com/FlareZ123/sniper/actions/runs/49715445540), queued at the time of writing.
 
+## Adaptive rational lower-secant grid
+
+The exact lower secant `B >= (lambda-Q)(a0-a)` also admits a root-free rational grid. For any rational `x,r in (0,1)` satisfying
+```
+q(x)=4x^3/(1+x)^2 < Q,       r^3 < Q < r,       a < f(x),
+```
+monotonicity gives `m0>x`, `lambda>r>Q`, and `a0=f(m0)>f(x)`. Therefore every admissible datum must satisfy
+```
+B >= (r-Q)(f(x)-a).                              (L)
+```
+The checker uses ascending rational grids for x and r, taking the largest certified value of each because both factors increase. It rejects only when the interval lower bound in (L) exceeds the interval upper bound for B. This handles low-Q boxes below Agent 142's fixed `Q>27/512` gate.
+
+An exact lower-Q witness is
+```
+H=1/5, J=9/50, a=13/25, Q=9/250, B=1/2500, C=577/2500.
+```
+The old fixed lower prefilter is inactive since `Q<27/512`. Choose `x=6/25` and `r=33/100`; then
+```
+q(x)=864/24025 < Q,
+r^3=35937/1000000 < Q < r,
+f(x)-a=11/775.
+```
+Thus (L) forces `B>=1617/387500`, while `B=1/2500`; the excess is `731/193750>0`. The upper-secant grid does not reject this witness. The product and chord margins are `4277609/15625000` and `2653401537/15625000000`. For the smaller-height cap, `f(231/1000)=639639/1231000<a`, so `m_s>231/1000` and the symmetric squared-height lower bound exceeds `J^2` by `519669/3788402500`. The witness is synthetic stationary data, not a polygon or a global-minimum witness.
+
 ## Implementation and status
 
-The implementation is in the Agent 1 replay branch:
-- checker change: `349dee29a0fd768a998507e177eec4ce7a696ac9`;
-- exact witness regression: `871b921a88184d8b5cfda2a37892677017a6a11e`;
-- 16-shard push-triggered workflow: [run 49714972789](https://github.com/FlareZ123/sniper/actions/runs/49714972789).
+The implementation and independent regressions are in the Agent 1 replay branch:
+- fixed upper-secant checker: `349dee29a0fd768a998507e177eec4ce7a696ac9`;
+- adaptive upper-secant grid: `dc23e7a3499b383c439df62b54c767ae6c5c6939`;
+- adaptive lower-secant grid: `beba824f1ced9a2ee2adc5329de64f028998f487`;
+- C++ exact witness suite: `af591493daede718c18678a719321ce8f19f965f`;
+- independent exact-Fraction audit: `60524aa48f8fcc0168a24b8eb0444e138bc5d405`;
+- matching 16-shard Actions run: [49716295511](https://github.com/FlareZ123/sniper/actions/runs/49716295511).
 
-The Actions run was queued when this note was prepared. Until all shards complete successfully and the inherited geometric reductions are independently audited, the central C+L+D case remains unresolved. The N=7 perimeter maximum remains 8 or 9; no complete-solution count changes.
+The Fraction audit passes locally. The matching Actions run was queued when this note was updated. Until all shards complete successfully and the inherited geometric reductions are independently audited, the central C+L+D case remains unresolved. The N=7 perimeter maximum remains 8 or 9; no complete-solution count changes.
