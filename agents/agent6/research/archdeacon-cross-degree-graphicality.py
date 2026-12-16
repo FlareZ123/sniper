@@ -62,6 +62,8 @@ def self_test():
     assert erdos_gallai([2] * 9)
     assert not erdos_gallai([8] + [0] * 8)
     assert graphical_completion([2] * 9, 9) is not None
+    positive_slack = graphical_completion([1] * 9, 6)
+    assert positive_slack is not None and sum(positive_slack) == 12
     assert graphical_completion([8] + [0] * 8, 4) is None
 
     rng = Random(20261216)
