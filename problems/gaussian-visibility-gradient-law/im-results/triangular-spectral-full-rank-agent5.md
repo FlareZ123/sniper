@@ -45,6 +45,15 @@ In these coordinates the gradient components are
   (g_0'(lambda y_1), g_1'(y_2), ..., g_{n-1}'(y_n)).
 They are independent centered unit-variance Gaussian variables at every fixed point. Thus the gradient is N(0,I_n); rotating back preserves this law. The C1 modifications are enough for the visibility and area arguments below.
 
+## Measurability of the visibility fraction
+
+For a fixed sample path, the fibre function f_lambda is continuous. Its blocked set in (0,L) is
+  B_lambda = {x: there exists s>0 with x+s<L and f_lambda(x+s)=f_lambda(x)}.
+For rational 0<a<b, define
+  A_{a,b} = {x: x+a<L, x+b<L,
+             inf_{q in Q intersect [a,b]} |f_lambda(x+q)-f_lambda(x)| = 0}.
+Continuity makes the rational infimum equal to the minimum over [a,b], so A_{a,b} is exactly the set of x having a blocker in [a,b]. Every blocker s>0 has a rational interval [a,b] around it with 0<a<s<b<L-x. Hence B_lambda is the countable union of the A_{a,b}. The rational infimum is a countable infimum of jointly measurable functions of the sample and x, proving joint measurability of the blocked indicator. In n dimensions the blocked base set is B_lambda x U because the transverse terms cancel along the viewing ray. The graph-area integrals of its indicator and of the continuous Jacobian are therefore measurable, and Q_lambda is a well-defined [0,1]-valued random variable. Compact C1 paths on the closure of D make the total graph area finite and positive.
+
 ## Proof of the visibility separation
 
 It suffices to treat m>0; replacing g_0 by -g_0 treats m<0. Work first in the unrotated box D=(0,L) x U, U=(0,1)^{n-1}, with direction (e_1,m)/sqrt(1+m^2). Along a ray, x' is fixed, so every transverse summand cancels from the graph-intersection equation. Each fibre has exactly the one-dimensional visibility condition for
