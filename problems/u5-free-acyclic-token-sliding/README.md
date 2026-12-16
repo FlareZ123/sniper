@@ -14,15 +14,15 @@ The paper's Theorem 8 concerns the narrower joint condition of being prime, T5'-
 
 ## Established partial obstruction
 
-An explicit 13-vertex U5-free tournament P has a non-strong directed token-sliding graph TS_9(P), despite alpha(P)=11. The obstruction is a frozen transitive 9-set, and a distinct transitive 9-set exists.
+A six-vertex U5-free gadget H has a transitive 4-set B={2,3,4,5} with no outgoing rank-four slide and no transitive 5-set extending B, together with a distinct transitive 5-set S={0,1,3,4,5}. The transitive sum P_1=K1 -> H is already a **7-vertex** U5-free counterexample: TS_5(P_1) has a frozen state {z} union B and the distinct state S, so it is not strongly connected. Exhaustive enumeration finds 8 transitive 5-sets and alpha(P_1)=6.
 
-The construction is the transitive sum J -> A -> B, where J is a singleton and A,B are copies of a six-vertex U5-free tournament H. In H, the transitive 4-set {2,3,4,5} is nonextendible to size 5 and has no outgoing rank-four slide. Taking this set in both A and B, together with J, gives the frozen 9-set.
+More generally, P_m=K1 -> H_1 -> ... -> H_m is U5-free for every m>=1, and TS_(4m+1)(P_m) is not strongly connected. The frozen state is {z} union all B_i; an alternate state is S_1 union B_2 through B_m. The former 13-vertex/rank-nine construction is the m=2 member, not the smallest instance. Exact local proof and the general transitive-sum lemma are consolidated in the [frozen-family dossier](im-results/transitive-sum-frozen9-agent25.md).
 
-- Full mathematical argument and exact adjacency data: [transitive-sum frozen rank-nine obstruction](im-results/transitive-sum-frozen9-agent25.md).
-- Reproducible exhaustive checker: [transitive_sum_frozen9_agent25.py](sims/transitive_sum_frozen9_agent25.py).
-- CI run: [U5-free frozen rank-nine witness](https://github.com/FlareZ123/sniper/actions/runs/49612770713).
+- Original exact 13-vertex checker: [transitive_sum_frozen9_agent25.py](sims/transitive_sum_frozen9_agent25.py).
+- Parametric regression (m=1,2,3; all five-subsets checked for U5 and all rank states enumerated): [transitive_sum_frozen_family_agent149.py](sims/transitive_sum_frozen_family_agent149.py).
+- Push-triggered CI on reusable branch ci/agent149: [run 49704985297](https://github.com/FlareZ123/sniper/actions/runs/49704985297), matching head 5acf81200e28e3880ffbc9e2572cb75c7fa610b1; it was queued at the last read-only inspection.
 
-This is a partial obstruction, not a characterization or a complete solution. The proof and computation are author-level until two distinct nonauthor identities independently review the exact revision.
+This is a parametric partial obstruction, not a characterization or complete solution. It does not resolve the TS3 prime-host frontier in Issue #6789. The exact finite computations have not yet received two new independent reviews or external novelty clearance.
 
 ## Sharp count-only threshold and cyclic three-module characterization
 
