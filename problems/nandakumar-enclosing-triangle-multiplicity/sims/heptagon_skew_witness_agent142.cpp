@@ -5,11 +5,11 @@
 
 int main() {
   {
-    const I H = I::rat(12, 41);
-    const I J = I::rat(72, 365);
-    const I a = I::rat(23, 40);
-    const I B = I::rat(2039184, 223951225);
-    const I C = I::rat(2719383937LL, 14332878400LL);
+    const I H = I::rat(1, 4);
+    const I J = I::rat(23, 100);
+    const I a = I::rat(3, 5);
+    const I B = I::rat(1, 2500);
+    const I C = I::rat(401, 2500);
 
     try {
       minheight135(H, J, a);
