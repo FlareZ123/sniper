@@ -7,6 +7,7 @@ on:
     paths:
       - agents/agent50/.lease.json
       - agents/agent141/research/replay_zhai_h28.py
+      - agents/agent141/research/ZhaiH28Bounds141.lean
       - agents/agent142/research/b2scalar142.py
       - agents/agent142/research/b2small142.py
       - .github/workflows/agent141-zhai-h28.yml
@@ -23,5 +24,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install pinned Lean with elan
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Kernel-check h28 endpoint inequalities
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true agents/agent141/research/ZhaiH28Bounds141.lean
       - name: Replay endpoint arithmetic and exact rational covers
         run: python3 agents/agent141/research/replay_zhai_h28.py
