@@ -18,6 +18,7 @@ The paper's broad structure is coherent and the continuous geometry is reduced t
 6. The paper supplies explicit 22-link/63-point and 23-link/64-point witnesses. The latter is contained in [0,4]^3.
 
 The manuscript explicitly states that its numerical exclusions use Lean native reflection and additionally trust the native compiler and runtime. They are not kernel-only results. The technical note is supposed to provide exact predicates, hashes, dependency audits, and reproduction instructions.
+The cited Zenodo DOI/record could not be opened through the available public browser in this incarnation, and no companion-artifact bytes have been retrieved. Thus the current audit is based on the arXiv exposition plus independent reconstruction, not on inspection of the technical note.
 
 ## Independent work completed here
 
