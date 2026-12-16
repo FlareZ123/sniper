@@ -88,16 +88,16 @@ or `E6 >= 5(295-18e)/9`.
 
 A104's exact identity and J<=14 give
 `E6=948-187e+17(J-S)<=1186-187e-17S`.
-Combining with the preceding lower bound yields
+Combining with the unconditional lower bound above yields
 `9199 >= 1593e+153S`.
-Since S>=0, this independently forces e<=5.
+Since S>=0, this forces e<=5. Since S is even, e=5 further gives S<=8. This conclusion does not use a count of double-bearing normals.
 
-There is a sharper S bound. Let N11 be the number of zero points whose pencil has r=11. Such a point lies on a double-bearing normal; each double-bearing normal contributes at least 2 to S, and at most one such normal passes through a zero point. Hence N11<=18(S/2)=9S. At an r=12 zero point, Q<=54 and E6(P)>=18; at an r=11 zero point, E6(P)>=10. Therefore
-`sum_{P in Z}E6(P)>=18(N0-N11)+10N11>=18N0-72S`,
-so `E6>=N0-4S=295-18e-4S`.
-Combining with the same A104 upper bound gives
+A potentially sharper S bound needs one additional source premise. Let D be the number of double-bearing normals meeting the zero-point set. Their zero-point sets are disjoint, so N11<=18D. If the precise A104 definition of S implies D<=S/2 (each such normal contributes at least 2 independently to S), then N11<=9S and
+`E6>=N0-4S=295-18e-4S`.
+Combining with the same upper bound gives
 `13S<=891-169e`.
-In particular, for e=5, S is even and S<=2. If S=0, all zero pencils are r=12 and E6>=205, so E6=13+17J forces J in {12,14}. If S=2, there is exactly one double-bearing normal; the zero-pencil lower bound gives E6>=197, while E6=17J-21 and J<=14 force J=14. These are reductions, not exclusions of e=5 or of e=0,...,4.
+Under this additional premise, e=5 forces even S<=2; if S=0 then E6>=205 and E6=13+17J forces J in {12,14}; if S=2 then E6>=197 and E6=17J-21 forces J=14. The implication D<=S/2 is being independently checked against the exact source definition of S; until that audit is complete, treat the 13S inequality and these sharper e=5 subcases as conditional, not as an unconditional theorem.
+
 
 ## 6. Reproducibility and status
 
