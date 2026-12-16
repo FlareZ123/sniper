@@ -29,6 +29,6 @@ assert F(210, 140) == F(3, 2)
 assert F(217, 145) < F(3, 2)
 
 print("Endpoint arithmetic PASS: delta, weighted prefix, diameter prefix, and four-term free interval.")
-assert b2scalar142.run(F(28), F(256), F(3,5), F(7,5))
+assert not b2scalar142.run(F(28), F(256), F(3,5), F(7,5))
 assert b2small142.run(F(28), F(256))
-print("Zhai h=28..256 exact-rational scalar and small-lane covers PASS.")
+print("EXPECTED GAP: original continuous d>=3 scalar cover does not close at h=28; d=1,2 lanes PASS.")
