@@ -118,6 +118,25 @@ then gives nu_2(d0)=2j for every nonboundary layer j=nu_2(x)-1. This identifies 
 
 **Important scope distinction:** this is a layer decomposition of the three root-interval shell counts. It is not, without a further bijection, the same object as Agent141's Euclidean quotient-run layer count. The shell-by-shell layer parities need not vanish: the exact regression below gives first/second shell profiles [0,1,1]/[0,0,1] at k=3 and [1,1,0,1]/[0,0,0,0] at k=4. Thus Agent141's evenness theorem for its higher quotient-run layers cannot simply be imported as a termwise cancellation theorem for these shell layers.
 
+## Fixed-divisor/fixed-layer periodicity
+
+The layer refinement strengthens the fixed-divisor periodicity statement: for every fixed odd a and fixed layer j, the nonboundary contribution is eventually periodic in k. For a>1 its period divides ord_a(2); for a=1 it is eventually constant.
+
+To see this, write r_a=1 when a=1 mod 4 and r_a=3 when a=3 mod 4. For fixed a and all sufficiently large T, the first-shell upper endpoint is
+$
+U_1=T+(a-r_a)/2.
+$
+Indeed y_1=2T-r_a is in the required residue class, satisfies y_1^2<4T^2-a^2 once 4r_aT>a^2+r_a^2, and y_1+4 is already above the square-root cutoff. The lower endpoint L1 is fixed.
+
+Fix j and let P=a2^{j+2}. For a>1 put p=ord_a(2). If k is large enough that k>=j+2, then
+$
+T'=2^{k+p},\
+T'-T=2^k(2^p-1)
+$
+is divisible by P. Also T' congruent T modulo a, so the root set R_a(T') is exactly R_a(T). The upper endpoint U1 increases by T'-T, hence each root progression gains (T'-T)/P points. There are 2^omega(a), an even number, of root classes, so the total layer parity is unchanged. For a=1 the root set has one class and p=1 can be used; the increment is 2^{k-j-2}, which is even once k>=j+3. The second-shell contribution for fixed a is only the boundary x=T once T>max(2a,(a^2+1)/2), so it leaves every fixed j layer when k grows. This proves eventual periodicity layer by layer.
+
+Consequently every finite cutoff a<=A is eventually periodic in each fixed layer j, with a period dividing the lcm of ord_a(2) over odd 3<=a<=A (and the a=1 term constant). This still gives no uniform control as A grows with T; the unresolved part remains the moving divisor tail.
+
 ## Complexity
 
 Factor a using a smallest-prime-factor sieve. For each p^e dividing a, the roots modulo p^e are ±T; incremental CRT constructs all 2^omega(a) roots modulo a, followed by their unique even lifts modulo 2a. Each root contributes a constant number of floor operations.
