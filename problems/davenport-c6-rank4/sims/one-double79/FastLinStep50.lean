@@ -82,7 +82,7 @@ theorem lane_pivot_cancel (x y : Packed) (i : Fin 64) (a : F)
     lane (padd x (pscale y (-a))) i = TwoBasis79.bits 0 := by
   rw [BitSliced79.lane_padd, BitSliced79.lane_pscale, hx, hy,
       TwoBasis79.plane_scale_exact, TwoBasis79.plane_add_exact]
-  simp
+  rw [TwoBasis79.one_mul5, LinearSound79.neg_add_cancel5]
 
 /-- The same update preserves the valid-lane invariant across all 64 slots. -/
 theorem valid_pivot_cancel (x y : Packed) (i : Fin 64) (a : F)
