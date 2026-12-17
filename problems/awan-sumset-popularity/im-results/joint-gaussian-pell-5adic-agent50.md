@@ -39,6 +39,14 @@ v_5(N)=2+v_5(32M/25-1)\equiv0\pmod2.
 
 Thus, among the levels for which the Gaussian norm parameter is divisible by 25, every exact odd valuation of \(32M/25-1\) is excluded.
 
+## Density consequence
+
+The set of integer levels excluded by this necessary condition has natural density exactly (1/6). Four fifths of all D have (5\nmid M) and are not excluded by this test. In the remaining class (D\equiv2\pmod5), writing (D=2+25k) is necessary for any representation; then (M/25=1+12k) and (32M/25-1=31+384k). Since 384 is a 5-adic unit, the last expression is uniformly distributed in (mathbb Z_5) as k varies. Its 5-adic valuation is even with measure
+\[
+\sum_{r\ge0}\frac{4}{5^{2r+1}}=\frac56.
+\]
+Thus only (1/5\cdot5/6=1/6) of the class (D\equiv2\pmod5) survives the filter, and the total surviving density is (4/5+1/30=5/6). This is a density of integer levels passing the necessary condition, not a density theorem for represented levels.
+
 ## Proof
 
 The norm parameters satisfy
