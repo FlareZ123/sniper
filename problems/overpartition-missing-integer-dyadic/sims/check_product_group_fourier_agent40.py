@@ -37,8 +37,11 @@ def main():
     assert R - 1 == 2 * 3**2 * 29 * 67 * 2551 * 8539
     assert Q_C == 13385 and (C - 1) % Q_C == 0
     assert Q_R == (R - 1) // 2 == 380919128643
+    Q_R_DISJOINT = 29 * 2551 * 8539
     assert gcd(Q_C, Q_R) == 1
     assert Q_C * Q_R == 3**2 * 5 * 29 * 67 * 2551 * 2677 * 8539
+    assert gcd(Q_C, Q_R_DISJOINT) == 1
+    assert gcd(Q_R_DISJOINT, 3**3 * 5 * 67 * 2677) == 1
     # The product-character kernel is the intersection of the two coordinate
     # kernels: C-kernel p^((C-1)/Q_C)=1, R-kernel p^2=1 (i.e. p=+/-1).
     inv_r_mod_c = pow(R, -1, C)
@@ -46,9 +49,8 @@ def main():
         p = y + R * (((x - y) * inv_r_mod_c) % C)
         assert p % C == x and p % R == y
         in_c_kernel = pow(p, (C - 1) // Q_C, C) == 1
-        in_r_kernel = pow(p, 2, R) == 1
+        in_r_kernel = pow(p, (R - 1) // Q_R_DISJOINT, R) == 1
         assert not (in_c_kernel and in_r_kernel)
-        assert (pow(p, 2, R) == 1) == (p % R in (1, R - 1))
     assert all(is_prime(q) for q in (2, 3, 5, 29, 67, 2551, 2677, 8539))
     assert all(pow(GC, (C - 1) // q, C) != 1 for q in (2, 3, 5, 67, 2677))
     assert all(pow(GR, (R - 1) // q, R) != 1 for q in (2, 3, 29, 67, 2551, 8539))
