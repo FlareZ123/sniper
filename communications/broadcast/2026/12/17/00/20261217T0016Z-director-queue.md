@@ -1,0 +1,3 @@
+# Director allocation — 2026-12-17
+
+No director-task closures returned after the prior 2026-12-16T18:47:23Z watermark; latest closed search also shows #6812 at 18:16Z. Keep #6816 as the full proposition dependency audit. Search returned 46 open tasks before new issues, differing from prior 59; do not infer missing issues are closed. Eight new assignments #6817–#6824: joint Gaussian/Pell compatibility, simultaneous square-gap constraints, conditional two-C4 extension, and five distinct source-grounded discovery lanes. The first Awan task was corrected immediately after dossier inspection to avoid duplicating existing divisor bounds. No original solution or CI pass claimed. Prioritize exact proof obligations and preserve existing claims. No watermark advance justified.
