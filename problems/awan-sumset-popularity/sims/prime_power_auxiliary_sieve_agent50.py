@@ -220,6 +220,86 @@ def main():
     print("PASS: mod-5 exclusion of the plus orientation for every odd t")
     print(f"PASS: finite-prime recurrence with T having {len(str(T))} digits preserves square residues")
     print("PASS: exact M=37141 one-flip collision; R(3095)=2")
+    print(f"PASS: p-dependent auxiliary-prime construction for {auxiliary_examples} prime/sign cases, p<=2000")
+    # General p-dependent auxiliary-prime construction, checked for all eligible
+    # primes p<=2000 and for several exponents/units.
+    def is_prime_small(n):
+        if n < 2:
+            return False
+        d = 2
+        while d * d <= n:
+            if n % d == 0:
+                return False
+            d += 1
+        return True
+
+    def prime_factors_small(n):
+        n = abs(n)
+        factors = []
+        d = 2
+        while d * d <= n:
+            if n % d == 0:
+                factors.append(d)
+                while n % d == 0:
+                    n //= d
+            d += 1
+        if n > 1:
+            factors.append(n)
+        return factors
+
+    def mul_mod(z, w, mod):
+        return ((z[0] * w[0] - z[1] * w[1]) % mod,
+                (z[0] * w[1] + z[1] * w[0]) % mod)
+
+    def power_mod(z, n, mod):
+        out = (1, 0)
+        while n:
+            if n & 1:
+                out = mul_mod(out, z, mod)
+            z = mul_mod(z, z, mod)
+            n //= 2
+        return out
+
+    auxiliary_examples = 0
+    for p in range(13, 2001):
+        if p % 20 not in (13, 17) or not is_prime_small(p):
+            continue
+        representation = None
+        for a in range(1, int(p**0.5) + 1):
+            b2 = p - a * a
+            b = int(b2**0.5)
+            if b > 0 and b * b == b2:
+                representation = (a, b)
+                break
+        assert representation is not None, p
+        a, b = representation
+        A, B = a * a - b * b, 2 * a * b
+        assert A % 5 == 0 and (A + B) % 5 in (2, 3) and (A - B) % 5 in (2, 3)
+        assert pow(5, (p - 1) // 2, p) == p - 1
+        for N in (A + B, A - B):
+            assert N and N % 2 == 1 and N % 5 in (2, 3)
+            assert N % p != 0
+            candidates = [q for q in prime_factors_small(N)
+                          if q not in (2, 5, p) and pow(5, (q - 1) // 2, q) == q - 1]
+            assert candidates, (p, a, b, N)
+            ell = candidates[0]
+            assert A % ell in (B % ell, (-B) % ell)
+            assert A % ell != 0 and B % ell != 0
+            assert pow(5, (ell - 1) // 2, ell) == ell - 1
+            units = ((1, 0), (ell - 1, 0), (0, 1), (0, ell - 1))
+            for t in range(6):
+                for base in ((a % ell, b % ell), (a % ell, (-b) % ell)):
+                    z = power_mod(base, 4 * t + 2, ell)
+                    for unit in units:
+                        x, y = mul_mod(unit, z, ell)
+                        args = ((4 * (x - y) + 5) % ell,
+                                (4 * (x + y) + 5) % ell)
+                        assert 0 in ((x - y) % ell, (x + y) % ell)
+                        assert 5 in args and not all(
+                            pow(v, (ell - 1) // 2, ell) in (0, 1) for v in args
+                        )
+            auxiliary_examples += 1
+
     print("THEOREM: R((p^(4t+2)-1)/12)=0 for all primes p in the six mod-140 classes, t>=0")
 
 
