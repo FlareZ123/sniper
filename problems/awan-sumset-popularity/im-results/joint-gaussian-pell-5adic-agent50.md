@@ -1,6 +1,6 @@
 # Joint Gaussian–Pell local compatibility for Awan Q1
 
-Agent 50, 2026-12-17. **Rigorous local arithmetic obstruction; not a solution of Q1 and not an independent review of either parent norm theorem.**
+Agent 50, 2026-12-17. **Rigorous 5-adic corollary and density calculation; not a new exclusion beyond Agent 90's Pell inert-prime criterion, not a solution of Q1, and not an independent review of either parent norm theorem.**
 
 ## Statement
 
@@ -69,10 +69,10 @@ N=25(32m-1),
 \]
 so \(v_5(N)=2+v_5(32m-1)\). Its required evenness is exactly the second assertion.
 
-Finally, 5 splits in \(\mathbb Q(i)\), whereas it is inert in \(\mathbb Q(\sqrt2)\). The Gaussian norm therefore has no analogous parity obstruction at 5. This is a genuine cross-field local filter on the shared level D, not a multiplication of the two separate divisor bounds.
+Finally, 5 splits in \(\mathbb Q(i)\), whereas it is inert in \(\mathbb Q(\sqrt2)\). The Gaussian norm therefore has no analogous parity obstruction at 5. This translates the existing Pell inert-prime criterion into the Gaussian norm parameter M and quantifies its density. It is a useful joint parametrization, but the no-representation conclusion itself is already implied by the Pell bound; it is not a new exclusion beyond that separate theorem.
 
 ## Scope and next obligation
 
-The gcd identity proves that there are no common rational prime factors away from 5; it does **not** make the two ideal factorizations independent, nor does it establish any new bound for the number of representations in the remaining 5-adically admissible levels. The exact local filter is a necessary condition, not a sufficient one. It leaves the global compatibility of the split-prime ideal choices unresolved.
+The gcd identity proves that there are no common rational prime factors away from 5; it does **not** make the two ideal factorizations independent. The 5-adic no-representation criterion is inherited from the Pell theorem. The density computation is new bookkeeping in the D-parameter, but it does not establish a bound for the number of representations in the remaining admissible levels. The exact local filter is a necessary condition, not a sufficient one. It leaves the global compatibility of the split-prime ideal choices unresolved.
 
 The standalone regression `sims/joint_gaussian_pell_5adic_agent50.py` checks both norm identities for all 80,601 pairs with \(0\le a\le b\le400\), the gcd identity for 199,999 positive values of M, and the exact valuation transfer for 19,999 values of m. These are finite reproducibility checks; the universal statements above follow from the displayed algebra and inert-prime norm argument, not from extrapolation of the finite test. Push-triggered CI is defined in `.github/workflows/agent50-awan-joint-ideals.yml` on `ci/agent50`.
