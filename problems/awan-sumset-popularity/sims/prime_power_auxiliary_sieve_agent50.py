@@ -176,6 +176,32 @@ def main():
         assert 9 % ell in squares and 25 % ell in squares
 
 
+    # Exact one-prime-flip collision at M=13*2857.
+    def mul_int(z, w):
+        return (z[0] * w[0] - z[1] * w[1],
+                z[0] * w[1] + z[1] * w[0])
+
+    A, B = (16, 51), (3, 2)
+    raw_ab = mul_int(A, B)
+    raw_abarb = mul_int(A, (B[0], -B[1]))
+    canonical_plus = (raw_ab[1], -raw_ab[0])  # multiply AB by -i
+    canonical_minus = raw_abarb
+    assert raw_ab == (-54, 185)
+    assert canonical_plus == (185, 54)
+    assert canonical_minus == (150, 121)
+    assert 13 * 2857 == 37141
+    assert 2857 % 20 == 17
+    assert all(2857 % q for q in range(2, 54))
+    Bfun = lambda n: (n + 1) * (n + 2) * (n + 3) * (n + 4) // 24
+    Tfun = lambda n: n * n + 5 * n + 5
+    assert Bfun(3) + Bfun(14) == Bfun(9) + Bfun(13) == 3095
+    assert (Tfun(3), Tfun(14)) == (29, 271)
+    assert (Tfun(9), Tfun(13)) == (131, 239)
+    assert (4 * (131) + 5, 4 * (239) + 5) == (23**2, 31**2)
+    assert (4 * (29) + 5, 4 * (271) + 5) == (11**2, 33**2)
+    assert canonical_plus[0]**2 + canonical_plus[1]**2 == 37141
+    assert canonical_minus[0]**2 + canonical_minus[1]**2 == 37141
+
     print("PASS: p=13,17,73 Gaussian prime-power identities modulo 7")
     print("PASS: p=29 Gaussian control identities modulo 7")
     print("PASS: all units and conjugates force one coordinate form to 0 mod 7")
@@ -187,6 +213,7 @@ def main():
     print("PASS: the same orientation family has a locally compatible conjugate orientation")
     print("PASS: mod-5 exclusion of the plus orientation for every odd t")
     print(f"PASS: finite-prime recurrence with T having {len(str(T))} digits preserves square residues")
+    print("PASS: exact M=37141 one-flip collision; R(3095)=2")
     print("THEOREM: R((p^(4t+2)-1)/12)=0 for p in {13,17,73}, t>=0")
 
 
