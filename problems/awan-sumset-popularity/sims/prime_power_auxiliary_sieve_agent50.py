@@ -126,7 +126,7 @@ def main():
     squares5 = {x * x % 5 for x in range(5)}
     pi13_5, pi17_5 = (3, 2), (1, 4)
     for t in range(1, 102, 2):
-        z = mul_mod = ((4, 4))
+        z = (4, 4)
         # pi_17^(2t)=(3i)^t=3i for odd t, hence pi_13*pi_17^(2t)=4+4i.
         for unit in units5:
             x = (unit[0] * z[0] - unit[1] * z[1]) % 5
@@ -135,7 +135,7 @@ def main():
                     (4 * (x + y) + 5) % 5)
             assert not all(a in squares5 for a in args), (t, unit, args)
     # For even t, unit 1 of the plus orientation passes mod 5.
-    z = mul(pi13_5, power(pi17_5, 4) if False else (1, 0))
+    z = pi13_5
     assert z == pi13_5
     x, y = z
     assert (4 * (x - y) + 5) % 5 in squares5
