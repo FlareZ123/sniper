@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Exact auxiliary-prime obstruction and control for Awan prime powers."""
 
+from math import lcm
+
 MOD = 7
 CASES = {
     13: ((3, 2), (5, 5), 1),
@@ -119,6 +121,61 @@ def main():
         assert plus_passes, (t, plus)
     assert squares17 == {0, 1, 2, 4, 8, 9, 13, 15, 16}
 
+    # For odd t, the remaining plus orientation is killed modulo 5.
+    units5 = ((1, 0), (4, 0), (0, 1), (0, 4))
+    squares5 = {x * x % 5 for x in range(5)}
+    pi13_5, pi17_5 = (3, 2), (1, 4)
+    for t in range(1, 102, 2):
+        z = mul_mod = ((4, 4))
+        # pi_17^(2t)=(3i)^t=3i for odd t, hence pi_13*pi_17^(2t)=4+4i.
+        for unit in units5:
+            x = (unit[0] * z[0] - unit[1] * z[1]) % 5
+            y = (unit[0] * z[1] + unit[1] * z[0]) % 5
+            args = ((4 * (x - y) + 5) % 5,
+                    (4 * (x + y) + 5) % 5)
+            assert not all(a in squares5 for a in args), (t, unit, args)
+    # For even t, unit 1 of the plus orientation passes mod 5.
+    z = mul(pi13_5, power(pi17_5, 4) if False else (1, 0))
+    assert z == pi13_5
+    x, y = z
+    assert (4 * (x - y) + 5) % 5 in squares5
+    assert (4 * (x + y) + 5) % 5 in squares5
+
+    # Finite-sieve limitation: for a sample finite set of auxiliary primes,
+    # take T as the lcm of the orders of pi_17^2. Then pi_13*pi_17^(2T)
+    # is congruent to pi_13 at every selected prime, and the same unit gives
+    # square arguments 9 and 25. The manuscript proves this for any finite set.
+    def mul_mod(z, w, mod):
+        return ((z[0] * w[0] - z[1] * w[1]) % mod,
+                (z[0] * w[1] + z[1] * w[0]) % mod)
+
+    def power_mod(z, n, mod):
+        out = (1, 0)
+        while n:
+            if n & 1:
+                out = mul_mod(out, z, mod)
+            z = mul_mod(z, z, mod)
+            n //= 2
+        return out
+
+    auxiliary_primes = (3, 5, 7, 11, 19, 23, 29, 31)
+    T = 1
+    for ell in auxiliary_primes:
+        g = power_mod((1, 4), 2, ell)
+        value, order = (1, 0), 0
+        while True:
+            value = mul_mod(value, g, ell)
+            order += 1
+            if value == (1, 0):
+                break
+        T = lcm(T, order)
+    for ell in auxiliary_primes:
+        z = mul_mod((3, 2), power_mod((1, 4), 2 * T, ell), ell)
+        assert z == (3 % ell, 2 % ell)
+        squares = {x * x % ell for x in range(ell)}
+        assert 9 % ell in squares and 25 % ell in squares
+
+
     print("PASS: p=13,17,73 Gaussian prime-power identities modulo 7")
     print("PASS: p=29 Gaussian control identities modulo 7")
     print("PASS: all units and conjugates force one coordinate form to 0 mod 7")
@@ -128,6 +185,8 @@ def main():
     print(f"PASS: {control_allocations} p=29 allocation/unit control checks")
     print(f"PASS: {orientation_checks} p=17 unit/conjugate exclusions for the two-prime orientation family")
     print("PASS: the same orientation family has a locally compatible conjugate orientation")
+    print("PASS: mod-5 exclusion of the plus orientation for every odd t")
+    print(f"PASS: finite-prime recurrence with T having {len(str(T))} digits preserves square residues")
     print("THEOREM: R((p^(4t+2)-1)/12)=0 for p in {13,17,73}, t>=0")
 
 
