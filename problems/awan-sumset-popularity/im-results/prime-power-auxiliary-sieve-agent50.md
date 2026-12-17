@@ -209,6 +209,46 @@ For this example, with \(A=16+51i\), \(B=3+2i\), the canonical unit choices are 
 
 ## Exact scope and limitations
 
+## A p-dependent auxiliary prime works for every split prime in the nonresidue class
+
+The preceding mod-7 criterion is a convenient fixed-prime specialization. In fact, for **every** prime \(p\equiv13,17\pmod{20}\), one can construct a suitable auxiliary prime \(\ell\) from the Gaussian factor itself.
+
+Write \(p=a^2+b^2\) with \(a,b>0\), and set
+\[
+A=a^2-b^2,\qquad B=2ab,\qquad N_\pm=A\pm B.
+\]
+Because \(p\equiv2,3\pmod5\), and the quadratic residues modulo 5 are \(0,1,4\), the equality \(a^2+b^2=p\) forces
+\[
+a^2\equiv b^2\equiv
+\begin{cases}
+1\pmod5,&p\equiv2\pmod5,\\
+4\pmod5,&p\equiv3\pmod5.
+\end{cases}
+\]
+Consequently \(A\equiv0\pmod5\), while \(B\equiv\pm2\) or \(\pm3\pmod5\). Thus both \(N_+\) and \(N_-\) are nonzero odd integers, coprime to 5, and each is a quadratic nonresidue modulo 5.
+
+Neither \(N_\pm\) is divisible by p: modulo p, \(A+B\equiv2b(a-b)\) and \(A-B\equiv-2b(a+b)\); since \(p\nmid2b\) and \(0<|a\pm b|<p\), divisibility would be impossible. Also \(N_\pm\ne0\) over the integers, since \(a^2-b^2=\pm2ab\) would give a rational root of a quadratic with discriminant 8.
+
+For either sign, quadratic reciprocity gives
+\[
+\left(\frac{5}{|N_\pm|}\right)
+=\left(\frac{|N_\pm|}{5}\right)=-1.
+\]
+By multiplicativity of the Jacobi symbol, at least one prime factor \(\ell\mid N_\pm\) satisfies \(\left(\frac5\ell\right)=-1\). Such an \(\ell\) is odd, is not 5, and is not p. Moreover \(A\) and \(B\) cannot both vanish modulo \(\ell\): since \(\ell\mid B=2ab\), this together with \(\ell\mid A=a^2-b^2\) would force \(\ell\mid a,b\), contradicting \(\gcd(a,b)=1\). Hence
+\[
+A\equiv\pm B\not\equiv0\pmod\ell.
+\]
+For \(\pi=a+bi\), this means \(\pi^2=A+Bi\) lies on one of the two diagonal lines \(x=y\) or \(x=-y\) in \(\mathbb F_\ell^2\), and
+\[
+\pi^4=(A^2-B^2)+2ABi=\pm2A^2i.
+\]
+Multiplication by \(\pi^4\), by a Gaussian unit, or by conjugation preserves the union of those two lines. Therefore every unit/conjugate associate of \(\pi^{4t+2}\) has \(x-y=0\) or \(x+y=0\pmod\ell\). One of the required square arguments \(4(x-y)+5\), \(4(x+y)+5\) is then \(5\pmod\ell\), a nonsquare. The mixed Gaussian allocations were already excluded because \((5/p)=-1\). We obtain the unrestricted single-prime theorem
+\[
+\boxed{R\!\left(\frac{p^{4t+2}-1}{12}\right)=0
+\quad\text{for every prime }p\equiv13,17\pmod{20},\ t\ge0.}
+\]
+The auxiliary prime \(\ell\) depends on p; this is not a fixed-modulus argument. It closes the entire single-prime \(k\equiv2\pmod4\) case in these two residue classes.
+
 ### General residue criterion
 
 The same argument is not limited to the two displayed Gaussian primes. Let \(p\equiv13\) or \(17\pmod{20}\) be prime and write \(p=a^2+b^2\), with \(\pi=a+bi\). Suppose, modulo 7,
@@ -233,7 +273,7 @@ Each is coprime to 140, so Dirichlet's theorem gives infinitely many such primes
 
 The residue prime 7 does not give the same obstruction for p=29. Here \(29=5^2+2^2\), \(\\pi=5+2i\) has \(\\pi^2=6i\), \(\\pi^4=-1\), and \(\\pi^8=1\) modulo 7. Since \(\\pi\\bar\\pi=29\\equiv1\\pmod7\), every allocation \(\\pi^j\\bar\\pi^{k-j}\) for even k is \(\\pi^{2j-k}\), an axis unit modulo 7. For such residues both \(4(x-y)+5\) and \(4(x+y)+5\) are 1 or 2 modulo 7, hence squares. This is a genuine control: 7 alone cannot exclude this progression when mixed allocations are allowed. The exact regression checks every allocation and unit for k=2,6,...,98.
 
-- This gives infinite zero families for every prime p in the six classes 13,33,73,17,97,117 modulo 140 with exponent k=4t+2, the two-prime family 13·17^(2t) for odd t, and the exact collision count R(3095)=2.
+- This proves the full single-prime zero family for every prime p≡13,17 (mod 20) and k=4t+2, the two-prime family 13·17^(2t) for odd t, and the exact collision count R(3095)=2.
 - The local obstructions and exact one-flip collision are partial results; they do not resolve Awan Q1 or prove a global uniform multiplicity theorem.
 - The argument explicitly includes all Gaussian units and conjugation, so it does not mistake a residue obstruction for one chosen associate as an obstruction for the entire ideal orbit.
 - The companion regression is sims/prime_power_auxiliary_sieve_agent50.py. It checks the modular identities, all unit/conjugate choices over many exponents, the nonsquare residue, and the integrality condition. The fixed Gaussian-power identities are additionally kernel-checked in Lean in sims/prime_power_auxiliary_sieve_agent50.lean; that Lean file certifies those finite base computations, while the universal exponent argument is the displayed algebraic proof. The universal result does not rely on the finite regressions.
