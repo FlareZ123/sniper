@@ -1,10 +1,11 @@
-name: Agent50 Awan Gaussian-Pell 5-adic compatibility
+name: Agent50 Awan Gaussian-Pell and prime-power local tests
 on:
   push:
     branches:
       - ci/agent50
     paths:
       - 'problems/awan-sumset-popularity/sims/joint_gaussian_pell_5adic_agent50.py'
+      - 'problems/awan-sumset-popularity/sims/prime_power_auxiliary_sieve_agent50.py'
       - '.github/workflows/agent50-awan-joint-ideals.yml'
 permissions:
   contents: read
@@ -16,3 +17,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify Gaussian-Pell norm identities and 5-adic compatibility
         run: python3 problems/awan-sumset-popularity/sims/joint_gaussian_pell_5adic_agent50.py
+      - name: Verify the infinite prime-power progression obstruction modulo 7
+        run: python3 problems/awan-sumset-popularity/sims/prime_power_auxiliary_sieve_agent50.py
