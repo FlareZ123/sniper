@@ -153,6 +153,20 @@ The two kernel indices are \(q_C=13385\) and \(q_R'=631706681\). Thus the exclud
 inside \((\mathbb Z/CR\mathbb Z)^\times\). By the prime number theorem in arithmetic progressions, the eligible rational primes (those outside this intersection) have relative natural density
 \(1-1/8455393925185\) among primes not dividing \(CR\). This is a density statement about eligible prime factors of \(n\), **not** a density statement about the resulting prime discriminants \(D\).
 
+
+
+
+*Proof.* Choose a prime \(q\nmid 2nCR\) in the CRT class \(q\equiv g_C\pmod C\), \(q\equiv-1\pmod R\), \(q\equiv1\pmod8\). Dirichlet's theorem supplies infinitely many such primes; this class avoids \(K_C\times K_R'\). Choose \(q\ge13\), and put \(N=nq^2\). Every prime divisor of \(N\) avoids the kernel intersection, and \(N/\operatorname{rad}(N)\ge q\ge13\). The function
+\[
+ G_N=\prod_{p\mid N}\Delta_p f
+\]
+has a nonzero detected component by the preceding local-unit argument, so it is nonconstant. Fix \(z_0=(N\bmod C,N\bmod R)\), and choose \(z_1\in G\) with \(G_N(z_1)\ne G_N(z_0)\). Since \(N\) is a unit modulo \(CR\), there is a reduced residue class \(s\pmod{8CR}\) such that \(s\equiv3\pmod8\) and \(Ns\equiv z_1\pmod{CR}\). Dirichlet gives infinitely many primes \(s\) in this class; take them larger than every prime divisor of \(N\). For \(t=Ns\), every \(t/d\), \(d\mid\operatorname{rad}(t)\), is odd and at least \(N/\operatorname{rad}(N)\ge13\). The exact-order Möbius difference in the \((1861/m)=+1\) sector is therefore
+\[
+ \sum_{d\mid\operatorname{rad}(t)} f(t/d)
+ =G_N(Ns)+G_N(N)=1\pmod2.
+\]
+By the ordinary Deuring count and exact-order inversion used in the preceding theorem, some field of exact dyadic class order \(t\) in this sector has odd class number. Its fundamental prime-discriminant field \(D\equiv7\pmod8\) has \(t/h(-D)\) a power of \(D\). If \(h(-D)<t\), then \(D\mid t\); since \(s\) is the largest prime divisor of \(t\), either \(D=s\), impossible because \(s\equiv3\pmod8\), or \(s\mid h(-D)\), impossible because \(h(-D)\le H_D<D<s\). Thus \(h(-D)=t\), so \(n\mid h(-D)\). Distinct unbounded \(s\) give infinitely many \(D\). \(\square\)
+
 **Quantitative corollary for each eligible fixed \(n\).** Let \(A_n(X)\) count primes \(D<X\), \(D\equiv7\pmod8\), with \(n\mid h(-D)\). For every fixed \(n\) satisfying the theorem's criterion,
 \[
  A_n(X)\gg_{n,C,R}
@@ -170,19 +184,6 @@ Choose \(z=Y^\varepsilon\) with a sufficiently small fixed \(\varepsilon>0\). Un
 \(\sum_{u\le Y^{1/3}}1/u\gg(\log Y)^\delta\).
 For each such \(u\), all prime factors of \(N_0u\) satisfy the theorem, so its difference function is nonconstant. Choose the corresponding reduced residue class for the final prime \(s\), with \(s\equiv3\pmod8\), and count
 \(Y/(2N_0u)<s\le Y/(N_0u)\) by the prime number theorem in the fixed modulus \(8CR\). Uniformity is automatic because there are only finitely many reduced residue classes. Since \(u\le Y^{1/3}\), these \(s\) exceed every prime factor of \(N_0u\) for large \(Y\), and each gives a distinct exact order \(t=N_0us\le Y\). The prime-field extraction above gives a distinct \(D<2^{t+2}\). Summing \(\gg Y/(u\log Y)\) over \(u\) gives \(A_n(X)\gg Y(\log Y)^{\delta-1}\), with \(Y=\log_2X-2\), as claimed. This is a lower bound for fixed eligible \(n\), not a density assertion for \(D\).
-
-
-
-*Proof.* Choose a prime \(q\nmid 2nCR\) in the CRT class \(q\equiv g_C\pmod C\), \(q\equiv-1\pmod R\), \(q\equiv1\pmod8\). Dirichlet's theorem supplies infinitely many such primes; this class avoids \(K_C\times K_R'\). Choose \(q\ge13\), and put \(N=nq^2\). Every prime divisor of \(N\) avoids the kernel intersection, and \(N/\operatorname{rad}(N)\ge q\ge13\). The function
-\[
- G_N=\prod_{p\mid N}\Delta_p f
-\]
-has a nonzero detected component by the preceding local-unit argument, so it is nonconstant. Fix \(z_0=(N\bmod C,N\bmod R)\), and choose \(z_1\in G\) with \(G_N(z_1)\ne G_N(z_0)\). Since \(N\) is a unit modulo \(CR\), there is a reduced residue class \(s\pmod{8CR}\) such that \(s\equiv3\pmod8\) and \(Ns\equiv z_1\pmod{CR}\). Dirichlet gives infinitely many primes \(s\) in this class; take them larger than every prime divisor of \(N\). For \(t=Ns\), every \(t/d\), \(d\mid\operatorname{rad}(t)\), is odd and at least \(N/\operatorname{rad}(N)\ge13\). The exact-order Möbius difference in the \((1861/m)=+1\) sector is therefore
-\[
- \sum_{d\mid\operatorname{rad}(t)} f(t/d)
- =G_N(Ns)+G_N(N)=1\pmod2.
-\]
-By the ordinary Deuring count and exact-order inversion used in the preceding theorem, some field of exact dyadic class order \(t\) in this sector has odd class number. Its fundamental prime-discriminant field \(D\equiv7\pmod8\) has \(t/h(-D)\) a power of \(D\). If \(h(-D)<t\), then \(D\mid t\); since \(s\) is the largest prime divisor of \(t\), either \(D=s\), impossible because \(s\equiv3\pmod8\), or \(s\mid h(-D)\), impossible because \(h(-D)\le H_D<D<s\). Thus \(h(-D)=t\), so \(n\mid h(-D)\). Distinct unbounded \(s\) give infinitely many \(D\). \(\square\)
 
 This strictly removes the earlier “at most one prime \(p=-1\pmod R\)” restriction whenever those prime factors are outside \(K_C\): \(-1\in K_R'\), but a prime outside \(K_C\) still acts invertibly on the detected component. It also permits any prime factor outside \(K_R'\) even when it lies in \(K_C\). The theorem remains a sufficient criterion, not a result for all odd \(n\). It is an author-level companion extension; it does not change the original-problem count or solve the separate Sarmah--Kalita Q1.
 
