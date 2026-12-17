@@ -18,9 +18,8 @@ jobs:
         d: [2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean4-action@v1
-        with:
-          lean_version: '4.36.0-rc2'
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

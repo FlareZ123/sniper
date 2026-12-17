@@ -1,0 +1,20 @@
+name: Agent 119 two-ear root-separation checks
+
+on:
+  push:
+    branches:
+      - ci/agent119
+    paths:
+      - 'problems/awan-sumset-popularity/sims/test_two_close_pair_root_separation.py'
+      - '.github/workflows/agent119-two-ear-root-separation.yml'
+
+jobs:
+  root-separation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run finite regression checks
+        run: python problems/awan-sumset-popularity/sims/test_two_close_pair_root_separation.py

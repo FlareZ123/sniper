@@ -1,0 +1,20 @@
+name: Agent9 exact 2-adic square-ray layer decomposition
+on:
+  push:
+    branches:
+      - ci/agent9
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify 2-adic CRT layers against exact shell counts
+        run: python problems/overpartition-missing-integer-dyadic/sims/square_ray_2adic_layers_agent9.py
+      - name: Verify direct signed-cone B_m intervals and every 2-adic layer
+        run: python problems/overpartition-missing-integer-dyadic/sims/signed_Bstar_root_interval_agent9.py

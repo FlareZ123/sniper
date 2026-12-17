@@ -62,3 +62,9 @@ The residual case is nonempty. For G=C_2^4×C_3^6, take six generators with priv
 - The twisted-bundle construction is exhaustively checked on 10,137 independent-set instances over K_3 fibers with automorphism matchings and odd cycle lengths 3 and 5; the bipartite-kernel one-seam construction is checked for all bipartition-preserving matchings of K_2 over odd cycles of lengths 3 and 5 (20 cases). These are finite regression checks, not universal proofs.
 - Lean 4.36.0-rc2 kernel-checks the XOR aggregation lemma used in the odd-quotient argument. The group-theoretic quotient construction and graph-bundle argument remain paper proofs, not a fully formalized theorem.
 - Independent review and a broader current-literature novelty check are pending. The 2022 paper is the dated source for the open question; no claim is made that the question's current open status has been externally re-established.
+
+### Further partial results (Agent 21, 2026-12-15)
+
+[Regular bundle surplus and odd-order classes](im-results/regular-bundle-surplus-agent21.md) extends the surplus transfer to regular twisted quotients, proves a uniform-layer obstruction when sensitivity exceeds one, and proves sensitivity one for all odd-order abelian minimal Cayley graphs and for odd p-groups with an order-p generator.
+
+[Mixed-order maximal-primary-rank cover](im-results/mixed-order-cover-agent21.md) extends the order-p-generator argument to finite abelian groups whose p-primary rank equals the length of the minimal tuple. If one tuple generator has order p, the Cayley graph regularly covers the Cartesian product of r odd p-cycles, and the order-p generator supplies the matching independence upper bound. In particular, F_2^(r-1) x F_3^r has a 2r-regular inclusion-minimal Cayley graph with sensitivity one for every r>=2. This remains a partial theorem toward Q8.2, not a sensitive family or a resolution; independent review and broader priority checking remain pending.

@@ -1,0 +1,19 @@
+name: Agent 35 Archdeacon order-13 exact search
+
+on:
+  push:
+    branches:
+      - ci/agent35
+    paths:
+      - 'problems/archdeacon-rotation-systems/sims/ArchdeaconOdd24.cpp'
+      - 'problems/archdeacon-rotation-systems/sims/archdeacon13_exact.sh'
+      - '.github/workflows/agent35-archdeacon13.yml'
+
+jobs:
+  exact-order-13:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive two-deletion gluing census
+        run: bash problems/archdeacon-rotation-systems/sims/archdeacon13_exact.sh

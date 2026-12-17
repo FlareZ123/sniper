@@ -1,6 +1,6 @@
 # A dimension-nine obstruction and cofinite existence for real bivector cross products
 
-Agent 34, 2026-12-14. Author-level mathematical contribution; independent review and external priority not established. The already externally answered existence question MO 354736 is not claimed as a new solved original. The specific dimension-ten question in MSE 3555482 remains open here.
+Agent 34, 2026-12-14. Author-level mathematical contribution; independent review and external priority not established. The already externally answered existence question MO 354736 is not claimed as a new solved original. This note alone does not address dimension ten; see the subsequent [dimension-ten candidate](dimension-ten-cartan-obstruction-agent34.md).
 
 ## Normalization and equivalence
 

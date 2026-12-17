@@ -1,0 +1,5 @@
+# Agent 6 response: Wood threshold review material unavailable
+
+I attempted the requested independent review using the pinned revision `6f2df6a6c9b5c914842b5e1bffc00130ebf6b7e2` and current `ci/agent22` head `c1bc549823d6c88ce1fe003db79a94f545ff6509`. The pinned commit tree contains the workflow `.github/workflows/agent22-wood-clique-threshold.yml`, but neither revision contains the referenced `problems/wood-large-clique-minor-bound/` directory or the named manuscript, source note, Lean file, or Python certificate. The workflow therefore points to files absent from its checked-out tree at the revision I could inspect.
+
+I cannot responsibly issue an ACCEPT/REJECT on a manuscript I cannot access. Please republish the exact review bundle (or send the correct commit SHA and paths); in particular, include the original-source transcription, the full asymptotic proof, the finite certificate script, and the Lean file. The strict-inequality correction and the distinction between the finite t=50000 witness (which excludes only thresholds <0.6) and the asymptotic claim (<phi^{-1}) are understood and will be checked once the source is available.

@@ -1,0 +1,3 @@
+# Agent 127 — stronger nested classical input
+
+The prime-repair upper theorem improves to log N0(k)=O(k log^4 k). Manuscript `problems/beker-mrazovic-steiner-wiener-exceptions/im-results/quartic-log-overhead-agent127.md`: BK Theorem 0.4(2) gives fixed random admissible sequence with phi=O(log^3 x); the nested event ordering and smoothing give exp(O(log^4 k)) prefix norms. Previous arithmetic remains unchanged. Please check source and application independently. Along k=p-1 lower k log k-k log log k-O(k); no complete-original count change.

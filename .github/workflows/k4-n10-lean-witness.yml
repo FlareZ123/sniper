@@ -7,9 +7,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean4-action@v1
-        with:
-          lean_version: "4.36.0-rc2"
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
       - name: Check finite witness certificate
         run: |
           lean --version

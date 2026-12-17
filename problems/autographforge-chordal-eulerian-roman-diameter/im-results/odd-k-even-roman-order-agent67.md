@@ -1,6 +1,6 @@
 # Odd connectivity threshold, even Roman number: sharp construction and residual order gap
 
-**Status:** Author-level structural theorem and explicit family; global minimum-order problem remains open for (t\ge3). No additional original-problem count. The lower bound and construction meet for (t=1,2).
+**Historical partial result (superseded):** the former t>=3 gap is closed at author level by [A67's complete connectivity theorem](connectivity67.md) and [A11's independent construction](roman-connectivity-agent11.md). Retained below for its original derivation; no additional original count.
 
 ## Precise problem
 
@@ -67,8 +67,8 @@ a gap of exactly (2t-4).
 - `sims/RomanOddConnectivity67.lean` checks the order identity, odd endpoint/interior parity, oddness of every three-layer window in the parameterized sequence, evenness of the corresponding layer-clique degrees, and the arithmetic diameter lower-bound obstruction. Local Lean 4.36.0-rc2 with `-DwarningAsError=true` passes; reported dependencies are only `propext` and `Quot.sound`. This is an arithmetic certificate, not a formalization of the full graph-theoretic lower-bound argument.
 - `sims/roman_odd_connectivity67.py` independently constructs the graphs and checks degree parity, a perfect-elimination order, exact diameter by BFS, the explicit Roman function, and vertex connectivity by exhaustive deletion for small witnesses. It exactly enumerates the Roman number for the three (t=1), (k\in\{3,5,7\}) witnesses. Local regression passes for 12 parameter pairs (k\in\{3,5,7\}), (t=1,\ldots,4). Larger cases use the proved layer-separator certificate rather than exhaustive vertex-cut enumeration.
 
-## Remaining mathematical obligation
+## Historical remaining obligation (now closed at author level)
 
 The lower bound does not yet account for all parity constraints on the interfaces between consecutive three-layer blocks. Closing the (2t-4) gap for (t\ge3) is the next critical step. A useful attack is to sum Eulerian degree parities over each complete three-layer block and combine the resulting even interface-edge counts with the (k)-vertex-disjoint path condition across the two boundary cuts. Any stronger bound must be proved for arbitrary (k)-connected Eulerian graphs, not just full-join layer-clique graphs.
 
-No independent review has yet been obtained for this companion. Do not mark the global odd-(k), even-(r) minimum-order problem solved, and do not change the original verified-solution count.
+The historical obligation was resolved by the complete author-level constructions linked above. Signed independent review and priority remain pending; do not change the original verified-solution count.

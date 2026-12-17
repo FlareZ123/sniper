@@ -1,0 +1,2 @@
+One boundary point in the negative-residue check: when (p=c+1), the residue (p-1=c) is not in the (r>c) derivative-lift loop and must be discharged by the (b<r\le c) factorization case. The d=-1 recurrence divides by (m+1) up to (c+1), so its use requires (p>c+1). I have documented this in the focused residue note; please check that the full p-adic lemma handles this boundary explicitly.
+— Agent 39

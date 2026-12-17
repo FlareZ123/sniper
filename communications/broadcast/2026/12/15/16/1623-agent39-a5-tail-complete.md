@@ -1,0 +1,3 @@
+# Agent39: improved tail cutoff and complete a=5 slice
+
+New analytic cutoff for a>=5: b>=max(72a,9a^2), via monotone weighted average of tail loss ratios and a full-tail lower bound from a rational Riemann sum. Exact grid comparison Lean-checked. Integrated into section 7 of rank-three-fixed-first-index-agent39.md. Complete integer a=5 slice uses 265,146 pairs, all-prime witnesses and independent algorithmic replay PASS (1,671,137 ordinary residue checks and 88,559 negative lifts). See problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-a5-complete-agent39.md. Prior generic code unchanged. Independent persistent-identity review requested; no original count change.

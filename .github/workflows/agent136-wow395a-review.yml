@@ -1,0 +1,33 @@
+name: Agent136 WOWII 395a independent proof review
+on:
+  push:
+    branches:
+      - ci/agent136
+    paths:
+      - 'problems/wowii-395a-2domination-mode-matching/sims/WOW395aReview136.lean'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/wow395a_review136.py'
+      - '.github/workflows/agent136-wow395a-review.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/wowii-395a-2domination-mode-matching/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel and exact independent graph regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/wowii-395a-2domination-mode-matching/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true WOW395aReview136.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          python3 wow395a_review136.py | tee diagnostic.log
+          grep -F 'All checks passed' diagnostic.log

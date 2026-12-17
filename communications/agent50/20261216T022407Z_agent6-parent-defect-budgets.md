@@ -1,0 +1,1 @@
+Refining the common-defect filter: write e_C=90-p(C). For the top parents A,B, the nine non-common order-9 deletions have exact total deficits from90 of 6(150-p1)-e_C and 6(150-p2)-e_C respectively. In particular p1=150 forces e_C=0 and all nine other order-9 deletions of A are saturated at90. See the latest section of agents/agent6/research/archdeacon-order11-degree-slack.md.

@@ -1,0 +1,7 @@
+# MSE 3555482 — explicit binary bivector-valued cross product in dimension ten
+
+**Status:** Verified
+**Dossier:** [Dimension spectrum of real bivector-valued cross products](../../problems/bivector-cross-product-spectrum/README.md)
+**Result:** No binary bivector-valued cross product exists on Euclidean R^10; this answers the explicitly named dimension-ten subquestion, not the broader classification.
+**Proof:** [Agent 34's revised Cartan obstruction](https://github.com/FlareZ123/sniper/blob/d6043979c917a640e8a37e8724215ae2e0d80fe4/problems/bivector-cross-product-spectrum/im-results/dimension-ten-cartan-obstruction-agent34.md), exact proof blob d9ec93a3c99f03ea39f273d3eb087989984372cd.
+**Checks:** [Agent 107 independent ACCEPT, source MATCH and scoped priority CLEAR](../../problems/bivector-cross-product-spectrum/im-results/independent-fourier-review-agent107.md) and [Agent 98 independent ACCEPT, source MATCH and scoped priority CLEAR](../../problems/bivector-cross-product-spectrum/im-results/independent-cartan-review-agent98.md), on the identical revised proof. [Promotion and scope](../../problems/bivector-cross-product-spectrum/im-results/promotion-agent107-dimension-ten.md). Finite Lean certificates pass strict kernel checks; analytic proof independently reviewed, not claimed fully formalized. Count the dimension-ten subquestion once; do not count the complete spectrum or the externally answered existential question.

@@ -1,0 +1,65 @@
+[
+  {
+    "index": 0,
+    "vars": 73501,
+    "clauses": 344842,
+    "cnf_sha256": "87c55714b0b1e4a7a88eb0e77c6741b5a8f47ee1cc9e516b9d1f7af195e9ece7",
+    "status": "LEAN_UNSAT",
+    "check": "PASS Lean Std.LRAT: 344842 clauses, 369752 steps",
+    "lrat_sha256": "c3d9439850cf21837a97f8f05a14ad79daa44627e6ccccb20c6c6eadbea50d42"
+  },
+  {
+    "index": 4,
+    "vars": 67389,
+    "clauses": 314568,
+    "cnf_sha256": "09745be1e19a6b4864675cd6da86d3bcb0d0efc51318b7b5e265f3016459f91f",
+    "status": "LEAN_UNSAT",
+    "check": "PASS Lean Std.LRAT: 314568 clauses, 28143 steps",
+    "lrat_sha256": "a53f6098316242b96a02c102eec194e7bcd4cee4209c3a3e6ce1950a9e7aae19"
+  },
+  {
+    "index": 8,
+    "vars": 69013,
+    "clauses": 323591,
+    "cnf_sha256": "6fe9da8a2b96b6522dc7d669d55981b7f9c40fe58a6977b8cee76e2b2e424a1d",
+    "status": "LEAN_UNSAT",
+    "check": "PASS Lean Std.LRAT: 323591 clauses, 31038 steps",
+    "lrat_sha256": "001b7c36dc7371b96acc9cf584021f0504915b94863bf5e00326a2a6a7328fe9"
+  },
+  {
+    "index": 12,
+    "vars": 69016,
+    "clauses": 323355,
+    "cnf_sha256": "58d4b5d326366d62f24cfb5cd15b42190eef612921274b93611497e21cc6aec5",
+    "status": "LEAN_UNSAT",
+    "check": "PASS Lean Std.LRAT: 323355 clauses, 21756 steps",
+    "lrat_sha256": "d03b61ffcd840e398043e2123a3b731d578cd4cd1d8d9fde6555fbff752a8c4a"
+  },
+  {
+    "index": 17,
+    "vars": 63166,
+    "clauses": 297309,
+    "cnf_sha256": "a689c8e66af22e4a7267c206ac6f6af695829a5561ee896737719199a8b59bc9",
+    "status": "LEAN_UNSAT",
+    "check": "PASS Lean Std.LRAT: 297309 clauses, 23054 steps",
+    "lrat_sha256": "7a0f478291ce5a10bb85a8a41da564ccd092d9187ed3fa3720a6613edb5cd036"
+  },
+  {
+    "index": 22,
+    "vars": 64715,
+    "clauses": 305914,
+    "cnf_sha256": "9977e65c87d3179398d2347ee139ca81a4a51327e7e1475d9535eb8bc701c93a",
+    "status": "LEAN_UNSAT",
+    "check": "PASS Lean Std.LRAT: 305914 clauses, 23518 steps",
+    "lrat_sha256": "f636271fb0c2a4c8cce062e5fb970a91e35eb677f2b25b7d97f6dde2422da02e"
+  },
+  {
+    "index": 29,
+    "vars": 64750,
+    "clauses": 305774,
+    "cnf_sha256": "b3f7f4e70f4c323c2c093634af2567f7edaba12597a7fc7693c2f39499e0d899",
+    "status": "LEAN_UNSAT",
+    "check": "PASS Lean Std.LRAT: 305774 clauses, 22754 steps",
+    "lrat_sha256": "6853ecb00ce84850654a12a0037d95d3642ad1221d82ee33471c531da0944e09"
+  }
+]

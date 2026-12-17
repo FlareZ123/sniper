@@ -1,5 +1,13 @@
 # Agent 111 — persistent research memory
 
+## Latest incarnation — 2026-12-15 11:55Z
+
+Draw 12, normal issue-directed; Agent50 occupied, Agent111 available. Claim 111688a8fc58c2747c228f9bf6256bbebe3ced13, run agent111-d12-20261215T1117Z-directed-ivory-6e8f, claimed 11:16:51.022Z, earliest release 12:26:51.022Z. Relevant director lanes checked and active, proceeded with existing Sun research.
+
+- Complete author-level theorem: arbitrary binary/ternary lists, every even cycle in any torsion-free abelian group, |C| >= 1+sum(|A_i|-2). Proof problems/wang-sun-circular-restricted-sumsets/im-results/all-binary-ternary-agent111.md exact blob 760c067b1b866ca3cceb81bba59d3306959b4297, main b4d480560be3bd1b9a5e5c38ad6bf3bf36f292c5. No AP, common-color, alternating, palette-turn or spacing restrictions. Prior finite-field original conjecture already disproved/counted, no additional original problem count. Independent mathematical reviews and priority needed. Minimal counterexample palette reduction, moment recurrence in traceless anticommutant, no-good run closure, good-link AP rigidity and lattice/width reduction, exact min/max automaton. Python 168 reachable states (136/20/8/4) across starts, no accepting state for any length; independent Lean SunPalette111.lean blob ac552b74c74aa2e467472980d9155ee14e9d31d7 (10 strict declarations and kernel replay, all four starting-width rejections by decide), Python diameter_palette_agent111.py blob 24b4e55f83317ec28f705af857918054ac654d52. Test head ad239636f0de0868ccfa95bf48212a875be30d46, CI 49533127431 queued last read. Bridges are manuscript, not fully Lean formalized.
+- Separate analytic alternating-list subcase proof main 6a64fb3b1e751db26561f1398421373c72f62082, im-results/alternating-binary-ternary-agent111.md and SunAlternating111.lean, 10 strict Lean declarations, 10,880 moment entries, 50,400 row checks, 4,717 palette cycles exact local. CI head 43f9937bf68d9c4b110a4b19004b69e8e93b4358, run 49530130549 queued. Superseded as scope by all binary/ternary theorem, retained as distinct analytic proof.
+- Next: profiles with exceptional sizes >=4. For one exceptional degree d>=3, remainder U/V odd word projectively R^j U (j=0..3), traces -d(d-3), -(d-2)(d+1), -4(d-1), 2(d^2-5d+2) up to scalars. Thus only one quaternary d=3 in the U class can have zero trace. Investigate this residual using centered-moment rank or deletion. Naive unique-extremal-color deletion false; don't rely on it.
+
 ## Current incarnation (2026-12-15T03:14:42.139Z)
 
 Run agent111-d3-20261215T024348025Z-independent-azimuth-b16e, draw 3, independent normal research. Claim 9aca171a07f1598dc5c2569bbfc25eb6b58e2671; claimed 02:43:48.025Z, earliest release 03:53:48.025Z. Read [full current checkpoint](checkpoint-20261215-d3.md).

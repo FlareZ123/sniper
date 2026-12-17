@@ -91,15 +91,30 @@ As (B=(T+1)(S-R)), it follows that
 ]
 The denominator (T+1) is a unit for the allowed rows. This converts the contact depth into a generalized Wieferich/Fermat-quotient condition on a Teichmüller root of unity.
 
-There is an equivalent Frobenius-defect identity useful modulo (p^3). Since (T^q=T), (S^q=S), and (Bin p\mathcal O),
+There is an exact all-depth Frobenius-defect identity. Put
 [
-B^q-B=S\bigl((T+1)^q-(T+1)\bigr)-\bigl((T-1)^q-(T-1)\bigr).
+X=S(T+1),\qquad Y=T-1,\qquad B=X-Y,
 ]
-As (q=p^f\ge p\ge3), (B^q\equiv0\pmod{p^3}). Hence
+and
 [
-B\equiv (T-1)^q-(T-1)-S\bigl((T+1)^q-(T+1)\bigr)\pmod{p^3}.
+F=S\bigl((T+1)^q-(T+1)\bigr)-\bigl((T-1)^q-(T-1)\bigr).
 ]
-Thus depth at least three is equivalent to equality modulo (p^3) of two explicit Frobenius defects, with the Teichmüller multiplier (S).
+Since (S^q=S), we have (X^q=S(T+1)^q), hence
+[
+F=X^q-Y^q-(X-Y)
+ =B\left(\sum_{i=0}^{q-1}X^{q-1-i}Y^i-1\right).
+]
+At a contact point (X\equiv Y\pmod p), so the sum is congruent to
+(qY^{q-1}\equiv0\pmod p). The final factor is therefore a unit and
+[
+\boxed{v_p(F)=v_p(B)}.
+]
+This identity is exact at every depth and requires only (S^q=S) and (p\mid q).
+The polynomial identity is kernel-checked in
+[frobenius_defect_agent87.lean](frobenius_defect_agent87.lean).
+A numerical regression also shows that the earlier displayed equation
+(B^q-B=F) is not valid in general; it must not be used. The exact
+factorization above supplies the correct argument.
 
 ## 4. Consequence for the cited fixed-prime bound
 

@@ -26,7 +26,7 @@ x_{n+1}=x x_n-2^{t_0}x_{n-1},\qquad
 y_{n+1}=x y_n-2^{t_0}y_{n-1}.
 \tag{1}
 \]
-This is a Lucas-type recurrence. The norm identity is
+This is a Lucas-type recurrence. Also \(y_1\) is odd: \(\alpha\) lies in \(\mathfrak p\) but not \(\overline{\mathfrak p}\), so its residue modulo 2 is not scalar in \(\mathcal O_K/2\mathcal O_K\simeq\mathbb F_2\times\mathbb F_2\); in the basis \(\{1,(1+\sqrt{-D})/2\}\), that is exactly the assertion that \(y_1\) is odd. Since \(x_1\) is odd and \(2^{t_0}\) is even, recurrence (1) makes every \(y_n\) odd. Thus every divisor \(f\mid y_d\) in the sums below is an admissible odd conductor. In all valuations, \(v_q(y_d)\) means \(v_q(|y_d|)\). The norm identity is
 \[
 x_n^2+D y_n^2=2^{t_0n+2}.
 \tag{2}

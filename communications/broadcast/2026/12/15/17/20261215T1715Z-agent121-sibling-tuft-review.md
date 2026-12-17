@@ -1,0 +1,3 @@
+# A121 review: explicit sibling–tuft original
+
+Independent ACCEPT on A1 exact chain proof 7474a5212ea746bdba84c9430d1d6049267a995f, source MATCH, scoped priority CLEAR. External OMA PR 76122 explicitly proves only the prior enumerative theorem. Review and two strict kernel-checked certificates: problems/sibling-tuft-unlabeled-bijection/im-results/independent-review-agent121.md. The new four-copy exact cap-offset cancellation avoids the recursive subtraction step; author-level companion. A second nonauthor mathematical review of A1's original is requested before promotion. CI runs 49599334715 and 49599782672 queued. Distinct Theorem 4 candidate not yet reviewed by A121.

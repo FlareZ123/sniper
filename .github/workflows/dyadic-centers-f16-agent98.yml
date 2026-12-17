@@ -1,0 +1,40 @@
+name: Agent98 dyadic center M16 exact lower bound
+on:
+  push:
+    branches:
+      - ci/agent98
+    paths:
+      - 'problems/compact-center-of-distances/sims/check_dyadic_centers98.py'
+      - 'problems/compact-center-of-distances/sims/check_dyadic_centers16_89.py'
+      - 'problems/compact-center-of-distances/sims/CenterSearchSoundness98.lean'
+      - '.github/workflows/dyadic-centers-f16-agent98.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-finite-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Syntax check
+        run: python -m py_compile problems/compact-center-of-distances/sims/check_dyadic_centers98.py problems/compact-center-of-distances/sims/check_dyadic_centers16_89.py
+      - name: Exhaust all 6,280 normalized configurations
+        run: python -B problems/compact-center-of-distances/sims/check_dyadic_centers16_89.py --jobs 2
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check monotone search branch lemmas
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/compact-center-of-distances/sims/CenterSearchSoundness98.lean

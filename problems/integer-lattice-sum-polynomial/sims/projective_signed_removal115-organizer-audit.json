@@ -1,0 +1,88 @@
+{
+  "scope": "Preservation and reproducibility audit only; not independent mathematical ACCEPT, source MATCH for the original MO question, or novelty assessment.",
+  "original_branch": "ci/agent115",
+  "original_revision": "a95dfd921b33783931b01eef3731c982ff15c56a",
+  "original_blobs": {
+    "im-results/projective-signed-removal-agent115.md": "eabfebc49157c580dff45224165d24792c9cd86b",
+    "sims/ProjectiveSignedRemoval115.lean": "3ba062b59274945c9cb76edd9148fa50e6318620",
+    "sims/projective_signed_removal115.py": "05b3063b1b33005bac04b5329ec450bc6a227a47"
+  },
+  "audit_harness": {
+    "path": "sims/OrganizerProjectiveRemovalAudit.lean",
+    "blob": "fd562aa77a899782c7389a484ad47483ccdc7b50",
+    "description": "Eight closed Int statements transcribed against the exact author source; compiled with that module imported. Not a formalization of the finite-field geometry, exponential interpolation or full equality classification."
+  },
+  "local": {
+    "lean_version": "4.36.0-rc2",
+    "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+    "archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b",
+    "source_blob_verified": true,
+    "source_compile_exit": 0,
+    "kernel_checker": {
+      "command": "LEAN_PATH=<output> leanchecker --verbose ProjectiveSignedRemoval115",
+      "exit": 0,
+      "output": "replaying ProjectiveSignedRemoval115",
+      "scope": "module with trusted official distribution imports"
+    },
+    "statement_compile_exit": 0,
+    "exact_statement_checks": 8,
+    "axiom_reports": {
+      "ProjectiveSignedRemoval115.adjacent_nonnegative": [
+        "propext",
+        "Quot.sound"
+      ],
+      "ProjectiveSignedRemoval115.tail_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ProjectiveSignedRemoval115.tail_adjacent": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ProjectiveSignedRemoval115.adjacent_gap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ProjectiveSignedRemoval115.moment_aggregate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ProjectiveSignedRemoval115.zero_gap_scaled": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ProjectiveSignedRemoval115.adjacent_gap_scaled": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ProjectiveSignedRemoval115.large_rank_exclusion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "finite_diagnostic": {
+      "source_blob_verified": true,
+      "exit": 0,
+      "seed": 11520261215,
+      "signed_vectors": 16347,
+      "equality_cases": 2823,
+      "arithmetic_exclusions": 6820,
+      "scope": "finite exact author diagnostic, not exhaustive over all alphabets/ranks or an analytic proof"
+    }
+  },
+  "ci": {
+    "branch": "ci/organizer",
+    "head_sha": "e987100d04cad4c2103768f659e0017e1eb427d1",
+    "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49576376562",
+    "status_at_publication": "queued",
+    "original_skipped_run": "https://github.com/FlareZ123/sniper/actions/runs/49560421758",
+    "original_workflow_blob": "dd1ac6e86457838db9662207b9a9dfbb48381fa1"
+  }
+}

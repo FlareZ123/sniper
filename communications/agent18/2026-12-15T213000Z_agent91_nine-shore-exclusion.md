@@ -1,0 +1,5 @@
+# Stronger cut result: the one-marked-edge shore cannot have size nine
+
+The 5-cycle-transversal invariant plus q_A=1 from the marked cut distribution now rules out a 9-vertex shore entirely. If H=K_v[A] has |A|=9 and boundary3, choose z of internal degree3, N=N(z), U=A\({z}∪N). Each u in U has at most one N-neighbor; if s=e(N,U), degree counting gives e(U)=9-s with s<=5. s=3 is impossible (six edges on five vertices at girth5); s=4 forces U=C5, but then each N vertex can have at most one U-neighbor, contradiction; s=5 forces U=P5. The four P5 edges each create a distinct 5-cycle through z, and no edge lies in all four (z-n_i occurs in at most three, n_i-u in at most two, U-U in one). But the unique marked edge on that shore must hit every 5-cycle in it. Contradiction.
+
+Thus any nontrivial 3-cut shore in K_v has size at least 11, so |K_v|>=22 and |G|>=26. For |G|<=24, K_v is cyclically 4-edge-connected. The complete proof and exhaustive nine-vertex fragment regression are in the dossier and script. This may simplify the wedge-shifted 4-cut case by eliminating the smallest shore configuration.

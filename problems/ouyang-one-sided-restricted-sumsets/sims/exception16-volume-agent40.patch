@@ -1,0 +1,78 @@
+--- exception16.cpp
++++ exception16.cpp
+@@ -9,6 +9,58 @@
+ int K,W,R,part=0,lens[KMAX],runs[N],offs[N],starts[KMAX],idx[KMAX+1][1<<KMAX],bigprime[PMAX+1];
+ vector<int> masks[KMAX+1]; vector<pair<int,int>> maps[KMAX+1][KMAX];
+ unordered_set<Key,Hash> seen[KMAX];
++// A canonical quotient-coordinate key under permutations of equal-length
++// unanchored runs. The step remains the first basis form. In quotient
++// dimensions 1,2,3 enumerate every ordered completion by run-start forms;
++// Cramer's determinants are signed complementary Pluecker coordinates.
++// Sort the coordinates of run starts within each length group. Equality
++// of keys implies an exact permutation-equivalent rowspace.
++int dualdet(const Key&v,int j,const int*cs,int d){
++ int mask=0,par=0;for(int z=0;z<d;z++){if(mask>>cs[z]&1)return 0;for(int y=0;y<z;y++)par^=cs[y]>cs[z];mask|=1<<cs[z];}
++ int cm=((1<<K)-1)^mask;for(int z=0;z<d;z++)par^=__builtin_popcount((unsigned)cm>>(cs[z]+1))&1;
++ int val=v[idx[j][cm]];return par?-val:val;
++}
++Key orbitkey(const Key&v,int j){
++ int d=K-j;if(d>3)return v;
++ bool has=false;for(int i=1;i<K;i++)for(int k=1;k<i;k++)has|=lens[i]==lens[k];if(!has)return v;
++ Key best{};bool first=true;int basis[3]={};
++ auto candidate=[&](){
++  int den=dualdet(v,j,basis,d);if(!den)return;int sg=den>0?1:-1;
++  array<int16_t,3> coords[KMAX]{};
++  for(int i=1;i<K;i++)for(int t=0;t<d;t++){int save=basis[t];basis[t]=i;int a=dualdet(v,j,basis,d)*sg;basis[t]=save;assert(abs(a)<32768);coords[i][t]=a;}
++  for(int a=1;a<K;){int b=a+1;while(b<K&&lens[b]==lens[a])b++;sort(coords+a,coords+b);a=b;}
++  Key key{};key[0]=abs(den);int at=1;for(int i=1;i<K;i++)for(int t=0;t<d;t++)key[at++]=coords[i][t];
++  if(first||key<best){best=key;first=false;}
++ };
++ if(d==1)candidate();else if(d==2)for(int a=1;a<K;a++){basis[1]=a;candidate();}else for(int a=1;a<K;a++)for(int b=1;b<K;b++)if(a!=b){basis[1]=a;basis[2]=b;candidate();}
++ assert(!first);return best;
++}
++// Quotient determinant-volume prune. With d=2, all pair-difference
++// determinants <=64 imply every non-step-killing equality produces a
++// primitive line of span <=128, and a step-killing equality has no prime
++// divisor >=257. For d=3 the same induction uses the bound 32.
++bool volprune(const Key&v,int j){
++ int d=K-j;if(d!=2&&d!=3)return false;
++ int bs[3]={};int den=0;
++ if(d==2){for(int a=1;a<K;a++){bs[1]=a;den=dualdet(v,j,bs,d);if(den)break;}}
++ else {for(int a=1;a<K&&!den;a++)for(int b=a+1;b<K&&!den;b++){bs[1]=a;bs[2]=b;den=dualdet(v,j,bs,d);}}
++ assert(den);
++ int coeff[KMAX][3]{};for(int a=1;a<K;a++)for(int t=0;t<d;t++){int save=bs[t];bs[t]=a;coeff[a][t]=dualdet(v,j,bs,d);bs[t]=save;}
++ int64_t X[N],Y[N],Z[N];int n=0;
++ for(int a=0;a<K;a++)for(int k=0;k<lens[a];k++){X[n]=coeff[a][0]+k*den;Y[n]=coeff[a][1];Z[n]=coeff[a][2];n++;}
++ assert(n==N);
++ int64_t wx=*max_element(X,X+N)-*min_element(X,X+N),wy=*max_element(Y,Y+N)-*min_element(Y,Y+N);
++ if(d==3){int64_t wz=*max_element(Z,Z+N)-*min_element(Z,Z+N);return 4*wx*wy*wz<=32LL*den*den;}
++ int64_t lim=64LL*abs(den);if(2*wx*wy<=lim)return true;
++ // Exact maximum determinant of two chords. Max/min of a linear form
++ // occurs at convex hull vertices, but N=16 permits the direct loop.
++ for(int a=0;a<N;a++)for(int b=0;b<a;b++){
++  int64_t dx=X[a]-X[b],dy=Y[a]-Y[b],lo=0,hi=0;
++  for(int c=0;c<N;c++){int64_t z=dx*(Y[c]-Y[b])-dy*(X[c]-X[b]);lo=min(lo,z);hi=max(hi,z);}
++  if(hi-lo>lim)return false;
++ }
++ return true;
++}
+ long long nodes[KMAX],dups[KMAX],bad[KMAX],small[KMAX],degreebad[KMAX],childrenCount[KMAX],drop[KMAX],modsol[KMAX],rawshape[KMAX],surv[KMAX];
+ set<pair<int,vector<int>>> emitted;
+ int mod(long long x,int p){x%=p;return x<0?x+p:x;}
+@@ -92,7 +144,7 @@
+  // or sum of two such values. If span <=128, no p>=257 can do so.
+  if(j==K-1){int co[KMAX]={};for(int c=0;c<K;c++){auto [i,z]=maps[j][c][0];co[c]=(z>0?wedge[i]:-wedge[i]);}int lo=0,hi=0;for(int i=0;i<N;i++){int v=offs[i]*co[0]+(runs[i]?co[runs[i]]:0);lo=min(lo,v);hi=max(hi,v);}if(hi-lo<=128){nodes[j]++;small[j]++;return;}}
+  // Exact equality dedup; evicting old entries can only add work.
+- if(seen[j].size()>=2000000)seen[j].clear();if(!seen[j].insert(wedge).second){dups[j]++;return;}nodes[j]++;
++ if(seen[j].size()>=2000000)seen[j].clear();if(!seen[j].insert(orbitkey(wedge,j)).second){dups[j]++;return;}nodes[j]++;
+  if((nodes[j]&((1<<20)-1))==0)cerr<<"PROGRESS w="<<W<<" partition="<<part<<" rank="<<j<<" nodes="<<nodes[j]<<" total="<<accumulate(nodes,nodes+K,0LL)<<" drops="<<accumulate(drop,drop+K,0LL)<<'\n';
+  int len=masks[j+1].size();Key unit[KMAX]{};for(int k=0;k<K;k++)for(auto [i,z]:maps[j][k])unit[k][abs(z)-1]=(z>0?wedge[i]:-wedge[i]);Key step=norm(unit[0],len);assert(signkey(step,len));
+  vector<Key>pv(N);for(int i=0;i<N;i++)for(int c=0;c<len;c++){int v=offs[i]*int(unit[0][c])+(runs[i]?unit[runs[i]][c]:0);assert(abs(v)<32768);pv[i][c]=v;}
+@@ -103,6 +155,7 @@
+  }
+  // An exact generic rational pattern of <=22 classes rules out EVERY stable projection.
+  if(C.size()<=22){small[j]++;return;}
++ if(volprune(wedge,j)){small[j]++;return;}
+  if(j==K-1){int g=0,lo=INT_MAX,hi=INT_MIN;for(auto&v:pv){g=gcd(g,abs(int(v[0])));lo=min(lo,int(v[0]));hi=max(hi,int(v[0]));}assert(g);if(hi-lo<=48*g){small[j]++;return;}}
+  // A generic maximum-weight class cannot merge with any other class.
+  for(const auto&c:C)if(c.w==W){bool have[T]={};int dd=0;for(int a=0;a<W;a++)for(int b=0;b<a;b++){int h=ids[c.seed[a]][c.seed[b]];if(!have[h])have[h]=1,dd++;}if(dd<W){degreebad[j]++;return;}}

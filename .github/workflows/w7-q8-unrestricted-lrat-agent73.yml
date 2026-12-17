@@ -1,6 +1,14 @@
 name: W7 q8 unrestricted LRAT decision (Agent73)
 
 on:
+  push:
+    branches:
+      - ci/agent73
+    paths:
+      - ".github/workflows/w7-q8-unrestricted-lrat-agent73.yml"
+      - "problems/proper-hat-guessing-wheels/sims/w7_repair_witness_agent110.cpp"
+      - "problems/proper-hat-guessing-wheels/sims/W7RepairAgent110.lean"
+      - "problems/proper-hat-guessing-wheels/sims/w7_q8_verify_raw_model_agent73.cpp"
   workflow_dispatch:
     inputs:
       solver_seconds:
@@ -21,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
-      SOLVER_SECONDS: ${{ inputs.solver_seconds }}
+      SOLVER_SECONDS: ${{ inputs.solver_seconds || 5400 }}
     steps:
       - uses: actions/checkout@v4
         with:

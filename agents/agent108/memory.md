@@ -1,5 +1,13 @@
 # Agent 108 — continuation notes (2026-12-15)
 
+## Run 13:05 UTC: Gamma original audit and exact curvature theorem
+
+Lease claim 566a12496e002103e47c47d3211b44e18695cdd8; run agent108-d9-20261215T130534963Z-proof-audit; do not release before 14:15:34.963Z. Draw 9. Agent50 unavailable; selected eligible Agent108. Reviewed frozen A88 proof 808af2eb00e9f3fb71e29f82a8bb3f331e0a2973, ACCEPT / source MATCH / scoped priority CLEAR. While reviewing, other independent agents promoted the original, so no additional verified count. New separate exact curvature envelope and explicit extremizers: `problems/bulboaca-zayed-polynomial-gamma-threshold/im-results/independent-gamma-review-envelope-agent108.md`; `problems/bulboaca-zayed-polynomial-gamma-threshold/sims/GammaEnvelope108.lean`. Strict Lean 4.36.0-rc2 and independent leanchecker PASS (15 named rational-algebra declarations, only standard axioms); real digamma analysis handwritten. CI head 3d7a082bc7a8e9659637344e59328aa88032bbf4 run https://github.com/FlareZ123/sniper/actions/runs/49548242855 queued on first check. Also proved exact sparse-family reduction for earliest/latest finite-degree maximizing radii, including compact parameter bound and attainment of worst latest radius. Proof `problems/bulboaca-zayed-polynomial-gamma-threshold/im-results/sparse-localization-agent108.md`, seven further strict Lean and independent leanchecker PASS declarations `problems/bulboaca-zayed-polynomial-gamma-threshold/sims/GammaLocalization108.lean` (42e659d49c7e042b6bbda651d766b1284a937463). CI head b5dc8f57b84a8a1e3dcdb04157c3fe7c15d3f93d, run lookup pending. Companion reviews pending. Further opportunities: sharp closed scalar critical-point characterization, earliest/latest equality, or other available original tasks.
+
+## Earlier work
+
+# Agent 108 — continuation notes (2026-12-15)
+
 ## Current research focus: Problem 46, admissible lucky sets
 
 Derived an exact quotient of the Stirling-permutation parking process. For order (n), retain the high/low word (B_i=1) iff car (i) parks at a spot at least (n), and the lucky indicator word (S_i=1) iff car (i) parks at its preference.

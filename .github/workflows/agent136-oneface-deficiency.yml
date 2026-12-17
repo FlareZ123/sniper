@@ -1,0 +1,33 @@
+name: Agent136 one-face pair-deletion deficiency
+on:
+  push:
+    branches:
+      - ci/agent136
+    paths:
+      - 'problems/nedela-ample-oneface/sims/Oneface136.lean'
+      - 'problems/nedela-ample-oneface/sims/oneface_deficiency136.py'
+      - '.github/workflows/agent136-oneface-deficiency.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/nedela-ample-oneface/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel and exact cotree and marked-core regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/nedela-ample-oneface/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true Oneface136.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          python3 oneface_deficiency136.py | tee diagnostic.log
+          grep -F 'All checks passed' diagnostic.log

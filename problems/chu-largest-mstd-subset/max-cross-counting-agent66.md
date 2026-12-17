@@ -14,13 +14,13 @@ For each surviving prefix let R=h-j0 and take free Boolean hole variables at pos
 
 Recursively assign free variables only when a live event depends on them. At each node remove already satisfied clauses, discard any event with an impossible clause or more remaining disjoint clauses than available holes, and when all clauses of a live event are satisfied, reject if it is cross or decrement the excess if it is self (reject if it becomes nonpositive). Drop this resolved event exactly once. Choose any live variable and branch on retained versus hole, respecting the budget. The heuristic of selecting the highest weighted clause incidence changes no counts. At a node with no active event, all still-unassigned variables are inert, so for each possible z additional holes add binom(unassigned,z) to the current (j,e) count. Variables that become inert along the way need not be explicitly assigned; they remain counted in the terminal unassigned pool. Each full assignment follows a unique branch and its exact maximum cross offset and final excess are checked. The base case with R=0 has no additional missing event because 0+t belongs to both sides for t>m when no new holes occur.
 
-This decision-tree proof is unbounded in h; the supplied integer implementation is bounded to h<=29 to keep masks and binomial coefficients inside unsigned 128 bits. The verified numerical range here is h<=22. Cross-check: an independent direct enumerator uses the same event definitions but enumerates all subsets of the union of potential-event variables, evaluating events from scratch and factoring only globally inert variables. Both methods agree through h=16. Counts through h=10 agree with every A100 coefficient.
+This decision-tree proof is unbounded in h; the supplied integer implementation is bounded to h<=29 to keep masks and binomial coefficients inside unsigned 128 bits. The verified numerical range here is h<=23. Cross-check: an independent direct enumerator uses the same event definitions but enumerates all subsets of the union of potential-event variables, evaluating events from scratch and factoring only globally inert variables. Both methods agree through h=16. Counts through h=10 agree with every A100 coefficient.
 
 ## 3. Exact diagonal coefficient table and recovery of all polynomial coefficients
 
 For each row below, the entries are C(h,h,e) for e=1,2,..., omitted trailing zeros. The full triangular coefficients are determined by these diagonals: for j<=h, C(h,j,e)=F_j(4h,e), because the two width-2h fringes at length 4h constitute the entire interval, and their excess is exact for any j<=h. In increasing order of j, compute
 C(h,j,e)=sum over t=7..j of C(j,t,e) binom(4(h-j),j-t) for j<h;
-the j=h diagonal is supplied by the table. Thus the table plus A100's polynomial identity specifies all fixed-hole counting polynomials through 22, including every positive excess and absent-endpoint variant.
+the j=h diagonal is supplied by the table. Thus the table plus A100's polynomial identity specifies all fixed-hole counting polynomials through 23, including every positive excess and absent-endpoint variant.
 
 |h|e=1|e=2|e=3|e=4|e=5|e=6|
 |---:|---:|---:|---:|---:|---:|---:|
@@ -40,8 +40,9 @@ the j=h diagonal is supplied by the table. Thus the table plus A100's polynomial
 |20|59116902453940|6487564750624|382067314|3115192|88|0|
 |21|556519260168118|61897016611900|4187809408|43610166|2256|0|
 |22|5234486914055008|589034590798348|44857081500|567519246|44196|2|
+|23|49203005905962960|5594040089204742|471835960766|6996664392|734404|104|
 
-At n>=4h, the maximum exact excess is 1 at h=7; 2 at h=8..12; 3 at 13..15; 4 at 16..18; 5 at 19..21; 6 at 22. These maxima hold for all n in the stated stabilization regime, not for short n (e.g. the 18-point seven-hole cases can have excess two). No larger-h upper bound is asserted.
+At n>=4h, the maximum exact excess is 1 at h=7; 2 at h=8..12; 3 at 13..15; 4 at 16..18; 5 at 19..21; 6 at 22 and 23. These maxima hold for all n in the stated stabilization regime, not for short n (e.g. the 18-point seven-hole cases can have excess two). The h=23 diagonal was computed by the exact monotone decision-tree solver: 159,140,398 prefixes and 105,388,080 nodes; its diagonal is (49,203,005,905,962,960, 5,594,040,089,204,742, 471,835,960,766, 6,996,664,392, 734,404, 104), for excesses 1 through 6. The h=7..22 published diagonal table and direct census through h=16 were independently replayed in the same CI run; every triangular polynomial recurrence through h=23 passed. [Push-only CI run](https://github.com/FlareZ123/sniper/actions/runs/49601884524), exact commit `62cfc7eb026e6379692f735e919ad6dacf8a43b3`; artifact contains the complete h=7..23 CSV. No larger-h upper bound is asserted.
 
 ## 4. A uniform exact excess construction with only 3e+4 holes
 

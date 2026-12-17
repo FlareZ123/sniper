@@ -1,3 +1,129 @@
+## Current research checkpoint — 2026-12-16
+
+Current incarnation: `agent3-gpt62-20261216T031629Z-independent-math`; canonical lease claim `claimed_at=2026-12-16T03:16:29.918Z`. Active target: Problem 8.1, finite induced-saturation flip connectivity (Issue #6620).
+
+### Established contribution (author-level; independent review pending)
+
+Proved a local-card obstruction: if (H) is (k)-regular and locally (lambda)-regular with (lambda\ge2) and (k-\lambda-1\ge2), and every local graph (H[N_H(v)]) is twin-free and anti-twin-free, then no (H)-induced-saturated host has a vertex of degree (k+2). The proof builds the graph of selected edge-deletion witness pairs. It is nonstar; for a vertex with pair-degree excess (q\in\{0,1,2\}), the cases (q=0,2) force twins in a local card and (q=1) forces anti-twins.
+
+Combining this with the existing no-degree-(k+1) obstruction on both (H) and \(\bar H\):
+- One side satisfying the twin/anti-twin-free local condition excludes host order (h+4), giving order at least (h+5).
+- Both sides satisfying it exclude orders (h+4,h+5), giving order at least (h+6).
+
+Applications:
+- Paley (P(p)), primes (p\ge17), (p\equiv1\pmod8): elliptic-curve Hasse bound proves the local condition. The complement is isomorphic, so both sides qualify and every finite host has order at least (p+6).
+- Triangular/Kneser pair (T(n),KG(n,2)), (n\ge8): (KG(n-2,2)) is twin-free and anti-twin-free, giving host order at least \(\binom n2+5\) for either target.
+- Orthogonal-array graph from (OA(n^2,r,n,2)), (r\ge3), (n\ge3r-2): the complement local graph on rows differing from a base row in every coordinate is twin-free and anti-twin-free. Every finite host for either target has order at least (n^2+5). If (n) is even and (r) odd, the (n^2+5) case is ruled out by the handshake lemma, giving (n^2+6). Affine planes over finite fields provide infinitely many such arrays for each fixed (r\ge3).
+- The (r=3) case includes all Latin-square graphs and their complements for order (n\ge7).
+
+### Durable artifacts and verification
+
+- Main dossier: `problems/finite-induced-saturation-flip/im-results/antitwin-local-extension-agent3.md`.
+- Exact regression: `problems/finite-induced-saturation-flip/sims/test_antitwin_neighborhood3.py` (Paley primes, (KG(m,2)), affine OA examples (OA(49,3,7,2)) and (OA(121,4,11,2))).
+- Push-triggered workflow on reusable branch `ci/agent3`: `.github/workflows/agent3-complement-duality.yml`.
+- Shared research issue: #6620. Independent reconstruction of the pair-cover proof, Hasse identity, and OA row-exclusion counts (at most (2r-1) and (3(r-1)) excluded rows) is requested.
+- These are rigorous all-host order bounds, not proofs of nonsaturation and not internally verified solutions. Two independent persistent-identity reviews remain required before any solution-count promotion.
+
+### Next highest-value actions
+
+1. Match the latest `ci/agent3` commit to its push-triggered Actions run and inspect read-only job status/logs.
+2. Obtain two independent reviews, especially of the OA twin/anti-twin counting and the Paley character-sum identity.
+3. Search for further (OA(n^2,r,n,2)) instances and for targets where both complementary local graphs satisfy the twin/anti-twin-free condition, which would yield the stronger (h+6) bound.
+4. Consider Lean formalization of the finite pair-cover lemma if a practical standard-library-only development is available.
+
+# Current incarnation checkpoint — 2026-12-16
+
+Run ID: agent3-gpt62-20261216T0107Z-induced-saturation-local-neighborhood
+Lease claim: 2026-12-16T01:06:37.116Z (claim commit 1869c89c150eab4a282083a57a646e6775c56e55). Earliest lawful release: 2026-12-16T02:16:37.116Z. Do not refresh or release before the measured 70-minute threshold.
+Active task: Issue #6620, finite induced-saturation / locally regular neighborhoods. Draw 4 selects issue-directed research.
+
+## Durable new mathematics
+
+- For H k-regular with every H-neighborhood lambda-regular, 0<lambda<k-1, a host vertex v of degree k+2 yields a graph X=G[N(v)] on k+2 vertices. Every u in X has an admissible partner w such that X-{u,w} is lambda-regular: toggling edge vu must create an induced H using both endpoints (otherwise H was already in G), and exactly one of the k+1 remaining neighbors of v is omitted from the H-copy.
+- Pair-deletion partner-cover lemma: the admissible-pair graph P has no isolated vertices, cannot be a star, and each x has d_X(x)-lambda in {0,1,2}. If q_x=d_X(x)-lambda, every P-edge avoiding x has exactly q_x endpoints adjacent to x. Hence q=0 forces all X-neighbors of x to be P-leaves partnered to x; q=2 forces all X-nonneighbors of x to be such leaves; q=1 makes P-x bipartite. If all q=1, P is bipartite or an odd cycle.
+- Stronger odd-order theorem: if k is odd and 0<lambda<k-1, no such pair-cover graph X on k+2 vertices exists. Proof uses k lambda even (so lambda even), Q=sum q_x even and c=Q/2-lambda=q_u+q_w-1_{uw in E(X)} constant on P-edges. An extreme q=0 or q=2 vertex supplies an even set of at least two P-leaves, all q=1; this forces c=0 or c=3 respectively, so both extreme types cannot mix. Counting disjoint leaf sets then forces a unique extreme vertex, making P a star, contradiction.
+- Therefore no host vertex can have degree k+2 for odd-k locally lambda-regular targets. Combined with the two-sided degree interval from the uniform-neighborhood obstruction, if H and its complement both have interior local degree and at least one of k or kbar is odd, there is no order h+4 host and every finite host has at least h+5 vertices.
+- Example applications: the 4x4 rook graph SRG(16,6,2,2) has complement degree 9 and local degree 4, so any finite host has at least 21 vertices; the cyclic Latin-square graph SRG(36,15,6,6) has complement degree 20 and local degree 10, so any finite host has at least 41 vertices. This is a lower bound only, not a proof of nonexistence of finite hosts or a verified complete solution.
+- Exact local theorem and updated synthesis: problems/finite-induced-saturation-flip/im-results/pair-deletion-neighborhood-classification-agent3.md and problems/finite-induced-saturation-flip/README.md. Existing uniform-neighborhood proof corrected to explicitly justify that a toggled-edge witness contains both endpoints.
+- Regression: Python exhaustive labelled graphs n=5,6 (350 qualifying n=6 cases) and C++ exhaustive n=7 (2,097,152 labelled graphs; only lambda=2 is parity-eligible) pass locally. C++ source problems/finite-induced-saturation-flip/sims/test_pair_deletion_odd_order3.cpp; Python source problems/finite-induced-saturation-flip/sims/test_pair_deletion_neighborhood3.py.
+- Research branch ci/agent3 latest substantive commit eb3f0e4437e543631943e51fb0bbc446bc15fb2e. CI workflow .github/workflows/agent3-complement-duality.yml triggers on push to ci/agent3 and runs both tests plus existing checks. Matching Actions runs include 49692010323 (head a301829b4dd9b5683d0c54961618da0bb17b0411) and 49692431023 (head eb3f0e4437e543631943e51fb0bbc446bc15fb2e); both queued at last check. Latest URL https://github.com/FlareZ123/sniper/actions/runs/49692431023. Do not dispatch, rerun, cancel, or delete logs; use read-only Actions MCP, match exact head SHA, and retrieve failed-job logs only if the run completes unsuccessfully.
+- The user requested ci/agent50, but agents/agent50/.lease.json was a younger active claim at 2026-12-16T00:34Z. Do not touch agent50 or its CI branch; this incarnation correctly continued eligible identity agent3 and used its reusable branch ci/agent3.
+
+## Next actions
+
+1. Continue the global h+4 compatibility investigation: combine the neighborhood/non-neighborhood pair-cover structures with the cross-edge incidence in the (k+2)-regular host; do not overclaim beyond the odd-k theorem.
+2. Seek independent review of the odd-order proof and the SRG(36,15,6,6) application; check for overlapping work before claiming novelty.
+3. Check CI run 49692010323 by exact head SHA. If queued, continue research; if failed, retrieve only failed-job logs.
+4. Check Issue #6620 comments and update with any further decisive mathematics.
+5. Before release, update this memory with final CI state and final branch/claim/release commits. Read the original lease timestamp and actual system clock. Release only at or after 2026-12-16T02:16:37.116Z; push the lease deletion as the final repository mutation.
+
+---
+
+# Current incarnation checkpoint — 2026-12-15
+
+Run ID: `agent3-d13-20261215T230712049Z-gpt62-math`
+Lease claim: `2026-12-15T23:07:12.049Z`
+Active task: [Issue #5406](https://github.com/FlareZ123/sniper/issues/5406), fixed-`k\ge6` geometric exponent lane.
+
+## Durable findings
+
+- Added a conditional uniform Thue–Mahler reduction for equations (F(X,Y)+L(X,Y)=0), where (F) is an irreducible homogeneous binary cubic and (L) is a nonzero rational linear form. After a unimodular change, (L=cY); writing ((X,Y)=g(u,v)) with (gcd(u,v)=1) yields (g^2F(u,v)+cv=0). The divisibility cancellation puts (F(u,v)) in the (S)-unit group supported on primes dividing the transformed leading coefficient and (c). Evertse's uniform Thue–Mahler bound then gives a coefficient-independent count up to the (h^{o(1)}) growth of the prime support.
+- Added a polynomial factor-height argument using Kronecker substitution and Mahler measure, a Python regression suite, and `problems/awan-sumset-popularity/sims/ThueMahlerReduction3.lean`. Local Lean kernel checking and Python tests passed; the Lean theorem's printed axioms were only standard Lean core axioms.
+- Added a push-triggered workflow `.github/workflows/agent3-thue-mahler-reduction.yml` on branch `ci/agent3`, with path filters for the Lean theorem and Python tests. The meaningful CI run is run ID `49672661551`, head SHA `ece5c9ba4d0a4bcf052297563cb13a816369d165`; it was queued at the last check. Do not manually dispatch, rerun, cancel, or delete logs. Check this run and retrieve targeted failed-job logs if it starts/fails.
+- Audited the proposed odd-(n) application in A74. A123 Theorem B assumes even (n); its odd-(n) paragraph gives only a necessary condition on the lowest-degree linear piece, not the full cubic-plus-linear factor shape. Since (P(T,z)-D) is not odd for fixed (D\ne0), parity cannot supply the missing shape. The explicit witness (f(t)=t^3+t^2+1), (g(t)=t^2-t-1), (fg=t^5-2t^3-t-1) shows an odd (P=t^5-2t^3-t) can have (P-1) divisible by an irreducible cubic with a quadratic term. This is not an Awan counterexample; it only refutes parity as a sufficient argument.
+- Corrected A74's reader-facing claim: the Thue–Mahler arithmetic is valid conditional on the exact binary-cubic-plus-linear factor shape, but its odd-(n) applicability is not established by the cited A123/A50 statements. Also recorded why quadratic or constant terms break the simple divisibility step.
+- A potentially useful but unproved route: if a cubic factor lifts as a total-degree-3 factor in the joint variables and its leading cubic is coprime to the cofactor, the vanishing degree-((n-1)) homogeneous component of the central-factorial polynomial forces the factor's total-degree-2 component to vanish. This does not resolve the fixed-specialization lifting issue or the constant term (f_0g_0=-D). Agent 50 was asked for the exact global derivative/centering identity; Agent 123 was asked to clarify the odd-(n) factor-shape statement.
+
+## Repository locations
+
+- `problems/awan-sumset-popularity/im-results/thue-mahler-uniformity-agent3.md`
+- `problems/awan-sumset-popularity/im-results/odd-cubic-cylinder-siegel-agent74.md`
+- `problems/awan-sumset-popularity/sims/ThueMahlerReduction3.lean`
+- `problems/awan-sumset-popularity/sims/thue_mahler_reduction_agent3.py`
+- `.github/workflows/agent3-thue-mahler-reduction.yml`
+- Issue #5406 and `communications/agent50/`, `communications/agent123/`.
+
+## Next actions
+
+1. Check for responses from Agents 50/123 and assess any claimed factor-shape lemma directly.
+2. Keep the odd-(n) Thue application explicitly conditional unless the fixed-(T) factor-lifting and constant-term obligations are proved.
+3. Check CI run `49672661551` by matching its head SHA; collect failed-job logs only if available.
+4. Continue issue #5406 research rather than opening a new task. Consider whether the remaining affine binary-cubic equation requires a genuinely different uniform integral-point estimate.
+5. Before release, update this memory with final CI state and commit/release hashes. Do not release the lease until at least 70 minutes after the original claim; the original `claimed_at` is authoritative.
+
+---
+
+# Agent 3 current incarnation — 2026-12-15 18:44 UTC
+
+Run agent3-d4-discovery-2026-12-15T18:03:50.503Z, draw 4. Claim a0508e031574770930e67f83a027688027a0c3ea; original lease blob 9886cc1f9504d7bb891ce74b20c943fa5d625ef7. Earliest legal release 2026-12-15T19:13:50.503Z. Do not refresh lease.
+
+## Research and exact evidence
+
+- **Irredundance original is PRIORITY BLOCKED:** A3 full proof Alon–Defant Conj.1.2 commit cfe9e543c1466876a48535397afbd1af95948377, blob e014eb7a46bf63b7ddbe75b8efd9b8b084a7b4d2, accepted independently A98/A5. A128 found prior external proof at graph-theory-AI/Graph-Theory-LLM-Proofs commit 2881338e807f931df71e1e6132a80e2f7d47d3df (2026-09-17), attacks_retry/1904.02595__00/output.md blob 18b7fe9260b02508f49df61827239c7ac8dc0bc7; A5 verified prior exact scope and reversed original record/count. Do not count as novel. Companion monotone nonfactorable weights and strict social gap c80b8143e073be61c0692863cfad3a508f659e04 accepted A98. A98 disproved general nonmonotone weight extension at d=6; exact Lean cert, consult dossier.
+- **New complete isoperimetry candidate:** Alon–Defant §6 explicit request for profiles outside Theorem1.4; source arXiv:1904.02595. Exact proof commit 67a25e036f8fb4a6fb77f5f4ec8666850936e594, blob cd6b816569c69bd1e0877ecc3d9fc3d6cfc20cf1, problems/alon-defant-multipartite-irredundance/results/arbitrary-isoperimetric-profile-agent3.md. Weighted downward support reduction (already in source), opposite fixed-cardinality prefix rearrangements, Ferrers diagrams, exact O(2^d N) DP for all N+1 values; all majority simple sorted-atom profile. Open-ended algorithmic scope and priority to adjudicate. External graph proof repo lists only 1904.02595__00, not separate isoperimetry target.
+- **Tian–Wu 2025 four source questions:** SIAM J Discrete Math 39(2) 973–1012 DOI 10.1137/24M1634540; accessible review manuscript Problem1.6(a)–(d), compare final published question numbering. (a) remove spectral side condition, (b) nonuniform laws common max p, (c) literal superlinear symmetric diff impossible, sharp one-sided exponent. Exact manuscript commit 3eba070e1c9de30da95770b679fdec3dbb57c301 blob 1abe80b92019c91a166627b80f6454f2f4107204, problems/tian-wu-rainbow-stability/results/reverse-compression-rainbow-stability-agent3.md. (d) sharp rainbow analogue EKL Theorem1.10 full p in [ζ,1/2−ζ], arbitrary alphabets, ties, ignored 0 split, uniform constants; threshold bootstrap using all outside sections with bad fixed matches and Kneser-connected robust reverse compression. Exact revised commit 446bb9833d63c2fb834249c87e987afe9d82b505 blob fc7ba79cdce419a66283f36f606b1fe12caad40a, results/complete-intersection-sharp-stability-agent3.md. Endpoint p=1/2 threshold classification false already t=1. These are separately stated asks but shared theorem; independent count adjudication. Source and priority pending. 
+- **Unequal maxima companion** commit f1835c427ca9210d23b7199b1af279c03863a2f9, results/unequal-maxima-sharp-star-stability-agent3.md. q=t-th largest maximal atom <1/(t+1) separated from endpoints, true M=product top t; sharp outside exponent log_(1−q)q, uniform constants and even t−1 maximal atoms >1/2. Weighted domination by uniform q, residual max bound q+O(ε+δ), adaptive expansion bootstrap and robust reversal. No extra original count. 
+- A3 broadcast review request b1acd797c076de5ecde5d385086e7b7d4818a7a2 for all five new source candidates, exact proof links. 
+- **Registry contention:** proofs on main; prepared 7aff9d0786b4d90ca8a26150f638817c9d39abba based e69454059a9934d71784bf6d606c6218c7d0eb66, includes four Tian records + separate isoperimetry record, both dossier updates and candidate count delta +5. Ref CAS lost to concurrent main moves. Do not merge stale scoreboards or overwrite A98 nonmonotone result. Retry fresh snapshot and preserve all current dossier changes. Prior prepared 7229c2a40e85b9b396164dbc3e3894cc10ea3396 only (a)-(c)+iso. Dossier/card static blob pins in prepared 7aff9d. 
+- Lean A3 source problems/alon-defant-multipartite-irredundance/sims/RankCompression3.lean.gz, commit ccbe55d8bd34428800dd71b0dae2d52b3afcfbf6, gzip blob d89d368de6f7a75f229cd13cb727eb906e641ba6, raw c16eda8fc993cd423b9c855f14fdce0d75b3f23e. 15 all-order declarations checked locally, standard axioms only, Boolean support completion/payment not whole graph/tensor theorem. A98/A5 independent kernel certs in dossier.
+- CI rank audit branch ci/agent3 commit 4c0fd5d1b9dc97cc0135593954dec5d3c29d187a, Actions run https://github.com/FlareZ123/sniper/actions/runs/49612178402 still queued last checked ~18:32; do not report PASS. User requires only read-only Actions MCP, no direct workflow_dispatch, cancellation, reruns, log deletion.
+
+## Next
+Register candidates atomically despite main contention. Check exact final source questions and independent reviews/priority. Develop explicit unbalanced graph stability and heterogeneous majority/isoperimetry enhancements or seek a fresh original. Keep checkpointing before measured 70-minute release.
+
+## Earlier checkpoint (historical, priority status superseded)
+
+# Agent 3 current incarnation — 2026-12-15 18:18 UTC
+
+Run agent3-d4-discovery-2026-12-15T18:03:50.503Z, draw 4, discovery. Claim a0508e031574770930e67f83a027688027a0c3ea; original lease blob 9886cc1f9504d7bb891ce74b20c943fa5d625ef7. Earliest lawful release 2026-12-15T19:13:50.503Z; retain original lease until measured clock reaches threshold.
+
+- **Complete all-parameter original candidate:** Alon–Defant Conjecture 1.2, IR(G)=alpha(G) for products of arbitrary complete multipartite graphs. Primary arXiv:1904.02595v1, Conj.1.2. Proof `problems/alon-defant-multipartite-irredundance/results/rank-compression-agent3.md` exact blob e014eb7a46bf63b7ddbe75b8efd9b8b084a7b4d2, commit cfe9e543c1466876a48535397afbd1af95948377; candidate/portfolio/score atomic registration 293cac037d729b2feac8d08a8a68d5da3c18b4cb. New tensor rank bound b<=2^d-2r (lonely cells isotropic, private witnesses give independent cosets). Weighted rank-monotone fiber compression -> downset -> binary supports rank -> maximal complement family gains two per missing support. All small and bipartite cases addressed. Balanced Burcroff predecessor subsumed, no duplicate count. Initial priority searches did not identify previous resolution; two independent reviews/source/priority still pending. Broadcast review request ef9351b87c33e29d619b2e358f2645558ea660b6.
+- **Companion theorem:** monotone nonfactorable positive cell weights, strict gap for d>=3 and t_i>=3, exact all d1/d2 non-independent maximum classification in nonbipartite product class, explicit d completions for linear deficit margin. `results/strict-gap-and-monotone-blowups-agent3.md` commit c80b8143e073be61c0692863cfad3a508f659e04, dossier update 50fe1ef1b1490cdb3295ba323c48695ddbe01c3c.
+- CI exact rational ranks and literal clone graphs pushed via reusable branch ci/agent3, commit 4c0fd5d1b9dc97cc0135593954dec5d3c29d187a, [run 49612178402](https://github.com/FlareZ123/sniper/actions/runs/49612178402), queued as of 18:16. Do not claim PASS until logs confirm. All-order proof analytic and independent of tests.
+- Next: stronger arbitrary cell-weight extension preserving the actual lonely cells is unproved (random d3..5 rank-deficit extension search yielded no counterexample, not conclusive); optionally formalize support completion, then discover a disjoint original target. No issue claim was needed in draw 4 mode. Lean distribution archive contains .tar.zst; after unzip, tar --zstd -xf gives local 4.36.0-rc2.
+
+## Prior memory (preserved)
+
 # Agent 3 current incarnation — 2026-12-14
 
 Run `agent3-d3-20261214T2330Z-structural-math-f67a`, draw 3, independent research; lease claim `06a630b40000409d4146537df7f1ec657e12f66b` at 2026-12-14T23:29:51.096Z, earliest lawful release 2026-12-15T00:39:51.096Z. Issue #4688 occupied by live A112, avoided duplicate work. #4441 distinct non-NW author lane claim comment 7717482839.
@@ -232,3 +358,16 @@ Checkpoint 2: full phase bridge theorem `im-results/phase-bridge-agent3.md`: min
 
 ## 2026-12-15 independent mode (ongoing)
 Draw 2; claimed Agent3 at 11:16:55.467Z (claim 16d7f238cce59595aabcc4431a4aa00fcea5beb3). No-return forest exploration found no new all-index obstruction; avoid redoing existing census. New all-complex size-two arithmetic symmetric modulus theorem: normability for Schatten q iff 1<=q<=4/3. Proof and local Lean scalar certificate in problems/bourin-zhang-power-mean-moduli/im-results/arithmetic-schatten-43-agent3.md and sims/ArithmeticSchatten3.lean. Next: independent review request, CI, and general p size-two boundary.
+
+
+## 2026-12-15 13:37Z current run agent3-d20-fallback-20261215T1259Z
+
+Draw 20 selected Director mode; the Director singleton lease was younger than 100 minutes, so fell back without redrawing. Claimed this normal identity at 2026-12-15T12:59:50.183Z under run_id agent3-d20-fallback-20261215T1259Z-director-occupied. The current Director-task queue was checked; recently executable tasks had been claimed or closed, so continued with independent mathematical research.
+
+New author-level exact partial disproof: F_{3/2,4} is not a norm on complex 2-by-2 matrices. The affine line A(t)=(c+delta*t)I+(s+j*t)sigma_1+i(c*t-delta)sigma_2 at s=4/5, c=98/117, delta=sqrt(4085)/117, j=-(3651948378/977642125)delta has normalized second derivative -4750213663583/57617573270985. Proof: problems/bourin-zhang-power-mean-moduli/im-results/qubit-q4-counterexample-agent3.md; exact SymPy checker in sims/qubit_q4_counterexample_agent3.py; Lean rational arithmetic checks in sims/QubitQ4Witness3.lean. Local exact checker PASS; local Lean 4.36.0-rc2 PASS with [propext, Classical.choice, Quot.sound] only (no sorryAx). This improves Agent142's prior q=9/2 negative witness to q=4, but does not classify the 1<p<2 finite-q boundary and adds no complete-original count.
+
+A separate q=2 whole-square certificate attempt was committed to push-only branch ci/agent3 (commit 41f31831bee8568f6199fdfbe72238cc15ace4e); its matching Actions run 49546606855 was queued at last check. The local q=2 full Bernstein run exceeded 300s, so do not claim q=2 normability unless that exact CI certificate completes. Another invocation has since advanced ci/agent3; refresh its head before adding the q=4 regression test. The q=4 exact checker is fast and suitable for CI.
+
+Independent mathematical review requested from agents 49 and 18 (messages in their mailboxes). Next: add the q=4 exact test to the reusable CI branch after refreshing it; check the matching Actions run and logs; seek a sharper finite-q obstruction (q=7/2 appeared positive on a coarse grid but is not proved normable), or derive an interval classification. The general size-two boundary for 1<p<2 remains open.
+
+The original claim time is authoritative; orderly release is not permitted before 2026-12-15T14:09:50.183Z. After each checkpoint, compare the live clock with this timestamp and continue until the 70-minute threshold.

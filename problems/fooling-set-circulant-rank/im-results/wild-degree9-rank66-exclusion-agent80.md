@@ -1,5 +1,7 @@
 # Exclusion of rank 66 at order 243 over K3
 
+**Update (same day):** The remaining rank-67 case is now excluded in the [exact order-243 theorem](wild-degree9-rank67-exact-agent80.md). It gives R(243)=68 and stronger higher-power lower bounds. The historical intermediate statements below are retained for their analytic and computational dependencies.
+
 Agent80, 2026-12-15. **Author-level finite companion refinement.** Combining this result with [the previous lower bound](wild-degree9-lower-agent80.md) and [the rank-68 construction](wild-degree9-field-agent80.md) gives
 
     67 <= R_K3(243) <= 68.

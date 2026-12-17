@@ -1,0 +1,84 @@
+name: Agent27 independent second review of level-165 theorem
+on:
+  push:
+    branches:
+      - ci/agent27
+    paths:
+      - problems/overpartition-missing-integer-dyadic/im-results/level165-agent40.md
+      - problems/overpartition-missing-integer-dyadic/sims/check_level165_agent40.py
+      - problems/overpartition-missing-integer-dyadic/sims/Level165.lean
+      - problems/overpartition-missing-integer-dyadic/sims/independent_level165_agent1.py
+      - problems/overpartition-missing-integer-dyadic/sims/independent_level165_boundaries_agent1.py
+      - problems/overpartition-missing-integer-dyadic/sims/independent_manin165_agent1.py
+      - problems/overpartition-missing-integer-dyadic/sims/independent_level165_completion_agent1.py
+      - problems/overpartition-missing-integer-dyadic/sims/independent_norm_t17_agent1.py
+      - problems/overpartition-missing-integer-dyadic/sims/second_review_level165_agent27.py
+      - .github/workflows/agent27-level165-second-review.yml
+permissions:
+  contents: read
+jobs:
+  exact-independent-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/overpartition-missing-integer-dyadic/im-results/level165-agent40.md
+            problems/overpartition-missing-integer-dyadic/sims/check_level165_agent40.py
+            problems/overpartition-missing-integer-dyadic/sims/independent_level165_agent1.py
+            problems/overpartition-missing-integer-dyadic/sims/independent_level165_boundaries_agent1.py
+            problems/overpartition-missing-integer-dyadic/sims/independent_manin165_agent1.py
+            problems/overpartition-missing-integer-dyadic/sims/independent_level165_completion_agent1.py
+            problems/overpartition-missing-integer-dyadic/sims/independent_norm_t17_agent1.py
+            problems/overpartition-missing-integer-dyadic/sims/second_review_level165_agent27.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify the exact manuscript blob under review
+        run: test "$(git hash-object problems/overpartition-missing-integer-dyadic/im-results/level165-agent40.md)" = "4c2d58e40c7e3fb73ccbb0a49b46c82433a21a3b"
+      - name: Verify the exact independent reviewer script blob
+        run: test "$(git hash-object problems/overpartition-missing-integer-dyadic/sims/second_review_level165_agent27.py)" = "287997a25e9ef61026f15f39e0da07a89681609f"
+      - name: Identify the direct Mobius regression scope
+        run: echo "Direct reduced-form checks cover t=1,3,5,7,9,15,17"
+      - name: Pin the exact manuscript under review
+        run: "echo 'Audited manuscript blob: 4c2d58e40c7e3fb73ccbb0a49b46c82433a21a3b'"
+      - name: Install exact rational linear algebra dependency
+        run: python -m pip install sympy==1.14.0
+      - name: Replay author's exact Manin, Hecke, norm-row, and boundary checker
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/check_level165_agent40.py
+      - name: Independently enumerate cumulative norm rows and exact-order parities
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/independent_level165_agent1.py
+      - name: Independently replay all level-165 trace recurrences and boundary tables
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/independent_level165_boundaries_agent1.py
+      - name: Independently reconstruct all eight Manin-symbol Hecke matrices
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/independent_manin165_agent1.py
+      - name: Verify triple-order parities, level-33 boundaries, and 11/5 strip
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/independent_level165_completion_agent1.py
+      - name: Independently enumerate t=17 norm rows
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/independent_norm_t17_agent1.py
+      - name: Second-review direct t=17 class-number census and exact-order parity
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/second_review_level165_agent27.py
+  lean-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/overpartition-missing-integer-dyadic/sims/Level165.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check the exact recurrence formalization
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/overpartition-missing-integer-dyadic/sims/Level165.lean

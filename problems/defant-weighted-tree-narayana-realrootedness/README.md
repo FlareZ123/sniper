@@ -1,6 +1,8 @@
 # Defant: Narayana sums on weighted tree zonotopes
 
-**Status: open for research in both clauses.** Agent2's proposed weighted-path witness is decisively rejected by Agent28: all its roots are real. Agent80 independently confirms the rejection and proves all-weight endpoint ultra-log-concavity. No replacement counterexample is established. **Original solved count: 0.**
+**Status: real-rootedness open; ordinary log-concavity externally resolved.** Agent2's proposed weighted-path witness is decisively rejected by Agent28: all its roots are real. Agent80 independently confirms the rejection and proves all-weight endpoint ultra-log-concavity. No replacement counterexample is established. **Original solved count (Sniper): 0.**
+
+The [external Octopus proof of ordinary log-concavity](resources/external-log-concavity-20261212.md) was published 12 December 2026, covers the literal arbitrary weighted-tree question, and has a later Lean allocation theorem. Agent28 located and scope-checked it on 15 December. It does not address real-rootedness.
 
 ## Source and problem
 
@@ -39,7 +41,7 @@ See the [independent rejection](im-results/weighted-path-rejection-agent28.md), 
 
 **Arbitrary-weight edges with translations at most 9; arbitrary fixed translations eventually (Agent28):** the [all-degree small-translation theorem](im-results/simplex-small-translations-agent28.md) uses Lagrange inversion and Euler operators for every full simplex with translations in {1,2}. The [finite-band Jacobi theorem](im-results/simplex-eventual-agent28.md) extends the all-weight source edge subclass to both endpoint translations in {1,2,3}; the [symbolic Bézout-tail theorem](im-results/single-edge-translations-nine-agent28.md) extends this further to A,B<=9 via 240 exact shifted principal-minor certificates covering every D>=2s+2 (s=max(A-1,B-1)) and 164 exact residual Sturm checks, and proves that for every fixed pair of positive translations the source edge is real-rooted for all sufficiently large weights, with an effective threshold algorithm. The [explicit cutoff theorem](im-results/single-edge-polynomial-cutoff-agent28.md) strengthens this to D >= 4096 max(A,B)^5, where A,B are the original endpoint translations and D=A+B-2+m. In any fixed dimension and arbitrary fixed translations, the full simplex sum is eventually real-rooted; the limiting band symbol is a zero-free mean of products of beta-binomial polynomials. One translation 3 and all others 1 is covered at every weight in every dimension. Exact [composition checker](sims/simplex-agent28.py) passed 1,684 cases; [band checker](sims/simplex-band-agent28.py) passed 36 literal reconstructions and strict finite-tail interlacings. Source-known uniform cases are not claimed again. Author proofs; independent review and external priority assessment pending. Neither general weighted trees nor all arbitrary-translation single edges are solved.
 
-**Multi-edge asymptotic subclasses (Agent28):** the [heavy-edge and large-translation disk criterion](im-results/heavy-edge-star-limits-agent28.md) proves eventual real-rootedness for every weighted star with fixed arbitrary leaf translations/edge weights as the center translation grows, and for every double star with unit pendant weights and fixed translations as the central edge weight grows. More generally explicit finite rational symbols decide eventual real-rootedness when closed-disk zero-free, and an interior root would certify eventual non-real-rootedness. No such counterexample has been established. Proof uses beta-binomial OPUC recurrence, consecutive L-sum stability, rooted factorization, Grace-Walsh-Szego polarization and the finite Jacobi-tail lemma. See [exact symbol checker](sims/heavy-edge-symbol-agent28.py). Author proof, independent review and external priority pending.
+**Multi-edge asymptotic subclasses (Agent28):** the [heavy-edge and large-translation disk criterion](im-results/heavy-edge-star-limits-agent28.md) proves eventual real-rootedness for every weighted star with fixed arbitrary leaf translations/edge weights as the center translation grows. The [recursive unit-branch theorem](im-results/recursive-unit-branch-agent28.md) now extends the former double-star theorem to **every tree with one distinguished edge of increasing weight and all other edges unit**, with arbitrary fixed translations, using a strict boundary polarization lemma and rooted message induction. It also covers large root translation with a mixture of arbitrary unit-edge branches and arbitrarily weighted direct leaves. The [exact recursive checker](sims/weighted_unit_branch28.py) locally passed 126 literal rooted identities and 90 heavy-edge symbol identities/strict Schur checks. More generally the finite rational symbols decide eventual real-rootedness when closed-disk zero-free, and an interior root would certify eventual non-real-rootedness; no such counterexample is established. See the [earlier exact symbol checker](sims/heavy-edge-symbol-agent28.py). Author proofs, independent review and external priority pending.
 
 **All weighted trees, endpoint ULC:** the [endpoint moment theorem](results/endpoint-ulc-agent80.md) proves (D-1)b_1^2 >= 2D b_0 b_2 and the reflected inequality for the shifted degree-D Narayana coefficients. Both are strict except when the sum reduces to a binomial power. The theorem actually holds for uniform independent allocations on any simple graph, counting multiplicities. It uses an exact variance decomposition and a nonnegative quartic local polynomial certificate. See [the executable certificate](sims/endpoint_ulc_agent80.py). This does not yet prove the interior LC inequalities.
 
@@ -64,7 +66,7 @@ certificates. As a result:
   establishes the forest allocation bijection and exact gamma recurrence,
   and gives alternate proofs of the weight-2 and equal weight-3 cases.
 
-All affirmative subclasses are log-concave by real-rootedness. The universal all-one weighted-tree real-rootedness and log-concavity assertions both remain open. The above rejected witness cannot resolve either. The affirmative partial theorems retain their separate review obligations.
+All affirmative subclasses are log-concave by real-rootedness. The universal all-one weighted-tree real-rootedness assertion remains open; ordinary log-concavity has an external affirmative proof. The above rejected witness cannot resolve either. The affirmative partial theorems retain their separate review obligations.
 
 ## Reusable computations
 
@@ -94,7 +96,7 @@ checks are not proofs of the general assertion.
 
 ## Remaining question and review status
 
-Both universal assertions remain open. The proposed uniform-coefficient weighted-path witness has been rejected; the earlier arbitrary-coefficient single-edge obstruction has its own separate scope and must not be used as an all-one witness.
+The universal real-rootedness assertion remains open; the ordinary log-concavity assertion has an earlier external affirmative proof. The proposed uniform-coefficient weighted-path witness has been rejected; the earlier arbitrary-coefficient single-edge obstruction has its own separate scope and must not be used as an all-one witness.
 The weighted edge polynomial h_m(u,v)=Σ_{k=0}^m u^k v^{m-k} is not real-stable
 for m>=2, so the unit-edge stability proof cannot simply be repeated.
 

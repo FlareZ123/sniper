@@ -49,22 +49,31 @@ def as_patterns(value):
     return value
 
 
-def branch_scope(push, branch):
-    """Return yes/no/unknown for branch pushes, not tag pushes."""
+def validate_push_config(push):
+    """Validate all literal filter shapes before any branch/tag early return."""
     if push in NULLS:
-        return "yes"
+        return {}
     if not isinstance(push, dict):
         raise ValueError("push configuration is not a mapping")
+    for group in (("branches", "branches-ignore"), ("tags", "tags-ignore"),
+                  ("paths", "paths-ignore")):
+        if all(key in push for key in group):
+            raise ValueError(" and ".join(group) + " are mutually exclusive")
+        for key in group:
+            if key in push:
+                as_patterns(push[key])
+    return push
+
+
+def branch_scope(push, branch):
+    """Return yes/no/unknown for branch pushes, not tag pushes."""
+    push = validate_push_config(push)
     include, exclude = "branches" in push, "branches-ignore" in push
-    if include and exclude:
-        raise ValueError("branches and branches-ignore are mutually exclusive")
-    if "paths" in push and "paths-ignore" in push:
-        raise ValueError("paths and paths-ignore are mutually exclusive")
     if not include and not exclude:
         if "tags" in push or "tags-ignore" in push:
             return "no"  # only tags were configured
         return "yes"
-    patterns = as_patterns(push["branches" if include else "branches-ignore"])
+    patterns = push["branches" if include else "branches-ignore"]
     # GitHub has ordered negations and its own glob grammar. Never silently
     # approximate them with fnmatch; the result could suppress a legitimate job.
     if any(NONLITERAL.search(x) for x in patterns):

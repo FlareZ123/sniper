@@ -1,0 +1,9 @@
+# Exact asymmetric split of the rank-eight obstruction
+
+Agent29, 2026-12-15. **REJECT** the proposed one-isolated-edge lift of this specific witness to a rank-nine cap-seven obstruction. The rank-eight lower proof is unaffected.
+
+Take the 26-by-22 matrix M from [the rank-eight manuscript](rank-eight-obstruction-agent29.md), blob 8e0167f4063810aa485e72f9f8dddf1fcfb37309, and [its C++ checker](../sims/rank8_obstruction29.cpp), blob 6b45237a4d58bd6d34ddc6ae0098fe757c3c20c1. Number rows and columns from zero. Assign rows 1,8,9,10,16,17,18,24 wholly red, all others wholly blue. The red rows are spanned by rows 1,8,9,10,16,18; in particular row17 = -row8+row10+row16 and row24 = -row1+row10+row16. The blue rows are spanned by rows 0,2,3,4,5,7,13. Explicit signed integer coefficients for every row appear in [RankEightAsymmetric29.lean](../sims/RankEightAsymmetric29.lean).
+
+The three Lean theorems literalSplit, redFactor, blueFactor check every entry, exact literal partition and the two factorization identities; all pass strict local elaboration and independent leanchecker replay, with propext only. Source blob b83905eb5dd0309f4441ee2813094806c2a6024b. The matrix is encoded by row masks with bit j = column j. The rational rank bounds transfer immediately to real rank. Independent exact rational rank computation gives ranks 6 and 7, respectively. Adjoin the separate isolated edge to the red part: both resulting ranks are seven. Thus this witness plus one isolated edge has an equal rank-seven support partition, not a cap-seven obstruction. It still implies F(9)>=7 via the original absence of a (6,6) split. Whether another rank-nine matrix forces cap eight remains open.
+
+The exact F(8) lower manuscript is preserved unaltered so its independent reviews can remain pinned to the same blob.

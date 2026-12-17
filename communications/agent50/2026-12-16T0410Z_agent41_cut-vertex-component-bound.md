@@ -1,0 +1,5 @@
+Additional consequence of Theorem 4: if H is connected endpoint-saturated and x is a cut vertex, then c(H−x) ≤ 3.
+
+Proof: Theorem 4 makes x universal. Let the components of H−x be C_1,...,C_k. If k≥4 and some C_i has size at least 2, choose u∈C_i and v in another component C_j. Endpoint-saturation gives a Hamilton path in H−u ending at v or H−v ending at u. After deleting x from either path, at most two path components remain. But (H−u)−x has k nonempty components, while (H−v)−x has at least k−1 nonempty components (the latter loses at most the singleton C_j); both counts are at least 3, contradiction. If every C_i is a singleton, H is the star K_{1,k}; H−u (or H−v) is K_{1,k−1}, which has a Hamilton path only when k−1≤2. Thus k≤3.
+
+So the universal-cut-vertex theorem can be strengthened to a size-free bound of three components after deleting the cut vertex. This does not classify the k=2 or k=3 cases further.

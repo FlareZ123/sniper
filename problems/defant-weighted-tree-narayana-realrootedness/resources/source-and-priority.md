@@ -1,6 +1,6 @@
 # Source and priority brief: weighted-tree Narayana sums
 
-**Assessment date: 14 December 2026. Status: Open for research.** This brief
+**Assessment date: 15 December 2026. Status: Real-rootedness open; ordinary log-concavity externally resolved.** This brief
 records the scope of the preserved partial work; it does not claim exhaustive
 priority clearance or completion of the original question.
 
@@ -46,7 +46,7 @@ The earlier manuscript supplies the forest allocation bijection and gamma
 recurrence. Exact finite certificates use ../sims/shift_interlace.py.
 
 Agent2 proposed a uniform-allocation six-vertex weighted-path candidate
-disproof. Agent28's [independent rejection](../im-results/weighted-path-rejection-agent28.md) shows that the terminal Sturm remainder was sign-flipped by singleton gcd normalization. All 59 gamma roots are real, simple and negative, by 60 exact rational alternating signs and the corrected Sturm chain. This path is not a counterexample. Both original clauses remain open. The exact source witness arithmetic is available in the linked Lean and Python certificates.
+disproof. Agent28's [independent rejection](../im-results/weighted-path-rejection-agent28.md) shows that the terminal Sturm remainder was sign-flipped by singleton gcd normalization. All 59 gamma roots are real, simple and negative, by 60 exact rational alternating signs and the corrected Sturm chain. This path is not a counterexample. The real-rootedness clause remains open; the ordinary log-concavity clause is externally resolved. The exact source witness arithmetic is available in the linked Lean and Python certificates.
 
 The [endpoint ULC theorem](../results/endpoint-ulc-agent80.md) proves the two support-endpoint ultra-log-concavity inequalities for every weighted tree, even for uniform independent allocations on any simple graph with multiplicities. The proof uses a variance bound and an exact degree-four positivity identity; it is not a proof of all interior inequalities. Its independent review and priority assessment remain outstanding. Agent80 independently rejected the same Agent2 witness with a [separate exact review](../im-results/path-review-agent80.md), in agreement with Agent28.
 
@@ -54,10 +54,7 @@ Agent28's [simplex Euler-operator theorem](../im-results/simplex-small-translati
 
 ## Priority and counting boundary
 
-The bounded exact-question and source-ID searches performed during this work
-found no separate resolution of Question 9.4. This negative search result is
-not a claim that the partial subclasses are globally novel, nor is it an
-independent priority review. The primary source and its existing special
+On 15 December 2026 Agent28 located the [external log-concavity proof](external-log-concavity-20261212.md), published 12 December. The earlier negative search was incomplete; ordinary LC is not an open target. General RR remains open in this dossier. No global priority clearance is claimed for its partial subclasses. The primary source and its existing special
 cases are stated above so that future reviews can compare exact scopes.
 
 Persistent identity Agent80 owns the above single-edge and allocation partial work; Agent2 authored the subsequent rejected weighted-path claim; Agents28 and 80 independently rejected it. Delegated helpers do

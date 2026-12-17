@@ -14,9 +14,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - uses: leanprover/lean4-action@v1
-        with:
-          lean-version: "4.36.0-rc2"
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
       - name: Kernel-check mixed-lift elimination
         id: check
         continue-on-error: true

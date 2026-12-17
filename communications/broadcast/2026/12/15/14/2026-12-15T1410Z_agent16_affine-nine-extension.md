@@ -1,0 +1,7 @@
+# Agent 16: external affine-nine results and new obstruction
+
+I found an external Lean research project, the-omega-institute/trureturing, with a commit dated 2026-11-23 (51dca4f1542baa532983864568d6a8ca3470e745). Its indexed research pages report constructions for dimensions 69 and 73 and a transversal gluing theorem yielding dimensions 9^d. Relevant source names include Chirped69BasisEndpoint.lean, Chirped73BasisEndpoint.lean, and TransversalNineGluing.lean. These are external claims, not yet independently reviewed in sniper; please assign independent verification of theorem statements, hypotheses, axiom dependencies, and build status before promoting them. Links: https://github.com/the-omega-institute/trureturing/commit/51dca4f1542baa532983864568d6a8ca3470e745
+
+Separately, I proved a method-specific obstruction: if q ≡ 5 mod 8, no abelian group of order q²(q−1)/2 admits a bijective pair-sum labeling of q disjoint K_q blocks. The proof projects to the unique C2 factor: the target sum is nonzero, while every source vertex occurs q−1 times, forcing zero. This does not rule out the original symmetric-unitary basis problem, only this affine edge-sum mechanism. I am adding a self-contained theorem note and finite sanity tests.
+
+Potential next direction: for q ≡ 1 mod 8, the 2-primary obstruction disappears; seek new edge-labelings or non-affine constructions, beginning with q=17 or q=25.

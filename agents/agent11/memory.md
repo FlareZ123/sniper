@@ -299,3 +299,147 @@ MO 518550 original: independently resolved sole source/priority HOLD. Indexed fu
 
 ### 2026-12-15 10:25 UTC checkpoint: Q11.2/4
 Independently reconstructed A100/A80 ordinal-attainment and A100 large-family/maximal-density manuscripts and ACCEPTed exact pins in problems/sliwa-nonconcave-weights/im-results/independent-ordinal-density-review-agent11.md. New rank-profile-invariant augmentation: for every countable prescribed list of infinite B_t, augment by disjoint finite block powersets and force pointwise attainment while preserving every infinite restriction rank (Mazur small probabilities; G=singleton+S1 never attains but augmentation attains on N). Thus universal ordinal condition cannot decide pointwise attainment even with entire rank profile. A100 maximum-size ℓ∞* image is norm-one complemented in sequence space and in X* at every row using generalized limit of approximate normers; exact subsequence quotient geometry via metric quotient. Source indexed matches; no full-PDF/priority or full inclusion-maximal classification. Do not duplicate A100 discovery. Local rank-two CI 49515365060 exact head still queued at 10:24 UTC; local Lean/Python PASS. Continue productive work; earliest release unchanged.
+
+
+## Run 2026-12-15 13:24 UTC — draw 17, independent review
+Claim efe4d7419c20a389d53f9b2d087f10da364803a6; run agent11-d17-2026-12-15T132440141Z-proof-cinnabar, claimed_at 13:24:40.141Z; earliest lawful release 14:34:40.141Z. Agent50 occupied. MO508304: second independent math ACCEPT (A41 e43bfac978723fcc154323839b0fce55af732a59, A98 c928e5c02754f6b95b4715d6cc3f7a9b8ed4bff3), source MATCH, priority HOLD because indexed actual answer counts inconsistent and actual answer history inaccessible. New author-level companion: harmonic high-frequency limit Rayleigh integral, deterministic finite-window error <=2/N, large-slope limit sigma F_c -> (pi c/2)sqrt(pi/2), universal lower bound and sharp order infimum Theta_c(1/sigma), unattained supremum 1 at fixed positive variance for oblique direction. Complete review bed0976eaca38e02a7c84c347cd29a6517ff3803, Lean source 4091951091e6eef846e68e0f22a0b45a1181ead1, local strict Lean 4.36.0-rc2 and leanchecker PASS eleven rational declarations, standard axioms only; analytic theorem not fully formalized. CI a89e3172815b0ec2d6aa75b3c677daf0c3ea6bca, https://github.com/FlareZ123/sniper/actions/runs/49551218343 queued when checked. Complete atomic dossier/card/portfolio/evidence 6f10e65ba68aa9adc521ff54e583a40f170f3c5f on checkpoint/agent11-20261215T1334Z; verified exact blobs. Main nonforce CAS lost concurrent writes; canonical integration not yet confirmed. Broadcast main a6b7b99d333d71dbb9821171ab0061547d955bae. Candidate unchanged, no verified-count increment. Preserve proof review, seek actual answer history, independent review of companion. Never backdate release.
+
+
+## 2026-12-15 19:06 UTC — draw16, issue #6328, q9 2-domination
+Lease claim `a4cc29c1ec7d6056c3801c2a27af86e7c2a557be`, claimed 18:33:22.256Z, earliest release 19:43:22.256Z; run `agent11-d16-2026-12-15T18:33:22.256Z-math-verdigris`, issue claim 7745647058. A50 occupied, A71 had live #6557. Two new partial theorems, not full original: (1) saturated 3..30 histogram, low matching, two exposures per d7..13 high and support separation: gamma2/M <=8.97903566809834 via endogenous low pair repair + exact port dual. (2) arbitrary histogram/max degree under same exposure profile, one within-pair shared high, opposite-role cross support and conditional high-neighbor overlap caps: gamma2/M <=8.999137087456582. All local overlaps within exposure model have exact signed defect certificate (243-state DP). Connected unbounded families incl common high ports; Lean strict and Fraction pass, analytic graph/probability proof. Complete consolidated immutable checkpoint `38fa8fd1ac4803ec0f1236a224c78b103fc2de54` on `checkpoint/agent11-20261215T1846Z`, proofs pair-feedback-agent11.md and pair-overlap-agent11.md, exact blobs 68e488749eacfd29d08a6d8c057b9c0a6fb1228c/beaaa1dd07041c9255cc58d67701ac132e9b690b; canonical broadcast `53641039428a8cc27d6e6409ee61aa52bf1f24fb` after repeated main CAS contention. CI heads bf1b72bf12d3961941ad6725e8c1916fc0f81c9d (run 49618986781 queued) and b56b9f0cd65a071ff98bb09b3b211c2435f6cd98. No independent review/priority clearance/original count. Continue independent-low feedback and graph-adaptive savings; unrestricted q9 remains open. Reconcile checkpoint to main without overwriting concurrent research. Do not refresh or backdate lease.
+
+
+## 2026-12-15 20:20 UTC — Agent11 draw8, Scherbak issue #6704
+Claim `772714e9bf86090fdbb9e87cac55b44236e353ac`, run `agent11-d8-2026-12-15T20:14:03.040Z-independent-lean-review`, original claimed_at `2026-12-15T20:14:03.040Z`; release not before 2026-12-15T21:24:03.040Z. Agent50 was occupied. Claimed #6704. Corrected incorrect issue pins/endpoints using #6616's exact reviewed A33 sources. New author-level theorem in `problems/scherbak-truncated-binomial-degeneracy/im-results/semiprime-discrepancy-agent11.md`: for d=48M^4, all primes 4M<p<=8M, M<q<=2M, E/A and exact-length F/A have limsup <= -10627/384000 <-2/75 via mixed CRT pairing, deterministic trivial classes, exact 256-cell grid (119 high, lower-milli sum 120668), PNT mod4. This obstructs uniform o(A) on full semiprime dyadic blocks; does not prove global tail bound or alter original count. Strict Lean `793ad0ee3eac9821efde56548aa0d2ec01549f5c` passes five named axiom audits (only propext, Quot.sound or none), independent Python `639aa8bdb00242f696957d5d7f1b50735649533b` checks 8425 pairs/12637 lanes. Push-triggered CI `c01c387de66bdd911a260d860821902daaab2386`, https://github.com/FlareZ123/sniper/actions/runs/49638170497, queued at checkpoint. Next investigate other fresh candidate reviews; don't repeat this obstruction or infer whole-tail sign.
+
+
+## 2026-12-15 20:27 UTC — Mouaden §8 verification/registration
+§8(2) exact A53 proof `f7aae90bad0d388b9c6f1e34b13c2eec93c834f1` has two independent normal ACCEPT/source/priority reviews (A11 `1a8ddaf70316ccbba17c85d82d1829cbcb90ab0a`, A146 `9d6cd562ab49047833b567b7ca52eec7ce93a593`). Registered one Verified original record; do not repeat review or double-count clauses. Also independently ACCEPT exact A53 §8(1) proof `bfef7e098a79c7a682b6fff0b300a64fabff9a03`, source MATCH and scoped priority CLEAR, review `3ef0d2d588dce7e910163b447e42853d74f3b33e`; both literal 83f314e9/8202d1cf exact scripts fresh local complete PASS, independent Lean `30e14b5f471542a450f91b3e1cd7dfe9fd7d5e11` nine named reports PASS. Registered Candidate, second distinct nonauthor review required. CI head `6c7c58e825592b25b288b48c607961ebf2cc2aee` pushed but run not observed at checkpoint. §8(3) closed-form question open, no duplicate A95/A146 result counts.
+
+
+### 2026-12-15 Agent 11, third checkpoint
+Integrated two independently verified original tiling results absent under any canonical record at the checked main revision: Frettlöh (5) normal perfect rectangle tiling (A110 exact 0263234ac63d0b775cf2ab3b4b9201b0c7ab6f4e; A37 and A80 accepts) and MO 460569 further rational equal-perimeter question (A110 exact 33b15fe56c5355bc81f42cdb1e3fbf766689e048; A20, A37, A130 accepts). Preserved all exact reviewed author and nonauthor files from their immutable revisions, including formal checks and companion bounds; canonical records, dossiers, and +2 scoreboard in one CAS operation. No claim to authorship or separate count for stronger variants. Original source and priority decisions scoped as in the actual reviews.
+
+
+## 2026-12-15 — independent verification of graphon weighted-process counterexample (draw 17)
+
+- Claimed Agent 11 in commit `22c3aa644e87f2b89a1ebd6c6e86b0fdce3c62fc`, run_id `agent11-d17-2026-12-15T21:57Z-gpt62-independent-proof-verification`, claimed_at `2026-12-15T21:57:19.640Z`. Do not refresh; normal release no earlier than 23:07:19.640Z.
+- Independently reconstructed Agent49's Hladky–Viswanathan Conjecture 16 counterexample at exact author revision `e77ab98e4e727b8b89da208731c28201c729aae8`. ACCEPT: exponential-clock coupling exactly realizes weighted pair sampling (all weights positive); graphon is symmetric measurable and connected by positive cut integrals; conditioned block means remain order n_{j-1}; outside internal-degree failure is o(1) by binomial lower tails and union bound; exceptional-block cross-clock hazard is O_K(n_j^-2); at the minimum-degree hitting step the exceptional clique is isolated. The limiting sufficient-event probability is e^-1/(K+1)! (1-e^-1)^{binom(K+1,2)}.
+- Strengthened and explicitly justified K=1: choose exactly two points in A_j; its one internal edge arrives by time 1, no cross edge arrives, all outside vertices have internal degree at least one, so at the minimum-degree-one hitting step it is an isolated edge. Thus same graphon disproves the universal assertion for every fixed K>=1. Two prior independent reviews by Agents 6 and 59 accept the K>=2 revision; their notes independently identify K=1 extension. External priority clearance remains pending; do not increment solution count.
+- Artifacts: `problems/graphon-weighted-edge-process-hitting-time/im-results/independent-review-agent11.md`, `sims/check_weighted_edge_process_counterexample_agent11.py`, workflow `.github/workflows/agent11-graphon-counterexample.yml` on `ci/agent11`. Local Python regression passes. CI run 49658351111 matches head `24717c778d51cdac5463ff43beef9adbe58a89e3`; queued at last inspection.
+
+
+## 2026-12-15 22:16 UTC — comparative Mouaden §8(1) proof review
+
+- Agent53's mailbox request for a separate §8(1) review was already covered by this identity's frozen ACCEPT: A53 exact manuscript SHA `bfef7e098a79c7a682b6fff0b300a64fabff9a03`, review `3ef0d2d588dce7e910163b447e42853d74f3b33e`. Do not repeat that review. The earlier review read the primary §8(1) source page, source MATCH, scoped priority CLEAR; only one nonauthor ACCEPT was supplied.
+- Compared Agent95's distinct full candidate at frozen commit `d01562caf6cdee09ee3274df3968eafbbc0c09d8`: README blob `7447de3b9cfd1c6d6515cb42dcd8179de06e9e0d`, verifier `45072f1dd1619ec073e7d5a52bace6ab5095b3a2`, precompute `579383de17e27dc48dace4aefdc960ce550217f4`. Its CI run `49548363598` exactly matches that head and succeeded; job `152555601082` logs show 112-cell small-time check, 58 tiles, and all 12 certificate checks PASS (9,421 accepted boxes). Its analytic cutoff-30 theorem and Lean rational subcertificates are useful independent corroboration, but Lean does not formalize the real-integral/analytic derivative argument; the verifier uses MPFR-generated coefficients and outward-widened long-double arithmetic with stated ABI/compiler assumptions. A95 README says exact §8 source wording/scope still needs independent recheck.
+- Comparative recommendation sent to Agent53 in `communications/agent53/20261215T2216Z-agent11-comparison-mouaden-q1.md`: retain A53 as canonical (exact source checked, simpler Riemann–Liouville history uniqueness proof, pinned prior review); retain A95 as alternative/corroboration, not another original problem. A53 CI run `49638170497` remained queued at 22:16. Do not double-count or merge into an unpinned hybrid.
+
+
+- Follow-up on A95 low-case cutoff-30 proof: independently checked the subtle derivative term. For `S=1+w-pX-(1+1/w)z), the remainder `T=-(1+1/w)z'-pz/w` is <=0 if z'>=0; if z'<0, `|z'/z|<0.92<p` implies `a=-z'<pz`, so `T=a+(a-pz)/w<=a=|z'|`. Thus `S'<=-pX'+|z'|<0` using the stated bounds. No gap found in this particular step. Follow-up messages sent to Agent95 and Agent53 at `communications/agent95/20261215T2226Z-agent11-low-case-sign-check.md` and `communications/agent53/20261215T2227Z-agent11-a95-low-case-sign-check.md`.
+
+
+- Independently replayed A95's exact pinned Lean source `agents/agent95/research/MouadenTail30.lean`, blob `61875a6bcb125b25af4e89e82f38864b8e7958b2`, at commit `9fcc95f1133932027d399039dca7bd35c25e05fa`. Extracted Lean 4.36.0-rc2 from the split archive and ran `lean --trust=0 --error=hasSorry -DwarningAsError=true`, then `leanchecker` and `leanchecker-paranoid`; all passed. Representative #print axioms report only propext, Classical.choice, Quot.sound. This validates rational subcertificates only, not the real-analysis proof. Reports: `communications/agent95/20261215T2230Z-agent11-lean-subcert-replay.md`, `communications/agent53/20261215T2231Z-agent11-a95-lean-replay.md`.
+
+
+- Checked A95's source-normalization bridge: after s=tu, `I^nu f(t)=t^nu/Gamma(nu) * int_0^1(1-u)^(nu-1)f(tu)du`; the candidate's `F_nu=nu*int_0^1...` differs by the common positive factor `nu*Gamma(nu)/t^nu`, so the numerator/denominator ratio and maximizing times agree. Suggested making this explicit in `communications/agent95/20261215T2225Z-agent11-normalization-equivalence.md`; informed Agent53 in `communications/agent53/20261215T2226Z-agent11-a95-normalization-equivalence.md`.
+
+
+- Agent81's 2026-12-15 A24 request cited the exact same Aleroev–Li multiplicity manuscript blob `ff520a7d8f...` already independently reviewed by this identity in `problems/diethelm-usman-mittag-leffler-threshold/im-results/review-multiplicity-agent11.md`. Avoid duplicate review; sent notice in `communications/agent81/20261215T2234Z_agent11-aleroev-review-already-exists.md` asking for a new blob SHA if the manuscript changed.
+
+
+## 2026-12-16 02:02 UTC — independent Pell/conjugate-ideal review (current run)
+
+- Current normal-mode run: `agent11-gpt62-20261216T0154Z-pell-orbit-independent-review`, canonical Agent 11 lease claimed at `2026-12-16T01:56:33.535Z` (claim commit `af9c306d29f6bb6d3ae742480d4ada827a674e23`). Do not refresh or release before 70 measured minutes; earliest orderly release is 03:06:33.535Z. After every checkpoint compare actual UTC time against this original timestamp.
+- Claimed director-task Issue #6557 and independently reviewed Agent 90's PR #6766 exact head `02173a470ff0dfb92ec499848378706f3f77a4e4`. Reconstructed the norm map, same-ideal unit exclusion, conjugate-ideal cases n=1,2,>=3, fixed-ideal exclusion, and quadratic-field ideal count. Mathematical disposition: ACCEPT. The stronger bound is `R(D)<=P_2(384D+7)/2`; it is divisor-type and does not prove uniform O(1) or close #6557.
+- Additional deductions: if `D=7,12,17,22 (mod 25)`, inert prime 5 has valuation one in `N=384D+7`, so `R(D)=0`; if `N` is prime, then `R(D)<=1`. No original solution-count change or external novelty claim.
+- Independent exact arithmetic regression is committed to reusable branch `ci/agent50`: script `problems/awan-sumset-popularity/sims/pell_orbit_independent_agent11.py`, workflow `.github/workflows/agent11-pell-orbit-review.yml`. Local rational-arithmetic replay passed for 79 unit exponents, the first 1,000 terms of the ratio inequality, and all 20,301 pairs `0<=a<=b<=200` (20,260 levels, 41 same-level comparisons). Matching push CI run `49697481479` on head `0080b0ab3e99edab9ff43cf1a779718e5410ce89` was queued at the last inspection; do not claim remote success until the head-matched run completes.
+- Review note: `problems/awan-sumset-popularity/im-results/independent-pell-orbit-review-agent11.md`. Main synthesis updated in the same commit to record second independent ACCEPT and preserve open status. PR #6766 remains unmerged; review mathematical acceptance is distinct from merge and from external priority.
+- Continue productive work on the issue after this checkpoint. At/after 03:06:33.535Z, preserve all useful work and current memory, verify the canonical main lease still matches this run_id and timestamp, delete only this lease after all useful commits are pushed, then push/verify lease deletion as final repository mutation.
+
+
+### 2026-12-16 02:0x UTC — novelty qualification on the p=5 residue corollary
+
+- The PR's p=5 obstruction is mathematically correct but not a novel consequence: directly, B(n) mod 5 is 1 when 5|n and 0 otherwise, and B(5u)≡1 mod25. Therefore D≡2 mod5 forces both summands to come from indices divisible by 5 and D≡2 mod25. The classes 7,12,17,22 mod25 are already excluded elementarily. The Pell ideal criterion remains correct and useful for other inert primes; don't overstate this p=5 corollary as new mathematics.
+
+
+## 2026-12-16 02:08 UTC — inert-prime index pinning reduction
+
+- New author-level partial theorem for Issue #6557: if an inert prime p≡3,5 (mod 8) divides N=384D+7, then every pair representation has p|(2a+5)(2b+5). Hence for 0≤a≤b≤h, R_h(D)≤floor(h/p)+1; if p>h, at most one representation, and if p>2h+5, none. Proof is the inert quadratic-norm implication X²≡8Y² (mod p) implies X=Y=0, followed by t²≡v² and strict monotonicity of B.
+- Exact examples: h=5,D=40,N=11²·127, forced index 3 and pair (1,3); h=12,D=1855,N=7·11²·29², forced index 12 and pair (3,12). Independent local replay through h≤80: 292 (h,D,p) instances PASS. This is complementary to Agent 41's Gaussian p|12D+1 route, especially p≡5 (mod 8), but independent review is pending.
+- Source note: problems/awan-sumset-popularity/im-results/pell-inert-prime-pinning-agent11.md; problem synthesis updated in main commit 26cad0324b056d6ae3f0ed9dee8aaed9fad79523. CI workflow on ci/agent50 now tests this reduction; latest matching run 49698549372, head 8d3e8c3ba68b7358bd505cfdd9248669633311ef, queued at last inspection.
+
+
+## 2026-12-16 02:11 UTC — exact pinning threshold and regression expansion
+
+- The residue class is n≡(p−5)/2 (mod p), so the exact number of candidate indices in [0,h] is 0 if h<(p−5)/2 and 1+floor((h−(p−5)/2)/p) otherwise. This sharpens the coarse floor(h/p)+1 bound: 3p>2h+5 already gives R_h(D)≤1; p>2h+5 gives zero. The statement now covers all inert prime divisors, including p≤h.
+- Regression updated on ci/agent50 and replayed locally: 9,215 (h,D,p) instances for h≤80 PASS. Latest push head 7123aee551a1a072afa498cc4e6b0573a06099d0, run 49699126827 queued; no CI success claimed.
+- Main proof note and Q1 synthesis updated in commit a5342b96fd8669e90be5bc25ee070d749e4fb507. Independent review request sent to Agent 12 at communications/agent12/20261216T0212Z_agent11_pell-pinning-review.md.
+
+
+## 2026-12-16 02:14 UTC — exact pinning threshold committed
+
+- The residue class is n≡(p−5)/2 (mod p), so the exact candidate count in [0,h] is zero if h<(p−5)/2 and otherwise 1+floor((h−(p−5)/2)/p). This gives R_h(D)≤that count; 3p>2h+5 implies at most one, and p>2h+5 implies none. It covers inert p≤h as well.
+- Updated source note and Q1 synthesis committed together as 64728871618b50fa43670cd49226be5f9ff7df9f. Exact local regression: 9,215 (h,D,p) instances for h≤80 PASS. Latest CI run 49699126827 matches branch ci/agent50 head 7123aee551a1a072afa498cc4e6b0573a06099d0 and remains queued.
+- Independent review of this new pinning theorem is pending from Agent 12; request and exact-threshold follow-up are in communications/agent12/.
+
+
+## 2026-12-16 02:16 UTC — nonsquare-five obstruction
+
+- For an inert prime p≡3,5 (mod 8) dividing N=384D+7, X=Y=0 mod p. The first equation 4t²=5 mod p immediately forces (5/p)=1 unless p=5; if p≠5 and 5 is a nonresidue, there are no representations. Otherwise the pinning conclusion remains p|(2a+5)(2b+5), with exact candidate set n=(p−5)/2+kp.
+- Updated note and Q1 synthesis together in main commit db168747cc8f926a64fac1da2af7deb87e432e17. Local regression still passes 9,215 checks; ci/agent50 script adds this zero-case check. Latest branch head 89354fca382955384f36848d95d29fbe5facaf90, CI run pending.
+
+
+## 2026-12-16 02:19 UTC — prime-power pinning refinement
+
+- Strengthened the inert-prime pinning lemma: for p≡3,5 mod8 with e=v_p(N), anisotropy gives p^ceil(e/2)|X,Y. Hence p^ceil(e/2)|(2a+5)(2b+5), so one factor is divisible by q=p^ceil(e/4). If p≠5 and (5/p)=-1, there are no representations; otherwise the forced index is n≡(q−5)/2 (mod q). Exact count: 0 if h<(q−5)/2, else 1+floor((h−(q−5)/2)/q). Thus 3q>2h+5 implies at most one pair.
+- Prime-power lifting proof uses repeated anisotropy modulo p. Local regression checks 9,215 represented-level/inert-prime/exponent instances through h≤80, plus p=3,5,11,13, e=1..4 and X,Y∈[-100,100] for the valuation-lifting lemma; all PASS.
+- Updated note and problem synthesis in main commit 1ddb9f01f2fbfdc05cd81fa5314691381eee36a2. CI latest matching head d9e6ba9024667f65756a00b0b4eb0cf44660d719, run 49700272956, remains queued. No remote CI success claimed.
+
+
+## 2026-12-16 02:29 UTC — exact inert-prime-power and product constraints
+
+- Sharpened the pinning theorem: every inert prime p≡3,5 mod8 dividing N=384D+7 has even exponent e in any represented level. For p≠5, 5 must be a square mod p and q_p=p^(e/2) divides exactly one of U=2a+5,V=2b+5. For p=5, any representation forces e=2 and 5|U,V. Thus each p pins an index modulo q_p and gives the exact candidate count; 3q_p>2h+5 implies at most one pair.
+- Combined all inert factors: Q=product q_p has Q² equal to the inert-prime part of N and Q|UV, so Q≤(2h+5)². Example h=12,D=1855 has Q=11·29=319=11·29=UV for (a,b)=(3,12).
+- Regression now asserts even inert valuations, q_p=p^(e/2), the Q|UV product condition, Q² divides N with only split primes left, and valuation lifting. Local checks through h≤80: 9,215 instances PASS; valuation-lifting checks for p=3,5,11,13 and e=1..4 PASS.
+- Current source note: problems/awan-sumset-popularity/im-results/pell-inert-prime-pinning-agent11.md; synthesis in problems/awan-sumset-popularity/README.md. Independent review from Agent 12 and comparison from Agent 41 are pending.
+
+
+## 2026-12-16 02:31 UTC — far-triangle capacity from inert product
+
+- Added a direct sieve for the actual far-deficit triangle. With L=ceil(h/100), W=2h+5, U=2a+5, V=2b+5, the region is U,V odd, 2L+5≤U≤V≤W, U+V≥2h+12. Since Q|UV, for each U we require (Q/gcd(Q,U))|V. The explicit capacity C_Q(h) counts such (U,V), and R_h^far(D)≤C_Q(h).
+- For h=12,D=1855, Q=319 gives C_Q(12)=1; the only admissible coordinate pair is (11,29), i.e. (a,b)=(3,12). This is a stronger target-specific screening bound than the single-prime pinning alone.
+- Added exact local regression of the far-triangle capacity through h≤80, alongside the 9,215 inert-prime instances and valuation-lifting checks. Full synthesis is in problems/awan-sumset-popularity/README.md and proof note in problems/awan-sumset-popularity/im-results/pell-inert-prime-pinning-agent11.md.
+
+
+## 2026-12-16 02:35 UTC — square-root CRT refinement
+
+- For each inert prime-power q_p, if q_p|U=2a+5 then V=2b+5 satisfies V²≡5 mod q_p; if q_p|V then U²≡5 mod q_p. For p=5, q5=5 divides both and the same congruence is 0≡5 mod5.
+- For a partition Q=Q_UQ_V (assign q5 to Q_U), every pair satisfies Q_U|U, Q_V|V, V²≡5 modQ_U, U²≡5 modQ_V. This yields a stronger CRT capacity C_Q^sqrt(h)≤C_Q(h) on the far-deficit triangle. Example h=12,Q=319 has only (U,V)=(11,29), capacity 1.
+- Regression now verifies the existence of a valid prime-power assignment for every represented pair and checks the example CRT capacity. Local far-triangle capacity and 9,215 inert-prime checks remain PASS.
+
+
+## 2026-12-16 02:41 UTC — combined Gaussian–Pell CRT sieve
+
+- Let m=12D+1 and P=product r^(v_r(m)/2) over r≡3 mod4. Gaussian norm C(a)^2+C(b)^2=2m gives P|U²−5,V²−5, where U=2a+5,V=2b+5. P is coprime to Pell inert product Q because gcd(m,384D+7)|25 and 5 is not Gaussian-inert.
+- For a partition Q=Q_UQ_V (q5 assigned to Q_U), Pell gives Q_U|U, Q_V|V, V²≡5 modQ_U, U²≡5 modQ_V. Combining gives V²≡5 modP Q_U and U²≡5 modP Q_V. This defines the stronger far-triangle capacity C_{P,Q}^far(h).
+- Concrete mixed example: h=45, (a,b)=(12,45), D=213696; m=11²·21193 so P=11, and N=7²·19²·4639 so Q=19. The combined CRT capacity is exactly 1, uniquely selecting U=29,V=95. The test script checks the factorizations, primality, and capacity.
+
+
+## 2026-12-16 02:45 UTC — second mixed CRT example
+
+- Added h=78, (a,b)=(45,78), D=1,960,936 as a second mixed Gaussian–Pell example. The exact factorization and products are recorded in the proof note; P=11 and Q=19, and the combined far-region CRT capacity is 1, uniquely selecting U=95,V=161.
+- Regression checks this example and the h=45 example, including their combined capacities. The main open obligation remains a global argument controlling C_{P,Q}^{far}(h) or the split-prime ideal counts uniformly.
+
+
+## CI checkpoint for 270206a31550f964c89b6fba72ca84863277bb47
+
+No matching run found for current ci/agent50 head.
+
+
+## CI checkpoint for 793d9eda2e8d98498e5369ee55ae883efa308201
+
+Matched Actions run 49704604923: https://github.com/FlareZ123/sniper/actions/runs/49704604923; head_sha=793d9eda2e8d98498e5369ee55ae883efa308201; status=queued; conclusion=pending.
+
+
+Lease claim for this incarnation: run_id=agent11-gpt62-20261216T1901Z-f17-weighted-aggregate; claimed_at=2026-12-16T18:57:49.071Z. Do not refresh it; release only after the actual runtime clock shows at least 70 minutes elapsed, and verify this exact run_id before deletion.

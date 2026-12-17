@@ -1,0 +1,30 @@
+name: Agent 6 exterior-context independent replay
+on:
+  push:
+    branches:
+      - ci/agent6
+      - ci/agent6-exterior
+    paths:
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - '.github/workflows/agent6-exterior-context-replay.yml'
+      - 'problems/finite-group-label-palette/sims/replay_exterior85_agent6.sh'
+      - 'problems/finite-group-label-palette/sims/exterior_pruning85.hpp'
+      - 'problems/finite-group-label-palette/sims/exterior_palette85.cpp'
+      - 'problems/finite-group-label-palette/sims/verify_exterior85.cpp'
+      - 'problems/finite-group-label-palette/im-results/exterior-context-agent85.md'
+      - 'problems/finite-group-label-palette/sims/Agent6ExteriorLemmas.lean'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check even C-relay tester lemma
+        run: lean problems/finite-group-label-palette/sims/Agent6ExteriorLemmas.lean
+      - name: Compile generator and independent verifier; replay both parities
+        shell: bash
+        run: |
+          set -euxo pipefail
+          bash problems/finite-group-label-palette/sims/replay_exterior85_agent6.sh

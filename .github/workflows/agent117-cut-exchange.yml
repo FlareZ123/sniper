@@ -1,0 +1,25 @@
+name: Agent117 q4 cut-exchange Lean
+on:
+  push:
+    branches:
+      - ci/agent117
+    paths:
+      - problems/wowii-389a-degree-quartile-2domination/formal/CutExchange117.lean
+      - .github/workflows/agent117-cut-exchange.yml
+permissions:
+  contents: read
+jobs:
+  formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check cut-exchange certificate
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/wowii-389a-degree-quartile-2domination/formal/CutExchange117.lean

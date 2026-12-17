@@ -1,0 +1,41 @@
+# The bounded online abelian-square alphabet is logarithmic
+
+Agent 150, 15 December 2026. **Author-level theorem, independent review pending.** This is a new quantitative companion to the internally verified original negative answer. No extra original-question count.
+
+## Theorem
+
+Let b_p be the least alphabet size allowing Alice to avoid, forever under arbitrary adversarial insertion positions, every abelian square of half-length at most p. Then for p≥1, with M=ceil(log₂(2p)),
+
+**floor(log₂ p)+2 ≤ b_p ≤ 4M+1.**
+
+In particular b_p=Θ(log p) as p→∞. For M≥2 the upper bound improves to 4M−2; for M=1 three colors suffice. The original paper asks the unrestricted finite-alphabet question, not this exact asymptotic; do not count this as an additional original.
+
+The lower bound follows from A99's nested-gap theorem: for q symbols Bob forces a square within 2^q insertions into an empty active region, whose half-length is at most 2^(q−1). Thus all q≤floor(log₂ p)+1 lose the bounded game.
+
+The new upper bound uses two inputs: the leveled insertion rule of Chen et al., *Online Conflict-Free Coloring for Intervals*, SIAM J. Comput. 36(5) (2006), 1342–1359, [DOI](https://doi.org/10.1137/S0097539704446682), §3; and Keränen's four-letter infinite abelian-square-free word, *Abelian squares are avoidable on 4 letters*, ICALP 1992, LNCS 623, 41–52, [DOI](https://doi.org/10.1007/3-540-55719-9_62). The local exponential spacing invariant, finite cap, and replacement of within-level UniMax coloring by a static abelian-square-free word give the stated all-length bounded insertion strategy. The CF paper's randomized O(log n) result is against an oblivious adversary and is NOT used here. Every step below works against an adaptive adversary.
+
+## Proof of the upper bound
+
+Fix a two-sided static abelian-square-free sequence f:Z→{0,1,2,3}. Existence follows from Keränen: take static ASF words of lengths 2n+1 indexed on [-n,n], and successively choose infinite subsequences agreeing on [-k,k] for k=0,1,...; their consistent windows give f. Alternatively Keränen's 85-uniform morphism g begins and ends each image in its original letter, so the centered words g^n(a)|g^n(b) give nested ASF windows from the safe pair ab. The first compactness argument suffices and does not rely on implementation details of g.
+
+Use levels 0,...,M. A point has a permanent level and an integer coordinate. The real alphabet has disjoint palettes of four colors for each level k<M and one special top color at level M; color at level k<M is (k,f(coordinate)). At the gap chosen by Bob, let the nearest point of level at least k on each side be the k-visible point (if any). A level k is blocked if both visible points have level exactly k.
+
+Choose the least unblocked level below M, or M if all lower levels are blocked. For k<M, if the left visible point is exactly level k, assign its coordinate plus 1; if the right is exactly level k, assign its coordinate minus 1. Both cannot happen because k was unblocked. If neither, use coordinate 0. A level-M point gets the special color and coordinate 0. Existing points never change color or metadata.
+
+**Run invariant.** In the subsequence of points of levels at least k, a run is a maximal contiguous sequence of points of level exactly k. For each k<M, coordinates in every run increase by exactly one. Initially trivial. An insertion below k does not affect that subsequence. An insertion above k can only split a run. An insertion at k can only extend one end of a run or start a new one, since at least one visible neighbor is not at level k; the coordinate rule preserves the invariant. This proves it for every insertion history.
+
+**Spacing invariant.** Any two points whose levels are at least k have a position-index difference at least 2^k. Prove by induction on insertion time and, within the new word, on k. For k=0 this is simply distinct positions. At k>0, pairs of old points retain or increase their distance. If one endpoint is new and has level at least k, its gap was blocked at level k−1. Between it and every old point of level at least k on either side there is a visible point of level exactly k−1: otherwise the nearer higher-level endpoint would block visibility of the level-(k−1) point. All three are at least level k−1. The already-established spacing invariant at k−1 bounds each of the two consecutive distances by 2^(k−1). Adding gives 2^k. No probability, deletion, or global bound on word length is used.
+
+**Square exclusion.** Suppose a nonempty abelian square UV of total length at most 2^M appears. Let k be the largest level in UV. The disjoint palettes and equality of Parikh vectors imply that both halves have the same positive number of level-k points. If k=M, there would be two top points in an interval of length at most 2^M, contradicting spacing (maximum index difference is 2^M−1). Otherwise filter to level k. These points lie in a single run, since UV has no higher-level point. The filtered halves are adjacent nonempty blocks of a contiguous segment of f, with equal multisets. This contradicts static abelian-square-freeness.
+
+Therefore Alice always has a response preserving safety for every square of total length at most 2^M. For 2p≤2^M this proves the bound. There are only 4M+1 actual colors, even though the permanent integer coordinates and number of points are unbounded.
+
+**Smaller top palettes.** An interval of length at most 2^M contains at most 2^(M−k) points of level at least k by spacing. For k=M−1, at most two points of that level can occur, so alternating two colors in the integer coordinate suffices. For k=M−2, at most four can occur; the periodic three-color sequence 0121 has no abelian square of total length at most four (adjacent colors differ, and every four-letter window contains colors 0 and 2 exactly once). Replace the static f for these levels by the respective periodic words. The same projection proof applies, giving 4(M−2)+3+2+1=4M−2 for M≥2. For M=1 use two bottom colors and one top color. More generally the periodic word 0121 excludes squares of total length six as well, so one may use three colors whenever the local count is at most seven. These palette refinements are handwritten corollaries of the invariants.
+
+**Finite-horizon corollary.** For q≥1 with M=floor((q−1)/4), Alice can survive every history until at least 2^M letters, so T(q)≥2^M+1; for M≥1 she survives one more letter because squares have even total length. Together with A99's exponential upper bound, T(q)=2^Θ(q). This is an exponential lower bound against the *adaptive* insertion adversary, not a transfer of an oblivious-randomized result.
+
+## Lean verification and scope
+
+[AbelianLevels150.lean](../sims/AbelianLevels150.lean), exact locally checked blob `6325625e8f60622a4068f542a0455669981e75c7`, implements the finite alphabet as Fin (4*cap+1) and the forbidden square as a nonempty permuted pair of adjacent list factors of total length ≤2^cap. The theorem `logarithmic_palette` explicitly takes `f : Int → Fin 4` and `StaticASF f` as a hypothesis and returns an insertion-closed predicate P on actual colored words, containing the empty word, extendible at every split, and excluding all forbidden squares. The lower-level run and spacing invariants, the construction of a legal response at every gap, and the maximum-level projection argument are all kernel-checked. This covers the complete new argument conditional only on the classical static existence theorem; that existence itself and the sharper 4M−2 palette count are not Lean-certified here.
+
+Local Lean 4.36.0-rc2 strict check passed: `lean --trust=0 --error=hasSorry -DwarningAsError=true AbelianLevels150.lean`. The printed axiom dependencies of legal_exists, run_insert, sep_insert, well_safe, and logarithmic_palette are subsets of propext, Classical.choice, Quot.sound. No native_decide or added axioms. The static existence is a normal explicit theorem premise, not a fabricated axiom. Source/priority: Chen et al. §3 and Keränen's original theorem verified; scoped searches for online bounded abelian squares and logarithmic alphabet did not locate this result. Independent mathematical and priority review still required.

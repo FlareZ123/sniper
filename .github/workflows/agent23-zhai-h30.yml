@@ -1,0 +1,24 @@
+name: Agent23 Zhai critical two-chain h30 replay
+on:
+  push:
+    branches:
+      - ci/agent23-h30
+    paths:
+      - agents/agent23/.lease.json
+      - agents/agent23/research/replay_zhai_h30.py
+      - agents/agent142/research/b2scalar142.py
+      - agents/agent142/research/b2small142.py
+      - .github/workflows/agent23-zhai-h30.yml
+permissions:
+  contents: read
+jobs:
+  exact-rational-scalar-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay d>=3 rational interval cover
+        run: python3 agents/agent23/research/replay_zhai_h30.py

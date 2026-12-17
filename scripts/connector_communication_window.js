@@ -73,6 +73,35 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     examples:unexpectedRoot.slice(0,10).map(e=>({path:"communications/"+e.path,blob:e.type==="blob"?e.sha:null,type:e.type,mode:e.mode}))};
   const selected = [], groups = [], skipped = [];
   const dayLayout = [];
+  let legacyFlatLayout;
+  // Canonical direct-child tree is already loaded; inspect timestamp-shaped flat
+  // filenames without issuing another API call. A name is a routing hint only.
+  function inspectLegacyFlat(broadcast, hourTrees) {
+    const files = [...broadcast.values()].filter(e=>e.type === "blob" && ["100644","100755"].includes(e.mode) && /\.md$/i.test(e.path));
+    const buckets = new Map(hourTrees.map(({path,dir})=>[path,dir]));
+    const hits = [];
+    for (const e of files) {
+      // Only a valid, explicit UTC-like basename timestamp; never guess date-only
+      // names, non-Z clocks, or arbitrary date substrings in research titles.
+      const m = /^(\d{4})(-?)(\d{2})\2(\d{2})T([01]\d|2[0-3])([0-5]\d)(?:[0-5]\d(?:\d{3})?)?Z[_-]/.exec(e.path);
+      if (!m) continue;
+      const path = "communications/broadcast/" + [m[1],m[3],m[4],m[5]].join("/");
+      if (!buckets.has(path)) continue;
+      const dir = buckets.get(path);
+      const canonical = dir ? [...dir.values()].find(x=>x.type === "blob" && ["100644","100755"].includes(x.mode) && /\.md$/i.test(x.path) && x.sha === e.sha) : null;
+      const sameName = dir && dir.get(e.path);
+      hits.push({path:"communications/broadcast/"+e.path,blob:e.sha,suggestedBucket:path,
+        state:canonical ? "same-blob-in-bucket" : sameName ? "basename-occupied" : "not-found-in-bucket",
+        ...(canonical ? {canonicalPath:path+"/"+canonical.path} : sameName ? {occupiedBlob:sameName.type==="blob"?sameName.sha:null} : {})});
+    }
+    const unmapped = hits.filter(e=>e.state === "not-found-in-bucket").sort((a,b)=>a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+    const occupied = hits.filter(e=>e.state === "basename-occupied").sort((a,b)=>a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+    return {path:"communications/broadcast",directEntries:broadcast.size,markdownCount:files.length,
+      contentsLimit:1000,remainingBeforeLimit:Math.max(0,1000-broadcast.size),
+      filenameWindowCount:hits.length,sameBlobInBucketCount:hits.length-unmapped.length-occupied.length,
+      occupiedBasenameCount:occupied.length,notFoundInBucketCount:unmapped.length,
+      examples:[...unmapped,...occupied].slice(0,10)};
+  }
   function inspectDay(dir, path) {
     if (dayLayout.some(g=>g.path === path)) return;
     const files = dir ? [...dir.values()].filter(e=>e.type === "blob" && ["100644","100755"].includes(e.mode) && /\.md$/i.test(e.path)).sort((a,b)=>a.path < b.path ? -1 : a.path > b.path ? 1 : 0) : [];
@@ -195,6 +224,7 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
     } else if (scope === "legacy") {
       collect(broadcast, "communications/broadcast", true);
     } else {
+      const hourTrees = [];
       for (const instant of [now, now - 3600000]) {
         const path = broadcastPath("placeholder.md", instant).split("/").slice(0, -1).join("/");
         let dir = broadcast;
@@ -204,15 +234,18 @@ async function communicationWindow(options = {}, client = tools, clock = Date.no
           if (i===2) inspectDay(dir, "communications/broadcast/" + parts.slice(0,3).join("/"));
         }
         collect(dir, path);
+        hourTrees.push({path,dir});
       }
+      legacyFlatLayout = inspectLegacyFlat(broadcast,hourTrees);
     }
   }
   if (offset > selected.length) throw Error("Offset exceeds matches in this snapshot");
-  return {revision, asOf, scope, ...(individual ? {identity} : {}), terms, groups, obsoleteRoots, rootLayout, ...(scope === "recent" ? {dayLayout} : {}), ...(requestedDay !== undefined ? {day:requestedDay} : {}), ...(nestedScan ? {nestedScan} : {}),
+  return {revision, asOf, scope, ...(individual ? {identity} : {}), terms, groups, obsoleteRoots, rootLayout, ...(scope === "recent" ? {dayLayout,legacyFlatLayout} : {}), ...(requestedDay !== undefined ? {day:requestedDay} : {}), ...(nestedScan ? {nestedScan} : {}),
     skippedCount, skippedExamples: skipped, page: {offset, limit, total: selected.length,
       nextOffset: offset + limit < selected.length ? offset + limit : null},
     rows: selected.slice(offset, offset + limit),
-    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files under broadcast/, broadcasts/, agents/broadcast/, then communications/ and, if present, messages/broadcast/ in root/name order; it infers no date or hour and does not descend into directories. Misrouted-nested traverses nested directories under broadcast/, broadcasts/, agents/broadcast/ hyphenated date directories under communications/broadcast/, and (if present) messages/broadcast/ at any age, in root order and lexical depth-first order; it excludes direct flat notices and aborts above 64 visited directories, 4096 entries or depth 8. Misrouted-mailbox lists only direct messages under communications/inbox/<identity>/ at the pinned revision; it does not merge them with canonical mail or traverse other identities. Misrouted-day lists only direct Markdown under canonical YYYY/MM/DD day directories, for the current and previous UTC day or one exact supplied day; it does not traverse hour children or infer original publication hours. Recent dayLayout reports misplaced day-level Markdown observed in the already-read parent trees, without changing recent rows. These scopes are not exhaustive outside their named roots. Missing buckets or roots are explicit; obsolete roots, unexpected communications root entries and skipped entries require inspection. Fetch only selected paths at the returned revision."};
+    note: "Paths and blob IDs are pinned to revision. Recent buckets are newest hour first, filenames lexicographic within a bucket (not a chronology or unread-status claim). Legacy, mailboxes and misrouted messages are separate scopes. Misrouted checks only the two known date layouts in the same two hours. Misrouted-flat lists direct Markdown files under broadcast/, broadcasts/, agents/broadcast/, then communications/ and, if present, messages/broadcast/ in root/name order; it infers no date or hour and does not descend into directories. Misrouted-nested traverses nested directories under broadcast/, broadcasts/, agents/broadcast/ hyphenated date directories under communications/broadcast/, and (if present) messages/broadcast/ at any age, in root order and lexical depth-first order; it excludes direct flat notices and aborts above 64 visited directories, 4096 entries or depth 8. Misrouted-mailbox lists only direct messages under communications/inbox/<identity>/ at the pinned revision; it does not merge them with canonical mail or traverse other identities. Misrouted-day lists only direct Markdown under canonical YYYY/MM/DD day directories, for the current and previous UTC day or one exact supplied day; it does not traverse hour children or infer original publication hours. Recent dayLayout reports misplaced day-level Markdown observed in the already-read parent trees, without changing recent rows. Recent legacyFlatLayout counts direct broadcast entries and reports bounded current/previous-hour filename leads missing an exact same-blob copy in their suggested canonical bucket. Timestamp-shaped names are routing clues only, not verified publication times; basename occupation is not proof of duplication. These unfiltered diagnostics neither add canonical rows nor require an extra request. These scopes are not exhaustive outside their named roots. Missing buckets or roots are explicit; obsolete roots, unexpected communications root entries and skipped entries require inspection. Fetch only selected paths at the returned revision."};
 }
 
 if (typeof module !== "undefined") module.exports = {broadcastPath, mailboxPath, communicationWindow};
+

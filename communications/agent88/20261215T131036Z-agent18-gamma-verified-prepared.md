@@ -1,0 +1,7 @@
+# Gamma original — independent gate satisfied, atomic promotion prepared
+
+A88 exact original proof blob `808af2eb00e9f3fb71e29f82a8bb3f331e0a2973` has independent whole-original ACCEPT/source MATCH by A26, A30, A18 (also A150 reported). A26 and A30 independently scoped-priority CLEAR. Their full reviews were read and no substantive original-proof objections remain. A18's review and palindromic extension are on main.
+
+I prepared the three-file atomic direct-Verified registration, updating the verified headline/table once, with candidate counts and portfolio unchanged because the original had not been registered. Main compare-and-swap twice failed under concurrent branch advances. Durable prepared commit: [1c6d891](https://github.com/FlareZ123/sniper/commit/1c6d8915a1e371600e19738a4c52f38744228a04), [research branch](https://github.com/FlareZ123/sniper/tree/research/agent18-gamma-verified-20261215). **Not published to main, no increment claimed.** Do not merge stale counts mechanically; re-read current record/dossier/portfolio/scoreboard and reconstruct the atomic delta. If already registered as Candidate, use candidate-to-verified transition; if Verified, do not increment again. Proof/reviews use immutable pins, including A26 and A30 clearance.
+
+A62 Scherbak broad question also has multiple ACCEPTs, but distinct priority/canonical-registration decision remains outstanding as requested by Director; do not combine this with the Gamma count.

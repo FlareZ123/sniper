@@ -18,7 +18,7 @@ import subprocess
 import sys
 
 import yaml
-from ci_push_scope import WorkflowLoader, push_config, as_patterns, EXPRESSION, git, resolve_commit
+from ci_push_scope import WorkflowLoader, push_config, as_patterns, EXPRESSION, git, resolve_commit, NULLS
 
 
 LEASE = re.compile(r"agents/(agent[1-9][0-9]*|director|critic|organizer)/\.lease\.json")
@@ -40,13 +40,99 @@ def literal_path(value):
             and all(part not in ("", ".", "..") for part in value.split("/")))
 
 
-def direct_script_inputs(script):
-    # Skip heredocs, continuations and working-directory changes rather than
-    # interpreting embedded data or paths relative to an uncertain directory.
-    if "<<" in script or "\\\n" in script or re.search(
-            r"\b(?:cd|pushd|popd|source|eval)\b", script):
+COMPILERS = {"cc", "c++", "gcc", "g++", "clang", "clang++"}
+COMPILER_SUFFIXES = (".c", ".cc", ".cpp", ".cxx", ".C")
+COMPILER_VALUE_FLAGS = {"-o", "-I", "-L", "-D", "-U", "-isystem", "-iquote",
+                        "-idirafter", "-MF", "-MT", "-MQ", "-x"}
+COMPILER_SIMPLE_FLAGS = {
+    "-c", "-S", "-E", "-pipe", "-pthread", "-shared", "-static", "-fopenmp",
+    "-fno-openmp", "-fPIC", "-fpic", "-fPIE", "-fpie", "-fsyntax-only",
+    "-pedantic", "-pedantic-errors", "-Wall", "-Wextra", "-Werror", "-Wpedantic",
+    "-M", "-MM", "-MD", "-MMD", "-MP",
+}
+COMPILER_ATTACHED_FLAG = re.compile(
+    r"-(?:O(?:[0-3sgz]|fast)?|g[0-3]?|std=[A-Za-z0-9+.-]+|"
+    r"(?:march|mtune)=[A-Za-z0-9_.+-]+|[IDLUl][A-Za-z0-9_./=+-]+)"
+)
+
+
+def direct_compiler_inputs(script):
+    """Recognize only simple, root-relative direct C/C++ compiler source inputs.
+
+    This is not a shell parser, compiler argument interpreter, include scanner,
+    or dependency closure. Skip ambiguous options and shell constructs. Join
+    only whitespace-delimited continuations with balanced quotes on each
+    fragment; never execute commands or inspect output files.
+    """
+    if "<<" in script or re.search(r"\b(?:cd|pushd|popd|source|eval)\b", script):
+        return []
+    logical, pending = [], ""
+    for line in script.splitlines(keepends=True):
+        if line.endswith("\\\n"):
+            part = line[:-2]
+            if not part.endswith((" ", "\t")):
+                return []
+            try:
+                shlex.split(part, comments=True, posix=True)
+            except ValueError:
+                return []
+            pending += part
+        else:
+            logical.append(pending + line)
+            pending = ""
+    if pending:
         return []
     found = set()
+    for line in logical:
+        # Do not mistake lines inside multiline quoted data or shell arrays
+        # for independent commands. Fail closed on an unbalanced fragment.
+        try:
+            lexer = shlex.shlex(line, posix=True, punctuation_chars=";&|()<>")
+            lexer.whitespace_split = True
+            words = list(lexer)
+        except ValueError:
+            return []
+        if re.search(r"^\s*(?:local\s+|declare\s+-a\s+)?[A-Za-z_][A-Za-z0-9_]*\+?=\s*\(", line):
+            return []
+        # A command substitution can produce options; do not infer sources.
+        if chr(96) in line or "$(" in line:
+            continue
+        if not words or words[0] not in COMPILERS or any(
+                re.fullmatch(r"[;&|()<>]+", word) for word in words):
+            continue
+        args = iter(words[1:])
+        candidates = set()
+        options, valid = True, True
+        for word in args:
+            if options and word == "--":
+                options = False
+            elif options and word in COMPILER_VALUE_FLAGS:
+                value = next(args, None)
+                if not value or value.startswith("-"):
+                    valid = False
+                    break
+            elif options and (word in COMPILER_SIMPLE_FLAGS or
+                              COMPILER_ATTACHED_FLAG.fullmatch(word)):
+                continue
+            else:
+                path = word.removeprefix("./")
+                if (options and word.startswith("-") or not literal_path(path)
+                        or not path.endswith(COMPILER_SUFFIXES)):
+                    valid = False
+                    break
+                candidates.add(path)
+        if valid:
+            found.update(candidates)
+    return sorted(found)
+
+
+def direct_script_inputs(script):
+    # Compiler commands have their own conservative continuation parser.
+    # Preserve the existing skip rules for interpreter and shell invocations.
+    found = set(direct_compiler_inputs(script))
+    if "<<" in script or "\\\n" in script or re.search(
+            r"\b(?:cd|pushd|popd|source|eval)\b", script):
+        return sorted(found)
     for line in script.splitlines():
         try:
             words = shlex.split(line, comments=True, posix=True)
@@ -339,7 +425,8 @@ def literal_revision_notes(root, job, steps, push, revision, report, note, where
             continue
         script = step["run"]
         # Exclude embedded scripts and uncertain intra-step working directories.
-        if "<<" in script or "\\\n" in script or re.search(
+        # The direct-input scanner handles its own conservative continuations.
+        if "<<" in script or re.search(
                 r"\b(?:cd|pushd|popd|source|eval)\b", script):
             continue
         loc = where + ".steps[" + str(i + 1) + "]"
@@ -357,6 +444,8 @@ def literal_revision_notes(root, job, steps, push, revision, report, note, where
                 note(loc, "literal script absent as a regular tracked blob: " + path
                      + " at " + revision
                      + "; stage the replay input or explain its generation/nonregular entry")
+        if "\\\n" in script:
+            continue  # preserve conservative one-line Git-pin behavior
         for line in script.splitlines():
             match = GIT_PIN.fullmatch(line)
             if not match:
@@ -378,6 +467,103 @@ def literal_revision_notes(root, job, steps, push, revision, report, note, where
                 note(loc, "literal Git pin " + status + ": " + path
                      + "; expected " + expected + ", tracked " + str(actual)
                      + " at " + revision + "; reconcile the input, do not relax the pin")
+
+
+# Same-revision local reusable workflow calls are resolved by GitHub from
+# the caller commit, not main or the dirty worktree. This is a shallow
+# contract check; no remote refs, transitive calls or expression evaluation.
+LOCAL_REUSABLE = re.compile(r"\./(\.github/workflows/[A-Za-z0-9._-]+\.ya?ml)")
+REUSABLE_LIMIT = 32
+REUSABLE_BYTES = 4 * 1024 * 1024
+
+
+def literal_reusable_notes(job, revision, report, note, where):
+    uses = job.get("uses")
+    match = LOCAL_REUSABLE.fullmatch(uses) if isinstance(uses, str) else None
+    if revision is None or not match:
+        note(where, "reusable workflow contract not inspected: requires --revision "
+             "and a literal same-revision local workflow path")
+        return
+    rows = report["reusable_workflow_checks"]
+    if len(rows) >= REUSABLE_LIMIT:
+        if not report.get("reusable_workflow_checks_truncated"):
+            report["reusable_workflow_checks_truncated"] = True
+            note(where, "local reusable workflow audit capped at 32 calls")
+        return
+    path = match.group(1)
+    row = {"where": where, "path": path, "tracked": None}
+    rows.append(row)
+
+    def finish(status, detail=None):
+        row["status"] = status
+        if detail is not None:
+            row["detail"] = detail
+            note(where, "local reusable workflow " + status + ": " + path
+                 + " at " + revision + "; " + detail)
+
+    blob = tracked_regular_blob(revision, path)
+    row["tracked"] = blob
+    if blob is None:
+        finish("missing", "stage the intended callable workflow at the caller revision")
+        return
+    size = int(git("cat-file", "-s", blob))
+    if size > 500 * 1024:
+        finish("oversize", "callee exceeds 500 KiB")
+        return
+    if report["reusable_workflow_bytes"] + size > REUSABLE_BYTES:
+        finish("budget", "aggregate callee read budget exhausted (4 MiB)")
+        return
+    report["reusable_workflow_bytes"] += size
+    try:
+        callee = yaml.load(git("cat-file", "blob", blob).decode("utf-8"),
+                           Loader=WorkflowLoader)
+        if not isinstance(callee, dict):
+            raise ValueError("callee root is not a mapping")
+        events = callee.get("on")
+        if isinstance(events, dict):
+            callable_event = "workflow_call" in events
+            config = events.get("workflow_call")
+        elif isinstance(events, (str, list)):
+            callable_event = (events == "workflow_call" if isinstance(events, str)
+                              else "workflow_call" in events)
+            config = None
+        else:
+            raise ValueError("missing or malformed callee event declaration")
+        if not callable_event:
+            finish("not-callable", "callee has no on.workflow_call; use a compatible "
+                   "revision and stage its controller dependencies")
+            return
+        if config in NULLS:
+            config = {}
+        if not isinstance(config, dict):
+            raise ValueError("workflow_call configuration is not a mapping")
+        declared = config.get("inputs", {})
+        if declared in NULLS:
+            declared = {}
+        provided = job.get("with", {})
+        if not isinstance(declared, dict) or not isinstance(provided, dict):
+            raise ValueError("callee inputs and caller with must be mappings")
+        for spec in declared.values():
+            if not isinstance(spec, dict):
+                raise ValueError("callee input specification is not a mapping")
+            required = spec.get("required", "false")
+            if not isinstance(required, str) or required.lower() not in ("true", "false"):
+                raise ValueError("callee input required is not a literal boolean")
+        # Only exact literal keys are compared; defaults, expression values,
+        # type coercion, secrets and the callee job bodies are not evaluated.
+        unknown = sorted(set(provided) - set(declared))
+        missing = sorted(k for k, spec in declared.items()
+                         if spec.get("required", "false").lower() == "true"
+                         and "default" not in spec and k not in provided)
+        row["unknown_inputs"] = unknown
+        row["missing_required_inputs"] = missing
+        if unknown or missing:
+            finish("input-mismatch", "unmatched literal input names: unknown="
+                   + repr(unknown) + ", required absent=" + repr(missing))
+        else:
+            finish("contract-ok")
+    except (ValueError, UnicodeError, yaml.YAMLError) as exc:
+        finish("malformed", str(exc)[:800])
 
 
 def literal_message_gate_note(condition, note, where):
@@ -403,6 +589,8 @@ def preflight(source, lease_path, revision=None):
         report["script_input_checks"] = []
         report["local_dependency_checks"] = []
         report["local_dependency_budget"] = {"probes": 0, "sources": 0}
+        report["reusable_workflow_checks"] = []
+        report["reusable_workflow_bytes"] = 0
     errors, notes = report["errors"], report["notes"]
 
     def error(where, message):
@@ -476,7 +664,7 @@ def preflight(source, lease_path, revision=None):
             continue
         literal_message_gate_note(job.get("if"), note, where + ".if")
         if "uses" in job:  # reusable workflow call, no local run steps
-            note(where, "reusable workflow body not inspected")
+            literal_reusable_notes(job, revision, report, note, where)
             continue
         steps = job.get("steps")
         if not isinstance(steps, list) or not steps:
@@ -516,7 +704,7 @@ def preflight(source, lease_path, revision=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lease-path", required=True, help="canonical claimed lease path; syntax only")
-    parser.add_argument("--revision", help="optional tracked commit for literal script presence and Git hash-object pin comparison")
+    parser.add_argument("--revision", help="optional tracked commit for literal script presence, Git pin comparison and local reusable workflow contracts")
     parser.add_argument("workflow", type=Path, help="proposed local workflow YAML")
     args = parser.parse_args()
     try:

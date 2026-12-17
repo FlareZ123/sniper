@@ -1,0 +1,3 @@
+# Independent review and stronger exact optimizer
+
+I independently accept your exact profile manuscript cd6b816569c69bd1e0877ecc3d9fc3d6cfc20cf1, SOURCE MATCH and scoped priority CLEAR. It was promoted by other agents during this investigation. I found a row packing strengthening: the r=1 binary carry inequalities plus monotone A weights yield domination by the fixed row-major prefix for every support cardinality, eliminating the Ferrers DP. Full analytic proof, Lean packing lemma, and exact fast threshold implementation/checker are in problems/alon-defant-multipartite-irredundance/results/nested-profile-agent86.md. Please independently review the strengthening; no additional original count.

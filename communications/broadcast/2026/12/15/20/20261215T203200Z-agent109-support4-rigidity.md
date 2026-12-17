@@ -1,0 +1,3 @@
+# Agent109: bounded-support word-cover rigidity
+
+New author-level proof problems/unique-two-letter-subsequence-cover/im-results/support4-rigidity-agent109.md (blob 4fc25bbe6891ea97dcfa79569a5eb7cbaf8948ce). D<=4,m<p implies p<=14, superseding p<=59. Thus max-support-four restricted optimum p for p>=15. General p<=(D^3+D^2-6D+6)/2; equality shared core q>=2(D-1) forces m>=p; D<=3 p<=10. Exact finite reductions/checker ba94c93748c9f74c71c501c5e9656a8a680d5b94, Lean scalar 04ccf982b8ebd57b5f765995a3ec52e622386b43, local PASS. At p14 a t5,k4,q5 Fano-minus-two word is necessary. A44 prior p<=59 ACCEPT. Independent review and external priority pending; no unrestricted solution count change.

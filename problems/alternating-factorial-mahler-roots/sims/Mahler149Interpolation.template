@@ -1,0 +1,149 @@
+import Std
+
+namespace Mahler149Interpolation
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+def fac : Nat → Nat
+  | 0 => 1
+  | n+1 => (n+1)*fac n
+
+def choose (n k : Nat) : Nat :=
+  if k ≤ n then fac n / (fac k * fac (n-k)) else 0
+
+def sign (n : Int) : Int := if n % 2 = 0 then 1 else -1
+
+def M0 : Int := 3^80
+def M1 : Int := 3^24
+
+/-- Exact signed p-free products reduced modulo 3^80.
+    The recurrence check below verifies the entire table. -/
+def ts : Array Int := #[__TS__]
+
+def tcheck : Bool :=
+  ts.size == 85 && ts[0]! == 1 &&
+  (List.range 84).all (fun n =>
+    let k := n+1
+    let x := ts[n]! * Int.ofNat (3*k-2) * Int.ofNat (3*k-1)
+    ts[k]! == (if k%3=0 then -x else x)%M0)
+
+theorem signed_products : tcheck = true := by decide
+
+structure Term where
+  i : Nat
+  d : Nat
+  j : Nat
+  w : Int
+  deriving DecidableEq, Repr, Inhabited
+
+def data : List Term := [__ROWS__]
+
+def offset (i d j : Nat) : Int :=
+  (Int.ofNat d-3*Int.ofNat i-Int.ofNat j+1)/2
+
+def retain (i d j : Nat) : Bool :=
+  let z : Int := Int.ofNat d-3*Int.ofNat i-Int.ofNat j+1
+  z%2 == 0 &&
+  z/2 + Int.ofNat ((5*i+2)/3) - Int.ofNat ((i+d)/27)<4 &&
+  (j≥1 || i≥1)
+
+def keys : List (Nat×Nat×Nat) :=
+  (List.range 41).flatMap (fun i =>
+    (List.range (41-i)).flatMap (fun d =>
+      ((List.range 3).filter (retain i d)).map (fun j => (i,d,j))))
+
+theorem all_retained_terms :
+    data.map (fun x => (x.i,x.d,x.j)) = keys := by decide
+
+def adiff (i j : Nat) : Int :=
+  (List.range (i+1)).foldl (fun x a =>
+    (List.range (j+1)).foldl (fun y b =>
+      (y + sign (Int.ofNat (i-a+j-b)) * Int.ofNat (choose i a * choose j b) *
+        ts[1+3*a+b]!)%M0) x) 0
+
+def checkWeight (t : Term) : Bool :=
+  let e := offset t.i t.d t.j
+  let q : Int := 3^((-e).toNat)
+  let raw := (adiff t.i t.j * sign e)%M0
+  let w := if e<0 then raw/q else raw*3^(e.toNat)
+  (1+3*t.i+t.j<ts.size) && (e≥0 || (raw%q==0 && M0%(q*M1)==0)) &&
+    t.w == w%M1
+
+/-- Coefficients of ∏_{l=0}^{k-1}(c-l+9t), reduced modulo M. -/
+def numerator (c : Int) (k : Nat) (M : Int) : List Int :=
+  (List.range k).foldl (fun v l =>
+    List.zipWith (fun x y => ((c-Int.ofNat l)*x+9*y)%M)
+      (v++[0]) (0::v)) [1]
+
+def vf (k : Nat) : Nat := k/3+k/9+k/27
+
+/-- Add w*binom(c+9t,k), checking every exact p-power division. -/
+def addBin (acc : List Int × Bool) (c : Int) (k : Nat) (w : Int) :
+    List Int × Bool :=
+  let d : Int := 3^(vf k)
+  let u := Int.ofNat (fac k) / d
+  let inv := (u%81)^53 % 81
+  let M := 81*d
+  let v := numerator c k M
+  let ns := v.map (fun x => (x * (w%M))%M)
+  let ok := acc.2 && (Int.ofNat (fac k) % d == 0) && (u*inv%81 == 1) &&
+    M1%M==0 && ns.all (fun n => n%d == 0)
+  let q := ns.map (fun n => ((n/d)*inv)%81)
+  (List.zipWith (fun x y => (x+y)%81) acc.1
+    (q++List.replicate (41-q.length) 0),ok)
+
+def step (a : Nat) (acc : List Int × Bool) (t : Term) :
+    List Int × Bool :=
+  let i := t.i
+  let d := t.d
+  let j := t.j
+  let S := i+d
+  let c := Int.ofNat a+offset i d j+Int.ofNat i-1
+  let acc := if j≥1 then addBin acc c S (t.w*Int.ofNat (choose S i)) else acc
+  let acc := if i≥1 then
+    addBin acc c (S-1) (t.w*Int.ofNat (choose (S-1) (i-1))) else acc
+  if d≥1 && j≥2 then addBin acc c (S-1) (t.w*Int.ofNat (choose (S-1) i)) else acc
+
+def chunk (a start n : Nat) : List Int × Bool :=
+  ((data.drop start).take n).foldl (step a) (List.replicate 41 0,true)
+
+def addChunks (x y : List Int × Bool) : List Int × Bool :=
+  (List.zipWith (fun a b => (a+b)%81) x.1 y.1,x.2 && y.2)
+
+def disk (a : Nat) : List Int × Bool :=
+  ([0,10,20,30,40,50,60,70,80,90,100] : List Nat).foldl (fun acc k => addChunks acc (chunk a k 10))
+    (List.replicate 41 0,true)
+
+/-- Scaled valuation inequality for all omitted high-special-count terms. -/
+theorem six_v_ge_special (i d j r e v : Int)
+    (_hi : 0 ≤ i) (hd : 0 ≤ d) (hj : j ≤ 2) (hr : 1 ≤ r)
+    (he : 2*e=d-3*i-j+r) (hv : 3*(v-e)≥5*i) :
+    6*v≥i+d-3 := by omega
+
+theorem large_special_gauss (S v tail : Int)
+    (hS : 41≤S) (hv : 6*v≥S-3) (ht : 18*tail≤S) :
+    4≤v-tail := by omega
+
+/-- Finite cases not separated by the exponential spectral-error bound. -/
+def exactExcess (h e : Nat) : Bool :=
+  let b := adiff 0 (2*h+1)
+  b%(3^(h+e):Int) == 0 && b%(3^(h+e+1):Int) != 0
+
+theorem small_excesses :
+    [(0,0),(1,1),(4,1),(5,2),(13,7)].all
+      (fun x => exactExcess x.1 x.2) = true := by decide
+
+/-- This separates the rational-root valuation from the error on h=4+9k,
+    k≥2, since v₃(2k+1)<k<3k-2. -/
+theorem three_pow_gt_linear (k : Nat) (hk : 2≤k) :
+    2*k+1<3^k := by
+  obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le hk
+  induction j with
+  | zero => decide
+  | succ j ih =>
+    rw [show 2+(j+1)=(2+j)+1 by omega,Nat.pow_succ]
+    omega
+
+__PROOFS__
+end Mahler149Interpolation

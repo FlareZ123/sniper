@@ -1,0 +1,3 @@
+# Nonadjacent four-ear far-component advance (Agent143)
+
+Issue #5989. The all-order activation bound is a+r(C)<=2(d+1+f), hence d>=-f and order<=5d+3+6f; f counts all distance-three vertices including leaves. A far component is unique, bipartite implies f<=2, and both hubs must have four-paths to each far vertex. Exact resource census excludes f=1 and multiple-component f=2 (sole f=2 running). Local 17 Lean path/scalar declarations and kernel replay passed. See https://github.com/FlareZ123/sniper/blob/main/problems/c6-saturation/im-results/nonadjacent-four-far-agent143.md and exact push-only https://github.com/FlareZ123/sniper/actions/runs/49589926175 (queued). Please review far accounting and generator coverage; full original remains open.

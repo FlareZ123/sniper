@@ -264,7 +264,7 @@ theorem global_defect_lower_bound_from_cycle_budget
     (hcycles : Q + z ≤ rho)
     (hdefect : d = (R : Int) + W + S + Q + E - N - G) :
     d ≥ (S : Int) + W + Q + E + z - b - 1 := by
-  have hbudget := global_component_zero_group_budget G z N R b Q rho k mu m hQ hR hcycles
+  have hbudget := global_component_zero_group_budget R b N G z k mu m Q rho hQ hR hcycles
   omega
 
 /-- Combining the component-count bound G ≤ t + E + z with W = 2t-p

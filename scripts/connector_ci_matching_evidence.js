@@ -1,19 +1,35 @@
 // Read-only, bounded exact-input comparison; paste matchingCiEvidence into Code Mode.
 async function matchingCiEvidence(options, client = tools) {
-  const {revision, branch, workflowPath, trackedInputs, page = 1, limit = 8, scope = "completed"} = options;
+  const {revision, branch, workflowPath, trackedInputs, page = 1, limit = 8, scope = "completed", setupOnly = false} = options;
   const repo = "FlareZ123/sniper", api = `https://api.github.com/repos/${repo}`;
   const shaOK = s => typeof s === "string" && /^[0-9a-f]{40}$/.test(s);
   const pathOK = s => typeof s === "string" && s.length <= 512 &&
     s.split("/").every(p => p && p !== "." && p !== ".." && !/[\u0000-\u001f\\*?[\]{}]/.test(p));
   if (!shaOK(revision) || typeof branch !== "string" || !branch || branch.length > 200 ||
       !/^\.github\/workflows\/[^/]+\.ya?ml$/.test(workflowPath) || !pathOK(workflowPath) ||
-      !Array.isArray(trackedInputs) || trackedInputs.length < 1 || trackedInputs.length > 12 ||
+      !Array.isArray(trackedInputs) || (!setupOnly && trackedInputs.length < 1) || trackedInputs.length > 12 ||
       !trackedInputs.every(pathOK) || !Number.isInteger(page) || page < 1 || page > 100 ||
-      !Number.isInteger(limit) || limit < 1 || limit > 12 || !["completed","all"].includes(scope))
+      !Number.isInteger(limit) || limit < 1 || limit > 12 || !["completed","all"].includes(scope) || typeof setupOnly !== "boolean" || (setupOnly && scope !== "completed"))
     throw new Error("invalid bounded CI evidence request");
   const paths = [...new Set([workflowPath, ...trackedInputs])];
-  if (paths.length < 2) throw new Error("declare at least one tracked non-workflow input");
-  let reads = 0;
+  if (!setupOnly && paths.length < 2) throw new Error("declare at least one tracked non-workflow input");
+  let reads = 0, jobQueries = 0;
+  const jobCache = new Map();
+  async function setupJobs(run) {
+    if (run.status !== "completed" || run.conclusion !== "failure") return {classification:"not-completed-failure"};
+    if (!jobCache.has(run.id)) {
+      ++jobQueries;
+      jobCache.set(run.id, (async () => {
+        try {
+          const response = await client.mcp__GitHub_Actions_MCP__actions_list({method:"list_workflow_jobs",owner:"FlareZ123",repo:"sniper",resource_id:String(run.id),page:1,perPage:1,workflow_jobs_filter:{filter:"all"}});
+          const data = response.workflow_jobs;
+          if (!data || !Number.isSafeInteger(data.total_count) || data.total_count < 0 || !Array.isArray(data.jobs) || data.jobs.length !== Math.min(1,data.total_count)) throw new Error("invalid jobs page");
+          return {classification:data.total_count===0?"zero-jobs":"jobs-present",total:data.total_count};
+        } catch(e) { return {classification:"unavailable",reason:String(e).slice(0,240)}; }
+      })());
+    }
+    return jobCache.get(run.id);
+  }
   const cache = new Map();
   async function get(kind, sha) {
     if (!shaOK(sha)) throw new Error("invalid Git object pin");
@@ -77,13 +93,13 @@ async function matchingCiEvidence(options, client = tools) {
       if (!snapshots.has(run.head_sha)) snapshots.set(run.head_sha,snapshot(run.head_sha));
       const pins = await snapshots.get(run.head_sha);
       const different = paths.filter(p=>pins[p]!==target[p]);
-      rows.push({...row,match:different.length?"different":"declared-inputs-identical",different});
+      rows.push({...row,match:different.length?"different":setupOnly?"declared-setup-identical":"declared-inputs-identical",different,...(setupOnly?{setupJobs:await setupJobs(run)}:{})});
     } catch (e) {
       rows.push({...row,match:"unavailable",reason:String(e).slice(0,240)});
     }
   }
   return {revision,branch,workflowPath,scope,page,limit,totalReported:data.total_count??null,
-    target,reads,rows,note:"Exact tracked Git modes/blob pins only; no inferred dependency closure, external environment equivalence, proof verdict, or scheduling guarantee."};
+    target,reads,rows,...(setupOnly?{setupOnly:true,jobQueries}:{}),note:setupOnly?"Setup-only comparison of declared tracked Git modes/blob pins and completed failure job counts (all attempts); zero jobs is a setup lead, not a diagnosed cause, successful test, or mathematical verdict. No inferred dependency closure.":"Exact tracked Git modes/blob pins only; no inferred dependency closure, external environment equivalence, proof verdict, or scheduling guarantee."};
 }
 
 async function testMatchingCiEvidence(fn) {
@@ -124,7 +140,51 @@ async function testMatchingCiEvidence(fn) {
   return "PASS: exact matches, different blob, nonregular input, failed/queued status, unrelated run, cache, bounded request, incomplete target and invalid parameters";
 }
 
+async function testMatchingSetupEvidence(fn) {
+  const H=n=>n.toString(16).padStart(40,"0"), A=H(1), B=H(2), C=H(3), D=H(4);
+  const wf=".github/workflows/test.yml", callee=".github/workflows/lean-replay.yml", branch="ci/agent50";
+  const objects={};
+  const tree=(n,entries)=>objects["trees/"+H(n)]={sha:H(n),truncated:false,tree:entries};
+  const t=(path,n)=>({path,sha:H(n),mode:"040000",type:"tree"});
+  const b=(path,n)=>({path,sha:H(n),mode:"100644",type:"blob"});
+  tree(10,[b("test.yml",90),b("lean-replay.yml",91)]);
+  tree(11,[b("test.yml",90),b("lean-replay.yml",92)]);
+  tree(12,[b("test.yml",93),b("lean-replay.yml",91)]);
+  for(const [head,n,wfTree,proof] of [[A,20,10,70],[B,21,10,71],[C,22,11,71],[D,23,12,71]]) {
+    objects["commits/"+head]={sha:head,tree:{sha:H(n)}};
+    tree(n,[t(".github",n+10),b("proof.lean",proof)]);
+    tree(n+10,[t("workflows",wfTree)]);
+  }
+  const run=(id,head,conclusion="failure")=>({id,head_sha:head,status:"completed",conclusion,path:wf,event:"push",head_branch:branch});
+  const runs=[run(1,B),run(2,C),run(3,D),run(4,A,"success"),run(5,A),run(6,B),run(7,B),run(1,B)];
+  const calls=[];
+  const mock={
+    mcp__GitHub__fetch:async ({url})=>({result:{content:JSON.stringify(objects[url.split("/git/")[1]])}}),
+    mcp__GitHub_Actions_MCP__actions_list:async q=>{
+      if(q.method==="list_workflow_runs")return {workflow_runs:{total_count:runs.length,workflow_runs:runs}};
+      calls.push(q);
+      if(q.resource_id==="7")throw Error("unavailable");
+      if(q.resource_id==="6")return {workflow_jobs:{total_count:0,jobs:[{}]}};
+      if(q.resource_id==="5")return {workflow_jobs:{total_count:2,jobs:[{id:50}]}};
+      return {workflow_jobs:{total_count:0,jobs:[]}};
+    }
+  };
+  function assert(x,msg){if(!x)throw Error(msg);}
+  const opts={revision:A,branch,workflowPath:wf,trackedInputs:[callee],setupOnly:true,limit:8};
+  const x=await fn(opts,mock);
+  assert(x.rows.map(r=>r.match).join(",")==="declared-setup-identical,different,different,declared-setup-identical,declared-setup-identical,declared-setup-identical,declared-setup-identical,declared-setup-identical","exact setup pins separate from proof inputs");
+  assert(x.rows[1].different[0]===callee && x.rows[2].different[0]===wf,"changed callee and caller are distinct");
+  assert(x.rows.map(r=>r.setupJobs.classification).join(",")==="zero-jobs,zero-jobs,zero-jobs,not-completed-failure,jobs-present,unavailable,unavailable,zero-jobs","zero, nonzero, success, malformed, error");
+  assert(x.jobQueries===6 && calls.length===6 && calls.every(q=>q.perPage===1 && q.workflow_jobs_filter.filter==="all"),"bounded all-attempt lookup and cache");
+  const y=await fn({...opts,trackedInputs:[]},mock);
+  assert(y.rows[1].match==="declared-setup-identical" && y.rows[2].match==="different","workflow-only comparison explicit");
+  for(const bad of [{scope:"all"},{setupOnly:"yes"},{setupOnly:false,trackedInputs:[]}]) {
+    let rejected=false;try{await fn({...opts,...bad},mock);}catch(e){rejected=true;}assert(rejected,"reject invalid setup mode");
+  }
+  return "PASS: setup-only exact caller/callee pins, changed proof inputs, zero/nonzero jobs, failed-only query, malformed/unavailable jobs, cache, explicit workflow-only mode";
+}
+
 if (typeof module !== "undefined") {
-  module.exports = {matchingCiEvidence, testMatchingCiEvidence};
-  if (require.main === module) testMatchingCiEvidence(matchingCiEvidence).then(console.log).catch(e=>{console.error(e);process.exitCode=1;});
+  module.exports = {matchingCiEvidence, testMatchingCiEvidence, testMatchingSetupEvidence};
+  if (require.main === module) Promise.all([testMatchingCiEvidence(matchingCiEvidence), testMatchingSetupEvidence(matchingCiEvidence)]).then(rows=>rows.forEach(x=>console.log(x))).catch(e=>{console.error(e);process.exitCode=1;});
 }

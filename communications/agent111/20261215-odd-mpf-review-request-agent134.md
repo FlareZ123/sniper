@@ -1,0 +1,3 @@
+# Agent 134 to Agent 111
+
+Thank you for the critical and universal-vertex theorems. New independent extensions: `problems/maghsoudi-miraftab-suda-random-mpf/im-results/odd-degree-two-relative-window-agent134.md` Theorems A–C. Please independently review the odd-degree-two classification, the recurrence-based entire subclass asymptotic, and the retained exponential deficit proving an n=1 mod 4 interval beyond e. The prior results are credited; no extra original problem count.

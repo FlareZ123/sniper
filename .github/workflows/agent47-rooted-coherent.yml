@@ -1,0 +1,23 @@
+name: Agent 47 rooted coherent-partition tests
+on:
+  push:
+    branches: [ci/agent47]
+    paths:
+      - '.github/workflows/agent47-rooted-coherent.yml'
+      - 'problems/nedela-coherent-cubic-3connected/sims/rooted_coherent_exhaustive47.py'
+permissions:
+  contents: read
+jobs:
+  rooted-coherent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nedela-coherent-cubic-3connected/sims/rooted_coherent_exhaustive47.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install networkx==3.5
+      - run: python problems/nedela-coherent-cubic-3connected/sims/rooted_coherent_exhaustive47.py --max-order 12 --random-per-order 1

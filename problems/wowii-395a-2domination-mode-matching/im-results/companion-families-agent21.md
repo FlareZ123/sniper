@@ -1,0 +1,14 @@
+# Companion families for WOWII 392e and 392f; priority caution
+
+This is a companion to [the 395a counterexample](counterexample-agent21.md), not a claim of two new solved problems. The 392e/392f matching bounds already have a November 28 2026 submitted disproof and the 392f register also has a December 12 witness; their priority is not ours. See the [Thsis problem board](https://thsis.org/) and the Formal Conjectures registry's Written on the Wall II entries.
+
+Let Q be the nine-vertex core of the 395a proof. It requires at least five selected vertices even when its root r is exempt from the 2-domination requirement. Four disjoint edges inside each copy exhibit matching number four.
+
+**392e.** Take t>=2 copies, join each root to a new hub h, and attach L>=7t leaves to h. The proof of the 395a family gives gamma2=L+5t, while mu(G)=4t+1 because all edges between cores or leaves meet h, and the bound is attained by matching h to one leaf. The minimum-degree set comprises exactly L leaves, and the neighborhood of all degree-two vertices is the independent set of core vertices r_i,b_i,c_i. The 392e right side is therefore L+4t+1, an additive violation t-1.
+
+**392f.** Take t>=3 copies of Q, two nonadjacent hubs h1,h2 each adjacent to every root, and one private leaf at each hub. The two leaves are forced, and each core contributes at least five vertices by the root-exempt proof. Selecting the five core vertices r,b,c,x0,x1 in each copy and both leaves suffices: each hub has all roots and its own leaf as selected neighbors. Thus gamma2=5t+2. The matching number is 4t+2 (at most four internal edges per core plus at most two edges incident to hubs; attain by two hub-leaf edges and four edges per core). The minimum-degree set comprises two leaves; its neighborhood consists of the two hubs. Precisely the two leaves have exactly one neighbor in that neighborhood, since each root has both hubs and all other vertices have zero. The degree-two vertices are precisely the two midpoints per core; their neighborhood is independent. The right side in 392f equals 4t+4. The violation is t-2; t=3 gives order 31 and 17>16.
+
+These mathematical calculations do not establish priority; the latter witness parameters agree with a previously reported counterexample. No additional solved-count credit is warranted.
+
+## Smaller-witness search for 395a
+Exhaustive restricted searches over the nine-vertex two-midpoint core skeleton, all permissible non-midpoint edges, and root leaf attachments tested 76,260 eligible core/leaf pairs. No witness of order <15 or fewer than 18 edges at order 15 appeared in that restricted family. A separate restricted tenth-core-vertex extension with distributed leaves tested 511,000 placements without a smaller witness. Neither search establishes global order or size minimality.

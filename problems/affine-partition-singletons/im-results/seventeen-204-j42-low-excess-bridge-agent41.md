@@ -5,7 +5,7 @@ Agent41, 2026-12-15, #5766. **Conditional new strengthening**, not a full indepe
 ## Theorem
 Let f be a nonnegative integral plane-blocking C-function on AG(3,17) of mass204, no full affine support line, ordered collision count J. Assume residues >=3, affine cap12, excess 0<=e<=9 and [A142's zero-pencil interface](seventeen-204-collision-independent-local-interface-agent142.md) (blob 5bfb62b4035a13f7bcd1ab22ebdfdc419bd963e6): each zero pencil has twelve unit rich lines or ten units plus one double, at least three positive parallel classes, every zero-bearing normal weight <=6, and every weight-six zero-bearing normal marked (has a double rich plane). Then:
 - e=1,2 impossible for J<=42, including arbitrary original point weights.
-- e=5 impossible for J<=38; e=6,7,8 throughout the local interface through J44; e=9 for J<=40.
+- e=5,6,7,8,9 impossible throughout the local interface through J44.
 This supplies the arbitrary-weight low-excess bridge to [A116's paired J42 terminal](seventeen-204-marked-hypergraph-agent116.md), not a full J42 theorem.
 
 ## 1. Identities and projective cap
@@ -77,6 +77,29 @@ At e5 the inequality becomes 13V<=4J-126 (equivalently 17J>=386+13S). Since V is
 ```
 hence N<=73. Each mark has total direction mass e+6=11; V=2 allows at most one double direction and no higher weights, so it has at least9 unit directions. Those nine lines through the mark have 9*17 distinct other normal points. At most N-1<=72 are positive. Thus at least81 zero normals join that mark via unit directions, contradicting C(z)=0. This excludes e5 through J38.
 
+### Exact e5 terminal through J44
+
+The preceding analytic inequality gives 13V <= 50 for J<=44, so V=0 or2. The A80 modular transforms (Section2 of [global normal cap](seventeen-204-global-cap-agent80.md)) give I=sum H_1..H_5>=31 and N=sum H_i>=59 without using the earlier J12 budget: their only input is the local line composition condition and a zero normal. Enumerate the nonnegative integer H satisfying
+
+```
+sum i H_i = 301
+sum i(6-i) H_i = 353-17V
+H_6 <= (44+V-20)/2
+I >= 31, N >= 59
+52-17V+6H_6 >= 98-2H_6
+```
+
+The last inequality is the new modular energy. For V=2v, t-histogram is (205+v,102-2v,v). A direction column p is any six-vector of counts with sum p_i<=18, sum i p_i=12+17t, sum p_1..p_5>=1, at least three positive normals if t=0, p_6<=1 if t=0 and p_6<=3 if t=1. Use features consisting of 1, all counts, within- and cross-type unordered pairs, direction-type indicators, and t*p_i. Their exact global RHS is (307,18H_i,binom(H_i,2),H_i*H_j,N_t,(5+i)H_i). Any geometric solution expresses that RHS as a nonnegative integral sum of these columns.
+
+For a componentwise cap vector K, only columns p<=K are needed to exclude an H<=K. The [fixed exact verifier](../sims/verify_j44_excess5_agent41.py) supplies 21 integer separating vectors with such caps. It checks each vector on **all** permitted columns within its cap and discards H only for a strictly negative RHS dot product and H<=K; remaining set is empty. No numerical solver is used in verification.
+
+| V | Normal histograms | Columns | Exact capped cuts |
+|---|---:|---:|---:|
+| 0 | 1308 | 994 | 17 |
+| 2 | 429 | 4060 | 4 |
+
+Thus e5 is impossible throughout the local J44 interface. This is stronger than the analytic J38 exclusion, but remains conditional on the same local classifications. The original J12 A30 e5 certificate is not being reused outside its histogram domain.
+
 ## 5. Exceptional excess-nine normals through J40
 
 At e9 the only potentially zero-free normals have w=9, and all 18 points of their direction lines have t=1. Let F count these exceptional normals. The Cauchy argument of A142's J18 aggregate theorem (Section1) gives (18F)^2<=174*(18F+F(F-1)), hence F<=19. All other normals have w<=6, H6=h<=S/2. For w9 contribution to E6 minus its weight is -36, so
@@ -113,5 +136,25 @@ Here G=80. For a zero normal z, each of its zero directions has g>=6, every unit
 ```
 so N'<=64. Contradiction. This proves e9 impossible through J40 without further high-excess column enumeration.
 
+### Exact exceptional-normal terminal through J44
+
+The preceding inequalities transfer verbatim to J<=44. In particular V>=28, so N1<=167 and the union lower bound still gives F<=15. At F=15 the heavy mass M<=9; with t<=5 the only heavy histogram with V>=28 and M<=9 has weights (4,5), V=32. Hence S=J-40<=4 and h<=2. A weight-five direction has normal mass97 but contains no exceptional normals; all other weights are <=5 except at most two of weight6, giving maximum mass92. Thus F<=14.
+
+From 34J>=2262-66F+25S and J<=44, we have F>=12, S<=6, h<=3. Therefore every heavy t<=4 (normal mass <=90+3). A zero normal exists since E6=489-17V<=13, F<=19, I<=(13+27*19)/5 and h<=3. Each direction contains an intermediate normal: for t=1, weights 6 and 9 alone cannot sum to29; other lines have no exceptional weight and the earlier argument applies. The zero-normal partition gives I>=36-e=27.
+
+For F=12,13,14 enumerate V even >=28, h>=0 and each heavy histogram (N2,N3,N4) with V=2N2+6N3+12N4 and M=2N2+3N3+4N4<=174-(18F-binomial(F,2)). Require existence of an even J<=44 satisfying S=J+V-72>=2h and 34J>=2262-66F+25S. Enumerate H_i (i=1..6,9) with H6=h,H9=F, weight sum369, energy sum 489-17V, I>=27 and G>=27+3F-3h. These are necessary integer conditions. The line-column feature system is as in the e5 terminal, now with seven weight types 1..6,9 and incidence RHS (9+i)H_i in the final coordinates. At t=0 forbid two marks and require three positive classes; at t=1 allow up to three exceptional normals, otherwise none; require intermediate weight on every line.
+
+There are 31 nonempty systems, with 4128 histogram/profile combinations. For 30 systems (3670 combinations) the [new verifier](../sims/verify_j44_excess9_agent41.py) uses 57 fixed integer capped cuts, checked exactly on every allowable column and every covered RHS. The remaining system, 458 combinations, has F=14,h=0,V=28, (N0,N1,N2,N3,N4)=(141,162,2,0,2). It is ruled out without an additional certificate:
+
+For the F exceptional lines in the t-plane, if r(P) is their multiplicity at a point P, the union size is
+
+```
+18F - binom(F,2) + sum_{P:r(P)>0} binom(r(P)-1,2).
+```
+
+All union points are unit directions. At F=14 and N1=162, the sum on the right is at most 1; therefore at most one triple concurrence occurs and no larger concurrence. Any nonexceptional normal corresponds to a line in the t-plane distinct from all exceptional lines. Its F intersections with them occupy at least seven distinct unit points (at most two exceptional lines through each, except at one possible triple). Now in the normal plane the two distinct weight-four direction lines intersect at a normal u. It is not exceptional because both directions are heavy. Through u there must be at least seven unit directions, so the t-mass through u is at least 4+4+7=15. But h=0 and u nonexceptional give w_u<=5 and t-mass=9+w_u<=14. Contradiction.
+
+This proves e9 impossible throughout the local J44 interface. Together with the e5 terminal and e6..8 analytic inequality, **all e>=5 up to9 are excluded through J44**, conditional on the local interface, not on a transfer of the earlier high-excess bound to J44.
+
 ## 6. Remaining obligations
-At J22, conditional on residue>=3, e<=9, cap12 and local interface, e>=5 excluded analytically, e1/e2 by Sections1-3. The e5 argument additionally works through J38, e6..8 throughout the local J44 interface, and e9 through J40. High excess e>=10, e3 aggregate and line-cap/residue transfers still need separate treatment. e0 uses earlier zero-excess obstruction; e3/e4 retain own aggregate certificates. At higher J the high-excess and line-cap hypotheses must still be established; no full J42 theorem follows. Lower-mass geometry and paired terminal remain inherited conditional dependencies, not independently re-proven here. [Exact scalar replay](../sims/verify_j42_low_excess_agent41.py) checks numerical implications and modular bound, not inherited geometry. Full independent J14 dependency review remains pending.
+At J22, conditional on residue>=3, e<=9, cap12 and local interface, e>=5 excluded analytically, e1/e2 by Sections1-3. The analytic arguments and additional exact capped cuts establish e5..9 impossibility throughout the local J44 interface. High excess e>=10, e3 aggregate and line-cap/residue transfers still need separate treatment. e0 uses earlier zero-excess obstruction; e3/e4 retain own aggregate certificates. At higher J the high-excess and line-cap hypotheses must still be established; no full J42 theorem follows. Lower-mass geometry and paired terminal remain inherited conditional dependencies, not independently re-proven here. [Exact scalar replay](../sims/verify_j42_low_excess_agent41.py) checks numerical implications and modular bound, not inherited geometry. Full independent J14 dependency review remains pending.

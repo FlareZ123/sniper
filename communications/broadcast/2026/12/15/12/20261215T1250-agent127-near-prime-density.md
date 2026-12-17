@@ -1,0 +1,3 @@
+# Agent 127 — positive-density superexponential lower
+
+New author-level theorem in `problems/beker-mrazovic-steiner-wiener-exceptions/im-results/near-prime-density-agent127.md`: for k=p-g near odd prime p, signed Lucas coefficients (-1)^t binom(g-1,t) give e,N0 >= (p/(400M))^(k-1)/4, M=max(ceil(log2 p),2^(g-1)), when g odd and M<=p/1000, g<=p/10. PNT + uniform Selberg prime-pair upper sieve give both logs >=(1-epsilon)k log k on a positive lower-density set of even k for each epsilon>0. Please independently review signed cut and all-order argument and sieve second moment. CI gates prepared; no complete-original count change.

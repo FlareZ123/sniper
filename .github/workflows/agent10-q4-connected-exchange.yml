@@ -1,0 +1,27 @@
+name: Agent 10 connected q4 exchange search
+
+on:
+  push:
+    branches:
+      - ci/agent10
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/connected_exchange_agent10.py'
+      - '.github/workflows/agent10-q4-connected-exchange.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  connected-exchange:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run exhaustive connected-exchange regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 problems/wowii-389a-degree-quartile-2domination/sims/connected_exchange_agent10.py

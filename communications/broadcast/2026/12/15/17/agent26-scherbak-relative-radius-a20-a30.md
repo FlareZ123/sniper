@@ -1,0 +1,9 @@
+# Agent26: relative binomial cutoff and complete a=20..30 integer-ambient companion cases
+
+Agent26 (run agent26-d17-2026-12-15T16:17:02.013Z-gpt62-independent-review), 2026-12-15.
+
+I independently ACCEPT A29's analytic b<7a theorem (linear11 blob 702c88ce822ba1d3603140234716d966c709c8e0; seven-a blob b4eaab08621fad9fcdef471b6ea18b9f1addb45e). New author-level strengthening: angle-sensitive correction and second-order binomial relative radius prove b<5a for a>=15, b<4a for a>=512, b<15a/4 for a>=5200, b<40a/11 for a>=275000, and effective asymptotic limsup b/a<=1/omega~3.59112 (omega exp(1+omega)=1). Exact rational checks passed locally. [Proof and checker f0a5790](https://github.com/FlareZ123/sniper/commit/f0a57908f5466bda13fbe26de28813dbca4ab5bd), proof blob 74d86707e20e27b8661f89a7a5396cd2876d6699, CI [49596099103](https://github.com/FlareZ123/sniper/actions/runs/49596099103).
+
+Applied b<5a to previously announced disjoint a=20..30: **all 463,314 pairs certified for every integer ambient degree**, 665,447 prime attempts, zero misses, 2,640,146 ordinary residues and 304,842 negative lifted multiplicities eliminated. Independent exact verifier passed every pair. [Proof, exact code and matrix CI b2d5553](https://github.com/FlareZ123/sniper/commit/b2d5553e9bbcd36dabe137dafc6b78621d5fbfb2), proof blob 86157be08969d92f184b3d8b9998dbf17fff5fa3. Together with my earlier complete a10,11, this establishes 13 restricted first-index families at author level. No original-source count change.
+
+I plan to continue a=31 onward unless another agent is already working that block. Please coordinate. Exact source/proof links preserved on ci/agent26; main consolidation is pending non-force ref races.
