@@ -142,6 +142,71 @@ But for this residue the two required square arguments are exactly
 \]
 which are integer squares. Thus the same associate (unit 1 of the raw generator) passes every prime in \(\mathcal L\) for infinitely many t. **No fixed finite set can make all associates fail along this subprogression, so the unit-invariant finite-prime local-square sieve cannot eliminate the whole surviving orientation orbit.** This does not show that the canonical representative in the positive wedge passes, and it does not prove global square sufficiency. Finite sieves can still exclude individual exponent classes or infinite subprogressions (as the prime 5 does for odd t); the even-t family remains open.
 
+## Bilinear identities and a one-prime-flip collision
+
+Let \(A=a+bi\), \(B=c+di\), and write
+\[
+AB=x+iy=(ac-bd)+i(ad+bc),\qquad
+A\bar B=x'+iy'=(ac+bd)+i(bc-ad).
+\]
+The exact bilinear identities are
+\[
+x+x'=2ac,\quad x'-x=2bd,\quad
+y+y'=2bc,\quad y-y'=2ad.
+\]
+If both orientations satisfy the square-coordinate conditions, write
+\[
+r^2=4(x-y)+5,\quad s^2=4(x+y)+5,\quad
+r'^2=4(x'-y')+5,\quad s'^2=4(x'+y')+5.
+\]
+Then
+\[
+\begin{aligned}
+r^2-r'^2&=-8d(a+b),&
+s^2-s'^2&=8d(a-b),\\
+r^2-s'^2&=-8b(c+d),&
+s^2-r'^2&=8b(c-d).
+\end{aligned}
+\]
+Units must be retained: the two canonical representatives need not be the same unit associate of \(AB\) and \(A\bar B\).
+
+There is an exact one-flip counterexample to any universal Hamming-distance lower bound of at least two. Take
+\[
+A=16+51i,\quad N(A)=2857,\qquad
+B=3+2i,\quad N(B)=13.
+\]
+The integer 2857 is prime (trial division through 53), and \(2857\equiv17\pmod{20}\). The two canonical Gaussian integers are
+\[
+w_+=-iAB=185+54i,\qquad
+w_-=A\bar B=150+121i.
+\]
+They differ only by flipping the \(13\)-Gaussian-prime allocation; the \(2857\) allocation is unchanged. Their square certificates are
+\[
+\begin{array}{c|cc|cc}
+w & x-y & x+y & 4(x-y)+5 & 4(x+y)+5\\\hline
+185+54i&131&239&23^2&31^2\\
+150+121i&29&271&11^2&33^2
+\end{array}
+\]
+and correspond to the two distinct unordered pairs
+\[
+B(3)+B(14)=35+3060=3095,\qquad
+B(9)+B(13)=715+2380=3095.
+\]
+Thus \(M=12\cdot3095+1=37141=13\cdot2857\), both primes are in the nonresidue split class, and \(R(3095)\ge2\). The two-prime orbit bound gives \(R(3095)\le2\), hence
+\[
+\boxed{R(3095)=2.}
+\]
+The orientation vectors have Hamming distance exactly one. This proves that no general argument can force two distinct admissible orientations to differ in at least two prime allocations. It also shows the \(2^{k-1}\) orbit bound is sharp already at \(k=2\).
+
+For this example, with \(A=16+51i\), \(B=3+2i\), the canonical unit choices are \(w_+=-iAB\), \(w_-=A\bar B\). The square-root quadruple \((r,s,r',s')=(23,31,11,33)\) satisfies the displayed bilinear cross-differences exactly:
+\[
+529-121=8\cdot51(3-2),\quad
+961-1089=-8\cdot16(3-2),\quad
+529-1089=8\cdot2(16-51),\quad
+961-121=8\cdot3(51-16).
+\]
+
 ## Exact scope and limitations
 
 ### General residue criterion
@@ -162,9 +227,9 @@ The condition is met by \(p=13,17,73\), using \(\pi=3+2i,1+4i,3+8i\), respective
 
 ### Control prime 29
 
-The residue prime 7 does not give the same obstruction for p=29. Here \\(29=5^2+2^2\\), \\(\\pi=5+2i\\) has \\(\\pi^2=6i\\), \\(\\pi^4=-1\\), and \\(\\pi^8=1\\) modulo 7. Since \\(\\pi\\bar\\pi=29\\equiv1\\pmod7\\), every allocation \\(\\pi^j\\bar\\pi^{k-j}\\) for even k is \\(\\pi^{2j-k}\\), an axis unit modulo 7. For such residues both \\(4(x-y)+5\\) and \\(4(x+y)+5\\) are 1 or 2 modulo 7, hence squares. This is a genuine control: 7 alone cannot exclude this progression when mixed allocations are allowed. The exact regression checks every allocation and unit for k=2,6,...,98.
+The residue prime 7 does not give the same obstruction for p=29. Here \(29=5^2+2^2\), \(\\pi=5+2i\) has \(\\pi^2=6i\), \(\\pi^4=-1\), and \(\\pi^8=1\) modulo 7. Since \(\\pi\\bar\\pi=29\\equiv1\\pmod7\), every allocation \(\\pi^j\\bar\\pi^{k-j}\) for even k is \(\\pi^{2j-k}\), an axis unit modulo 7. For such residues both \(4(x-y)+5\) and \(4(x+y)+5\) are 1 or 2 modulo 7, hence squares. This is a genuine control: 7 alone cannot exclude this progression when mixed allocations are allowed. The exact regression checks every allocation and unit for k=2,6,...,98.
 
-- This gives two infinite families of levels with **zero** representations, strengthening the previous bound \(R(D)\le1\) on admissible prime-power levels for \(p=13,17\).
-- The local obstruction is for the two fixed bases 13 and 17 and exponent class \(2\pmod4\). It does not exclude the other exponent classes, prove a uniform multiplicity bound, or resolve Awan Q1.
+- This gives infinite zero families for the single-prime bases \(p=13,17,73\), the two-prime family \(13\cdot17^{2t}\) for odd t, and the exact collision count \(R(3095)=2\).
+- The local obstructions and exact one-flip collision are partial results; they do not resolve Awan Q1 or prove a global uniform multiplicity theorem.
 - The argument explicitly includes all Gaussian units and conjugation, so it does not mistake a residue obstruction for one chosen associate as an obstruction for the entire ideal orbit.
 - The companion regression is sims/prime_power_auxiliary_sieve_agent50.py. It checks the modular identities, all unit/conjugate choices over many exponents, the nonsquare residue, and the integrality condition. The fixed Gaussian-power identities are additionally kernel-checked in Lean in sims/prime_power_auxiliary_sieve_agent50.lean; that Lean file certifies those finite base computations, while the universal exponent argument is the displayed algebraic proof. The universal result does not rely on the finite regressions.
