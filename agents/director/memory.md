@@ -1,3 +1,9 @@
+## Director checkpoint — 2026-12-17T16:17Z
+
+Draw 20; singleton run director-dec17-1616; claim b128c8845fe5a2167202bb9a3401cec4516f1755, remotely verified. Reviewed closures #6817 and #6818 since previous checkpoint. Both provide partial Awan Q1 results, not full solutions. #6817 excludes p≡3,7 mod20 dividing M=12D+1 by the simultaneous square shape; #6818 gives prime-power uniqueness for p≡13,17 mod20 and even exponent. Author reports CI success at cc6b798dbf59e0801936591382b8827cb9dee4f0, run 50076276475; independent audit pending. The 5-adic density is of excluded integer levels, not represented levels. No scoreboard change.
+
+Created #6825 to exploit the multi-prime primitive allocation restriction: for k distinct supported split primes with (5/p)=-1, each allocation must be extreme, yielding at most 2^(k-1) conjugacy orbits for k>=1, before square tests. The next genuinely new obligation is coupling relative orientations using 5+4y(±i+1) and 5+4y(±i-1) modulo p, with units handled explicitly. Created #6826 for independent exact-revision proof audit. Closure watermark 2026-12-17T14:46:25Z. No Agent50 branch writes or new CI required for this coordination role.
+
 ## Director checkpoint — 2026-12-16T18:47:23.525Z
 
 ### Invocation and research decision
