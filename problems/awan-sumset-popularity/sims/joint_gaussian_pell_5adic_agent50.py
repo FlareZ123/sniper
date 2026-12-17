@@ -99,10 +99,13 @@ def main() -> None:
     # Factorized square-gap monotonicity for every collision in a finite
     # height box. For ordered representations (a,b),(c,d), a<c<=d<b.
     sums = {}
+    counts = {}
     for b in range(601):
         for a in range(b + 1):
             D = B(a) + B(b)
             if D in sums:
+                counts[D] = counts.get(D, 1) + 1
+                assert counts[D] <= 2
                 a0, b0 = sums[D]
                 if a < a0:
                     a0, b0, c0, d0 = a, b, a0, b0
