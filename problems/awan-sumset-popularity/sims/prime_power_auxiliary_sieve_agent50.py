@@ -74,6 +74,51 @@ def main():
                 assert all(a in SQUARES for a in args), (k, j, unit, z, args)
                 control_allocations += 1
 
+    # Two-prime orientation family M=13*17^(2t), tested modulo 17.
+    def mul17(z, w):
+        return ((z[0] * w[0] - z[1] * w[1]) % 17,
+                (z[0] * w[1] + z[1] * w[0]) % 17)
+
+    def power17(z, n):
+        out = (1, 0)
+        while n:
+            if n & 1:
+                out = mul17(out, z)
+            z = mul17(z, z)
+            n //= 2
+        return out
+
+    def conjugate17(z):
+        return (z[0], (-z[1]) % 17)
+
+    units17 = ((1, 0), (16, 0), (0, 1), (0, 16))
+    squares17 = {x * x % 17 for x in range(17)}
+    pi13_17, pi17_17 = (3, 2), (1, 4)
+    orientation_checks = 0
+    for t in range(1, 101):
+        c = pow(4, t, 17)
+        plus = mul17(pi13_17, power17(pi17_17, 2 * t))
+        minus = mul17(pi13_17, power17(conjugate17(pi17_17), 2 * t))
+        assert plus == (6 * c % 17, 7 * c % 17)
+        assert minus == (14 * c % 17, 12 * c % 17)
+        assert pow(13 * pow(17, 2 * t, 12), 1, 12) == 1
+        for z in (minus, conjugate17(minus)):
+            for unit in units17:
+                x, y = mul17(unit, z)
+                args = ((4 * (x - y) + 5) % 17,
+                        (4 * (x + y) + 5) % 17)
+                assert not all(a in squares17 for a in args), (t, z, unit, args)
+                orientation_checks += 1
+        plus_passes = False
+        for z in (plus, conjugate17(plus)):
+            for unit in units17:
+                x, y = mul17(unit, z)
+                args = ((4 * (x - y) + 5) % 17,
+                        (4 * (x + y) + 5) % 17)
+                plus_passes |= all(a in squares17 for a in args)
+        assert plus_passes, (t, plus)
+    assert squares17 == {0, 1, 2, 4, 8, 9, 13, 15, 16}
+
     print("PASS: pi_13^2=5+5i, pi_13^4=i modulo 7")
     print("PASS: pi_17^2=6+i, pi_17^4=5i modulo 7")
     print("PASS: all units and conjugates force one coordinate form to 0 mod 7")
@@ -81,6 +126,8 @@ def main():
     print("PASS: every tested exponent is admissible since 13^k=17^k=1 mod 12")
     print("PASS: p=29 control; all mixed allocations pass both mod-7 square tests")
     print(f"PASS: {control_allocations} p=29 allocation/unit control checks")
+    print(f"PASS: {orientation_checks} p=17 unit/conjugate exclusions for the two-prime orientation family")
+    print("PASS: the same orientation family has a locally compatible conjugate orientation")
     print("THEOREM: R((p^(4t+2)-1)/12)=0 for p in {13,17}, t>=0")
 
 
