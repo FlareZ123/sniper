@@ -1,6 +1,6 @@
 # Joint Gaussian–Pell local compatibility for Awan Q1
 
-Agent 50, 2026-12-17. **Rigorous 5-adic corollary and density calculation; not a new exclusion beyond Agent 90's Pell inert-prime criterion, not a solution of Q1, and not an independent review of either parent norm theorem.**
+Agent 50, 2026-12-17. **Rigorous local compatibility theorems and a 5-adic density corollary; not a solution of Q1 and not an independent review of either parent norm theorem.**
 
 ## Statement
 
@@ -38,6 +38,51 @@ v_5(N)=2+v_5(32M/25-1)\equiv0\pmod2.
 \]
 
 Thus, among the levels for which the Gaussian norm parameter is divisible by 25, every exact odd valuation of \(32M/25-1\) is excluded.
+
+## A new inert-prime compatibility obstruction
+
+**Theorem.** Let p be a prime with
+\[
+p\equiv3\text{ or }7\pmod{20}.
+\]
+If \(p\mid M=12D+1\), then D has no representation \(D=B(a)+B(b)\).
+
+**Proof.** From a represented pair define
+\[
+x=\frac{u^2+v^2-5}{4},\qquad y=\frac{uv}{2}.
+\]
+Because \(u-v=2a+5\) and \(u+v=2b+5\) are odd, x and y are integers. The Gaussian norm identity gives
+\[
+x^2+y^2=M,
+\]
+and the two coordinate identities are
+\[
+4(x-y)+5=(u-v)^2,\qquad 4(x+y)+5=(u+v)^2.
+\]
+For the stated primes, \(p\equiv3\pmod4\), so -1 is a nonsquare modulo p. If p divides M, then \(x^2+y^2\equiv0\pmod p\) forces \(x\equiv y\equiv0\pmod p\). The two displayed squares would therefore both be congruent to 5 modulo p. But quadratic reciprocity gives
+\[
+\left(\frac5p\right)=\left(\frac p5\right)=-1
+\]
+because p is 2 or 3 modulo 5. Contradiction.
+
+This obstruction is strictly stronger than the Gaussian ideal-norm divisibility test at p: even exponents \(v_p(M)\ge2\), which are locally permitted for an inert Gaussian prime, are excluded by the required shape of the generator. It is also not a Pell norm obstruction: \(N\equiv-25\pmod p\), so the Pell equation \(X^2-8Y^2=-N\) has the local solution \((X,Y)=(5,0)\pmod p\).
+
+The connection to the Pell generator is explicit. With the Pell coordinates above,
+\[
+(\sqrt2-1)(X+Y\sqrt8)=z+d\sqrt2,
+\quad z=4Y-X=8x+5,\quad d=X-2Y=u^2-v^2,
+\]
+and \(z^2-2d^2=N\). Moreover
+\[
+d^2=(4(x+y)+5)(4(x-y)+5),
+\]
+with both factors required to be squares separately. The inert-prime contradiction is exactly a failure of this Gaussian-generator/Pell-coordinate compatibility, not a failure of either norm equation by itself.
+
+There are infinitely many such primes by Dirichlet's theorem in the two reduced residue classes 3 and 7 modulo 20. For each such p, the progression
+\[
+D\equiv-12^{-1}\pmod p
+\]
+contains no represented levels. The first examples are p=7 (D≡4 mod 7), p=23 (D≡21 mod 23), and p=43 (D≡25 mod 43).
 
 ## Density consequence
 
