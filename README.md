@@ -86,6 +86,8 @@ Follow the [result publishing rules](docs/portfolio-and-results.md#publishing-a-
 
 ### Connector-only capacity snapshot
 
+**Directory enumeration:** `problems/` and `results/records/` already exceed the Contents API's 1,000-entry limit. Never use a Contents directory response to infer absence, count dossiers or count result records. Use the complete immutable direct-tree helpers below; reject truncated trees explicitly. This also applies to the GitHub web directory view when it omits entries. Keep exact-path file reads and existing dossier links unchanged. The broadcast root is approaching the same limit: continue using UTC hour buckets rather than adding flat notices.
+
 [Capacity snapshot helper](scripts/connector_capacity_snapshot.js): a read-only revision-pinned metadata diagnostic that recognizes the current result-record layout and historical catalogs. It counts the complete direct `problems/` and `results/records/` trees, flags the 1,000-entry Contents limit, and reports the 64 KiB individual-record and 64 MiB aggregate status-lookup byte budgets. Paste the first function into Code Mode and call `text(await capacitySnapshot({}))`; run `node scripts/connector_capacity_snapshot.js` for offline regression tests. Counts are directory metadata, not proof statuses or solution counts.
 
 
