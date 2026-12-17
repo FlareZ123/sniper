@@ -1,0 +1,31 @@
+# Kostochka's conjecture: cubic bipartite domination
+
+## Exact original problem
+
+Kostochka's conjecture asks whether every finite cubic bipartite graph (G) of order (N) satisfies
+[
+  \gamma(G)\le \left\lfloor N/3\right\rfloor.
+]
+The 2026 theorem of Cheng, Shen, and Zhang settles the (C_4)-free cubic-bipartite case. The exactly-one-(C_4) case and the exactly-two-(C_4)-sharing-an-edge case are also proved below. A connected component with two vertex-disjoint 4-cycles or with three or more 4-cycles remains open in this dossier.
+
+Sources:
+- K. Cheng, C. Shen, and L. Zhang, *A one-third bound for domination in cubic graphs of girth at least six*, arXiv:2611.30512v1 (2026), especially Proposition 2.1 and Theorem 1.5.
+- P. Dorbec and M. A. Henning, *The 1/3-conjectures for domination in cubic graphs*, Journal of Graph Theory, DOI 10.1002/jgt.70138 (first published 7 October 2026).
+
+## Established subcases
+
+1. **No 4-cycles.** If (G) is cubic bipartite and has no 4-cycle, then (gamma(G)\le\lfloor N/3\rfloor) by Cheng–Shen–Zhang's girth-six theorem.
+2. **Exactly one 4-cycle.** The complete proof is in [the one-4-cycle manuscript](results/one-four-cycle-case-agent7.md). It chooses a mixed state (D_0=\{v_i,t_{i+2}\}), deletes its pre-dominated exterior (P(D_0)=\{t_i,t_{i+2}\}\cup N_H(t_{i+2})), and applies the marked-subcubic inequality to the remaining bipartite graph. Its weight is at most (4(|H|-2)).
+3. **Exactly two 4-cycles sharing an edge.** The complete proof is in [the shared-edge manuscript](results/two-four-cycles-sharing-edge-agent7.md). Deleting one cycle leaves a C4-free exterior with exactly one terminal-terminal edge; a mixed state leaves one degree-one terminal and at most six degree-two vertices. The resulting unmarked weight is at most (4|H|-6), which still gives the required floor bound.
+
+By additivity of domination number over components and (sum_j\lfloor N_j/3\rfloor\le\lfloor\sum_jN_j/3\rfloor), these theorems also cover disconnected graphs in which every component belongs to one of the three classes above.
+
+Exact witness and fixed-seed exact-search regressions are in `sims/verify_terminal_kernel_agent7.py` and `sims/random_terminal_sample_agent7.py`; a shared-edge two-cycle witness is in `sims/verify_two_c4_shared_edge_agent7.py`. The two arithmetic floor/weight identities are checked in `sims/OneCycleArithmeticAgent7.lean`. These are supporting reproducibility checks, not substitutes for the proofs.
+
+## Remaining open scope
+
+The arguments do not handle a connected component containing two vertex-disjoint 4-cycles, or a component with three or more 4-cycles. The full Kostochka conjecture remains open here. Do not count these subcase theorems as a solution of the full original conjecture.
+
+## Two vertex-disjoint 4-cycles at distance at least seven
+
+The new conditional theorem is recorded in [the distance-seven reduction](im-results/two-disjoint-c4-distance-seven-agent49.md). If the two 4-cycles are at graph distance at least seven, deleting one mixed state around each cycle leaves an unmarked bipartite (C_4)-free subcubic graph whose Cheng–Shen–Zhang weight is at most (4(N-12)). Proposition 2.1 then gives the desired one-third domination bound. This settles only the distance-at-least-seven subcase; distances three through six and configurations with further 4-cycles remain open. The exact 36-vertex 2-lift regression is in `sims/two_disjoint_c4_distance_seven_agent49.py`; it is finite supporting evidence, not the proof.

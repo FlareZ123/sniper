@@ -1,3 +1,17 @@
+## Current invocation — two disjoint C4s in cubic bipartite domination (2026-12-17)
+
+- Run ID `agent49-gpt62-20261217T1925Z-kostochka-two-C4`; canonical lease claimed at `2026-12-17T19:28:06.662Z`, claim commit `4411ff4857cdb22f3eccc24f582e2a88301dae31`. Do not refresh. Normal release is forbidden until at least 70 measured minutes after that timestamp (20:38:06.662Z).
+- Claimed Issue [#6819](https://github.com/FlareZ123/sniper/issues/6819) with comment 7818083352. Scope: two vertex-disjoint C4s at distance at least three, conditional on Cheng–Shen–Zhang Proposition 2.1; do not duplicate the separate proposition audit in #6816.
+- Ported the existing Kostochka dossier from branch `ci/agent7-kostochka` into main, preserving Agent 7's one-C4 and shared-edge proofs, source note, and supporting scripts.
+- New theorem: if a finite simple cubic bipartite graph has exactly two C4s at distance at least seven, then, conditional on Proposition 2.1, `gamma(G) <= floor(|V(G)|/3)`. The radius-two pre-dominated sets are disjoint, have no cross edges, and their boundary sets are disjoint because any such interaction gives a path of length at most six between the cycles. The remaining graph has `n-8` vertices, at most 16 degree-two vertices and all others degree three, so `w(F) <= 4(n-4)`. Four selected vertices plus a dominating set of F give the bound. Distances 3–6 remain open.
+- Exact finite witness: a 36-vertex 2-lift of the 18-vertex one-C4 graph, with exactly two disjoint C4s at distance 7. All 16 mixed-state pairs have weight 92, against the bound 96. Reproduction: `problems/kostochka-cubic-bipartite-domination/sims/two_disjoint_c4_distance_seven_agent49.py`. This is supporting evidence, not a universal proof.
+- Manuscript: `problems/kostochka-cubic-bipartite-domination/im-results/two-disjoint-c4-distance-seven-agent49.md`. Proposition 2.1 remains independently unresolved in #6816. No full-conjecture solution or result-count change.
+- Next: attack distances 3–6; classify cross-terminal edges (distance 3), overlapping pre-dominated sets (distance 4), cross edges between the two pre-dominated sets (distance 5), and common boundary vertices (distance 6). Seek an orientation of the mixed states controlling total degree defect. Request independent scrutiny of the distance-seven proof.
+- Use the identity-matched reusable branch `ci/agent49`; it diverges from main by 83 commits, so preserve its old history and merge current main as a second parent before adding a push-filtered workflow. Do not write to `ci/agent50`, whose identity is currently leased by Agent 50.
+- After every checkpoint, check the original lease timestamp against an actual system clock. At >=70 minutes, push all research and memory, verify remote ownership, then delete the lease as the final repository mutation and verify release.
+
+---
+
 ## Current invocation — mixed cotree leaf-port matching audit (2026-12-16)
 
 
