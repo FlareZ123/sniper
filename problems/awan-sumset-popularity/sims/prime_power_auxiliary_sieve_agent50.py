@@ -220,6 +220,7 @@ def main():
     print("PASS: mod-5 exclusion of the plus orientation for every odd t")
     print(f"PASS: finite-prime recurrence with T having {len(str(T))} digits preserves square residues")
     print("PASS: exact M=37141 one-flip collision; R(3095)=2")
+    print(f"PASS: {multi_checks} common-ell multi-prime orientation/unit checks")
     print(f"PASS: p-dependent auxiliary-prime construction for {auxiliary_examples} prime/sign cases, p<=2000")
     # General p-dependent auxiliary-prime construction, checked for all eligible
     # primes p<=2000 and for several exponents/units.
@@ -299,6 +300,27 @@ def main():
                             pow(v, (ell - 1) // 2, ell) in (0, 1) for v in args
                         )
             auxiliary_examples += 1
+
+    # Common-ell multi-prime parity theorem: every allocation/unit remains
+    # on a diagonal line when an odd number of exponents are 2 mod 4.
+    common_primes = ((13, (3, 2)), (17, (1, 4)), (73, (3, 1)))
+    multi_checks = 0
+    exponent_vectors = ((2, 4, 6), (6, 2, 4), (2, 6, 8), (10, 4, 12))
+    for exponents in exponent_vectors:
+        if sum(e % 4 == 2 for e in exponents) % 2 == 0:
+            continue
+        for mask in range(1 << len(common_primes)):
+            z = (1, 0)
+            for j, ((p, pi), exponent) in enumerate(zip(common_primes, exponents)):
+                base = conjugate(pi) if (mask >> j) & 1 else pi
+                z = mul(z, power(base, exponent))
+            for unit in UNITS:
+                x, y = mul(unit, z)
+                assert (x - y) % 7 == 0 or (x + y) % 7 == 0
+                args = ((4 * (x - y) + 5) % 7,
+                        (4 * (x + y) + 5) % 7)
+                assert 5 in args and not all(v in SQUARES for v in args)
+                multi_checks += 1
 
     print("THEOREM: R((p^(4t+2)-1)/12)=0 for all primes p in the six mod-140 classes, t>=0")
 
