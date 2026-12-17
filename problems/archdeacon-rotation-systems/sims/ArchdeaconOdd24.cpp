@@ -54,6 +54,7 @@ void alignedHigh(const System&sa,const System&sb,int minp,GlueResult&res,int bp)
   else{Order q=o;if(pa>pb){q.insert(q.begin()+pa,A);q.insert(q.begin()+pb,B);}else{q.insert(q.begin()+pb,B);q.insert(q.begin()+pa,A);}opts[v].push_back(q);}
  }
  for(int i=1;i<n;i++){Order q=sa[A];q.insert(q.begin()+i,B);opts[A].push_back(q);q=sb[A];q.insert(q.begin()+i,A);opts[B].push_back(q);}
+ assert((int)opts[A].size()==n-1&&(int)opts[B].size()==n-1);
  struct Pair{int i,j,wi,wj;int si[2],sj[2];}; vector<Pair>ps;
  bitset<256> possible[2],am[22][2],bm[22][2];
  for(int i=0;i<A;i++)for(int j=i+1;j<A;j++){
@@ -91,6 +92,7 @@ void aligned(const System&sa,const System&sb,int limit,GlueResult&res,int maxc=-
    else{Order q=o;if(pa>pb){q.insert(q.begin()+pa,A);q.insert(q.begin()+pb,B);}else{q.insert(q.begin()+pb,B);q.insert(q.begin()+pa,A);}opts[v].push_back(q);}
   }
   for(int i=1;i<n;i++){Order q=sa[A];q.insert(q.begin()+i,B);opts[A].push_back(q);q=sb[A];q.insert(q.begin()+i,A);opts[B].push_back(q);}
+  assert((int)opts[A].size()==n-1&&(int)opts[B].size()==n-1);
   // In sb the special B is still named A; its own cycle only contains common vertices.
   int fixed[22][22][22]={};for(int i=0;i<A;i++)for(int j=i+1;j<A;j++)for(int k=j+1;k<A;k++)fixed[i][j][k]=(mask(sb,{i,j,k,A})<<12)|(mask(sa,{i,j,k,A})<<16);
   res.spechist[f]++;
