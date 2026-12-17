@@ -69,3 +69,12 @@ There is a 34-vertex simple cubic bipartite graph with exactly two disjoint 4-cy
 | 3 | 94 | 84 | 94 | 93 |
 
 Exactly four pairs achieve the bound (weight 84); the other twelve have weight 93 or 94. Thus independently choosing an arbitrary mixed state on each cycle does not prove the distance-three case. This is **not** a counterexample to the desired existence of a good pair: four pairs work. The exact graph and exhaustive table are reproduced by `sims/two_disjoint_c4_distance_three_state_obstruction_agent49.py`.
+
+
+## Structural reduction for the distance-three-through-six cases
+
+By König's line-colouring theorem, every cubic bipartite graph has a proper 3-edge-colouring. On any 4-cycle, the two cycle edges incident with a vertex have different colours, so the cycle edges alternate two colours and all four external spokes have the third colour. For two vertex-disjoint 4-cycles, one perfect-matching colour class therefore contains all eight spokes.
+
+Writing the three colour classes as (M_1,M_2,M_3), with (M_3) the spoke matching, the subgraph (M_1\cup M_2) is a 2-factor. After deleting the two 4-cycles, the exterior (H) consists of the remaining 2-factor cycles together with the restriction of (M_3), which is a matching covering precisely the nonterminal vertices; the eight terminals are uncovered by that restricted matching. Thus direct terminal-terminal edges and shared-neighbour paths lie on the 2-factor, while matching edges only join nonterminals. This gives a finite structural route for organizing the remaining interactions by the 2-factor components containing the terminals.
+
+This is a structural observation, not yet a state-selection lemma or a proof for distances three through six. The distance-three state table above shows that the state choice must be coordinated; the 3-edge-colouring decomposition is a candidate way to make that coordination.
