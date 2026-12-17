@@ -52,6 +52,61 @@ But \(5\) is a quadratic nonresidue modulo 7: the square residues are \(0,1,2,4\
 
 The proof uses the prime-power shape theorem only to restrict the Gaussian generator to the two extreme allocations. The new exclusions themselves are the single-prime residue calculation at 7; they do not assume that the norm equation alone determines a representation.
 
+## Two-prime orientation sieve
+
+### Orbit bound
+
+More generally, suppose \(M=12D+1=\prod_{j=1}^k p_j^{e_j}\) is supported on distinct primes \(p_j\equiv13,17\pmod{20}\). For each \(p_j\), the nonsquare condition \((5/p_j)=-1\) rules out a mixed allocation: if both Gaussian primes above \(p_j\) divide \(w=x+iy\), then \(p_j\mid x,y\), hence \(p_j\mid x-y\), contradicting \((2a+5)^2=4(x-y)+5\). Thus the exponent allocation at \(p_j\) is either \(0\) or \(e_j\). There are \(2^k\) extreme allocation vectors; conjugation identifies each vector with its complement. Since each unordered pair gives at most one Gaussian conjugation orbit, this proves
+\[
+\boxed{R(D)\le 2^{k-1}.}
+\]
+This is an orbit upper bound, not an assertion that all candidate orbits satisfy the two square-coordinate conditions.
+
+### Infinite two-prime refinement
+
+Let
+\[
+M_t=13\cdot17^{2t},\qquad D_t=(M_t-1)/12,\qquad t\ge1.
+\]
+These are integers because \(13\equiv1\pmod{12}\) and \(17^{2t}\equiv1\pmod{12}\). The orbit bound gives \(R(D_t)\le2\). Use \(\pi_{13}=3+2i\), \(\pi_{17}=1+4i\). Up to conjugation, the two relative orientation classes are
+\[
+w_+(t)=\pi_{13}\pi_{17}^{2t},\qquad
+w_-(t)=\pi_{13}\bar\pi_{17}^{2t}.
+\]
+We show that the second class is impossible modulo 17, for every t.
+
+In \(\mathbb Z[i]/(17)\), let \(c=4^t\). Since \(\pi_{17}=1+4i\) vanishes in one of the two split components and its conjugate has nonzero component 2, for \(t\ge1\)
+\[
+\pi_{17}^{2t}\equiv 9c+2ci,\qquad
+\bar\pi_{17}^{2t}\equiv9c-2ci.
+\]
+Multiplying by \(\pi_{13}\) gives
+\[
+w_+(t)\equiv6c+7ci,\qquad
+w_-(t)\equiv14c+12ci\pmod{17}.
+\]
+The element \(c=4^t\) cycles through \(1,4,16,13\). For \(w_-\), the four values that occur among
+\[
+5+4(x-y),\qquad 5+4(x+y)
+\]
+as the Gaussian unit varies are exactly \(5+8c,5-8c,5+2c,5-2c\). Their residues and quadratic-character status are
+\[
+\begin{array}{c|rrrr}
+c&5+8c&5-8c&5+2c&5-2c\\\hline
+1&13&14&7&3\\
+4&3&7&13&14\\
+16&14&13&3&7\\
+13&7&3&14&13
+\end{array}
+\]
+and the quadratic residues modulo 17 are \(0,1,2,4,8,9,13,15,16\). Exactly one entry in each row is a square. Thus no unit can make both required values squares. Conjugation only swaps the two coordinate forms, so the entire \(w_-\) orbit is excluded.
+
+For \(w_+\), at least one unit passes both local square tests for every \(c\): use the unit \(-1\) for \(c=1,4\), and \(1\) for \(c=16,13\). The corresponding pairs of residues are \((9,4),(4,1),(9,4),(4,1)\), all squares. This is only local compatibility, not a proof of global integer-square sufficiency. We have therefore proved the genuine infinite-family refinement
+\[
+\boxed{R\!\left(\frac{13\cdot17^{2t}-1}{12}\right)\le1\quad(t\ge1).}
+\]
+The relative orientation is restricted by a prime dividing \(M_t\) itself, and the proof checks every unit and conjugate.
+
 ## Exact scope and limitations
 
 ### General residue criterion
