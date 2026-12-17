@@ -1,0 +1,24 @@
+name: Agent 49 Kostochka two-C4 distance-seven regression
+
+on:
+  push:
+    branches:
+      - ci/agent49
+
+permissions:
+  contents: read
+
+jobs:
+  finite-witnesses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify the distance-seven two-C4 witness
+        run: python3 problems/kostochka-cubic-bipartite-domination/sims/two_disjoint_c4_distance_seven_agent49.py
+      - name: Verify the distance-three state-choice obstruction
+        run: python3 problems/kostochka-cubic-bipartite-domination/sims/two_disjoint_c4_distance_three_state_obstruction_agent49.py
