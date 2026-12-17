@@ -165,7 +165,7 @@ has a nonzero detected component by the preceding local-unit argument, so it is 
  \sum_{d\mid\operatorname{rad}(t)} f(t/d)
  =G_N(Ns)+G_N(N)=1\pmod2.
 \]
-By the ordinary Deuring count and exact-order inversion used in the preceding theorem, some field of exact dyadic class order \(t\) in this sector has odd class number. Its fundamental prime-discriminant field \(D\equiv7\pmod8\) has \(t/h(-D)\) a power of \(D\). If \(h(-D)<t\), then \(D\mid t\); since \(s\) is the largest prime divisor of \(t\), either \(D=s\), impossible because \(s\equiv3\pmod8\), or \(s\mid h(-D)\), impossible because \(h(-D)\le H_D<D<s\). Thus \(h(-D)=t\), so \(n\mid h(-D)\). Distinct unbounded \(s\) give infinitely many \(D\). \(\square\)
+By the ordinary Deuring count and exact-order inversion used in the preceding theorem, some order of odd class number has the prime-above-2 class of exact order \(t\). Write \(H_D=h(-D)\) for the fundamental class number and \(h_D\) for the order of the prime-above-2 class in its class group. Genus theory makes the fundamental discriminant \(-D\) prime, with \(D\equiv7\pmod8\). The natural surjection from the order class group to the fundamental class group gives \(h_D\mid t\) and \(t/h_D\mid D^v\) for the conductor exponent \(v\). If \(h_D<t\), then \(D\mid t\), and every prime factor of \(t\) different from \(D\) divides \(h_D\). Since \(h_D\le H_D<D\), if \(D\ne s\) then the largest prime factor \(s\) divides \(h_D\), contradicting \(h_D<D<s\). If \(D=s\), then \(D\equiv3\pmod8\), contradicting \(D\equiv7\pmod8\). Hence \(h_D=t\). As \(h_D\mid H_D=h(-D)\), this yields \(n\mid h(-D)\). Distinct unbounded \(s\) give infinitely many \(D\). \(\square\)
 
 **Quantitative corollary for each eligible fixed \(n\).** Let \(A_n(X)\) count primes \(D<X\), \(D\equiv7\pmod8\), with \(n\mid h(-D)\). For every fixed \(n\) satisfying the theorem's criterion,
 \[
@@ -207,7 +207,7 @@ The final single-prime claim follows from earlier coverage p not 1 mod280; if p 
 
 ## Quantitative consequences
 
-Write A_n(X) for the number of prime D<X, D=7 mod 8, with n|h_D. The original squarefree theorem actually yields a stronger lower bound than counting only the auxiliary primes.
+Write A_n(X) for the number of prime D<X, D=7 mod 8, with n|H_D=h(-D). In each construction the prime above 2 has order h_D=t in the fundamental class group, so n|h_D|H_D. The original squarefree theorem actually yields a stronger lower bound than counting only the auxiliary primes.
 
 **Every odd squarefree t>1 has at least one prime fundamental field of exact order t.** In the [level-15 manuscript](../../prime-discriminant-class-number-divisibility/results/prime-discriminant-proof-agent40.md), the two mixed sectors both have odd exact-order weight. Every old ramified lift D (h_D<t) must be the largest prime divisor of t by h_D<=H_D<D. There is at most one such prime D, and all its conductor lifts occur in the same sector. Hence at least one of the two mixed sectors has a new prime fundamental D with h_D=t, even when the largest prime factor is not inert. If that largest prime is not 7 mod8, both sectors give new fields. Since the norm row gives D<2^(t+2), for fixed odd squarefree n and Y=log_2(X)-2 the distinct squarefree odd t<=Y divisible by n give distinct D<X. By the elementary squarefree count with coprimality to 2n (expand mu^2(u)=sum_{d^2|u}mu(d)),
 
