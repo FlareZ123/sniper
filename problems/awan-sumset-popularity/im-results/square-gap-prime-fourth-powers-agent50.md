@@ -62,6 +62,19 @@ Equivalently,
 \]
 Thus the shifted squared-index sum strictly increases along the ordered representation list. These are exact consequences of the factorized square gaps, not numerical observations.
 
+## GCD structure of a square gap
+
+For any \(a<c\),
+\[
+\gcd(T_c-T_a,T_c+T_a)
+=2\gcd\!\left(\frac{T_c-T_a}{2},T_a\right).
+\]
+In particular, every odd prime q dividing both factors divides \(T_a\). Since
+\[
+4T_a+5=(2a+5)^2,
+\]
+such a q must have 5 as a quadratic residue modulo q. Thus for every prime q with \((5/q)=-1\), the two factors \(T_c-T_a\) and \(T_c+T_a\) are coprime at q. This applies independently to both sides of each collision identity and is the gcd restriction used alongside the monotone-gap inequalities. It leaves the global factor-allocation problem open when all common prime divisors split the value 5.
+
 ## Infinite prime-fourth-power regime: no triple collisions
 
 **Theorem.** For every prime \(p\ge5\), set
