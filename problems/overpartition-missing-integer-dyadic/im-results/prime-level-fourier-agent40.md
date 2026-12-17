@@ -153,6 +153,25 @@ The two kernel indices are \(q_C=13385\) and \(q_R'=631706681\). Thus the exclud
 inside \((\mathbb Z/CR\mathbb Z)^\times\). By the prime number theorem in arithmetic progressions, the eligible rational primes (those outside this intersection) have relative natural density
 \(1-1/8455393925185\) among primes not dividing \(CR\). This is a density statement about eligible prime factors of \(n\), **not** a density statement about the resulting prime discriminants \(D\).
 
+**Quantitative corollary for each eligible fixed \(n\).** Let \(A_n(X)\) count primes \(D<X\), \(D\equiv7\pmod8\), with \(n\mid h(-D)\). For every fixed \(n\) satisfying the theorem's criterion,
+\[
+ A_n(X)\gg_{n,C,R}
+ \frac{\log X}{(\log\log X)^{1/(q_Cq_R')}}
+ =
+ \frac{\log X}{(\log\log X)^{1/8455393925185}}.
+\]
+Indeed, fix the padding \(N_0=nq^2\) from the proof. Let \(\mathcal P\) be the primes outside the finite divisors of \(2CRN_0\) whose residue pairs avoid \(K_C\times K_R'\). Dirichlet--Mertens in the fixed modulus \(CR\) gives
+\(\sum_{p\le z,\ p\in\mathcal P}1/p
+=\delta\log\log z+O(1)\), where
+\(\delta=1-1/(q_Cq_R')\). Hence
+\(\prod_{p\le z,\ p\in\mathcal P}(1+1/p)\asymp(\log z)^\delta\).
+Choose \(z=Y^\varepsilon\) with a sufficiently small fixed \(\varepsilon>0\). Under the probability weights proportional to \(1/u\) on squarefree products of these primes, the mean of \(\log u\) is
+\(\sum_{p\le z,p\in\mathcal P}\log p/(p+1)\ll\log z\); Markov's inequality therefore leaves at least half the total weight on \(u\le Y^{1/3}\). Thus
+\(\sum_{u\le Y^{1/3}}1/u\gg(\log Y)^\delta\).
+For each such \(u\), all prime factors of \(N_0u\) satisfy the theorem, so its difference function is nonconstant. Choose the corresponding reduced residue class for the final prime \(s\), with \(s\equiv3\pmod8\), and count
+\(Y/(2N_0u)<s\le Y/(N_0u)\) by the prime number theorem in the fixed modulus \(8CR\). Uniformity is automatic because there are only finitely many reduced residue classes. Since \(u\le Y^{1/3}\), these \(s\) exceed every prime factor of \(N_0u\) for large \(Y\), and each gives a distinct exact order \(t=N_0us\le Y\). The prime-field extraction above gives a distinct \(D<2^{t+2}\). Summing \(\gg Y/(u\log Y)\) over \(u\) gives \(A_n(X)\gg Y(\log Y)^{\delta-1}\), with \(Y=\log_2X-2\), as claimed. This is a lower bound for fixed eligible \(n\), not a density assertion for \(D\).
+
+
 
 *Proof.* Choose a prime \(q\nmid 2nCR\) in the CRT class \(q\equiv g_C\pmod C\), \(q\equiv-1\pmod R\), \(q\equiv1\pmod8\). Dirichlet's theorem supplies infinitely many such primes; this class avoids \(K_C\times K_R'\). Choose \(q\ge13\), and put \(N=nq^2\). Every prime divisor of \(N\) avoids the kernel intersection, and \(N/\operatorname{rad}(N)\ge q\ge13\). The function
 \[
