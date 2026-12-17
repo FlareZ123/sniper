@@ -115,6 +115,30 @@ The family is infinite: there are infinitely many primes \(p\equiv1\pmod4\), and
 
 **Higher fourth-power exponents.** The same argument applies when \(M=p^{4k}\), with k≥1. The central Gaussian orbit has generator \(p^{2k}\), and it is excluded because \(4p^{2k}+5\) lies strictly between \((2p^k)^2\) and \((2p^k+1)^2\). For p≡1 (mod 4), the Gaussian orbit count is \(2k+1\), so excluding the central orbit gives \(R(D)\le2k\); for p≡3 (mod 4), the sole orbit is central and \(R(D)=0\). The p⁴ theorem is the k=1 case, where this gives the no-triple bound.
 
+## Split-prime even-power regime: at most one representation
+
+**Theorem.** Let p be prime with \(p\equiv13\) or \(17\pmod{20}\), and let e≥1. Then
+\[
+D=\frac{p^{2e}-1}{12}\in\mathbb Z,\qquad \boxed{R(D)\le1.}
+\]
+There are infinitely many such primes p, so this gives infinitely many levels with at most one representation for every even exponent.
+
+**Proof.** Here p≡1 (mod 4), so \(p=\pi\bar\pi\) splits in \(\mathbb Z[i]\), and quadratic reciprocity gives \((5/p)=-1\). For a represented pair, the Gaussian integer
+\[
+w=\frac{T_a+T_b}{2}+i\frac{T_b-T_a}{2}=x+iy
+\]
+has norm \(p^{2e}\), with \(T_a=x-y\) and \(T_b=x+y\). Its principal ideal has the form
+\[
+(w)=(\pi)^j(\bar\pi)^{2e-j},\qquad 0\le j\le2e.
+\]
+If \(1\le j\le2e-1\), then both \(\pi\) and \(\bar\pi\) divide w, hence p divides w in \(\mathbb Z[i]\). Thus p divides x,y and consequently \(T_a=x-y\). But
+\[
+(2a+5)^2=4T_a+5\equiv5\pmod p,
+\]
+contradicting \((5/p)=-1\). Only j=0 or j=2e can remain; these are conjugate and yield the same unordered pair. Hence at most one representation.
+
+The Pell norm parameter is \(N=32p^{2e}-25\), so \(-N\equiv25\pmod p\); its Pell norm equation is locally soluble at p via \((X,Y)=(5,0)\). The reduction from the separate Gaussian ideal count \(e+1\) to at most one is therefore due to the required generator shape, not a local obstruction to either norm equation. For p≡3 or 7 (mod 20), the earlier inert-prime theorem instead gives no representations for any e≥1.
+
 ## Comparison with separate bounds
 
 For p=13,
