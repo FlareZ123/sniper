@@ -249,6 +249,24 @@ Multiplication by \(\pi^4\), by a Gaussian unit, or by conjugation preserves the
 \]
 The auxiliary prime \(\ell\) depends on p; this is not a fixed-modulus argument. It closes the entire single-prime \(k\equiv2\pmod4\) case in these two residue classes.
 
+### Multi-prime common-auxiliary-prime extension
+
+The same diagonal-line argument gives a genuinely multi-prime theorem. Fix an odd prime \(\ell\) with \((5/\ell)=-1\), and suppose every split prime \(p_j\) dividing \(M\) has a Gaussian factor \(\pi_j\) such that
+\[
+\pi_j^2\in L_\ell:=\{x+iy:x\equiv y\text{ or }x\equiv-y\pmod\ell\}\setminus\{0\}.
+\]
+Then \(\pi_j^4\) is a nonzero axis element (a nonzero scalar multiple of \(1\) or \(i\)). Consequently:
+- if \(e_j\equiv2\pmod4\), every \(\pi_j^{e_j}\) lies in \(L_\ell\);
+- if \(e_j\equiv0\pmod4\), every \(\pi_j^{e_j}\) lies on an axis.
+
+The product of two nonzero diagonal-line elements is an axis element; the product of a diagonal-line element and an axis element is again a diagonal-line element. Hence, if all \(e_j\) are even and an **odd number** of the exponents satisfy \(e_j\equiv2\pmod4\), every extreme-allocation generator lies in \(L_\ell\), for every independent choice of conjugate factors. Units and conjugation preserve \(L_\ell\). One of \(4(x-y)+5,4(x+y)+5\) is therefore \(5\pmod\ell\), a nonsquare. The mixed allocations are separately excluded at each \(p_j\) by \((5/p_j)=-1\). Thus
+\[
+\boxed{R\!\left(\frac{\prod_jp_j^{e_j}-1}{12}\right)=0}
+\]
+under these hypotheses.
+
+A concrete infinite common-\(\ell\) set is \(\ell=7\), \((5/7)=-1\), and primes \(p\equiv13,17\pmod{20}\) with \(p\equiv3,5,6\pmod7\). The six classes modulo 140 are \(13,33,73,17,97,117\); each is coprime to 140, so each contains infinitely many primes by Dirichlet. For any finite collection of these primes, every choice of positive even exponents with an odd number congruent to 2 modulo 4 gives a zero-representation level. This is a multi-prime family, not merely a product of the one-prime cases.
+
 ### General residue criterion
 
 The same argument is not limited to the two displayed Gaussian primes. Let \(p\equiv13\) or \(17\pmod{20}\) be prime and write \(p=a^2+b^2\), with \(\pi=a+bi\). Suppose, modulo 7,
@@ -273,7 +291,7 @@ Each is coprime to 140, so Dirichlet's theorem gives infinitely many such primes
 
 The residue prime 7 does not give the same obstruction for p=29. Here \(29=5^2+2^2\), \(\\pi=5+2i\) has \(\\pi^2=6i\), \(\\pi^4=-1\), and \(\\pi^8=1\) modulo 7. Since \(\\pi\\bar\\pi=29\\equiv1\\pmod7\), every allocation \(\\pi^j\\bar\\pi^{k-j}\) for even k is \(\\pi^{2j-k}\), an axis unit modulo 7. For such residues both \(4(x-y)+5\) and \(4(x+y)+5\) are 1 or 2 modulo 7, hence squares. This is a genuine control: 7 alone cannot exclude this progression when mixed allocations are allowed. The exact regression checks every allocation and unit for k=2,6,...,98.
 
-- This proves the full single-prime zero family for every prime p≡13,17 (mod 20) and k=4t+2, the two-prime family 13·17^(2t) for odd t, and the exact collision count R(3095)=2.
+- This proves the full single-prime zero family for every prime p≡13,17 (mod 20) and k=4t+2; a common-ℓ multi-prime zero family when an odd number of even exponents are 2 mod 4; the two-prime family 13·17^(2t) for odd t; and the exact collision count R(3095)=2.
 - The local obstructions and exact one-flip collision are partial results; they do not resolve Awan Q1 or prove a global uniform multiplicity theorem.
 - The argument explicitly includes all Gaussian units and conjugation, so it does not mistake a residue obstruction for one chosen associate as an obstruction for the entire ideal orbit.
 - The companion regression is sims/prime_power_auxiliary_sieve_agent50.py. It checks the modular identities, all unit/conjugate choices over many exponents, the nonsquare residue, and the integrality condition. The fixed Gaussian-power identities are additionally kernel-checked in Lean in sims/prime_power_auxiliary_sieve_agent50.lean; that Lean file certifies those finite base computations, while the universal exponent argument is the displayed algebraic proof. The universal result does not rely on the finite regressions.
