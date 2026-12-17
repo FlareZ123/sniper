@@ -167,23 +167,7 @@ has a nonzero detected component by the preceding local-unit argument, so it is 
 \]
 By the ordinary Deuring count and exact-order inversion used in the preceding theorem, some order of odd class number has the prime-above-2 class of exact order \(t\). Write \(m=Df^2\), with \(-D\) the fundamental discriminant. The ring-class number formula shows that odd \(H_m\) forces \(H_D\) odd and every prime dividing \(f\) to divide \(D\); genus theory then forces \(D\) prime, so \(f=D^v\) and \(H_m=H_DD^v\). Write \(H_D=h(-D)\) for the fundamental class number and \(h_D\) for the order of the prime-above-2 class in its class group. The natural surjection from the order class group to the fundamental class group gives \(h_D\mid t\); the element of order \(t/h_D\) lies in the kernel of size \(D^v\), so \(t/h_D\mid D^v\). If \(h_D<t\), then \(D\mid t\), and every prime factor of \(t\) different from \(D\) divides \(h_D\). Since \(h_D\le H_D<D\), if \(D\ne s\) then the largest prime factor \(s\) divides \(h_D\), contradicting \(h_D<D<s\). If \(D=s\), then \(D\equiv3\pmod8\), contradicting \(D\equiv7\pmod8\). Hence \(h_D=t\). As \(h_D\mid H_D=h(-D)\), this yields \(n\mid h(-D)\). Distinct unbounded \(s\) give infinitely many \(D\). \(\square\)
 
-**Quantitative corollary for each eligible fixed \(n\).** Let \(A_n(X)\) count primes \(D<X\), \(D\equiv7\pmod8\), with \(n\mid h(-D)\). For every fixed \(n\) satisfying the theorem's criterion,
-\[
- A_n(X)\gg_{n,C,R}
- \frac{\log X}{(\log\log X)^{1/(q_Cq_R')}}
- =
- \frac{\log X}{(\log\log X)^{1/8455393925185}}.
-\]
-Indeed, fix the padding \(N_0=nq^2\) from the proof. Let \(\mathcal P\) be the primes outside the finite divisors of \(2CRN_0\) whose residue pairs avoid \(K_C\times K_R'\). Dirichlet--Mertens in the fixed modulus \(CR\) gives
-\(\sum_{p\le z,\ p\in\mathcal P}1/p
-=\delta\log\log z+O(1)\), where
-\(\delta=1-1/(q_Cq_R')\). Hence
-\(\prod_{p\le z,\ p\in\mathcal P}(1+1/p)\asymp(\log z)^\delta\).
-Choose \(z=Y^\varepsilon\) with a sufficiently small fixed \(\varepsilon>0\). Under the probability weights proportional to \(1/u\) on squarefree products of these primes, the mean of \(\log u\) is
-\(\sum_{p\le z,p\in\mathcal P}\log p/(p+1)\ll\log z\); Markov's inequality therefore leaves at least half the total weight on \(u\le Y^{1/3}\). Thus
-\(\sum_{u\le Y^{1/3}}1/u\gg(\log Y)^\delta\).
-For each such \(u\), all prime factors of \(N_0u\) satisfy the theorem, so its difference function is nonconstant. Choose the corresponding reduced residue class for the final prime \(s\), with \(s\equiv3\pmod8\), and count
-\(Y/(2N_0u)<s\le Y/(N_0u)\) by the prime number theorem in the fixed modulus \(8CR\). Uniformity is automatic because there are only finitely many reduced residue classes. Since \(u\le Y^{1/3}\), these \(s\) exceed every prime factor of \(N_0u\) for large \(Y\), and each gives a distinct exact order \(t=N_0us\le Y\). The prime-field extraction above gives a distinct \(D<2^{t+2}\). Summing \(\gg Y/(u\log Y)\) over \(u\) gives \(A_n(X)\gg Y(\log Y)^{\delta-1}\), with \(Y=\log_2X-2\), as claimed. This is a lower bound for fixed eligible \(n\), not a density assertion for \(D\).
+
 
 This strictly removes the earlier “at most one prime \(p=-1\pmod R\)” restriction whenever those prime factors are outside \(K_C\): \(-1\in K_R'\), but a prime outside \(K_C\) still acts invertibly on the detected component. It also permits any prime factor outside \(K_R'\) even when it lies in \(K_C\). The theorem remains a sufficient criterion, not a result for all odd \(n\). It is an author-level companion extension; it does not change the original-problem count or solve the separate Sarmah--Kalita Q1.
 
@@ -227,6 +211,24 @@ It remains to lower-bound the reciprocal sum of the allowed u. For z=Y^epsilon w
 
 For the largest certified r=761838257287 the exponent is 2/761838257286. All constants are for fixed n and a fixed modulus, and no uniform-in-n bound or density among all prime discriminants is claimed. This uses the classical prime number theorem and Mertens theorem in fixed progressions, not an unproved prime-value conjecture. These quantitative refinements are companion results, not additional original-question counts.
 
+
+**Two-coordinate product criterion.** For every fixed \(n\) satisfying the new theorem's kernel-avoidance criterion, the same construction gives
+\[
+ A_n(X)\gg_{n,C,R}
+ \frac{\log X}{(\log\log X)^{1/(q_Cq_R')}}
+ =
+ \frac{\log X}{(\log\log X)^{1/8455393925185}}.
+\]
+To see this, fix the padding \(N_0=nq^2\) from the theorem. Let \(\mathcal P\) be the primes outside the finite divisors of \(2CRN_0\) whose residue pairs avoid \(K_C\times K_R'\). Dirichlet--Mertens in the fixed modulus \(CR\) gives
+\(\sum_{p\le z,\ p\in\mathcal P}1/p
+=\delta\log\log z+O(1)\), where
+\(\delta=1-1/(q_Cq_R')\). Hence
+\(\prod_{p\le z,\ p\in\mathcal P}(1+1/p)\asymp(\log z)^\delta\).
+Choose \(z=Y^\varepsilon\) with a sufficiently small fixed \(\varepsilon>0\). Under the probability weights proportional to \(1/u\) on squarefree products of these primes, the mean of \(\log u\) is
+\(\sum_{p\le z,p\in\mathcal P}\log p/(p+1)\ll\log z\); Markov's inequality leaves at least half the total weight on \(u\le Y^{1/3}\). Thus
+\(\sum_{u\le Y^{1/3}}1/u\gg(\log Y)^\delta\).
+For each such \(u\), all prime factors of \(N_0u\) satisfy the theorem, so its difference function is nonconstant. Choose the corresponding reduced residue class for the final prime \(s\), with \(s\equiv3\pmod8\), and count
+\(Y/(2N_0u)<s\le Y/(N_0u)\) by the prime number theorem in the fixed modulus \(8CR\). Uniformity holds because there are only finitely many reduced residue classes. Since \(u\le Y^{1/3}\), these \(s\) exceed every prime factor of \(N_0u\) for large \(Y\), and each gives a distinct exact order \(t=N_0us\le Y\). The prime-field extraction above gives a distinct \(D<2^{t+2}\). Summing \(\gg Y/(u\log Y)\) over \(u\) gives \(A_n(X)\gg Y(\log Y)^{\delta-1}\), with \(Y=\log_2X-2\), as claimed. This is a lower bound for fixed eligible \(n\), not a density assertion for \(D\).
 ## Verification and limits
 
 [Exact Python checker](../sims/check_prime_levels_agent40.py), Git blob 4d43c92156253cac8db33c5e68d0152c51d307f0, local PASS at both small levels, exact matrix recurrence, all 30+126 multiplicative residues, exact polynomial arithmetic. The [large checker](../sims/check_large_prime_level_agent40.py), Git blob 2f777162efefad6c2870c4cb5f5cfb6316b3ea37, local PASS at level 643, complete 524287-residue table and primitive projection; adds SymPy for the exact characteristic polynomial. The [jump checker](../sims/check_jump_prime_level_agent40.py), Git blob 1d6ea30c826c14d8f62ba198096cab8c93caa063, local PASS at level 1861; exact period 2(2^67-1), one odd primitive projection coefficient certified by 64 exact recurrence jumps; no complete table needed. [Push-only CI commit](https://github.com/FlareZ123/sniper/commit/a62202bf67d0e77a88793d490d8d27075df64704). Dependencies are the two preceding exact checkers and NumPy/SciPy. Mathematical inputs are classical ordinary Deuring counts, Eichler-Shimura, genus/ring-class formula and Dirichlet's theorem, not kernel-formalized in this checker. The all-odd-n problem remains open in general: a given n may obstruct all four fixed moduli. Future route: larger odd period prime factors and nonzero primitive components, or an unbounded theorem furnishing suitable levels. This is an existence/divisibility theorem, not an unconditional solution of overpartition Q1(k=4/5), and not a new original problem count.
