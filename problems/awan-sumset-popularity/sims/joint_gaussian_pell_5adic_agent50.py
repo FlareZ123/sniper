@@ -155,11 +155,13 @@ def main() -> None:
     for p in fourth_power_primes:
         if p % 20 in (13, 17):
             assert pow(5, (p - 1) // 2, p) == p - 1
-            for e in range(1, 6):
-                allocations = list(range(2 * e + 1))
-                survivors = [j for j in allocations if j in (0, 2 * e)]
+            for exponent in range(1, 11):
+                if p ** exponent % 12 != 1:
+                    continue
+                allocations = list(range(exponent + 1))
+                survivors = [j for j in allocations if j in (0, exponent)]
                 assert len(survivors) == 2
-                assert survivors[1] == 2 * e - survivors[0]
+                assert survivors[1] == exponent - survivors[0]
 
     # At p=13 the independent Gaussian/Pell ideal counts allow 3, while
     # excluding the central square-coordinate orbit leaves at most 2.
