@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact auxiliary-prime obstruction for the Awan M=p^k families p=13,17."""
+"""Exact auxiliary-prime obstruction and control for Awan prime powers."""
 
 MOD = 7
 CASES = {
@@ -7,6 +7,7 @@ CASES = {
     17: ((1, 4), (6, 1), 5),
 }
 UNITS = ((1, 0), (6, 0), (0, 1), (0, 6))
+SQUARES = {x * x % MOD for x in range(MOD)}
 
 
 def mul(z, w):
@@ -29,9 +30,8 @@ def conjugate(z):
 
 
 def main():
-    squares = {x * x % MOD for x in range(MOD)}
-    assert squares == {0, 1, 2, 4}
-    assert 5 not in squares
+    assert SQUARES == {0, 1, 2, 4}
+    assert 5 not in SQUARES
 
     checked = 0
     for p, (pi, pi2, c) in CASES.items():
@@ -42,8 +42,6 @@ def main():
             assert power(pi, 4 * t + 2) == expected
             assert power(conjugate(pi), 4 * t + 2) == conjugate(expected)
 
-        # The base-coordinate linear form vanishing mod 7 is stable
-        # under multiplication by i^t, conjugation, and all four units.
         for k in range(2, 1002, 4):
             assert pow(p, k, 12) == 1
             for base in (pi, conjugate(pi)):
@@ -53,14 +51,35 @@ def main():
                     args = ((4 * (x - y) + 5) % MOD,
                             (4 * (x + y) + 5) % MOD)
                     assert 5 in args, (p, k, base, unit, z, args)
-                    assert not all(a in squares for a in args)
+                    assert not all(a in SQUARES for a in args)
                     checked += 1
+
+    # Control p=29: (5/29)=+1, so the extreme-allocation shape theorem
+    # does not apply. Modulo 7, pi=5+2i has pi^2=6i and pi^8=1.
+    # For k=2 mod 4, every allocation pi^j * bar(pi)^(k-j)
+    # has even exponent 2j-k and is an axis unit; both square tests pass.
+    pi29 = (5, 2)
+    assert power(pi29, 2) == (0, 6)
+    assert power(pi29, 4) == (6, 0)
+    assert power(pi29, 8) == (1, 0)
+    control_allocations = 0
+    for k in range(2, 102, 4):
+        for j in range(k + 1):
+            z = mul(power(pi29, j), power(conjugate(pi29), k - j))
+            for unit in UNITS:
+                x, y = mul(unit, z)
+                args = ((4 * (x - y) + 5) % MOD,
+                        (4 * (x + y) + 5) % MOD)
+                assert all(a in SQUARES for a in args), (k, j, unit, z, args)
+                control_allocations += 1
 
     print("PASS: pi_13^2=5+5i, pi_13^4=i modulo 7")
     print("PASS: pi_17^2=6+i, pi_17^4=5i modulo 7")
     print("PASS: all units and conjugates force one coordinate form to 0 mod 7")
     print(f"PASS: {checked} exact residue/unit checks over k=2 mod 4")
     print("PASS: every tested exponent is admissible since 13^k=17^k=1 mod 12")
+    print("PASS: p=29 control; all mixed allocations pass both mod-7 square tests")
+    print(f"PASS: {control_allocations} p=29 allocation/unit control checks")
     print("THEOREM: R((p^(4t+2)-1)/12)=0 for p in {13,17}, t>=0")
 
 
