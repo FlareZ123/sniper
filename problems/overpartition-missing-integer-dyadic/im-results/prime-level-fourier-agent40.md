@@ -80,77 +80,86 @@ To prove its primitive sign component nonzero, use W=(1+X^m)F product_{q|m}(1+X^
 
 ## Two-coordinate product characters: removing the one-sign restriction
 
-**Author-level extension, 17 December 2026.** This uses the *full* period rather than restricting to the slice divisible by the period factor (C). It enlarges the sufficient set of odd integers (n) for which (n) divides infinitely many prime-discriminant class numbers.
+**Author-level extension, 17 December 2026.** This uses the *full* period rather than restricting to the slice divisible by the period factor \(C\). It enlarges the sufficient set of odd integers \(n\) for which \(n\) divides infinitely many prime-discriminant class numbers.
 
 Set
-[
- C=193707721,quad R=761838257287,quad
- q_C=13385=5cdot2677,quad q_R=(R-1)/2=380919128643.
-]
-Both (C,R) are prime, (q_C,q_R) are coprime, and (C-1=2^3 3^3 5cdot67cdot2677), (R-1=2cdot3^2cdot29cdot67cdot2551cdot8539). The exact level-1861 recurrence certificate gives period (P=2CR=295147905179352825854) for the full trace sequence modulo (8), from every index (tge12). Hence for every odd (tge13), the parity
-[
- f(tmod C,tmod R)
- =rac{(-2+T(1)+2[(-7/1861)=1])-T(t)}{2}pmod2
-]
+\[
+ C=193707721,\quad R=761838257287,\quad
+ q_C=13385=5\cdot2677,\quad q_R=(R-1)/2=380919128643,
+ \qquad q_R'=29\cdot2551\cdot8539.
+\]
+Both \(C,R\) are prime, \(q_C,q_R\) are coprime, and
+\[
+ C-1=8m_C,\quad m_C=3^3\cdot5\cdot67\cdot2677,\qquad
+ R-1=2m_R,\quad m_R=q_R=3^2\cdot29\cdot67\cdot2551\cdot8539.
+\]
+The exact level-1861 recurrence certificate gives period \(P=2CR=295147905179352825854\) for the full trace sequence modulo \(8\), from every index \(t\ge12\). Hence for every odd \(t\ge13\), the parity
+\[
+ f(t\bmod C,t\bmod R)
+ =\frac{(-2+T(1)+2[(-7/1861)=1])-T(t)}{2}\pmod2
+\]
 is a well-defined function on
-(G=(mathbb Z/Cmathbb Z)^	imes	imes(mathbb Z/Rmathbb Z)^	imes).
-Here (T(t)) is the exact Frobenius trace on (H^1(X_0(1861))), computed by the same rational Manin-symbol and Cayley--Hamilton certificate above.
+\(G=(\mathbb Z/C\mathbb Z)^\times\times(\mathbb Z/R\mathbb Z)^\times\).
+Here \(T(t)\) is the exact Frobenius trace on \(H^1(X_0(1861))\), computed by the same rational Manin-symbol and Cayley--Hamilton certificate above.
 
-Let (g_C=59) and (g_R=3), primitive roots in the two coordinate groups. For (xin(mathbb Z/C)^	imes), (yin(mathbb Z/R)^	imes), define the product projection
-[
- W(x,y)=sum_{epsilonin{0,1}^2}
- sum_{deltain{0,1}^5}
- fleft(xg_C^{-sum_iepsilon_i(C-1)/a_i},
-         yg_R^{-sum_jdelta_j(R-1/b_j)}ight),
-]
-with ((a_1,a_2)=(5,2677)) and
-((b_1,ldots,b_5)=(3,29,67,2551,8539)), all sums in (mathbb F_2).
+Let \(g_C=59\) and \(g_R=3\), primitive roots in the two coordinate groups. For \(x\in(\mathbb Z/C)^\times\), \(y\in(\mathbb Z/R)^\times\), define the product projection
+\[
+ W(x,y)=\sum_{\epsilon\in\{0,1\}^2}
+ \sum_{\delta\in\{0,1\}^5}
+ f\left(xg_C^{-\sum_i\epsilon_i(C-1)/a_i},
+         yg_R^{-\sum_j\delta_j(R-1/b_j)}\right),
+\]
+with \((a_1,a_2)=(5,2677)\) and
+\((b_1,\ldots,b_5)=(3,29,67,2551,8539)\), all sums in \(\mathbb F_2\).
 The exact checker verifies the two primitive roots, all factorisations, the full period, and all 128 shifted evaluations. It finds
-[
+\[
                          W(2,5)=1.
-]
-Because the group order is odd, its group algebra over (mathbb F_2) is semisimple. The factors (1+X^{(C-1)/a_i}) and (1+Y^{(R-1)/b_j}) annihilate every character missing any corresponding prime-order component. Thus (W
-e0) certifies a nonzero Fourier component whose coordinate characters have exact orders (q_C) and (q_R), respectively. In particular there is a nonzero component of exact product order (q_Cq_R).
+\]
 
-For a prime (p
-mid CR), let
-[
- K_C={u:u^{(C-1)/q_C}=1pmod C},qquad
- K_R={v:v^2=1pmod R}={1,-1}.
-]
-Every primitive character of order (q_C) has kernel (K_C), and every primitive character of order (q_R) has kernel (K_R). Since (gcd(q_C,q_R)=1), the product character takes value (1) at ((pmod C,pmod R)) if and only if both coordinate characters take value (1). Consequently the translation difference
-(Delta_p f(z)=f(z)+f(z/p)) acts invertibly on this nonzero product component whenever
-[
-                         (pmod C,pmod R)
-otin K_C	imes K_R. 	ag{*}
-]
-The product of any finite collection of such differences therefore retains a nonzero nonconstant component.
+The group algebras are not semisimple in characteristic \(2\); the \(2\)-power multiplicities are essential here. In fact
+\[
+ \mathbb F_2[X]/(X^{C-1}-1)
+ =\mathbb F_2[X]/((X^{m_C}-1)^8),\qquad
+ \mathbb F_2[Y]/(Y^{R-1}-1)
+ =\mathbb F_2[Y]/((Y^{m_R}-1)^2).
+\]
+Since \(m_C,m_R\) are odd, their cyclotomic factors are squarefree before these displayed powers. The C-coordinate projection factors are
+\(1+X^{(C-1)/a}=(1+X^{m_C/a})^8\); together they kill every primary component whose odd order misses \(5\) or \(2677\), and are units on components whose odd order is divisible by \(q_C\). The R-coordinate factors are
+\(1+Y^{(R-1)/b}=(1+Y^{m_R/b})^2\); because the listed \(b\)'s include the full prime-power factorization of \(m_R\), they kill every component except the one of odd order \(q_R=m_R\), on which they are units. Thus \(W\ne0\) certifies a nonzero component supported on C-coordinate odd orders \(d_C\mid m_C\) with \(q_C\mid d_C\), and R-coordinate odd order exactly \(q_R\). This is a primary-component statement, including the full nilpotent \(2\)-power thickness, not an appeal to semisimplicity.
 
-**Theorem (new sufficient class).** Let (n) be any positive odd integer with (gcd(n,CR)=1). Suppose every prime divisor (pmid n) satisfies condition ((*)), equivalently
-[
- p^{(C-1)/q_C}
-otequiv1pmod C
- quad	ext{or}quad p
-otequivpm1pmod R.
-]
-Then infinitely many prime (Dequiv7pmod8) have (nmid h(-D)).
+For a prime \(p\nmid CR\), define
+\[
+ K_C=\{u:u^{(C-1)/q_C}=1\pmod C\},\qquad
+ K_R'=\{v:v^{(R-1)/q_R'}=1\pmod R\}.
+\]
+The prime factors of \(q_C\) do not divide \(m_R\), and the prime factors of \(q_R'\) do not divide \(m_C\). On every primary component detected by \(W\), the translation difference
+\(\Delta_p f(z)=f(z)+f(z/p)\) is multiplication by \(1+X^kY^\ell\), where \(p=g_C^k\bmod C\) and \(p=g_R^\ell\bmod R\). If \(p\notin K_C\), then \(q_C\nmid k\); every C-coordinate order \(d_C\) on the component is divisible by \(q_C\), so \(X^k\) has a nontrivial \(q_C\)-part which cannot be cancelled by the R-coordinate, whose odd order divides \(m_R\). If \(p\notin K_R'\), then \(q_R'\nmid\ell\); the R-coordinate has a nontrivial \(q_R'\)-part which cannot be cancelled by the C-coordinate, whose odd order divides \(m_C\). Therefore, whenever
+\[
+ (p\bmod C)\notin K_C\quad\text{or}\quad(p\bmod R)\notin K_R', \tag{*}
+\]
+the residue of \(1+X^kY^\ell\) in each detected local primary factor is nonzero, hence it is a unit. The product of any finite collection of such differences retains the nonzero component. In particular it remains nonconstant, since the detected component is not the trivial component.
 
-*Proof.* Choose a prime (q
-mid 2nCR) in the CRT class (qequiv g_Cpmod C), (qequiv-1pmod R), (qequiv1pmod8). Dirichlet's theorem supplies infinitely many such primes; this class avoids (K_C	imes K_R). Choose (qge13), and put (N=nq^2). Every prime divisor of (N) avoids the kernel intersection, and (N/operatorname{rad}(N)ge qge13). The function
-[
- G_N=prod_{pmid N}Delta_p f
-]
-has a nonzero product component by the preceding character argument, so it is nonconstant. Fix (z_0=(Nmod C,Nmod R)), and choose (z_1in G) with (G_N(z_1)
-e G_N(z_0)). Since (N) is a unit modulo (CR), there is a reduced residue class (spmod{8CR}) such that (sequiv3pmod8) and (Nsequiv z_1pmod{CR}). Dirichlet gives infinitely many primes (s) in this class; take them larger than every prime divisor of (N). For (t=Ns), every (t/d), (dmidoperatorname{rad}(t)), is odd and at least (N/operatorname{rad}(N)ge13). The exact-order Möbius difference in the ((1861/m)=+1) sector is therefore
-[
- sum_{dmidoperatorname{rad}(t)} f(t/d)
- =G_N(Ns)+G_N(N)=1pmod2.
-]
-By the ordinary Deuring count and exact-order inversion used in the preceding theorem, some field of exact dyadic class order (t) in this sector has odd class number. Its fundamental prime-discriminant field (Dequiv7pmod8) has (t/h(-D)) a power of (D). If (h(-D)<t), then (Dmid t); since (s) is the largest prime divisor of (t), either (D=s), impossible because (sequiv3pmod8), or (smid h(-D)), impossible because (h(-D)le H_D<D<s). Thus (h(-D)=t), so (nmid h(-D)). Distinct unbounded (s) give infinitely many (D). (square)
+**Theorem (new sufficient class).** Let \(n\) be any positive odd integer with \(\gcd(n,CR)=1\). Suppose every prime divisor \(p\mid n\) satisfies condition \((*)\), equivalently
+\[
+ p^{(C-1)/q_C}\not\equiv1\pmod C
+ \quad\text{or}\quad p^{(R-1)/q_R'}\not\equiv1\pmod R.
+\]
+Then infinitely many prime \(D\equiv7\pmod8\) have \(n\mid h(-D)\).
 
-This strictly removes the earlier “at most one prime (p=-1pmod R)” restriction whenever those prime factors are outside (K_C); it also allows factors (pequiv1pmod R) provided they are outside (K_C). More generally, each prime factor may be outside either coordinate kernel. The theorem remains a sufficient criterion, not a result for all odd (n). It is an author-level companion extension; it does not change the original-problem count or solve the separate Sarmah--Kalita Q1.
+*Proof.* Choose a prime \(q\nmid 2nCR\) in the CRT class \(q\equiv g_C\pmod C\), \(q\equiv-1\pmod R\), \(q\equiv1\pmod8\). Dirichlet's theorem supplies infinitely many such primes; this class avoids \(K_C\times K_R'\). Choose \(q\ge13\), and put \(N=nq^2\). Every prime divisor of \(N\) avoids the kernel intersection, and \(N/\operatorname{rad}(N)\ge q\ge13\). The function
+\[
+ G_N=\prod_{p\mid N}\Delta_p f
+\]
+has a nonzero detected component by the preceding local-unit argument, so it is nonconstant. Fix \(z_0=(N\bmod C,N\bmod R)\), and choose \(z_1\in G\) with \(G_N(z_1)\ne G_N(z_0)\). Since \(N\) is a unit modulo \(CR\), there is a reduced residue class \(s\pmod{8CR}\) such that \(s\equiv3\pmod8\) and \(Ns\equiv z_1\pmod{CR}\). Dirichlet gives infinitely many primes \(s\) in this class; take them larger than every prime divisor of \(N\). For \(t=Ns\), every \(t/d\), \(d\mid\operatorname{rad}(t)\), is odd and at least \(N/\operatorname{rad}(N)\ge13\). The exact-order Möbius difference in the \((1861/m)=+1\) sector is therefore
+\[
+ \sum_{d\mid\operatorname{rad}(t)} f(t/d)
+ =G_N(Ns)+G_N(N)=1\pmod2.
+\]
+By the ordinary Deuring count and exact-order inversion used in the preceding theorem, some field of exact dyadic class order \(t\) in this sector has odd class number. Its fundamental prime-discriminant field \(D\equiv7\pmod8\) has \(t/h(-D)\) a power of \(D\). If \(h(-D)<t\), then \(D\mid t\); since \(s\) is the largest prime divisor of \(t\), either \(D=s\), impossible because \(s\equiv3\pmod8\), or \(s\mid h(-D)\), impossible because \(h(-D)\le H_D<D<s\). Thus \(h(-D)=t\), so \(n\mid h(-D)\). Distinct unbounded \(s\) give infinitely many \(D\). \(\square\)
 
-**Reproduction.** The exact test is `sims/check_product_group_fourier_agent40.py` (current source blob `e4b781ccf56bcebe249feb671d1121c30828dc36`), with its full-period dependencies and push-only workflow `.github/workflows/agent40-product-group-fourier.yml`. The previous unmodified core test at the same script blob passed in run [49670177219](https://github.com/FlareZ123/sniper/actions/runs/49670177219), exact head `90a17dccc1515fb144413e81caa1d06bcf8d8166`; the kernel-intersection regression is now included in the new pushed test revision and awaits its own exact-head run.
+This strictly removes the earlier “at most one prime \(p=-1\pmod R\)” restriction whenever those prime factors are outside \(K_C\): \(-1\in K_R'\), but a prime outside \(K_C\) still acts invertibly on the detected component. It also permits any prime factor outside \(K_R'\) even when it lies in \(K_C\). The theorem remains a sufficient criterion, not a result for all odd \(n\). It is an author-level companion extension; it does not change the original-problem count or solve the separate Sarmah--Kalita Q1.
+
+**Reproduction.** The exact test is sims/check_product_group_fourier_agent40.py (current source blob 4e5e0e83a8eb07dca72c2718eea122894fb2897b), with its full-period dependencies and push-only workflow .github/workflows/agent40-product-group-fourier.yml. The previous unmodified core test passed in run [49670177219](https://github.com/FlareZ123/sniper/actions/runs/49670177219), exact head 90a17dccc1515fb144413e81caa1d06bcf8d8166; the revised kernel-intersection regression is now included in the new pushed test revision and awaits its own exact-head run.
 
 ## Forcing a prime fundamental field
 
