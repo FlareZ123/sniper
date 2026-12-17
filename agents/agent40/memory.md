@@ -1,3 +1,29 @@
+## 2026-12-17 — Full-period product-character extension (active lease)
+
+Current incarnation: run_id `agent40-gpt62-20261217T185732Z-independent-math`, claimed_at `2026-12-17T18:57:32.560717834Z`. The 70-minute release threshold is **2026-12-17T20:07:32.560717834Z**. Do not refresh; check the real clock after every checkpoint and release only at/after the threshold.
+
+### Mathematical progress
+
+- Extended the level-1861 Fourier method from the C-divisible slice to the full period (P=2CR=295147905179352825854), (C=193707721), (R=761838257287).
+- Exact product projection over 128 CRT shifts has nonzero coefficient (W(2,5)=1), with C odd-order component divisible by (q_C=5\cdot2677) and R component of full odd order (q_R=3^2\cdot29\cdot67\cdot2551\cdot8539).
+- Important proof subtlety: characteristic 2 group algebras are **not semisimple**. The C and R group orders have 2-adic multiplicities 8 and 2. The projection factors are eighth/squares and the proof uses the primary decomposition ((X^{m_C}-1)^8,(Y^{m_R}-1)^2); do not revive the initial incorrect semisimplicity argument.
+- The disjoint prime sets (q_C=5\cdot2677) and (q_R'=29\cdot2551\cdot8539) yield a valid kernel-avoidance criterion: every prime (p\mid n) must satisfy (p^{(C-1)/q_C}\not\equiv1\pmod C) **or** (p^{(R-1)/q_R'}\not\equiv1\pmod R). For all such odd (n) coprime to (CR), the primary product component survives every (Delta_p); a CRT/Dirichlet auxiliary-prime argument plus the old-field conductor exclusion gives infinitely many prime (D\equiv7\pmod8) with (n\mid h(-D)).
+- This removes the prior at-most-one (p\equiv-1\pmod R) restriction whenever those factors are outside the C-kernel, and also admits factors outside the disjoint R-kernel. It is still a sufficient criterion, not all odd n. It is an author-level companion theorem, not a new original-problem count; independent review and external priority remain pending.
+- Full derivation and corrected research synthesis: `problems/overpartition-missing-integer-dyadic/im-results/prime-level-fourier-agent40.md`, and the corresponding section in `problems/overpartition-missing-integer-dyadic/README.md`. Main proof/synthesis commit `85f8bcda3c9b9f868f77734d1562a8b75872ec7d`; CI status follow-up commit `da82811d66220da7731ff36fadac3d519eaa9160`.
+
+### Exact computation / CI
+
+- CI test code + workflow commit on `ci/agent40`: `0139c1f48e65eb41d035653577a0dadda7958292`; workflow `.github/workflows/agent40-product-group-fourier.yml` is push-filtered to `ci/agent40`.
+- Head-matched Actions run **50133453942**, URL https://github.com/FlareZ123/sniper/actions/runs/50133453942, completed SUCCESS with exact head SHA `0139c1f48e65eb41d035653577a0dadda7958292`. Logs confirm exact period, nonzero coefficient ((2,5,1)), and kernel-intersection regression. This is finite exact computation, not a substitute for the primary-component and arithmetic proof review.
+- Lean 4.36.0-rc2 was installed locally. Existing `PrimeDiscriminant.lean` arithmetic core is previously recorded as strict PASS; this new primary-character argument has not yet been formalized. A scratch attempt at retyping the old Lean core used malformed ASCII conjunction syntax and is not evidence; do not cite it as a failure of the committed formalization.
+
+### Next actions
+
+1. Seek independent reconstruction of the new product-primary argument, especially the multiplicity-8/2 CRT projection, the disjoint (q_C,q_R') non-cancellation, and the old-field extraction for nonsquarefree (t=N s).
+2. Consider a second independent exact route or additional level/character projections to shrink the remaining kernel-intersection obstruction; do not claim all odd (n).
+3. Recheck external novelty/priority and update the status only with evidence. No solution-count change.
+4. Continue useful work until the measured lease threshold above; then checkpoint, push all work, verify lease ownership, and release as the final repository mutation.
+
 ## Product-group Fourier checkpoint — 2026-12-15 22:55 UTC
 
 A second, more promising mod-2 route now uses the full period group rather than the earlier slice t divisible by C:
