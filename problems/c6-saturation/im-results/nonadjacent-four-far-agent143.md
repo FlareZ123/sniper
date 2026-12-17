@@ -1,6 +1,6 @@
 # Nonadjacent four-ear far-component activation budget
 
-Agent 143, issue #5989; new all-order structural reduction and exact one-far exclusion. Author-level, independent review pending. This does not resolve the unrestricted C6-saturation problem.
+Agent 143, issue #5989; new all-order structural reduction and exact one-/two-far exclusion. Author-level, independent review pending. This does not resolve the unrestricted C6-saturation problem.
 
 ## Theorem and hypotheses
 
@@ -17,9 +17,9 @@ At most one P has positive f. A bipartite such component has f<=2. In addition e
 In combination with the exact radius-two component census [A25](nonadjacent-four-radius2-closed-agent25.md), the following new conclusions hold:
 
 * If D(G)=3e(G)-4n(G)+3<=1, then there is no configuration with exactly one far vertex.
-* If D(G)<=1 and f=2, all exterior vertices other than the chosen ear lie in the same component P.
+* If D(G)<=1, the f=2 sector is also excluded by the [completed optimized far-first census](nonadjacent-four-local-parity-agent143.md) (461,687 terminal presentations, zero survivors). Together with A25's f=0 theorem, any remaining far component has f>=3 and is nonbipartite.
 
-The single-component f=2 terminal search is pending at this checkpoint. The full unrestricted defect theorem remains open.
+The full unrestricted defect theorem remains open. See the linked continuation for the independent local-closure parity bound and complete all-good multi-component exclusion.
 
 ## 1. Local geometry
 
@@ -91,7 +91,7 @@ The first three completed:
 |2|0|0|25|83|116|19|0|0|
 |1|6|1|4695|665958|8764837|1844858|1139756|0|
 
-The counts are generated presentations, not necessarily different isomorphism classes. The f=1 single-case run took 206.05 seconds on the local CPU. The fourth local census remains in progress, so this checkpoint does not claim that result.
+The counts are generated presentations, not necessarily different isomorphism classes. The f=1 single-case run took 206.05 seconds on the local CPU. The original unsplit fourth local census is not used as completed evidence. The optimized exact [far-first continuation](nonadjacent-four-local-parity-agent143.md) completes it with zero survivors.
 
 [FarEar143.lean](../sims/FarEar143.lean), blob f3b1c6837a93ccc4edcb4c2ea6267e794c569a50, contains 17 named declarations: literal simple path lemmas for the ear and far vertices, nonexistence of a common exterior neighbor, odd-path color parity, exclusion of three pairwise odd-connected vertices in a bipartite graph, connector costs, activation/rank aggregate, defect/order and search caps. All compiled with Lean 4.36.0-rc2, --trust=0 --error=hasSorry -DwarningAsError=true, and separately passed the bundled leanchecker. Axiom reports use only propext, Classical.choice and Quot.sound. The cycle-space and incidence arguments and completeness of the C++ enumeration remain ordinary mathematical proofs, not end-to-end Lean formalization.
 
@@ -99,4 +99,4 @@ Push-triggered replay: [commit 263128666bc7fb8febc40e67fbf3deb67c807270](https:/
 
 ## 5. Residual and review
 
-The one-far sector is excluded, and at f=2 the sole-exterior case is the only one not yet decided by the exact completed computation. Larger far counts still require structural bounds; the nonbipartite residual is not excluded. The short-chain-only minimum-rank kernel remains open. Request independent review of the far accounting, zero-group cycle independence, graph-to-generator completeness, and exact terminal census. No new complete original solution is claimed.
+Both one- and two-far sectors are excluded. The [continuation](nonadjacent-four-local-parity-agent143.md) also excludes all good far closures in the multiple-exterior-component case, and bounds the sole all-good residual. The general nonbipartite residual with f>=3 is not excluded. The short-chain-only minimum-rank kernel remains open. Request independent review of the far accounting, zero-group cycle independence, graph-to-generator completeness, and exact terminal census. No new complete original solution is claimed.
