@@ -56,7 +56,7 @@ The proof uses the prime-power shape theorem only to restrict the Gaussian gener
 
 ### Orbit bound
 
-More generally, suppose \(M=12D+1=\prod_{j=1}^k p_j^{e_j}\) is supported on distinct primes \(p_j\equiv13,17\pmod{20}\). For each \(p_j\), the nonsquare condition \((5/p_j)=-1\) rules out a mixed allocation: if both Gaussian primes above \(p_j\) divide \(w=x+iy\), then \(p_j\mid x,y\), hence \(p_j\mid x-y\), contradicting \((2a+5)^2=4(x-y)+5\). Thus the exponent allocation at \(p_j\) is either \(0\) or \(e_j\). There are \(2^k\) extreme allocation vectors; conjugation identifies each vector with its complement. Since each unordered pair gives at most one Gaussian conjugation orbit, this proves
+More generally, suppose \(M=12D+1=\prod_{j=1}^k p_j^{e_j}\) is supported on distinct primes \(p_j\equiv13,17\pmod{20}\). For each \(p_j\), the nonsquare condition \((5/p_j)=-1\) rules out a mixed allocation: if both Gaussian primes above \(p_j\) divide \(w=x+iy\), then \(p_j\mid x,y\), hence \(p_j\mid x-y\), contradicting \((2a+5)^2=4(x-y)+5\). Thus the exponent allocation at \(p_j\) is either \(0\) or \(e_j\). There are \(2^k\) extreme allocation vectors; conjugation identifies each vector with its complement. Each unordered pair determines a Gaussian integer in the wedge x>y>=0 (by (1), x-y>=5 and y>=0). Each unit/conjugation orbit meets that wedge in at most one point, and (1) recovers the pair uniquely. This proves
 \[
 \boxed{R(D)\le 2^{k-1}.}
 \]
@@ -251,7 +251,7 @@ The auxiliary prime \(\ell\) depends on p; this is not a fixed-modulus argument.
 
 ### Multi-prime common-auxiliary-prime extension
 
-The same diagonal-line argument gives a genuinely multi-prime theorem. Fix an odd prime \(\ell\) with \((5/\ell)=-1\), and suppose every split prime \(p_j\) dividing \(M\) has a Gaussian factor \(\pi_j\) such that
+The same diagonal-line argument gives a genuinely multi-prime theorem. Fix an odd prime \(\ell\) with \((5/\ell)=-1\). Suppose \(M=\prod_j p_j^{e_j}\) is supported entirely on distinct split primes \(p_j\) with \((5/p_j)=-1\), each having a Gaussian factor \(\pi_j\) such that
 \[
 \pi_j^2\in L_\ell:=\{x+iy:x\equiv y\text{ or }x\equiv-y\pmod\ell\}\setminus\{0\}.
 \]
