@@ -107,6 +107,41 @@ For \(w_+\), at least one unit passes both local square tests for every \(c\): u
 \]
 The relative orientation is restricted by a prime dividing \(M_t\) itself, and the proof checks every unit and conjugate.
 
+### Completing the two-prime sieve on odd t
+
+For odd \(t\), the remaining \(w_+\) orientation is excluded modulo 5. In \(\mathbb Z[i]/(5)\),
+\[
+\pi_{17}^2=(1+4i)^2=3i,\qquad (3i)^2=1,
+\]
+so \(\pi_{17}^{2t}=3i\) for odd t. Therefore
+\[
+w_+(t)=(3+2i)(3i)\equiv4+4i\pmod5.
+\]
+The four Gaussian units give the ordered pairs of square arguments
+\[
+(0,2),\quad(0,3),\quad(3,0),\quad(2,0)\pmod5.
+\]
+Since the squares modulo 5 are \(0,1,4\), no unit makes both arguments squares. Conjugation is already covered by the unit orbit. The \(w_-\) orientation was excluded modulo 17 for every t, so
+\[
+\boxed{R\!\left(\frac{13\cdot17^{2t}-1}{12}\right)=0
+\quad\text{for every odd }t\ge1.}
+\]
+For even t the \(w_+\) orientation passes these two local tests, so the established conclusion there remains \(R(D_t)\le1\), not existence.
+
+### Structural limit of every finite auxiliary-prime sieve
+
+There is also a precise limitation. Fix any finite set \(\mathcal L\) of odd auxiliary primes \(\ell\notin\{13,17\}\). The Gaussian integer \(\pi_{17}^2\) is a unit in the finite ring \((\mathbb Z/\ell\mathbb Z)[i]\), so it has a finite multiplicative order \(o_\ell\). Let \(T\) be the least common multiple of these finitely many orders. For every \(t\) divisible by T,
+\[
+\pi_{17}^{2t}\equiv1\pmod\ell,\qquad
+w_+(t)\equiv\pi_{13}=3+2i\pmod\ell
+\quad(\ell\in\mathcal L).
+\]
+But for this residue the two required square arguments are exactly
+\[
+4(3-2)+5=9,\qquad4(3+2)+5=25,
+\]
+which are integer squares. Thus every prime in \(\mathcal L\) accepts the same orientation for infinitely many t. **No fixed finite set of auxiliary primes can eliminate the entire surviving \(w_+\) orientation family.** This does not prevent finite sieves from excluding individual exponent classes or infinite subprogressions (as the prime 5 does for odd t); it proves that the finite-prime local-square method alone cannot settle the whole even-t family. Global square sufficiency and the remaining even t are open.
+
 ## Exact scope and limitations
 
 ### General residue criterion
