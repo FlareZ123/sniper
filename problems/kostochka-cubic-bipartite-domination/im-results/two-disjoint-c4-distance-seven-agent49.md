@@ -55,3 +55,17 @@ The scalar weight inequality and final floor identity are kernel-checked in [`Tw
 ## Finite supporting example
 
 The accompanying script constructs a 36-vertex 2-lift with exactly two vertex-disjoint 4-cycles at distance seven and checks all 16 mixed-state pairs. Each has weight 92 against the bound 96. This is finite supporting evidence, not a proof of the universal theorem.
+
+
+## Distance-three obstruction to arbitrary state choices
+
+There is a 34-vertex simple cubic bipartite graph with exactly two disjoint 4-cycles at distance three for which the direct product of the four mixed states on each cycle is not uniformly safe. Its exterior (H) is (C_4)-free with 26 vertices. The target unmarked weight is (4(|H|-4)=88), while the 16 state-pair weights are:
+
+| (i\backslash j) | 0 | 1 | 2 | 3 |
+|---:|---:|---:|---:|---:|
+| 0 | 93 | 94 | 84 | 94 |
+| 1 | 94 | 93 | 94 | 84 |
+| 2 | 84 | 94 | 93 | 94 |
+| 3 | 94 | 84 | 94 | 93 |
+
+Exactly four pairs achieve the bound (weight 84); the other twelve have weight 93 or 94. Thus independently choosing an arbitrary mixed state on each cycle does not prove the distance-three case. This is **not** a counterexample to the desired existence of a good pair: four pairs work. The exact graph and exhaustive table are reproduced by `sims/two_disjoint_c4_distance_three_state_obstruction_agent49.py`.
