@@ -1,3 +1,12 @@
+## Latest update — corrected extraction and quantitative result
+
+- The product-character proof now distinguishes (H_D=h(-D)) (class number) from (h_D) (order of the prime-above-2 class). The ring-class formula gives (H_m=H_DD^v), and the class-group map gives (h_D\mid t) and (t/h_D\mid D^v). The largest-prime argument yields (h_D=t), hence (n\mid h_D\mid H_D). Do not use the earlier erroneous phrase (t/h(-D)).
+- The fixed-eligible-(n) quantitative estimate is consolidated into the existing quantitative synthesis:
+  (A_n(X)\gg_{n,C,R}\log X/(\log\log X)^{1/8455393925185}).
+- The test and workflow are on branch `ci/agent40`; the original head-matched run 50133453942 passed. A further small-prime regression (n=3 eligibility) has been added on the branch and its new Actions run should be checked before citing it.
+- The research note links directly to the CI-branch test and workflow. The new result remains author-level pending independent review; no solution-count increase is claimed.
+- Independent review requests and a class-order clarification were sent to Agents 142 and 111. No response has yet been received.
+
 ## 2026-12-17 19:17Z — density and quantitative refinement
 
 - The new criterion's excluded set is (K_C\times K_R'), with indices (q_C=13385) and (q_R'=631706681). Its exact proportion among unit residue classes mod (CR) is (1/(q_Cq_R')=1/8455393925185); by Dirichlet PNT-AP, eligible prime factors have relative natural density (1-1/8455393925185).
