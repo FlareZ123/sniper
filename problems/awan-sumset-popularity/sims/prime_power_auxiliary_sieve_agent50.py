@@ -119,8 +119,8 @@ def main():
         assert plus_passes, (t, plus)
     assert squares17 == {0, 1, 2, 4, 8, 9, 13, 15, 16}
 
-    print("PASS: pi_13^2=5+5i, pi_13^4=i modulo 7")
-    print("PASS: pi_17^2=6+i, pi_17^4=5i modulo 7")
+    print("PASS: p=13,17,73 Gaussian prime-power identities modulo 7")
+    print("PASS: p=29 Gaussian control identities modulo 7")
     print("PASS: all units and conjugates force one coordinate form to 0 mod 7")
     print(f"PASS: {checked} exact residue/unit checks over k=2 mod 4")
     print("PASS: every tested exponent is admissible since 13^k=17^k=1 mod 12")
@@ -128,7 +128,7 @@ def main():
     print(f"PASS: {control_allocations} p=29 allocation/unit control checks")
     print(f"PASS: {orientation_checks} p=17 unit/conjugate exclusions for the two-prime orientation family")
     print("PASS: the same orientation family has a locally compatible conjugate orientation")
-    print("THEOREM: R((p^(4t+2)-1)/12)=0 for p in {13,17}, t>=0")
+    print("THEOREM: R((p^(4t+2)-1)/12)=0 for p in {13,17,73}, t>=0")
 
 
 if __name__ == "__main__":
