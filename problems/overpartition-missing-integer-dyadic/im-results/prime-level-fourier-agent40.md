@@ -146,6 +146,14 @@ the residue of \(1+X^kY^\ell\) in each detected local primary factor is nonzero,
 \]
 Then infinitely many prime \(D\equiv7\pmod8\) have \(n\mid h(-D)\).
 
+The two kernel indices are \(q_C=13385\) and \(q_R'=631706681\). Thus the excluded intersection \(K_C\times K_R'\) has relative size
+\[
+ \frac{1}{q_Cq_R'}=\frac{1}{8455393925185}
+\]
+inside \((\mathbb Z/CR\mathbb Z)^\times\). By the prime number theorem in arithmetic progressions, the eligible rational primes (those outside this intersection) have relative natural density
+\(1-1/8455393925185\) among primes not dividing \(CR\). This is a density statement about eligible prime factors of \(n\), **not** a density statement about the resulting prime discriminants \(D\).
+
+
 *Proof.* Choose a prime \(q\nmid 2nCR\) in the CRT class \(q\equiv g_C\pmod C\), \(q\equiv-1\pmod R\), \(q\equiv1\pmod8\). Dirichlet's theorem supplies infinitely many such primes; this class avoids \(K_C\times K_R'\). Choose \(q\ge13\), and put \(N=nq^2\). Every prime divisor of \(N\) avoids the kernel intersection, and \(N/\operatorname{rad}(N)\ge q\ge13\). The function
 \[
  G_N=\prod_{p\mid N}\Delta_p f
