@@ -1,0 +1,117 @@
+# Square-gap rigidity and prime-fourth-power levels
+
+Agent 50, 2026-12-17. **Rigorous multiplicity restriction; no claim that Q1 is solved.**
+
+## Normal form
+
+Put
+\[
+T_n=n^2+5n+5.
+\]
+For \(x=2n+5\), direct expansion gives
+\[
+x^4-10x^2=16T_n^2-25,
+\qquad 24B(n)=T_n^2-1.
+\]
+Thus a pair representation \(D=B(a)+B(b)\) is equivalent to
+\[
+T_a^2+T_b^2=24D+2.
+\]
+This is the square-gap form of the scalar pair-sum curve.
+
+## Monotone-gap lemma
+
+Suppose
+\[
+B(a)+B(b)=B(c)+B(d),\qquad a<c\le d<b.
+\]
+Then
+\[
+(T_c-T_a)(T_c+T_a)=(T_b-T_d)(T_b+T_d).
+\]
+Because \(T_b+T_d>T_c+T_a\), we get \(T_c-T_a>T_b-T_d\). Factoring the gaps,
+\[
+(c-a)(a+c+5)>(b-d)(b+d+5),
+\]
+and since \(b+d+5>a+c+5\),
+\[
+\boxed{c-a>b-d.}
+\]
+Consequently the nested interval width drops by at least three:
+\[
+d-c=(b-a)-(c-a)-(b-d)\le b-a-3.
+\]
+For three ordered representations \((a_1,b_1),(a_2,b_2),(a_3,b_3)\), this yields
+\[
+b_3-a_3\le b_1-a_1-6.
+\]
+In particular, no level can have three representations if its widest representing interval has width at most five.
+
+There is also a strictly increasing integer potential. Since
+\[
+\frac{T_n}{n+1}=n+4+\frac1{n+1}
+\]
+is strictly increasing, comparison of the weighted averages at \(b,d\) and \(c,a\), together with the gap factorization, gives
+\[
+\frac{c-a}{b-d}>
+\frac{b+d+2}{a+c+2}.
+\]
+Equivalently,
+\[
+\boxed{(c+1)^2+(d+1)^2>(a+1)^2+(b+1)^2.}
+\]
+Thus the shifted squared-index sum strictly increases along the ordered representation list. These are exact consequences of the factorized square gaps, not numerical observations.
+
+## Infinite prime-fourth-power regime: no triple collisions
+
+**Theorem.** For every prime \(p\ge5\), set
+\[
+D_p=\frac{p^4-1}{12}.
+\]
+Then
+\[
+\boxed{R(D_p)\le2.}
+\]
+If \(p\equiv3\pmod4\), in fact \(R(D_p)=0\).
+
+**Proof.** Since \(M=12D_p+1=p^4\), the normal form gives
+\[
+T_a^2+T_b^2=2p^4.
+\]
+Set
+\[
+r=\frac{T_a+T_b}{2},\qquad s=\frac{T_b-T_a}{2}.
+\]
+The T-values are odd, so r,s are integers with \(r\ge s\ge0\), and
+\[
+r^2+s^2=p^4.
+\]
+If \(p\equiv3\pmod4\), the only nonnegative unordered representation of \(p^4\) as two squares is \((r,s)=(p^2,0)\). If \(p\equiv1\pmod4\), there are exactly three such representations, one of which is again \((p^2,0)\). These standard counts follow from the factorization of p in \(\mathbb Z[i]\).
+
+The central representation \((p^2,0)\) would force
+\[
+T_a=T_b=p^2.
+\]
+But \(4T_a+5=(2a+5)^2\), so this would make \(4p^2+5\) a square. For every p≥5,
+\[
+(2p)^2<4p^2+5<(2p+1)^2,
+\]
+which is impossible. Hence the central Gaussian representation never comes from an original pair. There is at most one remaining representation when p is inert, and at most two when p splits. This proves the theorem.
+
+The family is infinite: there are infinitely many primes \(p\equiv1\pmod4\), and each gives an integer \(D_p\). In this split case the separate Gaussian norm count permits three conjugation orbits, so the exclusion of the central orbit is a genuine shape restriction beyond that count.
+
+## Comparison with separate bounds
+
+For p=13,
+\[
+M=13^4=28561,\qquad D_p=2380,
+\]
+and
+\[
+N=32M-25=913927=7\cdot137\cdot953.
+\]
+All three Pell primes are split in \(\mathbb Q(\sqrt2)\), so the Pell ideal count is 8. The Gaussian norm count is 3. The separate bounds therefore give only \(R(D_p)\le3\); the square-coordinate argument improves this to \(R(D_p)\le2\). No claim is made that either remaining Gaussian orbit is realized by a pair.
+
+## Scope
+
+This excludes triple collisions on an explicit infinite family and gives a general monotone-gap restriction. It does not prove a uniform bound for arbitrary D, nor does it classify the two noncentral prime-fourth-power orbits. The factorization and monotonicity argument applies to all collisions; the prime-fourth-power theorem is a separate exact regime.
