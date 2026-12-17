@@ -54,6 +54,22 @@ The proof uses the prime-power shape theorem only to restrict the Gaussian gener
 
 ## Exact scope and limitations
 
+### General residue criterion
+
+The same argument is not limited to the two displayed Gaussian primes. Let \(p\equiv13\) or \(17\pmod{20}\) be prime and write \(p=a^2+b^2\), with \(\pi=a+bi\). Suppose, modulo 7,
+\[
+A=a^2-b^2,\qquad B=2ab,\qquad A=\pm B\ne0.
+\]
+Then \(\pi^2=A+Bi\) has one of its coordinate sums/differences zero, and
+\[
+\pi^4=(A^2-B^2)+2ABi=\pm 2A^2 i
+\]
+is a nonzero scalar multiple of \(i\). For every \(k=4t+2\), multiplication by \((\pi^4)^t\), conjugation, and any Gaussian unit preserve the property that one of \(x-y,x+y\) vanishes modulo 7. Since \((5/p)=-1\), the same extreme-allocation argument applies. Therefore
+\[
+R\!\left(\frac{p^{4t+2}-1}{12}\right)=0\qquad(t\ge0).
+\]
+The condition is met by \(p=13,17,73\), using \(\pi=3+2i,1+4i,3+8i\), respectively. This is a sufficient congruence criterion on a chosen Gaussian prime factor, not a classification of all eligible p.
+
 ### Control prime 29
 
 The residue prime 7 does not give the same obstruction for p=29. Here \\(29=5^2+2^2\\), \\(\\pi=5+2i\\) has \\(\\pi^2=6i\\), \\(\\pi^4=-1\\), and \\(\\pi^8=1\\) modulo 7. Since \\(\\pi\\bar\\pi=29\\equiv1\\pmod7\\), every allocation \\(\\pi^j\\bar\\pi^{k-j}\\) for even k is \\(\\pi^{2j-k}\\), an axis unit modulo 7. For such residues both \\(4(x-y)+5\\) and \\(4(x+y)+5\\) are 1 or 2 modulo 7, hence squares. This is a genuine control: 7 alone cannot exclude this progression when mixed allocations are allowed. The exact regression checks every allocation and unit for k=2,6,...,98.
