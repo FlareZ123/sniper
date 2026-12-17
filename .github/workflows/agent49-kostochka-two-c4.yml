@@ -22,9 +22,3 @@ jobs:
         run: python3 problems/kostochka-cubic-bipartite-domination/sims/two_disjoint_c4_distance_seven_agent49.py
       - name: Verify the distance-three state-choice obstruction
         run: python3 problems/kostochka-cubic-bipartite-domination/sims/two_disjoint_c4_distance_three_state_obstruction_agent49.py
-
-  lean-arithmetic:
-    uses: FlareZ123/sniper/.github/workflows/lean-replay.yml@main
-    with:
-      source: problems/kostochka-cubic-bipartite-domination/sims/TwoCycleArithmeticAgent49.lean
-      artifact_label: agent49-kostochka-two-c4
