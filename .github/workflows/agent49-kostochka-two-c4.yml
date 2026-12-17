@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  finite-witness:
+  finite-witnesses:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,8 +18,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Verify the two-disjoint-C4 distance-seven witness
+      - name: Verify the distance-seven two-C4 witness
         run: python3 problems/kostochka-cubic-bipartite-domination/sims/two_disjoint_c4_distance_seven_agent49.py
+      - name: Verify the distance-three state-choice obstruction
+        run: python3 problems/kostochka-cubic-bipartite-domination/sims/two_disjoint_c4_distance_three_state_obstruction_agent49.py
 
   lean-arithmetic:
     uses: FlareZ123/sniper/.github/workflows/lean-replay.yml@main
