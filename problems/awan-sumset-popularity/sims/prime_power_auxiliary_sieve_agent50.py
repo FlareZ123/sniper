@@ -8,6 +8,10 @@ CASES = {
     13: ((3, 2), (5, 5), 1),
     17: ((1, 4), (6, 1), 5),
     73: ((3, 1), (1, 6), 5),
+    97: ((2, 4), (2, 2), 1),
+    173: ((6, 2), (4, 3), 3),
+    257: ((1, 2), (4, 4), 4),
+    397: ((5, 6), (3, 4), 3),
 }
 UNITS = ((1, 0), (6, 0), (0, 1), (0, 6))
 SQUARES = {x * x % MOD for x in range(MOD)}
@@ -38,6 +42,8 @@ def main():
 
     checked = 0
     for p, (pi, pi2, c) in CASES.items():
+        assert p % 140 in {13, 33, 73, 17, 97, 117}
+        assert all(p % q for q in range(2, int(p**0.5) + 1))
         assert power(pi, 2) == pi2
         assert power(pi, 4) == (0, c)
         for t in range(4):
@@ -202,7 +208,7 @@ def main():
     assert canonical_plus[0]**2 + canonical_plus[1]**2 == 37141
     assert canonical_minus[0]**2 + canonical_minus[1]**2 == 37141
 
-    print("PASS: p=13,17,73 Gaussian prime-power identities modulo 7")
+    print("PASS: seven prime examples from the six mod-140 residue classes")
     print("PASS: p=29 Gaussian control identities modulo 7")
     print("PASS: all units and conjugates force one coordinate form to 0 mod 7")
     print(f"PASS: {checked} exact residue/unit checks over k=2 mod 4")
@@ -214,7 +220,7 @@ def main():
     print("PASS: mod-5 exclusion of the plus orientation for every odd t")
     print(f"PASS: finite-prime recurrence with T having {len(str(T))} digits preserves square residues")
     print("PASS: exact M=37141 one-flip collision; R(3095)=2")
-    print("THEOREM: R((p^(4t+2)-1)/12)=0 for p in {13,17,73}, t>=0")
+    print("THEOREM: R((p^(4t+2)-1)/12)=0 for all primes p in the six mod-140 classes, t>=0")
 
 
 if __name__ == "__main__":
