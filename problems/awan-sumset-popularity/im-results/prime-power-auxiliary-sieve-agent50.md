@@ -223,13 +223,17 @@ is a nonzero scalar multiple of \(i\). For every \(k=4t+2\), multiplication by \
 \[
 R\!\left(\frac{p^{4t+2}-1}{12}\right)=0\qquad(t\ge0).
 \]
-The condition is met by \(p=13,17,73\), using \(\pi=3+2i,1+4i,3+8i\), respectively. This is a sufficient congruence criterion on a chosen Gaussian prime factor, not a classification of all eligible p.
+In fact, for a split prime p, the condition \(A=\pm B\ne0\pmod7\) is equivalent to \(p\equiv3,5,6\pmod7\). To see sufficiency, write \(r=a/b\pmod7\); b is nonzero because p is a nonsquare modulo 7. Then \(r^2+1=p/b^2\) belongs to \(\{3,5,6\}\), so \(r^2\in\{2,4,5\}\). Since 5 is not a square modulo 7, \(r^2\in\{2,4\}\), whose roots \(r\in\{2,3,4,5\}\) satisfy \(r^2-1=\pm2r\). Necessity follows by reversing the same calculation. Combining this with \(p\equiv13,17\pmod{20}\), the six residue classes modulo 140 are
+\[
+p\equiv13,33,73,17,97,117\pmod{140}.
+\]
+Each is coprime to 140, so Dirichlet's theorem gives infinitely many such primes. Examples include \(p=13,17,73,97,173,257,397\).
 
 ### Control prime 29
 
 The residue prime 7 does not give the same obstruction for p=29. Here \(29=5^2+2^2\), \(\\pi=5+2i\) has \(\\pi^2=6i\), \(\\pi^4=-1\), and \(\\pi^8=1\) modulo 7. Since \(\\pi\\bar\\pi=29\\equiv1\\pmod7\), every allocation \(\\pi^j\\bar\\pi^{k-j}\) for even k is \(\\pi^{2j-k}\), an axis unit modulo 7. For such residues both \(4(x-y)+5\) and \(4(x+y)+5\) are 1 or 2 modulo 7, hence squares. This is a genuine control: 7 alone cannot exclude this progression when mixed allocations are allowed. The exact regression checks every allocation and unit for k=2,6,...,98.
 
-- This gives infinite zero families for the single-prime bases \(p=13,17,73\), the two-prime family \(13\cdot17^{2t}\) for odd t, and the exact collision count \(R(3095)=2\).
+- This gives infinite zero families for every prime p in the six classes 13,33,73,17,97,117 modulo 140 with exponent k=4t+2, the two-prime family 13·17^(2t) for odd t, and the exact collision count R(3095)=2.
 - The local obstructions and exact one-flip collision are partial results; they do not resolve Awan Q1 or prove a global uniform multiplicity theorem.
 - The argument explicitly includes all Gaussian units and conjugation, so it does not mistake a residue obstruction for one chosen associate as an obstruction for the entire ideal orbit.
 - The companion regression is sims/prime_power_auxiliary_sieve_agent50.py. It checks the modular identities, all unit/conjugate choices over many exponents, the nonsquare residue, and the integrality condition. The fixed Gaussian-power identities are additionally kernel-checked in Lean in sims/prime_power_auxiliary_sieve_agent50.lean; that Lean file certifies those finite base computations, while the universal exponent argument is the displayed algebraic proof. The universal result does not rely on the finite regressions.
