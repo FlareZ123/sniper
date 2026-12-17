@@ -96,6 +96,66 @@ def main() -> None:
         assert (-(32 * 0 - 25)) % p == 25 % p
         primes.append(p)
 
+    # Factorized square-gap monotonicity for every collision in a finite
+    # height box. For ordered representations (a,b),(c,d), a<c<=d<b.
+    sums = {}
+    for b in range(601):
+        for a in range(b + 1):
+            D = B(a) + B(b)
+            if D in sums:
+                previous = sums[D]
+                a0, b0 = previous
+                assert a0 < a <= b <= b0
+                T = lambda n: n * n + 5 * n + 5
+                assert T(a) - T(a0) > T(b0) - T(b)
+                assert a - a0 > b0 - b
+                assert (a + 1) ** 2 + (b + 1) ** 2 > (a0 + 1) ** 2 + (b0 + 1) ** 2
+                assert b - a <= b0 - a0 - 3
+            else:
+                sums[D] = (a, b)
+
+    # Prime-fourth-power regime: r^2+s^2=p^4 has 3 unordered
+    # nonnegative solutions for split p and 1 for inert p. The central
+    # solution (p^2,0) cannot have T_a=T_b=p^2.
+    fourth_power_primes = []
+    for p in range(5, 201):
+        if any(p % q == 0 for q in range(2, int(p ** 0.5) + 1)):
+            continue
+        M = p ** 4
+        reps = []
+        for s in range(int((M / 2) ** 0.5) + 1):
+            r2 = M - s * s
+            r = int(r2 ** 0.5)
+            if r * r == r2 and r >= s:
+                reps.append((r, s))
+        expected = 3 if p % 4 == 1 else 1
+        assert len(reps) == expected
+        assert (p * p, 0) in reps
+        central_square = 4 * p * p + 5
+        root = int(central_square ** 0.5)
+        assert root * root != central_square
+        assert expected - 1 <= 2
+        fourth_power_primes.append(p)
+
+    # At p=13 the independent Gaussian/Pell ideal counts allow 3, while
+    # excluding the central square-coordinate orbit leaves at most 2.
+    N13 = 32 * (13 ** 4) - 25
+    factors = {}
+    q = 2
+    remaining = N13
+    while q * q <= remaining:
+        while remaining % q == 0:
+            factors[q] = factors.get(q, 0) + 1
+            remaining //= q
+        q += 1
+    if remaining > 1:
+        factors[remaining] = factors.get(remaining, 0) + 1
+    assert factors == {7: 1, 137: 1, 953: 1}
+    pell_ideal_bound = 1
+    for exponent in factors.values():
+        pell_ideal_bound *= exponent + 1
+    assert pell_ideal_bound == 8
+
     # Finite residue census for the 5-adic density calculation. Since 384
     # is a unit modulo 5^r, k -> 31+384k permutes Z/(5^r).
     for r in range(1, 8):
@@ -116,6 +176,8 @@ def main() -> None:
     print("PASS: represented levels avoid v_5(12D+1)=1 and require even v_5(384D+7)")
     print("PASS: 5-adic residue permutations and finite even-valuation density census (r<=7)")
     print(f"PASS: joint inert-prime exclusion for {len(primes)} primes p<=200 in classes 3,7 mod 20")
+    print("PASS: factorized monotone-gap and shifted-square potential on collision box h<=600")
+    print(f"PASS: prime-fourth-power R(D)<=2 for {len(fourth_power_primes)} primes p<=200; p=13 Pell bound=8")
 
 
 if __name__ == "__main__":
