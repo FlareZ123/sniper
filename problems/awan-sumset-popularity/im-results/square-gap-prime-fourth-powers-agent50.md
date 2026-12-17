@@ -113,7 +113,7 @@ which is impossible. Hence the central Gaussian representation never comes from 
 
 The family is infinite: there are infinitely many primes \(p\equiv1\pmod4\), and each gives an integer \(D_p\). In this split case the separate Gaussian norm count permits three conjugation orbits, so the exclusion of the central orbit is a genuine shape restriction beyond that count.
 
-**Higher fourth-power exponents.** The same argument applies when \(M=p^{4k}\), with k≥1. The central Gaussian orbit has generator \(p^{2k}\), and it is excluded because \(4p^{2k}+5\) lies strictly between \((2p^k)^2\) and \((2p^k+1)^2\). For p≡1 (mod 4), the Gaussian orbit count is \(2k+1\), so \(R(D)\le2k\); for p≡3 (mod 4), the sole orbit is central and \(R(D)=0\). The p⁴ theorem is the k=1 case, where this gives the no-triple bound.
+**Higher fourth-power exponents.** The same argument applies when \(M=p^{4k}\), with k≥1. The central Gaussian orbit has generator \(p^{2k}\), and it is excluded because \(4p^{2k}+5\) lies strictly between \((2p^k)^2\) and \((2p^k+1)^2\). For p≡1 (mod 4), the Gaussian orbit count is \(2k+1\), so excluding the central orbit gives \(R(D)\le2k\); for p≡3 (mod 4), the sole orbit is central and \(R(D)=0\). The p⁴ theorem is the k=1 case, where this gives the no-triple bound.
 
 ## Comparison with separate bounds
 
