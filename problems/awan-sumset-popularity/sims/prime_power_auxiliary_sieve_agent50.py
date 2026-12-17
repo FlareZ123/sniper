@@ -295,7 +295,7 @@ def main():
                         args = ((4 * (x - y) + 5) % ell,
                                 (4 * (x + y) + 5) % ell)
                         assert 0 in ((x - y) % ell, (x + y) % ell)
-                        assert 5 in args and not all(
+                        assert 5 % ell in args and not all(
                             pow(v, (ell - 1) // 2, ell) in (0, 1) for v in args
                         )
             auxiliary_examples += 1
