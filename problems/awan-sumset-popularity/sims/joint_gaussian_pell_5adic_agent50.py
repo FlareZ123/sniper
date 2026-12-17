@@ -142,6 +142,12 @@ def main() -> None:
         root = isqrt(central_square)
         assert root * root != central_square
         assert expected - 1 <= 2
+        if p % 20 in (13, 17):
+            assert pow(5, (p - 1) // 2, p) == p - 1
+            noncentral = [pair for pair in reps if pair != (p * p, 0)]
+            divisible_orbits = [pair for pair in noncentral if pair[0] % p == 0 and pair[1] % p == 0]
+            assert len(divisible_orbits) == 1
+            assert len(noncentral) - len(divisible_orbits) == 1
         fourth_power_primes.append(p)
 
     # At p=13 the independent Gaussian/Pell ideal counts allow 3, while
