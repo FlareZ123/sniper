@@ -48,6 +48,24 @@ This proves the conditional theorem. \(\square\)
 
 This proof does not reconstruct or independently certify Proposition 2.1; its separate audit is Issue #6816. The distance hypothesis is used to exclude interactions at radii up to three around the cycles. Distances three through six remain open, including overlapping pre-dominated sets, cross-terminal incidences, and common boundary vertices. No full Kostochka-conjecture solution or solution-count change is claimed.
 
+
+
+## Exact residual-weight identity
+
+For any (P\subseteq V(H)), put (F=H-P), (p=|P|), let (t_P) be the number of the eight degree-two terminals lying in (P), let (e_P=e(H[P])), and let (n_k) be the number of vertices of (F) of degree (k). The degree sum of (H) is (3|H|-8), while the degree sum over (P) is (3p-t_P). Consequently
+[
+n_2+2n_1+3n_0=8+3p-2t_P-2e_P.
+]
+Using (w(F)=4|F|+n_2+4n_1+8n_0), this gives the exact identity
+[
+w(F)-4(|H|-4)=24-p-2t_P-2e_P+2n_1+5n_0.
+]
+Thus the desired weight bound is equivalent to
+[
+2t_P+2e_P\ge24-p+2n_1+5n_0.
+]
+This isolates the remaining selection problem: extra terminals and internal edges in the union of the two pre-dominated sets must pay for residual degree-one and degree-zero vertices. The scalar identity is kernel-checked in `sims/TwoCycleArithmeticAgent49.lean`; it does not prove that a suitable state pair always exists.
+
 ## Formal arithmetic check
 
 The scalar weight inequality and final floor identity are kernel-checked in [`TwoCycleArithmeticAgent49.lean`](../sims/TwoCycleArithmeticAgent49.lean). This formalization covers only the arithmetic after the graph-theoretic degree classification; it does not formalize the graph argument or Proposition 2.1.
