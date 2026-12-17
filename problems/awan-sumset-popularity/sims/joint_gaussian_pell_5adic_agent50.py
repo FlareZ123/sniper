@@ -63,10 +63,25 @@ def main() -> None:
         N = 32 * M - 25
         assert valuation(N, 5) == 2 + valuation(abs(32 * m - 1), 5)
 
+    # Finite residue census for the 5-adic density calculation. Since 384
+    # is a unit modulo 5^r, k -> 31+384k permutes Z/(5^r).
+    for r in range(1, 8):
+        modulus = 5 ** r
+        image = {(31 + 384 * k) % modulus for k in range(modulus)}
+        assert len(image) == modulus
+        exact_even_valuation = sum(
+            4 * (5 ** (r - j - 1)) for j in range(0, r, 2)
+        )
+        assert exact_even_valuation == sum(
+            1 for x in range(modulus)
+            if x != 0 and valuation(x, 5) < r and valuation(x, 5) % 2 == 0
+        )
+
     print(f"PASS: {pairs:,} original pairs across {len(levels):,} levels")
     print("PASS: Gaussian and Pell norm identities; gcd(M,N)=gcd(M,25)")
     print("PASS: exact 5-adic valuation transfer for 19,999 multiples")
     print("PASS: represented levels avoid v_5(12D+1)=1 and require even v_5(384D+7)")
+    print("PASS: 5-adic residue permutations and finite even-valuation density census (r<=7)")
 
 
 if __name__ == "__main__":
