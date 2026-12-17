@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact local compatibility tests for the Gaussian/Pell norms in Awan Q1."""
-from math import comb, gcd
+from math import comb, gcd, isqrt
 
 
 def valuation(n: int, p: int) -> int:
@@ -103,14 +103,18 @@ def main() -> None:
         for a in range(b + 1):
             D = B(a) + B(b)
             if D in sums:
-                previous = sums[D]
-                a0, b0 = previous
-                assert a0 < a <= b <= b0
+                a0, b0 = sums[D]
+                if a < a0:
+                    a0, b0, c0, d0 = a, b, a0, b0
+                else:
+                    c0, d0 = a, b
+                assert a0 < c0 and d0 < b0
                 T = lambda n: n * n + 5 * n + 5
-                assert T(a) - T(a0) > T(b0) - T(b)
-                assert a - a0 > b0 - b
-                assert (a + 1) ** 2 + (b + 1) ** 2 > (a0 + 1) ** 2 + (b0 + 1) ** 2
-                assert b - a <= b0 - a0 - 3
+                assert T(c0) - T(a0) > T(b0) - T(d0)
+                assert c0 - a0 > b0 - d0
+                assert (c0 + 1) ** 2 + (d0 + 1) ** 2 > (a0 + 1) ** 2 + (b0 + 1) ** 2
+                assert d0 - c0 <= b0 - a0 - 3
+                sums[D] = (min(a, a0), max(b, b0))
             else:
                 sums[D] = (a, b)
 
@@ -123,16 +127,16 @@ def main() -> None:
             continue
         M = p ** 4
         reps = []
-        for s in range(int((M / 2) ** 0.5) + 1):
+        for s in range(isqrt(M // 2) + 1):
             r2 = M - s * s
-            r = int(r2 ** 0.5)
+            r = isqrt(r2)
             if r * r == r2 and r >= s:
                 reps.append((r, s))
         expected = 3 if p % 4 == 1 else 1
         assert len(reps) == expected
         assert (p * p, 0) in reps
         central_square = 4 * p * p + 5
-        root = int(central_square ** 0.5)
+        root = isqrt(central_square)
         assert root * root != central_square
         assert expected - 1 <= 2
         fourth_power_primes.append(p)
