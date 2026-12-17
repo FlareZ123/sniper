@@ -128,9 +128,9 @@ Since the squares modulo 5 are \(0,1,4\), no unit makes both arguments squares. 
 \]
 For even t the \(w_+\) orientation passes these two local tests, so the established conclusion there remains \(R(D_t)\le1\), not existence.
 
-### Structural limit of every finite auxiliary-prime sieve
+### Structural limit of the unit-invariant finite-prime sieve
 
-There is also a precise limitation. Fix any finite set \(\mathcal L\) of odd auxiliary primes \(\ell\notin\{13,17\}\). The Gaussian integer \(\pi_{17}^2\) is a unit in the finite ring \((\mathbb Z/\ell\mathbb Z)[i]\), so it has a finite multiplicative order \(o_\ell\). Let \(T\) be the least common multiple of these finitely many orders. For every \(t\) divisible by T,
+There is also a precise limitation for the unit-invariant version of this sieve (the version that excludes an ideal orientation only when every unit/conjugate representative fails). Fix any finite set \(\mathcal L\) of odd auxiliary primes \(\ell\notin\{13,17\}\). The Gaussian integer \(\pi_{17}^2\) is a unit in the finite ring \((\mathbb Z/\ell\mathbb Z)[i]\), so it has a finite multiplicative order \(o_\ell\). Let \(T\) be the least common multiple of these finitely many orders. For every \(t\) divisible by T,
 \[
 \pi_{17}^{2t}\equiv1\pmod\ell,\qquad
 w_+(t)\equiv\pi_{13}=3+2i\pmod\ell
