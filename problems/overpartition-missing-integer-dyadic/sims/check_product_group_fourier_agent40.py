@@ -42,6 +42,11 @@ def main():
     assert Q_C * Q_R == 3**2 * 5 * 29 * 67 * 2551 * 2677 * 8539
     assert gcd(Q_C, Q_R_DISJOINT) == 1
     assert gcd(Q_R_DISJOINT, 3**3 * 5 * 67 * 2677) == 1
+    # A concrete original-problem instance: n=3 satisfies the new criterion.
+    example_prime = 3
+    example_c = pow(example_prime, (C - 1) // Q_C, C)
+    example_r = pow(example_prime, (R - 1) // Q_R_DISJOINT, R)
+    assert example_c != 1 or example_r != 1
     # The product-character kernel is the intersection of the two coordinate
     # kernels: C-kernel p^((C-1)/Q_C)=1, R-kernel p^2=1 (i.e. p=+/-1).
     inv_r_mod_c = pow(R, -1, C)
