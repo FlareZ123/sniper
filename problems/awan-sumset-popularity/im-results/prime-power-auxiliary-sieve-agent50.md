@@ -140,7 +140,7 @@ But for this residue the two required square arguments are exactly
 \[
 4(3-2)+5=9,\qquad4(3+2)+5=25,
 \]
-which are integer squares. Thus every prime in \(\mathcal L\) accepts the same orientation for infinitely many t. **No fixed finite set of auxiliary primes can eliminate the entire surviving \(w_+\) orientation family.** This does not prevent finite sieves from excluding individual exponent classes or infinite subprogressions (as the prime 5 does for odd t); it proves that the finite-prime local-square method alone cannot settle the whole even-t family. Global square sufficiency and the remaining even t are open.
+which are integer squares. Thus the same associate (unit 1 of the raw generator) passes every prime in \(\mathcal L\) for infinitely many t. **No fixed finite set can make all associates fail along this subprogression, so the unit-invariant finite-prime local-square sieve cannot eliminate the whole surviving orientation orbit.** This does not show that the canonical representative in the positive wedge passes, and it does not prove global square sufficiency. Finite sieves can still exclude individual exponent classes or infinite subprogressions (as the prime 5 does for odd t); the even-t family remains open.
 
 ## Exact scope and limitations
 
