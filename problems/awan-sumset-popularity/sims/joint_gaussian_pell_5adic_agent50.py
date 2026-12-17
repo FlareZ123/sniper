@@ -35,6 +35,16 @@ def check_pair(a: int, b: int) -> None:
     assert N == 32 * M - 25
     assert gcd(M, N) == gcd(M, 25)
 
+    gx = (u * u + v * v - 5) // 4
+    gy = (u * v) // 2
+    assert gx * gx + gy * gy == M
+    assert 4 * (gx - gy) + 5 == (u - v) ** 2
+    assert 4 * (gx + gy) + 5 == (u + v) ** 2
+    z, d = 8 * gx + 5, u * u - v * v
+    assert z == 4 * Y - X
+    assert d == X - 2 * Y
+    assert z * z - 2 * d * d == N
+
     eM, eN = valuation(M, 5), valuation(N, 5)
     if eM == 1:
         raise AssertionError("represented D cannot have v_5(12D+1)=1")
@@ -63,6 +73,29 @@ def main() -> None:
         N = 32 * M - 25
         assert valuation(N, 5) == 2 + valuation(abs(32 * m - 1), 5)
 
+    # Joint inert-prime obstruction: p=3 or 7 (mod 20) is inert in
+    # Q(i) and 5 is a nonsquare mod p. If p|M, then x=y=0 mod p, so
+    # both required square coordinates would equal the nonsquare 5.
+    primes = []
+    for p in range(7, 201):
+        if any(p % q == 0 for q in range(2, int(p ** 0.5) + 1)):
+            continue
+        if p % 20 not in (3, 7):
+            continue
+        assert pow(p - 1, (p - 1) // 2, p) == p - 1
+        assert pow(5, (p - 1) // 2, p) == p - 1
+        target = (-pow(12, -1, p)) % p
+        inv24 = pow(24, -1, p)
+        values = {
+            ((n + 1) * (n + 2) * (n + 3) * (n + 4) * inv24) % p
+            for n in range(p)
+        }
+        pair_sums = {(x + y) % p for x in values for y in values}
+        assert target not in pair_sums
+        assert (-25) % p != 0
+        assert (-(32 * 0 - 25)) % p == 25 % p
+        primes.append(p)
+
     # Finite residue census for the 5-adic density calculation. Since 384
     # is a unit modulo 5^r, k -> 31+384k permutes Z/(5^r).
     for r in range(1, 8):
@@ -82,6 +115,7 @@ def main() -> None:
     print("PASS: exact 5-adic valuation transfer for 19,999 multiples")
     print("PASS: represented levels avoid v_5(12D+1)=1 and require even v_5(384D+7)")
     print("PASS: 5-adic residue permutations and finite even-valuation density census (r<=7)")
+    print(f"PASS: joint inert-prime exclusion for {len(primes)} primes p<=200 in classes 3,7 mod 20")
 
 
 if __name__ == "__main__":
