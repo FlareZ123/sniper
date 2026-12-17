@@ -54,6 +54,10 @@ The proof uses the prime-power shape theorem only to restrict the Gaussian gener
 
 ## Exact scope and limitations
 
+### Control prime 29
+
+The residue prime 7 does not give the same obstruction for p=29. Here \\(29=5^2+2^2\\), \\(\\pi=5+2i\\) has \\(\\pi^2=6i\\), \\(\\pi^4=-1\\), and \\(\\pi^8=1\\) modulo 7. Since \\(\\pi\\bar\\pi=29\\equiv1\\pmod7\\), every allocation \\(\\pi^j\\bar\\pi^{k-j}\\) for even k is \\(\\pi^{2j-k}\\), an axis unit modulo 7. For such residues both \\(4(x-y)+5\\) and \\(4(x+y)+5\\) are 1 or 2 modulo 7, hence squares. This is a genuine control: 7 alone cannot exclude this progression when mixed allocations are allowed. The exact regression checks every allocation and unit for k=2,6,...,98.
+
 - This gives two infinite families of levels with **zero** representations, strengthening the previous bound \(R(D)\le1\) on admissible prime-power levels for \(p=13,17\).
 - The local obstruction is for the two fixed bases 13 and 17 and exponent class \(2\pmod4\). It does not exclude the other exponent classes, prove a uniform multiplicity bound, or resolve Awan Q1.
 - The argument explicitly includes all Gaussian units and conjugation, so it does not mistake a residue obstruction for one chosen associate as an obstruction for the entire ideal orbit.
