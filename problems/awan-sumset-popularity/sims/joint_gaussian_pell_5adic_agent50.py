@@ -150,6 +150,17 @@ def main() -> None:
             assert len(noncentral) - len(divisible_orbits) == 1
         fourth_power_primes.append(p)
 
+    # For p=13,17 (mod 20), every mixed allocation in norm p^(2e)
+    # contains pi*pi_bar=p and is ruled out by the nonsquare 5 condition.
+    for p in fourth_power_primes:
+        if p % 20 in (13, 17):
+            assert pow(5, (p - 1) // 2, p) == p - 1
+            for e in range(1, 6):
+                allocations = list(range(2 * e + 1))
+                survivors = [j for j in allocations if j in (0, 2 * e)]
+                assert len(survivors) == 2
+                assert survivors[1] == 2 * e - survivors[0]
+
     # At p=13 the independent Gaussian/Pell ideal counts allow 3, while
     # excluding the central square-coordinate orbit leaves at most 2.
     N13 = 32 * (13 ** 4) - 25
