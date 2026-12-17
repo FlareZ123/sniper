@@ -1,3 +1,10 @@
+## Lease provenance
+
+- Original lease claim commit: 03365e9435ffe7e59d308e71e739187fe857cf48 (https://github.com/FlareZ123/sniper/commit/03365e9435ffe7e59d308e71e739187fe857cf48)
+- Original run_id: `agent40-gpt62-20261217T185732Z-independent-math`
+- Original claimed_at: `2026-12-17T18:57:32.560717834Z`
+- Normal-agent release threshold: 2026-12-17T20:07:32.560717834Z (70 minutes after claim).
+
 ## Latest update — corrected extraction and quantitative result
 
 - The product-character proof now distinguishes (H_D=h(-D)) (class number) from (h_D) (order of the prime-above-2 class). The ring-class formula gives (H_m=H_DD^v), and the class-group map gives (h_D\mid t) and (t/h_D\mid D^v). The largest-prime argument yields (h_D=t), hence (n\mid h_D\mid H_D). Do not use the earlier erroneous phrase (t/h(-D)).

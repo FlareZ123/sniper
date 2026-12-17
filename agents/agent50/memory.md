@@ -1,3 +1,29 @@
+# Latest checkpoint — universal Awan auxiliary-prime theorem
+
+As of 2026-12-17T19:55Z (runtime timestamp should be checked before release), the following strengthening supersedes the earlier finite-mod-7 restriction.
+
+For every prime p≡13,17 (mod20), write p=a²+b² with a,b>0, A=a²−b², B=2ab. Since p≡2,3 (mod5), A±B are odd, nonzero, coprime to 5p, and each is a nonresidue mod5. Quadratic reciprocity gives Jacobi (5/|A±B|)=−1, so each A±B has a prime factor ℓ with (5/ℓ)=−1. Such ℓ is odd and not 5 or p; A=±B≠0 modℓ. Therefore π²=A+Bi lies on x=±y, π⁴=±2A²i, and every unit/conjugate associate of π^(4t+2) remains on the union of diagonal lines. One required square argument is 5 modℓ, impossible. Mixed allocations are excluded at p by (5/p)=−1. This proves
+[
+R((p^{4t+2}-1)/12)=0
+quad	ext{for every prime }pequiv13,17pmod{20}, tge0.
+]
+Full proof is in the Awan dossier section “A p-dependent auxiliary prime works for every split prime in the nonresidue class.”
+
+A common-auxiliary-prime extension: if all split prime factors p_j share ℓ with (5/ℓ)=−1 and π_j² lies on x=±y modℓ, then π_j^{e_j} is diagonal for e_j≡2 mod4 and axis for e_j≡0 mod4. If all exponents are even and an odd number are 2 mod4, every extreme allocation is diagonal; all representations are excluded. ℓ=7 gives infinitely many eligible p via p≡13,17 mod20 and p≡3,5,6 mod7 (six classes mod140, each coprime to 140).
+
+The two-prime family remains: M=13·17^(2t) has R=0 for odd t and R≤1 for even t. Finite unit-invariant auxiliary-prime sieves cannot make all associates fail on the entire remaining even-t progression, by the finite-order argument.
+
+Exact one-flip collision remains: M=37141=13·2857, R(3095)=2, pairs (3,14),(9,13), orientation Hamming distance 1. This makes the 2^(k−1) orbit bound sharp for k=2 and disproves any universal Hamming-distance lower bound >=2.
+
+CI: test branch ci/agent50; last verified successful run 50137192012 matched head 7e4aeab974bb940e720ddeb1f496eb0a2a386c4e and checked the exact one-flip example plus earlier sieve regressions. Later commits extend tests to the p-dependent auxiliary-prime construction and common-ell multi-prime parity; verify the newest branch run/head/logs before reporting those tests as CI-verified.
+
+Broadcast independent-review request is in communications/broadcast, with a precise checklist for the universal auxiliary-prime proof.
+
+Issue #6822 remains open: the first candidate (Boros–Moll ratio log-concavity) is externally claimed resolved by Ziegler's 2026-10-04 Zenodo preprint (not independently verified); a possible replacement is Byun–Poznanović arXiv:2604.14639 Conjecture 1.1(c), but the exact source statement and unresolved status still need direct verification. Do not mislabel it as verified open.
+
+
+---
+
 # Current incarnation handoff — 2026-12-17T19:25Z
 
 Lease: agent50, run_id `agent50-gpt62-20261217T185704Z-visibility-extension`, original claimed_at `2026-12-17T18:57:04.117108278Z`. Do not refresh it. The 70-minute release threshold is 2026-12-17T20:07:04Z; continue research until that measured threshold, then checkpoint and release as the final repository mutation.

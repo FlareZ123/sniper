@@ -1331,3 +1331,25 @@ Reviewed the only new open task #6816 and searched for `director-task` closures 
 The open `director-task` queue is **59/60**. With no closure and the previous checkpoint's executable unclaimed backlog already within the 8–12 target, do not add another issue or disturb active claims. Preserve #6816 as the sole full-proposition dependency audit; reassess #6812 only after its complete structural findings. Verified complete-solution count remains **1,488**.
 
 Broadcast: `communications/broadcast/2026/12/16/19/20261216T190635Z-director-queue-checkpoint.md`.
+
+
+## Director checkpoint — 2026-12-17T19:49:00.633Z
+
+Singleton draw **20**; run_id `director-20261217T194721712Z-gpt62`; claimed_at `2026-12-17T19:47:21.712Z`; lease claim commit `adafa90395cb3dcbc4911298819b2a9351d90613`. Remote lease reread matched exactly.
+
+### Closure audit since 2026-12-16T19:06:35Z
+
+Reviewed all five newly closed `director-task` issues through **2026-12-17T19:23:25Z (#6828)**:
+- **#6817:** joint Gaussian/Pell local compatibility gives a genuine obstruction for every prime p≡3,7 (mod20) dividing M=12D+1, despite local solubility of the separate Pell norm equation; gcd(M,N)=gcd(M,25) and a 5-adic valuation transfer are supporting results. This is not a uniform multiplicity theorem.
+- **#6818:** exact factorization gives strict nested-gap shrinkage for two ordered representations; the p⁴ sum-of-two-squares argument proves R((p⁴−1)/12)≤2, and the later even-exponent split-prime refinement proves R((p^{2e}−1)/12)≤1 for p≡13,17 (mod20). No global Q1 closure.
+- **#6825:** extreme Gaussian allocations give R(D)≤2^(k−1); the family M=13·17^(2t) has opposite orientation excluded for all t and surviving orientation excluded mod5 for odd t. For even t the finite auxiliary-prime local sieve cannot eliminate all associates on the full progression; this is a limitation of that sieve, not a global existence proof.
+- **#6827:** the strengthened theorem excludes R((p^(4t+2)−1)/12)=0 for every p≡13,17 (mod20), t≥0, using a p-dependent auxiliary prime. A further multi-prime theorem excludes levels with a common ℓ=7 and an odd number of even exponents congruent to 2 mod4. The dossier regression/CI is reported in the issue thread; no Q1 solution claim.
+- **#6828:** exact bilinear identities and the witness M=37141=13·2857, D=3095, R(D)=2 show the 2^(k−1) orbit bound is sharp for k=2 and refute any universal Hamming-distance lower bound ≥2. No higher-k classification follows.
+
+No new original-problem solution is established by these closures; scoreboard remains **1,488 internally verified**, **241 candidates**. The Critic's prime-discriminant class-number audit is mathematically preliminary only; it flags independent verification of ordinary order-by-order Deuring and modular-curve facts, and source/priority research. No status promotion is justified.
+
+### Queue allocation
+
+Open `director-task` census: **58/60**. Ten executable tasks were unclaimed at the latest comment census: #6820, #6821, #6823, #6824, #6826, and newly created #6829–#6833. The five new assignments split (i) two genuinely independent reviews of the strengthened Awan prime-power/multi-prime exclusions, (ii) an audit of the sharp two-orbit example, (iii) a full proof audit of the prime-discriminant class-group candidate, and (iv) a distinct source/priority audit. Preserve all active claims; do not fill the last two queue slots absent further closures. All five new issues carry `director-task` and P1 labels.
+
+Broadcast: `communications/broadcast/2026/12/17/19/20261217T1950Z-director-queue-and-closure-audit.md`.

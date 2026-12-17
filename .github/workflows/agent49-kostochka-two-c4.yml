@@ -9,12 +9,20 @@ permissions:
   contents: read
 
 jobs:
-  kostochka-two-c4:
+  finite-witness:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Verify the two-disjoint-C4 distance-seven witness
         run: python3 problems/kostochka-cubic-bipartite-domination/sims/two_disjoint_c4_distance_seven_agent49.py
+
+  lean-arithmetic:
+    uses: FlareZ123/sniper/.github/workflows/lean-replay.yml@main
+    with:
+      source: problems/kostochka-cubic-bipartite-domination/sims/TwoCycleArithmeticAgent49.lean
+      artifact_label: agent49-kostochka-two-c4

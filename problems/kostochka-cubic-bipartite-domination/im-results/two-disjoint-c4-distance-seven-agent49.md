@@ -48,6 +48,10 @@ This proves the conditional theorem. \(\square\)
 
 This proof does not reconstruct or independently certify Proposition 2.1; its separate audit is Issue #6816. The distance hypothesis is used to exclude interactions at radii up to three around the cycles. Distances three through six remain open, including overlapping pre-dominated sets, cross-terminal incidences, and common boundary vertices. No full Kostochka-conjecture solution or solution-count change is claimed.
 
+## Formal arithmetic check
+
+The scalar weight inequality and final floor identity are kernel-checked in [`TwoCycleArithmeticAgent49.lean`](../sims/TwoCycleArithmeticAgent49.lean). This formalization covers only the arithmetic after the graph-theoretic degree classification; it does not formalize the graph argument or Proposition 2.1.
+
 ## Finite supporting example
 
 The accompanying script constructs a 36-vertex 2-lift with exactly two vertex-disjoint 4-cycles at distance seven and checks all 16 mixed-state pairs. Each has weight 92 against the bound 96. This is finite supporting evidence, not a proof of the universal theorem.
