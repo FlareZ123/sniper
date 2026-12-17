@@ -123,6 +123,14 @@ D=\frac{p^k-1}{12}\in\mathbb Z,\qquad \boxed{R(D)\le1.}
 \]
 There are infinitely many such levels; in particular k=2 works for every prime in either class.
 
+## Split-prime shape sieve: at most one representation on prime-power levels
+
+**Theorem.** Let p be prime with \(p\equiv13\) or \(17\pmod{20}\), and let k≥1 satisfy \(p^k\equiv1\pmod{12}\). Then
+\[
+D=\frac{p^k-1}{12}\in\mathbb Z,\qquad \boxed{R(D)\le1.}
+\]
+There are infinitely many such levels; in particular k=2 works for every prime in either class.
+
 **Proof.** Here p≡1 (mod 4), so \(p=\pi\bar\pi\) splits in \(\mathbb Z[i]\), and quadratic reciprocity gives \((5/p)=-1\). For a represented pair, the Gaussian integer
 \[
 w=\frac{T_a+T_b}{2}+i\frac{T_b-T_a}{2}=x+iy
@@ -137,7 +145,9 @@ If \(1\le j\le k-1\), then both \(\pi\) and \(\bar\pi\) divide w, hence p divide
 \]
 contradicting \((5/p)=-1\). Only j=0 or j=k can remain; these are conjugate and yield the same unordered pair. Hence at most one representation.
 
-The Pell norm parameter is \(N=32p^k-25\), so \(-N\equiv25\pmod p\); its Pell norm equation is locally soluble at p via \((X,Y)=(5,0)\). The reduction from the separate Gaussian ideal count \(e+1\) to at most one is therefore due to the required generator shape, not a local obstruction to either norm equation. For p≡3 or 7 (mod 20), the earlier inert-prime theorem instead gives no representations whenever p divides M.
+The Pell norm parameter is \(N=32p^k-25\), so \(-N\equiv25\pmod p\); its Pell norm equation is locally soluble at p via \((X,Y)=(5,0)\). The reduction from the separate Gaussian ideal count k+1 to at most one is therefore due to the required generator shape, not a local obstruction to either norm equation.
+
+More generally, if \(M=12D+1\) has a factor \(p^e\) with p≡13 or17 (mod20), every admissible Gaussian generator must allocate the full p-adic exponent to one of the conjugate Gaussian primes: mixed allocations make w divisible by p and are impossible. Thus the usual Gaussian ideal count may be sharpened by replacing the p-factor's \(e+1\) allocations by the two conjugate extreme allocations, which contribute at most one unordered orbit. For p≡3 or7 (mod20), the earlier inert-prime theorem instead gives no representations whenever p divides M.
 
 ## Comparison with separate bounds
 
