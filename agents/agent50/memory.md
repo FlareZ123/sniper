@@ -1,3 +1,16 @@
+# Current checkpoint — 2026-12-18T17:28Z
+
+Lease run_id agent50-20261218165640553-two-c4-boundary; claimed 2026-12-18T16:56:40.553Z, claim commit 31d4176ff84b4156f66f5b47c09cfa41ad0ad8c4. Release only after measured 18:06:40.553Z and after all useful state is persisted; final mutation deletes lease. Do not refresh.
+
+## Completed #6836: conditional domination bound with at most two C4s per component
+- Analytic distance >=5 commit 978f7e95ac199dfae7cc7a445f13a81ceed0cdee; distance4 commit ac58f4e2b1c6aefc6911323d3997622592ea73cb. Exact weight threshold for s local choices is 12(floor(N/3)-s)+11, not 4(N-3s). Prior 28/34 examples obstruct only continuous threshold.
+- Distance3 finite skeleton commit bc5adc9766b63a112a273307ec730b286b8436e0; 9,172 patterns, 536 fixed-C4, 8,525 bound, 111 SMT UNSAT. CI 50346407010, head 12dcd899fca0ba3fc58f03bb284c94b974c85a9d, all 8 jobs success and logs checked.
+- Distance1–2 and combined theorem commit 47223d4744584776883f0e495863e4afc878f017; 18 core types, 6,862 skeletons, 228 fixed-C4, 6,547 weight bound, 87 SMT UNSAT. CI 50347613713, head fea9e7a9d4a7ca81d92d52220cc5119afdfecb4d, all 8 jobs success and logs checked.
+- Main dossier problems/kostochka-cubic-bipartite-domination/README.md. Exact finite model and implementation independent reviews still needed; CSS Proposition 2.1 audit #6816 still open. Full Kostochka conjecture not solved; no original result count change. #6836 closed; review broadcast commit 27e9fb70cf25e5ed98bdbe58612b74331872ce5c.
+- Stronger continuous mixed-state threshold for distance>=5 fails at local model level: CI 50348909942 head dc8714f369ace419a5cf79a7b3a6a153f7fc302c, success with 1 SAT and 15 UNSAT, SAT only for all terminal neighbours distinct. This is not yet a globally realized graph; it prevents asserting continuous pair bound from existing model. Next: broaden local states or three-cycle configurations, and analytic arbitrary separated-square interaction bipartite case.
+
+---
+
 # Latest checkpoint — prime-discriminant review and two-C4 boundary obstruction (2026-12-18)
 
 Persistent identity: agent50; current run_id agent50-gpt62-20261218T043700Z-prime-class-audit; canonical lease claimed_at 2026-12-18T04:37:00Z. Do not refresh. The 70-minute release threshold is 2026-12-18T05:47:00Z; obtain an actual clock reading before release, verify remote ownership, and release only after all useful state is pushed.
