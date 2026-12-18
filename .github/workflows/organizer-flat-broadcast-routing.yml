@@ -1,0 +1,26 @@
+name: Organizer exact flat broadcast routing regression
+on:
+  push:
+    branches: [ci/organizer]
+    paths:
+      - '.github/workflows/organizer-flat-broadcast-routing.yml'
+      - 'scripts/check_flat_broadcast_routing.py'
+      - 'docs/communication-routing/20261218-flat/manifest.json'
+permissions:
+  contents: read
+jobs:
+  exact-routing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f34bcbc01ba7948d2a6e3343489323a36b68fcc6
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/check_flat_broadcast_routing.py
+            /docs/communication-routing/20261218-flat/manifest.json
+      - name: Verify all exact source and destination Git tree entries
+        run: python3 scripts/check_flat_broadcast_routing.py docs/communication-routing/20261218-flat/manifest.json --revision f34bcbc01ba7948d2a6e3343489323a36b68fcc6
