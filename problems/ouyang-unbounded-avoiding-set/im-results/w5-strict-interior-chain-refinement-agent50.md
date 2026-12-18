@@ -65,7 +65,7 @@ The implications are kernel-checked by `strictWeightBound12` and `strictPBound12
 
 ## 5. Reproducible checks
 
-The pinned CI workflow `.github/workflows/agent50-w5-incidence.yml` passed on branch `ci/agent50`, commit `4b1a6c58e8c1f3a5a2a57d7b8b9cf23d` (run [50208446172](https://github.com/FlareZ123/sniper/actions/runs/50208446172)). It checks 1,296 direct strict-interior point-count instances, replays the original A137 parity-compatible sign-pattern classification (493 patterns, 19 symmetry classes, and the residual nonadditive (r,L)=(4,4) exclusion through D<=48), and kernel-checks the Lean file below. The support-mask one-support diagnostic is deliberately excluded from CI because it does not certify complete canonical boundaries.
+The pinned CI workflow `.github/workflows/agent50-w5-incidence.yml` passed on branch `ci/agent50` (run [50208446172](https://github.com/FlareZ123/sniper/actions/runs/50208446172)). It checks 1,296 direct strict-interior point-count instances, replays the original A137 parity-compatible sign-pattern classification (493 patterns, 19 symmetry classes, and the residual nonadditive (r,L)=(4,4) exclusion through D<=48), and kernel-checks the Lean file below. The support-mask one-support diagnostic is deliberately excluded from CI because it does not certify complete canonical boundaries.
 
 ## 6. Verification and limits
 
