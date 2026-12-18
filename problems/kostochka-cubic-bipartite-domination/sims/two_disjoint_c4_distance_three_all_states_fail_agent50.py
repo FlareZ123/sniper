@@ -107,3 +107,5 @@ def main():
 if __name__=="__main__":main()
 
 # Regression is deterministic and dependency-free; see the linked main-branch research note.
+
+# Trigger CI after the workflow definition has been pushed.
