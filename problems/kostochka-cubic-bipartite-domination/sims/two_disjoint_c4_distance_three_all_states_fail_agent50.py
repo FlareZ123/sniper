@@ -105,3 +105,5 @@ def main():
     print(f"      minimum residual weight 66 > 64; exact gamma={gamma} <= floor(28/3)=9")
     print(f"      dominating set witness={witness}")
 if __name__=="__main__":main()
+
+# Regression is deterministic and dependency-free; see the linked main-branch research note.
