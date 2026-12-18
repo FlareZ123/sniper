@@ -62,9 +62,9 @@ For every prime-power factor \(q_p=p^{v_p(N)/2}\mid Q\) with \(p\ne5\), exactly 
 
 Fix an assignment of each prime-power factor of \(Q'\) to one of \(U,V\), and write \(A\) for the product of the complete prime-power blocks assigned to \(U\); thus \(A\) ranges over the \(2^k\) subset-products, not arbitrary divisors. Then
 \[
-PcA\mid U,\qquad Pc(Q'/A)\mid V,
+cA\mid U,\qquad c(Q'/A)\mid V,
 \]
-while (3) supplies at most \(2^{\omega(P)}\) compatible residue classes for each coordinate modulo its respective modulus. The \(p=5\) factor is included in both moduli. Every coordinate lies in \([2L+5,2h+5]\), an interval of span \(T\), so a fixed residue class modulo \(M\) contains at most \(1+\lfloor T/M\rfloor\) possible values. Thus this assignment contributes at most
+while the coprime congruences (3), combined by CRT, supply at most \(2^{\omega(P)}\) compatible residue classes for each coordinate modulo its respective modulus. The \(p=5\) factor is included in both moduli. Every coordinate lies in \([2L+5,2h+5]\), an interval of span \(T\), so a fixed residue class modulo \(M\) contains at most \(1+\lfloor T/M\rfloor\) possible values. Thus this assignment contributes at most
 \[
 4^{\omega(P)}
 \left(1+\left\lfloor\frac{T}{PcA}\right\rfloor\right)
@@ -78,6 +78,16 @@ Summing over all subset-products \(A\) proves (1). Dropping floors and expanding
 gives (2).
 
 The proof deliberately discards the ordering \(U\le V\) and the anti-diagonal condition \(a+b>h\), and the coupling between the two coordinates beyond the CRT moduli. These losses explain why (1) need not be uniformly bounded.
+
+## Critic audit: stronger coordinate-projection bound (2026-12-18)
+
+The original proof incorrectly asserted divisibility by P of U and V; in fact P divides U²−5 and V²−5. The corrected CRT argument above establishes (1) unchanged. There is also a strictly more informative projection bound in some regimes.
+
+For a fixed allocation A, put C=Q'/A and M=PcQ'. Modulo M, U has at most 2^(ω(P)+ω(C)) classes: it is zero modulo cA and a square root of 5 modulo PC. Likewise V has at most 2^(ω(P)+ω(A)) classes. All moduli in each CRT are coprime and every nonzero-root prime is odd and different from 5, so each prime power admits at most two roots by Hensel lifting. Every class contains at most 1+floor(T/M) values in the coordinate interval. Since B is strictly increasing, either coordinate uniquely determines its partner at fixed D. Consequently the number of pairs for this allocation is bounded by the smaller of the two projection counts, namely
+
+    2^(ω(P)+min(ω(A),ω(C))) (1+floor(T/M)).
+
+Summing over allocations gives a second upper bound, to be minimized with (1) and the ideal-divisor bound. In particular, if k=ω(Q'), the sum of the powers of two is exactly sum_{j=0}^k binom(k,j) 2^min(j,k−j). This avoids the quadratic interval factor and uses the complementary Pell root condition that (1) discards. It remains conditional on the norm products and does not resolve uniform multiplicity. This is a direct derived refinement, not a claim of external novelty or a complete solution.
 
 ## Reproducibility and status
 
