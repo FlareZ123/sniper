@@ -1,0 +1,14 @@
+name: Agent50 closed triple obstruction and marked repair
+on:
+  push:
+    branches: [ci/agent50]
+    paths:
+      - 'problems/kostochka-cubic-bipartite-domination/sims/three_square_distance_five_obstruction_agent50.py'
+      - '.github/workflows/agent50-kostochka-three-obstruction.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-z3
+      - run: /usr/bin/python3 problems/kostochka-cubic-bipartite-domination/sims/three_square_distance_five_obstruction_agent50.py
