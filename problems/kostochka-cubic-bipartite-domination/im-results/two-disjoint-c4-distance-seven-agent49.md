@@ -1,6 +1,6 @@
 # Two disjoint 4-cycles at distance at least seven
 
-**Status:** Conditional partial theorem; distances three through six remain open. The dependency on Cheng–Shen–Zhang Proposition 2.1 is explicit and is not independently audited here.
+**Status:** Conditional partial theorem; superseded in scope by the [distance-five extension](two-disjoint-c4-distance-five-agent50.md). Distances three and four remain open. The dependency on Cheng–Shen–Zhang Proposition 2.1 is explicit and is not independently audited here.
 
 ## Theorem
 
@@ -46,7 +46,7 @@ This proves the conditional theorem. \(\square\)
 
 ## Scope
 
-This proof does not reconstruct or independently certify Proposition 2.1; its separate audit is Issue #6816. The distance hypothesis is used to exclude interactions at radii up to three around the cycles. Distances three through six remain open, including overlapping pre-dominated sets, cross-terminal incidences, and common boundary vertices. No full Kostochka-conjecture solution or solution-count change is claimed.
+This proof does not reconstruct or independently certify Proposition 2.1; its separate audit is Issue #6816. The distance hypothesis is used to exclude interactions at radii up to three around the cycles. The later parity and rounding extension covers distances five and six; overlapping pre-dominated sets and cross-terminal incidences at distances three and four remain open. No full Kostochka-conjecture solution or solution-count change is claimed.
 
 
 
@@ -86,7 +86,7 @@ There is a 34-vertex simple cubic bipartite graph with exactly two disjoint 4-cy
 | 2 | 84 | 94 | 93 | 94 |
 | 3 | 94 | 84 | 94 | 93 |
 
-Exactly four pairs achieve the bound (weight 84); the other twelve have weight 93 or 94. Thus independently choosing an arbitrary mixed state on each cycle does not prove the distance-three case. This is **not** a counterexample to the desired existence of a good pair: four pairs work. The exact graph and exhaustive table are reproduced by `sims/two_disjoint_c4_distance_three_state_obstruction_agent49.py`.
+Exactly four pairs achieve the bound (weight 84); the other twelve have weight 93 or 94. This only refutes uniform attainment of the stronger continuous target. The actual integer CSS threshold is 95, so all sixteen states suffice for this graph; it is not an obstruction to the integer domination inference. The exact graph and exhaustive table are reproduced by `sims/two_disjoint_c4_distance_three_state_obstruction_agent49.py`.
 
 
 ## Failed 3-edge-colouring shortcut

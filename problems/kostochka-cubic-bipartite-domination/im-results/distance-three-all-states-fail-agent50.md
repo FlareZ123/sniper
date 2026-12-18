@@ -1,6 +1,6 @@
 # A 28-vertex distance-three failure of the independent mixed-state reduction
 
-**Status:** exact counterexample to this local reduction only; not a counterexample to the domination conjecture.
+**Status:** exact counterexample to the stronger continuous weight target only. The actual integer CSS inference succeeds in every one of the sixteen states; see the correction below.
 
 ## Graph
 
@@ -36,6 +36,6 @@ Every one of the 16 pairs fails the required weight bound; the minimum is 66. Th
 
 The accompanying script reconstructs the graph from the edge list, checks all degree/bipartition/connectivity/girth/distance assertions, enumerates all 16 states, and computes gamma(G) exactly.
 
-## Consequence and scope
+## Consequence and corrected scope
 
-This strictly strengthens the earlier 34-vertex witness in which four state pairs happened to work: at distance three, even exhaustive choice among all 16 independent mixed states may fail. Thus no proof for distances 3–6 can rely solely on selecting one of these four local states independently on each cycle and applying the same unmarked residual weight bound. A successful extension needs a different dominating set pattern, a boundary correction/marking argument, or additional global structure. The conditional distance-seven theorem and the separate Proposition 2.1 dependency are unchanged.
+The sixteen states all exceed the stronger continuous target 64. However, the actual sufficient integer threshold is `12(floor(28/3)-4)+11=71`; all sixteen weights are at most 70. Consequently this graph does not obstruct the CSS domination inference, and the previous claim that it ruled out the independent mixed-state method at distance three was too strong. The [distance-five parity and integer-rounding theorem](two-disjoint-c4-distance-five-agent50.md) gives the correct general threshold and covers distances at least five. This graph still rules out universal attainment of the continuous weight target and provides an exact finite regression; it is not a counterexample to the domination conjecture.
