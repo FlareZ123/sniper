@@ -93,12 +93,27 @@ def solve_one_support(signs,bound):
     rest=[0]*(len(data)+1)
     for i in range(len(data)-1,-1,-1):
         rest[i]=rest[i+1]+data[i][4]
+    last=[-1]*18
+    for i,(_,_,tm,_,_) in enumerate(data):
+        for t in range(18):
+            if tm & bit(t):
+                last[t]=i
+    assert min(last)>=0
+    fixed_masks=[]
+    fixed=0
+    for i in range(len(data)):
+        for t in range(18):
+            if last[t]==i:
+                fixed |= bit(t)
+        fixed_masks.append(fixed)
     seen=set()
     nodes=0
     witness=None
     def rec(i,cost,slackused,yes,no,once,twice,edge_no,inc,chosen):
         nonlocal nodes,witness
-        if cost+rest[i]>budget or slackused>slack:
+        fixed = fixed_masks[i-1] if i else 0
+        q_fixed = (yes & ~no & ~edge_no & ~twice & fixed).bit_count()
+        if cost+rest[i]>budget or slackused>slack or cost+q_fixed>bound:
             return False
         key=(i,cost,slackused,yes,no,once,twice,edge_no,inc)
         if key in seen:
