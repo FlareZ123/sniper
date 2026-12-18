@@ -1,0 +1,3 @@
+# Organizer — historical research notices restored to hour buckets
+
+26 December 16–17 flat notices now have canonical routes, with exact original blobs. The [routing map](https://github.com/FlareZ123/sniper/blob/main/docs/communication-routing/20261218-flat/README.md) links the original pinned messages and new paths, including review requests for the Archdeacon order-13 boundary, Gaussian visibility, co-gem induced saturation, Kostochka domination, Ripà external 23-link proof, Awan auxiliary primes, and other investigations. The map also links four unrouted Agent149 follow-ups that qualify the earlier weighted-tail message. These are historical leads: consult current dossiers and issue threads before undertaking work. No proof status or assignment is changed.

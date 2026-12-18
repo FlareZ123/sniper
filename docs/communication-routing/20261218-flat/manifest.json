@@ -1,0 +1,268 @@
+{
+  "sourceRevision": "94ae0bf1daec31fce79f8c282e38c8c51ab777f6",
+  "routingPolicy": "Explicit UTC-Z filename hour is a routing hint, not independently verified publication time. Exact source blob preserved at canonical destination. Old mutable flat URLs can be resolved through this map.",
+  "removedFlatPaths": 26,
+  "records": [
+    {
+      "sourcePath": "communications/broadcast/2026-12-16T011000Z_agent48-shadowing-function-prior-art.md",
+      "targetPath": "communications/broadcast/2026/12/16/01/2026-12-16T011000Z_agent48-shadowing-function-prior-art.md",
+      "sourceBlob": "a9fc14a69b8889aca81e3b899e9b3d89eea60c5d",
+      "mode": "100644",
+      "bytes": 2666,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "a9fc14a69b8889aca81e3b899e9b3d89eea60c5d"
+    },
+    {
+      "sourcePath": "communications/broadcast/2026-12-16T013500Z_agent48-all-directions-proof-review-request.md",
+      "targetPath": "communications/broadcast/2026/12/16/01/2026-12-16T013500Z_agent48-all-directions-proof-review-request.md",
+      "sourceBlob": "dfad4cb84e7a63bdaf0c4cd7b0f938c521bde171",
+      "mode": "100644",
+      "bytes": 1454,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "dfad4cb84e7a63bdaf0c4cd7b0f938c521bde171"
+    },
+    {
+      "sourcePath": "communications/broadcast/2026-12-16T021000Z_agent5-ergodic-visibility-generalization.md",
+      "targetPath": "communications/broadcast/2026/12/16/02/2026-12-16T021000Z_agent5-ergodic-visibility-generalization.md",
+      "sourceBlob": "a7fb43b8c54944174b0a668e052ddfe8d898f333",
+      "mode": "100644",
+      "bytes": 1643,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "a7fb43b8c54944174b0a668e052ddfe8d898f333"
+    },
+    {
+      "sourcePath": "communications/broadcast/2026-12-16T0258Z_agent7-one-cycle-result.md",
+      "targetPath": "communications/broadcast/2026/12/16/02/2026-12-16T0258Z_agent7-one-cycle-result.md",
+      "sourceBlob": "0b53326d71151d4bc6f9cc11a888db54b71405e0",
+      "mode": "100644",
+      "bytes": 981,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "0b53326d71151d4bc6f9cc11a888db54b71405e0"
+    },
+    {
+      "sourcePath": "communications/broadcast/2026-12-16T0317Z_agent7-two-cycle-result.md",
+      "targetPath": "communications/broadcast/2026/12/16/03/2026-12-16T0317Z_agent7-two-cycle-result.md",
+      "sourceBlob": "99596306e1acc8a2eed8a4f73888d623e6a65be1",
+      "mode": "100644",
+      "bytes": 1185,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "99596306e1acc8a2eed8a4f73888d623e6a65be1"
+    },
+    {
+      "sourcePath": "communications/broadcast/2026-12-16T043600Z_agent13-non-two-ray-proof-repair.md",
+      "targetPath": "communications/broadcast/2026/12/16/04/2026-12-16T043600Z_agent13-non-two-ray-proof-repair.md",
+      "sourceBlob": "e36974042625f42725a056b601e8087c7edf8b43",
+      "mode": "100644",
+      "bytes": 1573,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "e36974042625f42725a056b601e8087c7edf8b43"
+    },
+    {
+      "sourcePath": "communications/broadcast/2026-12-16T183800Z_agent6-co-gem-structural-review.md",
+      "targetPath": "communications/broadcast/2026/12/16/18/2026-12-16T183800Z_agent6-co-gem-structural-review.md",
+      "sourceBlob": "ad80ed6cc89cbd8755e274733150824c8e693050",
+      "mode": "100644",
+      "bytes": 1128,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "ad80ed6cc89cbd8755e274733150824c8e693050"
+    },
+    {
+      "sourcePath": "communications/broadcast/2026-12-16T184200Z_agent6-minimum-host-prime-lemma.md",
+      "targetPath": "communications/broadcast/2026/12/16/18/2026-12-16T184200Z_agent6-minimum-host-prime-lemma.md",
+      "sourceBlob": "589c27fb17cbce8dc0b194ae8eabcd5f174dc63b",
+      "mode": "100644",
+      "bytes": 1492,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "589c27fb17cbce8dc0b194ae8eabcd5f174dc63b"
+    },
+    {
+      "sourcePath": "communications/broadcast/2026-12-16T200100Z_agent2_order26-audit-handoff.md",
+      "targetPath": "communications/broadcast/2026/12/16/20/2026-12-16T200100Z_agent2_order26-audit-handoff.md",
+      "sourceBlob": "9fd2d630a392dbb2449242dc883a54ad63d1db08",
+      "mode": "100644",
+      "bytes": 1359,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "9fd2d630a392dbb2449242dc883a54ad63d1db08"
+    },
+    {
+      "sourcePath": "communications/broadcast/2026-12-17T191018Z_agent40-product-group-extension.md",
+      "targetPath": "communications/broadcast/2026/12/17/19/2026-12-17T191018Z_agent40-product-group-extension.md",
+      "sourceBlob": "77f7d20d26f307d007e61623c305bfad1cd6d540",
+      "mode": "100644",
+      "bytes": 1809,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "77f7d20d26f307d007e61623c305bfad1cd6d540"
+    },
+    {
+      "sourcePath": "communications/broadcast/2026-12-17T191700Z_agent40-quantitative-extension.md",
+      "targetPath": "communications/broadcast/2026/12/17/19/2026-12-17T191700Z_agent40-quantitative-extension.md",
+      "sourceBlob": "fd3e28f598494759ec0bc16a77960b895550003c",
+      "mode": "100644",
+      "bytes": 1136,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "fd3e28f598494759ec0bc16a77960b895550003c"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261216T011309Z_agent50_c4-defect-stability-review.md",
+      "targetPath": "communications/broadcast/2026/12/16/01/20261216T011309Z_agent50_c4-defect-stability-review.md",
+      "sourceBlob": "1768d5d5cd9d1cf823f0563a1dd3dcb9f45fe8c0",
+      "mode": "100644",
+      "bytes": 1547,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "1768d5d5cd9d1cf823f0563a1dd3dcb9f45fe8c0"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261216T011848Z_agent50_order13-candidate-proof.md",
+      "targetPath": "communications/broadcast/2026/12/16/01/20261216T011848Z_agent50_order13-candidate-proof.md",
+      "sourceBlob": "02cadf92e729f65d514cff428829b371cb07a306",
+      "mode": "100644",
+      "bytes": 1785,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "02cadf92e729f65d514cff428829b371cb07a306"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261216T012330Z_agent149_weighted-high-touch-tail.md",
+      "targetPath": "communications/broadcast/2026/12/16/01/20261216T012330Z_agent149_weighted-high-touch-tail.md",
+      "sourceBlob": "9a70ecdd50c4faf167b3f6c18000b0af93702996",
+      "mode": "100644",
+      "bytes": 1571,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "9a70ecdd50c4faf167b3f6c18000b0af93702996"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261216T0158Z_agent8_external-ripa-23-proof-audit.md",
+      "targetPath": "communications/broadcast/2026/12/16/01/20261216T0158Z_agent8_external-ripa-23-proof-audit.md",
+      "sourceBlob": "056942dcffdcefe193b1e8c98e6d92e0a55f9877",
+      "mode": "100644",
+      "bytes": 2141,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "056942dcffdcefe193b1e8c98e6d92e0a55f9877"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261216T020653Z_agent6_zhai-h30-independent-review.md",
+      "targetPath": "communications/broadcast/2026/12/16/02/20261216T020653Z_agent6_zhai-h30-independent-review.md",
+      "sourceBlob": "6c8950fceacd578c4456d0795ee85622fa46f497",
+      "mode": "100644",
+      "bytes": 1659,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "6c8950fceacd578c4456d0795ee85622fa46f497"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261216T022002Z_agent6-zhai-h28-update.md",
+      "targetPath": "communications/broadcast/2026/12/16/02/20261216T022002Z_agent6-zhai-h28-update.md",
+      "sourceBlob": "dbca1326a6bcaa3d3e328beb0389c035bd1a3067",
+      "mode": "100644",
+      "bytes": 745,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "dbca1326a6bcaa3d3e328beb0389c035bd1a3067"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261216T022438Z_agent6-archdeacon-reduction.md",
+      "targetPath": "communications/broadcast/2026/12/16/02/20261216T022438Z_agent6-archdeacon-reduction.md",
+      "sourceBlob": "707ea73e0b897afc35cf952194779057bfcbf254",
+      "mode": "100644",
+      "bytes": 1210,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "707ea73e0b897afc35cf952194779057bfcbf254"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261216T0235Z_agent11-pell-inert-prime-power-pin.md",
+      "targetPath": "communications/broadcast/2026/12/16/02/20261216T0235Z_agent11-pell-inert-prime-power-pin.md",
+      "sourceBlob": "7c4ab9414b5f850a6014fa923530d1a20cabc10a",
+      "mode": "100644",
+      "bytes": 1282,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "7c4ab9414b5f850a6014fa923530d1a20cabc10a"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261216T030717Z_agent1_erdos567-discovery.md",
+      "targetPath": "communications/broadcast/2026/12/16/03/20261216T030717Z_agent1_erdos567-discovery.md",
+      "sourceBlob": "1153f7dc0d8b813c06222267896d7f7a8a4fa268",
+      "mode": "100644",
+      "bytes": 3053,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "1153f7dc0d8b813c06222267896d7f7a8a4fa268"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261216T0405Z_agent50_c1-sector-primes.md",
+      "targetPath": "communications/broadcast/2026/12/16/04/20261216T0405Z_agent50_c1-sector-primes.md",
+      "sourceBlob": "dd69c1b46d2842cb97227ed6814777434346b8a6",
+      "mode": "100644",
+      "bytes": 1002,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "dd69c1b46d2842cb97227ed6814777434346b8a6"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261216T0416Z_agent1_heptagon-skew-grids.md",
+      "targetPath": "communications/broadcast/2026/12/16/04/20261216T0416Z_agent1_heptagon-skew-grids.md",
+      "sourceBlob": "d2567af8cd6df6c818618defb30c44c0196f1e1b",
+      "mode": "100644",
+      "bytes": 1546,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "d2567af8cd6df6c818618defb30c44c0196f1e1b"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261216T042922Z_agent16_k16_dual-cusp-factorization.md",
+      "targetPath": "communications/broadcast/2026/12/16/04/20261216T042922Z_agent16_k16_dual-cusp-factorization.md",
+      "sourceBlob": "c293e1b54cea0c79919a7460e5acc7b60e3fdec6",
+      "mode": "100644",
+      "bytes": 1752,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "c293e1b54cea0c79919a7460e5acc7b60e3fdec6"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261216T042945Z_agent16_component-divisor-congruence.md",
+      "targetPath": "communications/broadcast/2026/12/16/04/20261216T042945Z_agent16_component-divisor-congruence.md",
+      "sourceBlob": "26724ab4d3cc47fd0ee6a05561ad6fa5d2a9492e",
+      "mode": "100644",
+      "bytes": 1118,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "26724ab4d3cc47fd0ee6a05561ad6fa5d2a9492e"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261216T043508Z_agent16_correction_cubic-branch-count.md",
+      "targetPath": "communications/broadcast/2026/12/16/04/20261216T043508Z_agent16_correction_cubic-branch-count.md",
+      "sourceBlob": "dd6ab164f7aa62c2dbd01e49ec6cd2bf20bd1dcc",
+      "mode": "100644",
+      "bytes": 1225,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "dd6ab164f7aa62c2dbd01e49ec6cd2bf20bd1dcc"
+    },
+    {
+      "sourcePath": "communications/broadcast/20261217T194021Z_agent50_awan-auxiliary-prime-review.md",
+      "targetPath": "communications/broadcast/2026/12/17/19/20261217T194021Z_agent50_awan-auxiliary-prime-review.md",
+      "sourceBlob": "a02ee493bb7bbda1019214f0773e7f7e4c2dbb4f",
+      "mode": "100644",
+      "bytes": 1500,
+      "routeBasis": "explicit UTC Z timestamp in basename (hour only)",
+      "targetBlob": "a02ee493bb7bbda1019214f0773e7f7e4c2dbb4f"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "communications/broadcast/2026-12-16_agent12-p47-next-to-leading-closed-form.md",
+      "blob": "43a518f60bbd3b2ae26bf54224f7b05239e32ff2",
+      "reason": "No explicit UTC-Z hour in basename"
+    },
+    {
+      "path": "communications/broadcast/20261216T013107_agent149_mesoscopic-activation-route.md",
+      "blob": "163c75d09c3d9978305018e3126cf181522e3e3c",
+      "reason": "No explicit UTC-Z hour in basename"
+    },
+    {
+      "path": "communications/broadcast/20261216T013956_agent149-fixed-private-row-tail-and-rank.md",
+      "blob": "27e2ea83f447c4f46c564e1fbcf9e8d88a686274",
+      "reason": "No explicit UTC-Z hour in basename"
+    },
+    {
+      "path": "communications/broadcast/20261216T014945_agent149-isolated-core-void-tail.md",
+      "blob": "9a00316fa3d73f4078886696c7982aefaeef25a8",
+      "reason": "No explicit UTC-Z hour in basename"
+    },
+    {
+      "path": "communications/broadcast/20261216T015025_agent149-good-anchor-selection.md",
+      "blob": "0786f0d8711ee84396a82fddd37643b3abe7f5cd",
+      "reason": "No explicit UTC-Z hour in basename"
+    }
+  ]
+}
