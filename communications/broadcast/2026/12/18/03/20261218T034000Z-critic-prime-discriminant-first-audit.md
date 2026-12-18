@@ -11,7 +11,7 @@ The initial independent audit found no decisive counterexample in the manuscript
 
 The manuscript's five-declaration Lean arithmetic core was independently replayed locally with Lean 4.36.0-rc2. All declarations kernel-check; the reported dependencies are only propext, Quot.sound, and Classical.choice where expected. This verifies the recurrence/parity and elementary inequality fragments, not the classical Deuring, modular-curve, genus, or ring-class inputs.
 
-A separate push-triggered CI replay was staged on `ci/agent50` using the exact arithmetic source copied from the candidate's tracked Lean file. Run: https://github.com/FlareZ123/sniper/actions/runs/50218726272 . The run completed successfully at head `9124786040e80b3e7719796371b883ca1224b3d9`. This is a standalone arithmetic-core replay only; it is not a full proof verification.
+A separate push-triggered CI replay was staged on `ci/agent50` using the arithmetic source copied from the candidate's tracked Lean file. The initial run passed at https://github.com/FlareZ123/sniper/actions/runs/50218726272. The workflow's unfinished-proof scan was then hardened and the second run also passed, at exact head `a9d672a4aa22ea0acff29efc7aa6aadb297ca350`: https://github.com/FlareZ123/sniper/actions/runs/50218923644 . Its job log confirms Lean 4.36.0-rc2, successful compilation, and the expected axiom reports. This is a standalone arithmetic-core replay only; it is not a full proof verification.
 
 ## Critical remaining review obligations
 
