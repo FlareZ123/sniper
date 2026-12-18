@@ -113,3 +113,5 @@ if __name__=="__main__":main()
 # Trigger exact-regression CI for this pinned revision.
 
 # CI head revision for reproducible graph certificate.
+
+# Timestamp-free trigger commit for this regression revision.
