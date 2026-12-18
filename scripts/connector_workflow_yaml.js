@@ -22,7 +22,12 @@ function workflowYaml(mapping, {bodyOnly = false} = {}) {
       c => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
   }
   function put(line) {
-    units += line.length + 1;
+    // Count serialized UTF-8 bytes, not UTF-16 code units: CJK text can triple the latter.
+    for (const ch of line) {
+      const cp = ch.codePointAt(0);
+      units += cp < 0x80 ? 1 : cp < 0x800 ? 2 : cp < 0x10000 ? 3 : 4;
+    }
+    units += 1;
     if (units > 262144) throw Error("workflow YAML size limit");
     lines.push(line);
   }
