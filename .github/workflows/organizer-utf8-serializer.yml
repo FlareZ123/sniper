@@ -1,0 +1,16 @@
+name: Organizer UTF-8 serializer regression
+on:
+  push:
+    branches: [ci/organizer]
+    paths:
+      - '.github/workflows/organizer-utf8-serializer.yml'
+      - 'scripts/connector_workflow_yaml.js'
+      - 'scripts/test_connector_workflow_yaml.js'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/test_connector_workflow_yaml.js
