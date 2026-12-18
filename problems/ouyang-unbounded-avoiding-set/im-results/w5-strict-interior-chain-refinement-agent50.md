@@ -69,4 +69,8 @@ These refine A137's inequalities even when some triangles have one defective pai
 
 Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry -DwarningAsError=true` reports only `propext` and `Quot.sound` for all three declarations. The geometric one-support-clean extension is an analytic application of A123's one-support defect lemma plus A137's distinct-interior-point argument; this Lean file does not formalize that geometry.
 
-**No new unconditional W or p bound is claimed.** The current scalar portfolio does not yet force S>0. Do not claim W>=182 or p>=632 from this refinement alone. The next mathematical target is a support-incidence argument converting long chain excess on one-support-clean triangles into a global lower bound for S, or trading excess on supports outside this class against d2.
+**Conditional scalar gain:** under the full A137 scalar hypotheses (including its 14 admissible (r,L,K) cases, additive D>=49 branch, and four-low D>=49 branch), the two refined inequalities imply
+```
+S >= 12  ==>  W >= 182 and p >= 632.
+```
+The implications are kernel-checked by `strictWeightBound12` and `strictPBound12`. The threshold is a sufficient condition in the current scalar system; no claim of its minimality is made. **No unconditional W or p improvement is claimed**, because the original combinatorial hypotheses have not yet been shown to force S>=12. The next mathematical target is a support-incidence argument converting long chain excess on one-support-clean triangles into a global lower bound for S, or trading excess on supports outside this class against d2.
