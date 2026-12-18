@@ -23,22 +23,20 @@ Let s>=1 be the local score and let the three pair-chain lengths be l_i=1+u_i, u
 I_T = s(s+1)/2 + s(u_1+u_2+u_3)
       + u_1u_2 + u_1u_3 + u_2u_3.
 ```
-Let ℓ be the set of one-support-clean triangles and define
+Let G_0 be the number of fully good triangles counted by A137, and let ℓ be the enlarged one-support-clean class, with G_1=|ℓ|. Since every fully good triangle belongs to ℓ, G_1>=G_0. Define the total bonus over A137's baseline charge by
 ```
-S = sum_{T in ℓ} (I_T - 1).
+S = sum_{T in ℓ} I_T - G_0
+  = (G_1-G_0) + sum_{T in ℓ}(I_T-1).
 ```
 For q=s(s+1)/2, 2q=s(s+1) and s>=1 imply q>=1 and
 ```
 I_T - 1 >= u_1+u_2+u_3.
 ```
-Therefore S is nonnegative and dominates the total chain-length excess over all pair-edge occurrences in ℓ.
+Thus S>=0 and, more precisely, S dominates both the number G_1-G_0 of newly admitted one-support-defect triangles and the total chain-length excess over all pair-edge occurrences in ℓ.
 
 ## 2. Why the global coverage charge survives the enlargement
 
-Let E count empty mixed triangles, H_2 count rights with exactly two containing facets on an adjacent pair, and let G_1=|ℓ|. Every nonempty triangle outside ℓ has at least two defective pair supports, in particular it is an A123-bad triangle. A123's bad-triangle lemma supplies at least one adjacent m=2 right for each such triangle, and an m=2 right marks at most one triangle. Hence the original coverage charge remains valid with the enlarged class:
-```
-E + G_1 + H_2 >= 18.
-```
+Let E count empty mixed triangles, H_2 count rights with exactly two containing facets on an adjacent pair, and let G_1=|ℓ|. Every nonempty triangle outside ℓ has at least two defective pair supports, hence is A123-bad. A123's bad-triangle lemma supplies at least one adjacent m=2 right for each such triangle, and an m=2 right marks at most one triangle. Thus E+G_1+H_2>=18. In particular, the original fully-good coverage charge E+G_0+H_2>=18 remains available; this latter form is what records the extra baseline bonus G_1-G_0 in S.
 The strict-point charge strengthens to
 ```
 sum_F (Q_T(F)-Q_P(F)) >= 2 sum_{T in ℓ} I_T,
