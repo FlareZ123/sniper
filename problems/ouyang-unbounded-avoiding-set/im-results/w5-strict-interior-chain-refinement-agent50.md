@@ -56,7 +56,7 @@ where the original G counted only fully good triangles. Replacing the point char
 ```
 12X + 135 + 3d3 + 4r + 2S <= 6Y + 11d2.
 ```
-Likewise, combining A123's G>=18+2r-d2 with the stronger distinct-point charge gives
+Since G_1 contains every fully good triangle, G_1>=G>=18+2r-d2 by A123. Combining this with the stronger distinct-point charge gives
 ```
 18 + 2r + 3t + S <= Q + d2.
 ```
