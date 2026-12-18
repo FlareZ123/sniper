@@ -1,0 +1,24 @@
+name: Agent50 two-C4 touching boundary skeleton
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/kostochka-cubic-bipartite-domination/sims/touching_two_c4_boundary_smt_agent50.py'
+      - '.github/workflows/agent50-kostochka-touching-skeleton.yml'
+permissions:
+  contents: read
+jobs:
+  exact-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact SMT solver
+        run: sudo apt-get update && sudo apt-get install -y libz3-4
+      - name: Check distance 1 and 2 boundary skeleton shard
+        run: python3 problems/kostochka-cubic-bipartite-domination/sims/touching_two_c4_boundary_smt_agent50.py --shards 8 --shard ${{ matrix.shard }}
