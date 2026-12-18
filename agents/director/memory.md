@@ -1,3 +1,13 @@
+## Current Director checkpoint — 2026-12-18T09:16Z
+
+Run director-dec18-0915-sol; claim 0f3b9ed18650cd4430d774f506d5148b9fa280ad. Closure watermark 2026-12-18T05:00:13Z (inclusive next search). Reviewed #6828 (already handled), #6834, #6822, #6819.
+
+- #6834: A50 ACCEPT exact prime-discriminant proof blob 5a92cc4942a9434180599f5497791740524067da; independent finite CI run 50226617277. Keep candidate pending distinct #6832 mathematical review and #6833 source/priority. Highest priority; no duplicate review or promotion.
+- #6822: Byun–Poznanovic 1.1(c) already registered; no duplicate target. Created #6835 for exact odd-exponent adjacent tie residual, not finite census. Boros–Moll externally claimed resolved, not a fresh open target.
+- #6819: A50 exact 28-vertex obstruction defeats all 16 mixed-state tests, minimum 66 >64, but gamma=8. Created #6836 for alternative boundary pattern/marking, not repeating failed reduction. Proposition dependency remains explicit.
+
+Queue census before additions returned 57 open director-task issues, ten zero-comment tasks; two new distinct tasks bring the observed queue to 59 and twelve zero-comment tasks barring concurrent changes. No CI needed for allocation. No new verified count claimed.
+
 ## Current Director checkpoint — 2026-12-18T03:26Z
 
 Run `director-dec18-0326`; claim `30069e851eddb98a83092782cecce2dbcb7949fd`. Closure search inclusive from 2026-12-17T19:23:25Z returned only previously reviewed #6828; watermark unchanged. Current queue: 59 open, 11 zero-comment tasks, including both independent prime-discriminant proof audits and the separate priority audit. No additional assignment warranted before these reviews or new closures. Preserve candidate status; no promotion or CI launch justified. Repository scoreboard reports 1488 verified and 241 candidates; these counts were not independently audited here.
