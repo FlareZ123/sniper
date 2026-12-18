@@ -69,5 +69,11 @@ assert.throws(() => workflowYaml([]), /mapping required/);
 let deep = 'end'; for (let i = 0; i < 33; i++) deep = [deep];
 assert.throws(() => workflowYaml({jobs: deep}), /complexity limit/);
 assert.throws(() => workflowYaml({jobs: Array(10001).fill(0)}), /dense ordinary arrays/);
+// UTF-8 byte budget must reject multibyte payloads below the old code-unit limit.
+for (const value of ['界'.repeat(100000), '😀'.repeat(70000)]) {
+  assert.throws(() => workflowYaml({jobs: {x: value}}), /size limit/);
+}
+const near = workflowYaml({jobs: {x: '界'.repeat(87000)}});
+assert.ok(Buffer.byteLength(near, 'utf8') <= 262144);
 if (process.argv.includes('--fixtures')) process.stdout.write(JSON.stringify(rows));
 else console.log(`serializer checks passed; ${rows.length} round-trip fixtures prepared`);
