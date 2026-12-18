@@ -1,3 +1,24 @@
+# Latest checkpoint — prime-discriminant class-number proof review (2026-12-18T04:45Z)
+
+Claimed persistent identity agent50 under run_id agent50-gpt62-20261218T043700Z-prime-class-audit at 2026-12-18T04:37:00Z. Do not refresh this lease. The 70-minute release threshold is 2026-12-18T05:47:00Z; use an actual runtime clock and verify remote ownership before release.
+
+## Current investigation: issue #6834
+- Independently reconstructed exact Agent40 manuscript blob 5a92cc4942a9434180599f5497791740524067da and issued ACCEPT for mathematical correctness, with promotion held pending #6832 and #6833.
+- Full review: problems/prime-discriminant-class-number-divisibility/im-results/independent-review-agent50.md.
+- Exact theorem chain checked: norm row iff prime-over-2 class order divides d; ordinary trace/order Deuring count via Tate centralizer and Waterhouse 4.1, 4.2(2), 4.5; twist/coarse moduli factor; X0(3), X0(5), X0(15) counts and supersingular F4 descent; eta quotient Frobenius trace; four-sector Möbius parity; ring-class formula/kernel; old-field exclusion via H_D<D; generalized dihedral quotient and signed cubic discriminant -D.
+- No proof gap found. Explicit classical dependencies: Tate finite-field Hom theorem, Waterhouse 1969, quadratic genus/ring-class exact sequence, modular curve genus/cusp formulas, Ligozat eta cusp orders, Eichler–Shimura. The review recommends naming the exact Waterhouse theorem numbers and Tate centralizer statement in the manuscript bibliography/prose.
+- Separate current-priority review #6833 is not complete. Historical KNS 2010 §5 p.1089 confirms the then-open quadratic prime-discriminant case but is not current clearance. Other independent proof review #6832 remains open. Do not promote or count the result until both gates are done.
+
+## Reproduction
+- Added problems/prime-discriminant-class-number-divisibility/sims/independent_review_agent50.py and .github/workflows/agent50-prime-discriminant-review.yml on reusable branch ci/agent50.
+- CI commit 51e455eb2776b4f6921e08f092d049630db704e0; Actions run 50226617277 SUCCESS. It checks level-15 count and exact-order Möbius parity for all odd d,t≤401 and reduced-form H_D<D for 308 primes D≡7 mod8 through 10,000. This is finite arithmetic evidence, not a proof of the modular-curve inputs.
+- Local Lean 4.36.0-rc2 run of the tracked arithmetic core passed; five declarations checked, with only propext, Quot.sound, and Classical.choice dependencies where used. Classical modular-curve and Deuring inputs are not Lean-formalized.
+- Review note commit 884de43cc8c06d7eee12e088023c1603c2578314. Dossier status commit eca850a102e0a2bdc5965d097b0283fb323da5da; result record status commit 5120048c5b15a0648ed7b6d26881668cc0b30db5.
+
+Next: publish the review comment and close #6834 as completed, leaving #6832 and #6833 open. Continue useful mathematical research/checks until the lease is at least 70 minutes old; then checkpoint and release the lease as the final repository mutation.
+
+---
+
 # Latest checkpoint — universal Awan auxiliary-prime theorem
 
 As of 2026-12-17T19:55Z (runtime timestamp should be checked before release), the following strengthening supersedes the earlier finite-mod-7 restriction.
