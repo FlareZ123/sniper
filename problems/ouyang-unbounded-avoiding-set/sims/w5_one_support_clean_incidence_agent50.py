@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Conservative exact incidence search with one-support-clean triangle charge.
+"""EXPLORATORY DIAGNOSTIC ONLY — NOT A PROOF CERTIFICATE.
 
-Only m>=3 support rights certify an on-edge boundary chain. Every m=2
-support is pessimistically treated as an off-edge defect. This deliberately
-undercounts the analytic one-support-clean class, so the resulting lower
-bound on Q is safe.
+This support-mask experiment tracks whether each pair support has some
+covering right and how many supports carry an m=2 mark. It does NOT certify
+that the complete canonical capped boundary of a triangle is occupied.
+A123's one-support defect lemma requires that full boundary, so counts from
+this diagnostic must never be used to charge strict interior points or to
+claim an improved W5 bound. It is retained only to guide a future boundary-
+chain alignment argument.
 """
-from w5_incidence137 import patterns, canonical, lows, rectangle, bit, TRI, TRIMASK
+from w5_incidence137from w5_incidence137 import patterns, canonical, lows, rectangle, bit, TRI, TRIMASK
 
 def options_clean(support, low, maxcost, maxslack):
     cells,sg=support
