@@ -89,7 +89,7 @@ so \((1-1/l)+g_l(t)<2/3+5/6=3/2\). For (l\ge4),
 g_l(t)\le g_4(8/13)=\frac{233971712}{598536225}<\frac34,
 \]
 
-so the same strict inequality follows from \(1-1/l\le3/4\). Thus the logarithm is strictly negative.
+In fact the displayed rational number is strictly less than $1/2$ (twice its numerator is $467943424<598536225$). Since $1-1/l<1$ for every finite $l$, the same strict inequality follows for all $l\ge4$. (The earlier bound $1-1/l\le3/4$ was reversed for $l>4$.) Thus the logarithm is strictly negative.
 
 ### Exact finite base cases
 
