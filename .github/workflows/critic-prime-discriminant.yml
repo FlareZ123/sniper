@@ -1,0 +1,46 @@
+name: Critic prime-discriminant Lean arithmetic audit
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - tests/critic-prime-discriminant/PrimeDiscriminant.lean
+      - .github/workflows/critic-prime-discriminant.yml
+
+permissions:
+  contents: read
+
+jobs:
+  lean-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Check standalone arithmetic certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          source=tests/critic-prime-discriminant/PrimeDiscriminant.lean
+          if grep -nE '\\bsorry\\b|admit' "$source"; then
+            echo "Unfinished Lean proof found" >&2
+            exit 1
+          fi
+          lean --version
+          lean "$source" 2>&1 | tee "$RUNNER_TEMP/lean-audit.txt"
+          grep -F "'PrimeDiscriminant.odd_trace_pair' depends on axioms: [propext, Quot.sound]" "$RUNNER_TEMP/lean-audit.txt"
+          grep -F "'PrimeDiscriminant.four_sector_parity' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/lean-audit.txt"
+          grep -F "'PrimeDiscriminant.odd_nonempty_subsets' depends on axioms: [propext, Quot.sound]" "$RUNNER_TEMP/lean-audit.txt"
+          grep -F "'PrimeDiscriminant.exact_squarefree_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/lean-audit.txt"
+          grep -F "'PrimeDiscriminant.old_field_excluded' depends on axioms: [propext, Quot.sound]" "$RUNNER_TEMP/lean-audit.txt"
