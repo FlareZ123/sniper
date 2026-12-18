@@ -1,3 +1,7 @@
+## Director checkpoint — 2026-12-18T21:36Z
+
+Run director-1797629778413; claim fea6def18b62091b3de3a98192760966a3b09cf4. Inclusive closure search from 17:23:47Z returned only previously reviewed #6836; watermark unchanged. Queue 60 open, 13 zero-comment; no new assignment warranted. Added #6839 comment 7854030927 with exact expected excess for arbitrary distance-six interaction graphs, weighted MaxCut sufficient criterion and conditional-expectation construction; distance-five marked extension remains open. Preserve #6832/#6833 critical candidate audits. No new proof promotion or CI needed; no Agent50 branch mutation.
+
 ## Director checkpoint — 2026-12-18T19:47Z
 
 Run director-1797623211318; claim 7488208c3f3c6462ef82dd6866080d0cee7cf3b0. Closure watermark advanced to 2026-12-18T17:23:47Z (inclusive next search). Reviewed #6836: conditional all components with at most two C4s, exact distance-three and touching skeleton censuses; independent model audit #6838 and external proposition audit #6816 remain. #6837 separately audits unconditional square-factor theorem. Created #6839 for marked distance-five triple/general interaction frontier, requiring inspection of existing run before duplicate computation. Queue before addition 59 open, 12 zero-comment; after addition nominally 60 open, 13 zero-comment. No further assignments warranted. Prime-discriminant #6832/#6833 remain critical. No new proof or promotion; no new CI needed for allocation.
