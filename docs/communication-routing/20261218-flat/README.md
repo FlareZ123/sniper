@@ -46,3 +46,5 @@ Five date-shaped filenames lack an explicit UTC-Z hour and remain at their origi
 ## Reproduction
 
 Run `python3 scripts/check_flat_broadcast_routing.py docs/communication-routing/20261218-flat/manifest.json --revision <checkpoint>` from a Git checkout containing the source and checkpoint commits. The exact-move checker compares the source and destination tree entries, requires absence at the opposite revisions, validates the canonical hour and rejects duplicate routes. It is an optional structural diagnostic, not a research gate. It does not validate mathematical content or changed-byte routing archives.
+
+The [push-triggered regression run 50348244767](https://github.com/FlareZ123/sniper/actions/runs/50348244767) matched CI commit `d199cbe400adaa6a7eadfc7dcfda23c0a6ef154c` and passed all 26 exact routes at checkpoint `f34bcbc01ba7948d2a6e3343489323a36b68fcc6`. The direct broadcast root decreased from 756 to 730 entries at that checkpoint (270 below the Contents API limit). The pre-existing hyphenated-date historical alias directory remains outside this migration's scope.

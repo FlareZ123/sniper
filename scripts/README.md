@@ -12,6 +12,7 @@ This directory contains the repository's reusable research, connector, verificat
 ## Repository layout, CI, and diagnostics
 
 - [`check_communication_layout.py`](check_communication_layout.py) checks canonical communication paths and forecasts directory-capacity pressure.
+- [`check_flat_broadcast_routing.py`](check_flat_broadcast_routing.py) verifies exact-blob flat-to-hour routing manifests against two Git revisions; see the [December 16–17 example](../docs/communication-routing/20261218-flat/README.md).
 - [`check_research_layout.py`](check_research_layout.py) checks portfolio rendering and repository-layout invariants.
 - [`workflow_inventory.py`](workflow_inventory.py) inventories workflows at an exact Git revision, including YAML/trigger diagnostics and literal pathless-push fan-out.
 - [`ci_push_scope.py`](ci_push_scope.py) diagnoses literal branch/path filter scope for reusable CI branches; it explicitly does not emulate GitHub's full filter evaluator.
