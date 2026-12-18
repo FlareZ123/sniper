@@ -6,6 +6,7 @@ on:
     paths:
       - 'problems/ouyang-unbounded-avoiding-set/sims/w5_incidence137.py'
       - 'problems/ouyang-unbounded-avoiding-set/sims/test_w5_incidence_all_profiles_agent50.py'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/w5_good_chain_excess_agent50.py'
       - 'problems/ouyang-unbounded-avoiding-set/sims/W5ChainRefinement50.lean'
       - '.github/workflows/agent50-w5-incidence.yml'
 permissions:
@@ -20,6 +21,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Enumerate parity-compatible rectangle sign classes and replay exact incidence exclusion
         run: python3 problems/ouyang-unbounded-avoiding-set/sims/test_w5_incidence_all_profiles_agent50.py
+      - name: Search exact chain-length excess on fully-good triangles through D=50
+        run: python3 problems/ouyang-unbounded-avoiding-set/sims/w5_good_chain_excess_agent50.py
       - name: Install pinned official Lean distribution
         run: |
           set -euo pipefail
