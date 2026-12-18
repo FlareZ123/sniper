@@ -1,0 +1,19 @@
+name: Agent 50 W5 exact incidence profile extension
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/ouyang-unbounded-avoiding-set/sims/w5_incidence137.py'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/test_w5_incidence_all_profiles_agent50.py'
+      - '.github/workflows/agent50-w5-incidence.yml'
+permissions:
+  contents: read
+jobs:
+  exact-incidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enumerate all parity-compatible rectangle sign classes
+        run: python3 problems/ouyang-unbounded-avoiding-set/sims/test_w5_incidence_all_profiles_agent50.py
