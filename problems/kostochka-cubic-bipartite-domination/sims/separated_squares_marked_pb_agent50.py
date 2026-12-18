@@ -47,6 +47,36 @@ def setup(c,pa,pb,args):
     r1=Or(*(pbeq(triples,q) for q in range(max_triples+1) if (n0+q)%3==1))
     need8=And(Not(nonclosed),Or(r0,r1));need12=And(Not(nonclosed),r0)
     if args.open_only:solver.add(nonclosed)
+    if args.symmetry:
+        # Every orbit has a lexicographic minimum under the full automorphism
+        # group. Impose only a generator subset: this preserves existence.
+        variables={**edges,**outer}
+        keys=sorted(variables)
+        permutations=[]
+        for t in sorted(T):
+            twins=sorted(v for v in fixed[t] if fixed[v]=={t})
+            if len(twins)==2:
+                u,v=twins
+                permutations.append({u:v,v:u})
+        for t in sorted(T):
+            u=t^1
+            if t>u:continue
+            aa=sorted(fixed[t]-fixed[u])
+            bb=sorted(fixed[u]-fixed[t])
+            assert len(aa)==len(bb)
+            perm={t:u,u:t}
+            for v,w in zip(aa,bb):perm[v]=w;perm[w]=v
+            permutations.append(perm)
+        for perm in permutations:
+            # The edge key is sorted because ia precedes ib in vertex IDs.
+            suffix=BoolVal(True)
+            for key in reversed(keys):
+                mapped=tuple(sorted(perm.get(v,v) for v in key))
+                assert mapped in variables,(key,mapped)
+                x,y=variables[key],variables[mapped]
+                if key!=mapped:
+                    suffix=Or(And(Not(x),y),And(x==y,suffix))
+            solver.add(suffix)
     return solver, fixed, full, T, inner, edges, edge_at, outer, nonclosed, need8, need12, n0
 
 def state_constraint(data,cost,P,M):
@@ -128,6 +158,8 @@ def main():
     p.add_argument('--max-marks',type=int,default=3)
     p.add_argument('--iterations',type=int,default=80)
     p.add_argument('--open-only',action='store_true')
+    p.add_argument('--symmetry',action='store_true')
+    p.add_argument('--eager',action='store_true')
     p.add_argument('--shard',type=int,default=0)
     p.add_argument('--shards',type=int,default=1)
     args=p.parse_args()
@@ -139,6 +171,12 @@ def main():
         for cost,P in local_states(c,fixed,full,False,True):state_constraint(data,cost,P,frozenset())
         candidates=list(mixed_states(c,fixed,full,args.max_marks))
         added=set()
+        if args.eager:
+            # Eagerly test the inexpensive one-mark states and the terminal-only
+            # marked subsets. They are necessary in every counterexample.
+            for cost,P,M in candidates:
+                if len(M)==1 or M<=T:
+                    state_constraint(data,cost,P,M);added.add((cost,P,M))
         print('start',j,bits,'marked_candidates',len(candidates),flush=True)
         for it in range(args.iterations):
             result=solver.check()
