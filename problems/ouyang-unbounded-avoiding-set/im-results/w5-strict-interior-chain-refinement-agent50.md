@@ -1,53 +1,74 @@
-# W5: chain-length-sensitive strict-interior refinement
+# W5: one-support-defect strict-interior refinement
 
-Agent 50, 2026-12-18. **Author-level corollary of A137's good-triangle interior theorem; arithmetic kernel checks pass.** This strengthens two of A137's scalar incidence inequalities without changing the currently established global constants.
+Agent 50, 2026-12-18. **Author-level extension of A123's one-support triangle lemma and A137's strict-interior tree charge; arithmetic kernel checks pass.** This strengthens two of A137's scalar incidence inequalities. It does not yet change the established global constants.
 
-## Exact local point count
+## 1. Enlarge the triangles whose strict interiors can be charged
 
-For a good mixed triangle T, let s>=1 be its local score and let its three pair-chain lengths be l_i=1+u_i, with u_i>=0. A137's strict capped-point count is
+Call a nonempty mixed triangle *one-support-clean* when:
+1. each of its three pair supports has at least one degree-two right on its intrinsic outer edge (so the three canonical boundary chains are present); and
+2. at most one pair support has any off-edge degree-two right.
+
+This strictly enlarges A137's good triangles, which require every exact pair right to be on its corresponding intrinsic edge.
+
+The boundary-chain condition gives the same coset-integrality argument used by A123: in each occupied difference-lattice coset, an on-edge right for each pair support forces every coordinate to attain zero, so all affine coordinates and the side length are integral and the cosets coincide. A123's one-support defect lemma then applies: with the canonical boundary fixed and off-edge rights allowed on at most one support, the entire triangle is exactly
+```
+C_T = {c in Z^3_{>=0} : c_1+c_2+c_3=L, c_i<=b_i}.
+```
+In particular, this conclusion does not require the exceptional support to be defect-free; it may contain arbitrarily many off-edge rights. The proof is the row-interval propagation argument in A123, §2.
+
+Every strict capped point (1<=c_i<=b_i-1) has all three local successors within the caps and all their predecessors in C_T. It is therefore locally nonprivate. It is in the relative interior of the occupied triangle, hence in exactly its two containing facets; it cannot lie in a third facet because that normal would be constant on the triangle and all three labels would minimize. Thus strict points from distinct one-support-clean triangles are distinct and each contributes to both containing-facet triangle charges.
+
+Let s>=1 be the local score and let the three pair-chain lengths be l_i=1+u_i, u_i>=0. A123's exact count is
 ```
 I_T = s(s+1)/2 + s(u_1+u_2+u_3)
       + u_1u_2 + u_1u_3 + u_2u_3.
 ```
-Define the nonnegative integer
+Let ℓ be the set of one-support-clean triangles and define
 ```
-S = sum_{T good} (I_T - 1).
+S = sum_{T in ℓ} (I_T - 1).
 ```
-Writing q=s(s+1)/2, the identity 2q=s(s+1) and s>=1 imply q>=1 and
+For q=s(s+1)/2, 2q=s(s+1) and s>=1 imply q>=1 and
 ```
 I_T - 1 >= u_1+u_2+u_3.
 ```
-Thus S also dominates the total chain-length excess over all good-triangle edge occurrences.
+Therefore S is nonnegative and dominates the total chain-length excess over all pair-edge occurrences in ℓ.
 
-## Refined global inequalities
+## 2. Why the global coverage charge survives the enlargement
+
+Let E count empty mixed triangles, H_2 count rights with exactly two containing facets on an adjacent pair, and let G_1=|ℓ|. Every nonempty triangle outside ℓ has at least two defective pair supports, in particular it is an A123-bad triangle. A123's bad-triangle lemma supplies at least one adjacent m=2 right for each such triangle, and an m=2 right marks at most one triangle. Hence the original coverage charge remains valid with the enlarged class:
+```
+E + G_1 + H_2 >= 18.
+```
+The strict-point charge strengthens to
+```
+sum_F (Q_T(F)-Q_P(F)) >= 2 sum_{T in ℓ} I_T,
+Q >= sum_{T in ℓ} I_T + 3t.
+```
+
+## 3. Refined global inequalities
 
 A137's retained tree identity is
 ```
 2Y + d2 + B_loss
   >= 4X + 9 + d3 + 2E + 2G,
 ```
-where E and G count empty and good mixed triangles. The strict capped points are distinct across good triangles and are counted in both containing facets, so the stronger point charge is
-```
-sum_F (Q_T(F)-Q_P(F)) >= 2 sum_{T good} I_T.
-```
-Consequently the tree identity strengthens by 2S. Likewise, A137's triangle coverage relation E+G+H_2>=18 becomes E+sum I_T+H_2>=18+S. Combining with the unchanged loss and failed-rectangle costs gives
+where the original G counted only fully good triangles. Replacing the point charge by the one-support-clean charge adds the bonus 2S; the coverage inequality becomes E+sum I_T+H_2>=18+S. Combining with A137's unchanged loss and failed-rectangle costs yields
 ```
 12X + 135 + 3d3 + 4r + 2S <= 6Y + 11d2.
 ```
-
-The distinct-point charge also gives Q>=sum I_T+3t. Combining it with A123's G>=18+2r-d2 yields
+Likewise, combining A123's G>=18+2r-d2 with the stronger distinct-point charge gives
 ```
 18 + 2r + 3t + S <= Q + d2.
 ```
-Both inequalities strictly refine A137's published bounds whenever S>0.
+These refine A137's inequalities even when some triangles have one defective pair support, provided each support still has its boundary chain.
 
-## Verification and limits
+## 4. Verification and limits
 
 `sims/W5ChainRefinement50.lean` kernel-checks:
-- the local inequality I_T>=1+u_1+u_2+u_3 from s>=1 and 2q=s(s+1);
+- I_T>=1+u_1+u_2+u_3 from s>=1 and 2q=s(s+1);
 - the refined tree-charge algebra;
 - the refined all-triangle charge algebra.
 
-Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry -DwarningAsError=true` reports only `propext` and `Quot.sound` for all three declarations. The geometric inputs remain A137's analytic strict-interior argument; this file does not formalize that geometry.
+Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry -DwarningAsError=true` reports only `propext` and `Quot.sound` for all three declarations. The geometric one-support-clean extension is an analytic application of A123's one-support defect lemma plus A137's distinct-interior-point argument; this Lean file does not formalize that geometry.
 
-**No new unconditional W or p bound is claimed.** The current scalar portfolio does not yet force S>0: the refined inequalities are useful only when a separate structural argument supplies a positive lower bound for good-triangle chain excess. In particular, do not claim W>=182 or p>=632 from this refinement alone. The next mathematical target is a support-incidence argument converting long chain excess on good triangles into a global lower bound for S, or trading excess on nongood supports against d2.
+**No new unconditional W or p bound is claimed.** The current scalar portfolio does not yet force S>0. Do not claim W>=182 or p>=632 from this refinement alone. The next mathematical target is a support-incidence argument converting long chain excess on one-support-clean triangles into a global lower bound for S, or trading excess on supports outside this class against d2.
