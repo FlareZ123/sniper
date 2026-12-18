@@ -1,6 +1,6 @@
 # Cubic bipartite graphs with exactly one 4-cycle
 
-**Status:** Complete proof of the exactly-one-`C_4` subcase of Kostochka's cubic bipartite domination conjecture. The general conjecture, allowing two or more 4-cycles, remains open here.
+**Status:** Complete proof of the exactly-one-`C_4` subcase of Kostochka's cubic bipartite domination conjecture. The general conjecture, allowing three or more 4-cycles, remains open here; the later conditional two-cycle results cover exactly two.
 
 ## Theorem
 
@@ -106,7 +106,7 @@ This proves the theorem. In fact, each of the four mixed local states works; non
 
 ## Scope and novelty status
 
-This proves the one-4-cycle case of Kostochka's conjecture. Cheng–Shen–Zhang already settle the (C_4)-free cubic-bipartite case as a corollary of their girth-six theorem. The present argument uses their marked-graph Proposition 2.1 to cover the exactly-one-(C_4) case. It does not address cubic bipartite graphs with two or more 4-cycles, so the full conjecture is not solved and the global complete-solution count is unchanged.
+This proves the one-4-cycle case of Kostochka's conjecture. Cheng–Shen–Zhang already settle the (C_4)-free cubic-bipartite case as a corollary of their girth-six theorem. The present argument uses their marked-graph Proposition 2.1 to cover the exactly-one-(C_4) case. The separate conditional two-cycle results now cover exactly two; the full conjecture with three or more is not solved and the global complete-solution count is unchanged.
 
 A targeted literature search found the cited (C_4)-free result and the earlier no-(C_4), no-(C_8) result, but no exact-one-(C_4) theorem. This is a preliminary novelty assessment, not an exhaustive literature review.
 

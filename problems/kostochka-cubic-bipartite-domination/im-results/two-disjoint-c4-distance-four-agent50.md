@@ -18,4 +18,4 @@ We show the right side is at most 3.
 
 In all cases w(F)<=4(n-4)+3=4(N-12)+3. Writing N=3k+r, 0<=r<=2, this is at most 12(k-4)+11. Since F is unmarked, bipartite and C4-free, Proposition 2.1 gives 12 gamma(F)<=w(F), and integrality yields gamma(F)<=k-4. Add the four mixed-state vertices to dominate G, proving gamma(G)<=floor(N/3). QED.
 
-The result is a subcase, conditional on the cited proposition. For distance three there can be cross-terminal edges, so this analytic proof does not apply; the computational companion handles them. Distances below three and graphs with more C4s are outside the theorem.
+The result is a subcase, conditional on the cited proposition. For distance three there can be cross-terminal edges, so this analytic proof does not apply; the computational companion handles them. Distances below three are covered by the [touching-cycle computational companion](two-disjoint-c4-touching-smt-agent50.md); graphs with more C4s remain outside these two-cycle theorems.

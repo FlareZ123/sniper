@@ -1,6 +1,6 @@
 # Cubic bipartite graphs with exactly two 4-cycles sharing an edge
 
-**Status:** Complete author proof of this additional subcase. The full Kostochka conjecture remains open for components with two vertex-disjoint 4-cycles or larger 4-cycle configurations.
+**Status:** Complete author proof of this additional subcase. The full Kostochka conjecture remains open for components with three or more 4-cycles; the later conditional two-disjoint-cycle results cover every distance.
 
 ## Theorem
 
@@ -89,4 +89,4 @@ This proves the theorem. \(\square\)
 
 ## Scope
 
-Together with the exactly-one-4-cycle theorem, this settles every cubic bipartite graph whose connected components each have at most one 4-cycle, or exactly two 4-cycles sharing an edge. It does not settle a component with two vertex-disjoint 4-cycles, or components with three or more 4-cycles. No full-conjecture solution count is changed.
+Together with the exactly-one-4-cycle theorem, this settles every cubic bipartite graph whose connected components each have at most one 4-cycle, or exactly two 4-cycles sharing an edge. The separate disjoint-cycle results now cover exactly two disjoint 4-cycles (see the dossier); components with three or more remain open. No full-conjecture solution count is changed.

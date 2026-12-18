@@ -46,7 +46,7 @@ This proves the conditional theorem. \(\square\)
 
 ## Scope
 
-This proof does not reconstruct or independently certify Proposition 2.1; its separate audit is Issue #6816. The distance hypothesis is used to exclude interactions at radii up to three around the cycles. The later parity and rounding extension covers distances five and six; the later distance-four and distance-three companion proofs address those remaining interactions. No full Kostochka-conjecture solution or solution-count change is claimed.
+This proof does not reconstruct or independently certify Proposition 2.1; its separate audit is Issue #6816. The distance hypothesis is used to exclude interactions at radii up to three around the cycles. The later parity and rounding extension covers distances five and six; the distance-four, distance-three and touching-cycle companions now cover every disjoint two-C4 distance. No full Kostochka-conjecture solution or solution-count change is claimed.
 
 
 
