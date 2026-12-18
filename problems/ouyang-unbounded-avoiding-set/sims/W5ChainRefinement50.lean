@@ -4,6 +4,15 @@ import Lean
    Geometric premises are proved analytically in the A137 manuscript. -/
 namespace W5ChainRefinement50
 
+def cases (r L K : Nat) : Prop :=
+  (r = 0 ∧ L = 9 ∧ K = 6) ∨ (r = 4 ∧ L = 4 ∧ K = 2) ∨
+  (r = 4 ∧ L = 5 ∧ K = 4) ∨ (r = 6 ∧ L = 3 ∧ K = 0) ∨
+  (r = 6 ∧ L = 3 ∧ K = 1) ∨ (r = 7 ∧ L = 2 ∧ K = 0) ∨
+  (r = 7 ∧ L = 3 ∧ K = 0) ∨ (r = 8 ∧ L = 1 ∧ K = 0) ∨
+  (r = 8 ∧ L = 2 ∧ K = 0) ∨ (r = 8 ∧ L = 3 ∧ K = 0) ∨
+  (r = 9 ∧ L = 0 ∧ K = 0) ∨ (r = 9 ∧ L = 1 ∧ K = 0) ∨
+  (r = 9 ∧ L = 2 ∧ K = 0) ∨ (r = 9 ∧ L = 3 ∧ K = 0)
+
 theorem strictInteriorDominatesExcess (s u v w q : Nat)
     (hs : 1 <= s) (hq : 2*q = s*(s+1)) :
     1+u+v+w <= q+s*(u+v+w)+u*v+u*w+v*w := by
