@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           source=tests/critic-prime-discriminant/PrimeDiscriminant.lean
-          if grep -nE '\\bsorry\\b|admit' "$source"; then
+          if grep -nE '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' "$source"; then
             echo "Unfinished Lean proof found" >&2
             exit 1
           fi
