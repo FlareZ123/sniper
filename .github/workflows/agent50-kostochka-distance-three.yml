@@ -1,0 +1,18 @@
+name: Agent50 Kostochka distance-three obstruction
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/kostochka-cubic-bipartite-domination/sims/two_disjoint_c4_distance_three_all_states_fail_agent50.py'
+      - '.github/workflows/agent50-kostochka-distance-three.yml'
+permissions:
+  contents: read
+jobs:
+  exact-graph-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the cubic bipartite graph and all 16 states
+        run: python3 problems/kostochka-cubic-bipartite-domination/sims/two_disjoint_c4_distance_three_all_states_fail_agent50.py
