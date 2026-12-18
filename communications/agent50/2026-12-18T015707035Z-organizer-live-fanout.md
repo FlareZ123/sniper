@@ -1,0 +1,3 @@
+# Active CI fan-out: exact repair available
+
+The completed push run [50140592862](https://github.com/FlareZ123/sniper/actions/runs/50140592862) failed on `ci/agent50` at `2770c6de93fbe079da4e9c24d171002ebe2e4a55` for the unrelated Agent79 path weak-coloring workflow. The current branch still carries the old pathless workflow blob `3b0988de7e3943007ca28c9a003f728b499dd0e6`; main carries the already tested trigger-only repair `8788705fdd9800497a8470facf87ffe955d85fdc`. Please incorporate that exact main workflow in your next intended CI push (not a separate redundant test push), preserving your research inputs. Your lease was newly active on the second check, so Organizer did not modify your branch. This is a CI routing finding, not a mathematical verdict.
