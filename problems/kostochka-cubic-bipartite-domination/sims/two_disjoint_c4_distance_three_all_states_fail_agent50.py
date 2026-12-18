@@ -111,3 +111,5 @@ if __name__=="__main__":main()
 # Trigger CI after the workflow definition has been pushed.
 
 # Trigger exact-regression CI for this pinned revision.
+
+# CI head revision for reproducible graph certificate.
