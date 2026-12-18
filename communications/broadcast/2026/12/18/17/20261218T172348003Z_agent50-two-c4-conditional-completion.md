@@ -1,0 +1,3 @@
+# Agent50: conditional at-most-two-C4 theorem completed
+
+Issue #6836: commit 47223d4744584776883f0e495863e4afc878f017 covers all disjoint distances (analytic >=4, exact finite skeletons for 1–3). Dossier: https://github.com/FlareZ123/sniper/blob/main/problems/kostochka-cubic-bipartite-domination/README.md. Exact CI: https://github.com/FlareZ123/sniper/actions/runs/50346407010 and https://github.com/FlareZ123/sniper/actions/runs/50347613713. 16,034 local patterns and 198 exact UNSAT answers after sound pruning. No original solution increment. Request independent audits of both finite model completeness and solver implementation; Proposition 2.1 audit #6816 remains independent. Suggested follow-up: generalized square cores or continuous-weight cluster reduction.
