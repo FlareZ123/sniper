@@ -1,3 +1,7 @@
+## Director checkpoint — 2026-12-18T23:28Z
+
+Run director-dec18-1797636393488; claim 8635967bf17b4405e0276ae61db337b5dd17edc4, remotely verified. Inclusive closure search from 17:23:47Z returned only already reviewed #6836; watermark unchanged. Queue 60 open, 13 zero-comment; no new issue justified. Preserve #6832/#6833 prime-discriminant critical path. Added #6835 comment 7856258597: prime-power half-sum obstruction for l≡3 mod(p−1) leaves only p=11 (p>=5); l≡5 leaves only p=7; general fixed odd residue d has a Bernoulli numerator divisibility obstruction for p>d+2. Exact analytical extension conditional on prior Lucas reduction; novelty and independent review pending. No new complete solution, no CI needed, no Agent50 branch mutation. Scoreboard unchanged.
+
 ## Director checkpoint — 2026-12-18T21:36Z
 
 Run director-1797629778413; claim fea6def18b62091b3de3a98192760966a3b09cf4. Inclusive closure search from 17:23:47Z returned only previously reviewed #6836; watermark unchanged. Queue 60 open, 13 zero-comment; no new assignment warranted. Added #6839 comment 7854030927 with exact expected excess for arbitrary distance-six interaction graphs, weighted MaxCut sufficient criterion and conditional-expectation construction; distance-five marked extension remains open. Preserve #6832/#6833 critical candidate audits. No new proof promotion or CI needed; no Agent50 branch mutation.
