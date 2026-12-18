@@ -52,25 +52,27 @@ def build(c,pa,pb,minimum_distance):
     for v,ns in fixed.items():full.setdefault(v,set()).update(ns)
     return a,b,ia,ib,fixed,full
 
-def local_states(c,fixed,full,all_states):
+def local_states(c,fixed,full,all_states,expanded):
     k=len(c[1])//4
     local=[]
     for j in range(k):
         ts=tuple(range(4*j,4*j+4))
         qs=tuple(100+t for t in ts)
-        states=set()
+        states={}
         if all_states:
             choices=[D for D in combinations(ts+qs,2)
                      if set(qs)<=set().union(*(({v}|full[v]) for v in D))]
         else:
             choices=[(t,100+(t^1)) for t in ts]
+        if expanded:
+            choices.append(ts)
         for D in choices:
             P=frozenset().union(*(({v}|full[v])&fixed.keys() for v in D))
-            states.add(P)
-        local.append(sorted(states,key=lambda P:(-len(P),tuple(sorted(P)))))
-    return ((2*k,frozenset().union(*Ps)) for Ps in product(*local))
+            states[P]=min(states.get(P,len(D)),len(D))
+        local.append(sorted(states.items(),key=lambda item:(item[1],-len(item[0]),tuple(sorted(item[0])))))
+    return ((sum(s for P,s in Ps),frozenset().union(*(P for P,s in Ps))) for Ps in product(*local))
 
-def encode(c,pa,pb,threshold,minimum_distance,all_states):
+def encode(c,pa,pb,threshold,minimum_distance,all_states,expanded):
     built=build(c,pa,pb,minimum_distance)
     if built is None:return 'fixed-c4',None
     a,b,ia,ib,fixed,full=built
@@ -92,7 +94,7 @@ def encode(c,pa,pb,threshold,minimum_distance,all_states):
                     not (fixed[u]&fixed[v]) for u,v in combinations(block,2)):
                     outer[block]='o_'+'_'.join(map(str,block))
     states=[]
-    for s,P in local_states(c,fixed,full,all_states):
+    for s,P in local_states(c,fixed,full,all_states,expanded):
         # Weight excess over 4(N-3s), N=n+8, allowing terminal degree 1.
         base=Dtot-4*len(core_vertices(c))+12*s-len(P)-2*sum(deficit[v] for v in P&T)
         base-=sum(len(fixed[v]&P) for v in P)
@@ -162,13 +164,14 @@ def main():
     parser.add_argument('--distance',type=int,choices=(5,6),default=5)
     parser.add_argument('--threshold',type=int,default=4)
     parser.add_argument('--all-states',action='store_true')
+    parser.add_argument('--expanded',action='store_true')
     parser.add_argument('--shards',type=int,default=1)
     parser.add_argument('--shard',type=int,default=0)
     args=parser.parse_args()
     c=core(args.k);solver=Solver();count=Counter();start=time.monotonic()
     for i,(bits,pa,pb) in enumerate(cases(args.k)):
         if i%args.shards!=args.shard:continue
-        reason,smt=encode(c,pa,pb,args.threshold,args.distance,args.all_states)
+        reason,smt=encode(c,pa,pb,args.threshold,args.distance,args.all_states,args.expanded)
         if smt is None:
             count[reason]+=1;continue
         result=solver.solve(smt);count[result]+=1
