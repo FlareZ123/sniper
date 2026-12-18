@@ -1,0 +1,19 @@
+name: Agent50 separated three squares
+on:
+  push:
+    branches: [ci/agent50]
+    paths:
+      - 'problems/kostochka-cubic-bipartite-domination/sims/separated_squares_smt_agent50.py'
+      - '.github/workflows/agent50-kostochka-three-squares.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        distance: [5, 6]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libz3-4
+      - run: python3 problems/kostochka-cubic-bipartite-domination/sims/separated_squares_smt_agent50.py --distance ${{ matrix.distance }} --shards 8 --shard ${{ matrix.shard }}
