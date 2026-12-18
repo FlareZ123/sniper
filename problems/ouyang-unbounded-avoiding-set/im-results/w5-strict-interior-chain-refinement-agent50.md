@@ -48,9 +48,13 @@ Under the full A137 scalar hypotheses (including its 14 admissible (r,L,K) cases
 ```
 S >= 12  ==>  W >= 182 and p >= 632.
 ```
-The implications are kernel-checked by `strictWeightBound12` and `strictPBound12`. The threshold is a sufficient condition in the current scalar system; no claim of minimality is made. Any configuration with W<=181 or p<=631 must therefore have S<=11.
+The implications are kernel-checked by `strictWeightBound12` and `strictPBound12`. Combining this with A137's established baseline bounds W>=181 and p>=631 gives the stronger corollary
+```
+S >= 1  ==>  W >= 182 and p >= 632.
+```
+The implications are kernel-checked by `strictWeightPositiveBonus` and `strictPPositiveBonus`. Equivalently, any configuration attaining W=181 or p=631 must have S=0: every fully-good triangle has all three pair-chain lengths equal to one. The threshold-12 theorems remain useful intermediate certificates, but the positive-bonus corollary is the sharper conclusion.
 
-The remaining mathematical bottleneck is to prove S>=12 from the original six-label geometry, or to characterize the exceptional configurations with S<=11. This directs attention specifically to chain-length excess among already fully-good triangles.
+The remaining mathematical bottleneck is now to prove S>=1 from the original six-label geometry, or equivalently to rule out the configuration in which every fully-good triangle has three unit pair chains. This is substantially narrower than the previous S>=12 target.
 
 ## 4. Possible one-support extension — not included in S
 
@@ -66,7 +70,8 @@ The pinned CI workflow `.github/workflows/agent50-w5-incidence.yml` passed on br
 - I_T>=1+u_1+u_2+u_3 from s>=1 and 2q=s(s+1);
 - the refined tree-charge algebra;
 - the refined all-triangle charge algebra;
-- the conditional W>=182 and p>=632 implications when S>=12.
+- the conditional W>=182 and p>=632 implications when S>=12;
+- combining with A137's baseline W>=181 and p>=631, the positive-bonus implications S>=1 => W>=182 and p>=632.
 
 Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry -DwarningAsError=true` reports only `propext` and `Quot.sound` for the declarations. The geometric input is A137's existing fully-good-triangle theorem; this Lean file does not formalize that geometry.
 
