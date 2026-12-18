@@ -1,0 +1,18 @@
+name: Agent50 prime-discriminant proof review
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/prime-discriminant-class-number-divisibility/sims/independent_review_agent50.py'
+      - '.github/workflows/agent50-prime-discriminant-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check level-15 Frobenius character counts and exact-order parity
+        run: python3 problems/prime-discriminant-class-number-divisibility/sims/independent_review_agent50.py
