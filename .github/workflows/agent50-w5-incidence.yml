@@ -6,14 +6,28 @@ on:
     paths:
       - 'problems/ouyang-unbounded-avoiding-set/sims/w5_incidence137.py'
       - 'problems/ouyang-unbounded-avoiding-set/sims/test_w5_incidence_all_profiles_agent50.py'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/W5ChainRefinement50.lean'
       - '.github/workflows/agent50-w5-incidence.yml'
 permissions:
   contents: read
 jobs:
-  exact-incidence:
+  exact-incidence-and-lean:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
     steps:
       - uses: actions/checkout@v4
-      - name: Enumerate all parity-compatible rectangle sign classes
+      - name: Enumerate parity-compatible rectangle sign classes and replay exact incidence exclusion
         run: python3 problems/ouyang-unbounded-avoiding-set/sims/test_w5_incidence_all_profiles_agent50.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check strict-interior charge refinements
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/ouyang-unbounded-avoiding-set/sims/W5ChainRefinement50.lean
