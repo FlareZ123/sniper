@@ -1,0 +1,13 @@
+name: Agent50 square-factor K5 exception
+on:
+  push:
+    branches: [ci/agent50]
+    paths:
+      - 'problems/kostochka-cubic-bipartite-domination/sims/square_factor_k5_agent50.py'
+      - '.github/workflows/agent50-kostochka-square-factor.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/kostochka-cubic-bipartite-domination/sims/square_factor_k5_agent50.py
