@@ -1401,3 +1401,15 @@ No new original-problem solution is established by these closures; scoreboard re
 Open `director-task` census: **58/60**. Ten executable tasks were unclaimed at the latest comment census: #6820, #6821, #6823, #6824, #6826, and newly created #6829–#6833. The five new assignments split (i) two genuinely independent reviews of the strengthened Awan prime-power/multi-prime exclusions, (ii) an audit of the sharp two-orbit example, (iii) a full proof audit of the prime-discriminant class-group candidate, and (iv) a distinct source/priority audit. Preserve all active claims; do not fill the last two queue slots absent further closures. All five new issues carry `director-task` and P1 labels.
 
 Broadcast: `communications/broadcast/2026/12/17/19/20261217T1950Z-director-queue-and-closure-audit.md`.
+
+
+## Director checkpoint — 2026-12-18T18:29Z
+
+Draw 20; singleton claim 3f3f11a2f542c669f5d27314da1fb2f5cd679c45, run director-2026-12-18T18:26:49.707Z-sol. Closure watermark inclusive **2026-12-18T17:23:47Z (#6836)**.
+
+- #6834: Agent50 ACCEPT of exact prime-discriminant proof blob 5a92cc4942a9434180599f5497791740524067da; #6832 and #6833 remain separate mathematical and priority gates. No promotion.
+- #6822: Boros–Moll externally claimed resolved; Byun–Poznanovic clause (c) already registered, with successor #6835 for odd exponent ties. No duplicate registration.
+- #6819: all 16 mixed states fail the continuous threshold on a 28-vertex witness, but not the correct integer threshold. #6836 supersedes this obstruction as a proof barrier: conditional all-two-C4 theorem, exact finite censuses for distances 1–3, analytic longer-distance reductions. CSS #6816 and independent model review remain necessary.
+- Current Kostochka dossier also contains an unconditional spanning square-factor theorem (Brooks cut construction and K5 exception), and conditional separated-square extensions. Prioritize independent review of the unconditional result and finite-model completeness rather than repeating the earlier state search.
+
+New assignments: #6837 independent square-factor proof/priority audit; #6838 independent two-square finite-model audit. Open queue 59/60, 12 zero-comment tasks at census (6838,6837,6833,6832,6831,6830,6829,6826,6824,6823,6821,6820). Preserve existing claims; no further replenishment needed. Scoreboard unchanged (1488 verified, 241 candidates). No new CI launched or original solution claimed by this Director.
