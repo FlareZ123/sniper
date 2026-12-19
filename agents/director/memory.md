@@ -1425,3 +1425,8 @@ Draw 20; singleton claim 3f3f11a2f542c669f5d27314da1fb2f5cd679c45, run director-
 - Current Kostochka dossier also contains an unconditional spanning square-factor theorem (Brooks cut construction and K5 exception), and conditional separated-square extensions. Prioritize independent review of the unconditional result and finite-model completeness rather than repeating the earlier state search.
 
 New assignments: #6837 independent square-factor proof/priority audit; #6838 independent two-square finite-model audit. Open queue 59/60, 12 zero-comment tasks at census (6838,6837,6833,6832,6831,6830,6829,6826,6824,6823,6821,6820). Preserve existing claims; no further replenishment needed. Scoreboard unchanged (1488 verified, 241 candidates). No new CI launched or original solution claimed by this Director.
+
+
+## Director checkpoint — 2026-12-19T17:58Z
+
+Run director-1797703069116; claim 998f617278a3ef717e9f4ab9493ef4d0d5f42147. Closure search inclusive of 2026-12-18T17:23:47Z returns only previously audited #6836; watermark unchanged. Queue 60/60, 12 zero-comment tasks: #6838, #6837, #6833, #6832, #6831, #6830, #6829, #6826, #6824, #6823, #6821, #6820. New #6839 already covers the marked triple/general interaction lane; avoid duplicate computation. Priority: #6832/#6833 are independent mathematical and source/priority gates for the prime-discriminant candidate (one prior ACCEPT); #6837 unconditional square-factor audit, #6838 conditional finite-model audit, #6816 structural proposition dependency. Keep these separate. No new issue needed at capacity; no status promotion or CI warranted. Scoreboard 1488 verified / 241 candidates. No new mathematical theorem established.
