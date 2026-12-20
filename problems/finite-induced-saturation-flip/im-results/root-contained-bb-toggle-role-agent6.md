@@ -49,6 +49,10 @@ For a tight row endpoint p_u=q-1 this is exactly 2k-1.
 Thus a B vertex with profile size below 2t can only occupy the column shore in an x-containing B-B witness. If u and v both have profile size below 2t and uv is a nonedge, their addition witness has uv as an edge and therefore needs opposite shores; neither endpoint can be the row. Hence every such low-low nonedge addition witness must avoid x. In particular, this applies to empty-profile pairs in the pointed construction.
 
 
+**Sharper low-low edge-deletion common-neighborhood dichotomy.** Suppose u,v in B both have profile size below 2t and uv is an edge. If a witness in G-uv contains x, neither endpoint can be a row, so both are target columns. Since x is a row nonadjacent to both, u and v are the unique opposite-sign columns for two distinct masks. Any two distinct nonzero masks are linearly independent over F_2, so the two target columns have exactly N/4 common target rows. These N/4 rows are pairwise nonadjacent. Any of them lying in S must belong to P_u intersect P_v, so at most |P_u intersect P_v| can lie in S; x is not one of them. Therefore
+`alpha(G[N_G(u) intersect N_G(v) intersect B]) >= N/4 - |P_u intersect P_v|`.
+In particular this is at least N/4-min(|P_u|,|P_v|), and for empty profiles it is exactly N/4. Thus a low-low edge with no independent common-neighbor set of this size in B must have a deletion witness avoiding x. Combined with the low-low nonedge addition result, both toggles of such a pair are root-avoiding.
+
 ## Punctured-frame pitfall
 
 The root-addition witness for xv does provide a punctured frame T_v of q-1 S-columns, but it does not yield a 2t lower bound on |P_u intersect T_v|. In the one punctured binary plane, the two remaining independent mask forms can both evaluate to 1 on a nonzero row difference, giving zero selected adjacencies in that plane. The other 2t-1 full planes each contribute at least one, so the only universal lower bound is 2t-1. This is already implied by the direct row-distance count |P_u intersect T_v| = q-2k-epsilon, with epsilon in {0,1}, because q-2k-1 >= 2t-1 for k <= 2t. No additional frame restriction is claimed.
